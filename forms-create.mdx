@@ -1,13 +1,13 @@
 ---
 title: "1) Create your form"
-description: "Open Forms, add a blank form or bring one over from Typeform, Tally, HubSpot or GoHighLevel, then copy or archive it."
+description: "Open Forms, add a blank form or bring one over from Typeform, Tally, HubSpot or GoHighLevel, then copy or delete it."
 ---
 
-{/* last-verified: 2026-09-10 · route: /business/[businessId]/forms */}
+{/* last-verified: 2026-11-30 (the whole page against the app: the Forms list and its menu entry, the card and its three-dot menu, Add form and the new form in the builder, the import wizard on all three steps and its last screen, Duplicate, the Delete form box and the empty state; every picture retaken from today's app with Northstar Growth's demo forms, one light picture each) · route: /business/[businessId]/forms */}
 
 There are two ways to make a form. Start blank, or bring one over from another tool. Both land you in the same place: the builder, with your form open and ready to edit.
 
-This page also covers the other things you do to a whole form. Copy it, and put it away when you are finished with it.
+This page also covers the other things you do to a whole form. Copy it, and delete it when you are finished with it.
 
 <Note>
   **Before you start.** You need a business you are signed in to, and nothing else. No domain, no pixel, no paid plan.
@@ -17,62 +17,64 @@ This page also covers the other things you do to a whole form. Copy it, and put 
 
 ## 1. Open Forms
 
-Click **Forms** in the menu on the left of your business. It sits under **Appointments**.
+Click **Forms** in the menu on the left of your business. It sits below **Calendars** and **Contacts**.
 
 The page opens with the heading **Forms** and the line *Turn a form on or off, or add a new one*.
 
 <Frame caption="The Forms list. Every form in the business is a card.">
-  <img className="block dark:hidden" src="/images/forms/create/01-forms-list.png" alt="The Forms list with the page heading and the line reading Turn a form on or off, or add a new one, highlighted at the top left. Form cards fill the rest of the page." />
-  <img className="hidden dark:block" src="/images/forms/create/01-forms-list-dark.png" alt="The Forms list with the page heading and the line reading Turn a form on or off, or add a new one, highlighted at the top left. Form cards fill the rest of the page." />
+  <img src="/images/forms/create/01-forms-list.png" alt="The Forms list with the page heading Forms and the line Turn a form on or off, or add a new one highlighted at the top left. Six form cards fill the page, three of them switched on. At the top right sit the card and table view buttons, Import and Add form." />
 </Frame>
+
+The two small buttons at the top right, left of **Import**, switch the list between cards and a table. The table shows the same forms, one per row, with the day each one was last changed.
 
 If you have never made a form, you see **No forms yet** instead of the cards, with both ways to start on it.
 
 <Frame caption="The empty state. Both ways to start a form are on it.">
-  <img className="block dark:hidden" src="/images/forms/create/12-empty-state.png" alt="The Forms empty state, reading No forms yet, with a line explaining that a form can collect leads on its own page, be embedded on a site or be attached to a booking calendar, and two buttons, Create your first form and Import one instead." />
-  <img className="hidden dark:block" src="/images/forms/create/12-empty-state-dark.png" alt="The Forms empty state, reading No forms yet, with a line explaining that a form can collect leads on its own page, be embedded on a site or be attached to a booking calendar, and two buttons, Create your first form and Import one instead." />
+  <img src="/images/forms/create/12-empty-state.png" alt="The Forms empty state, reading No forms yet, with a line explaining that a form can collect leads on its own page, be embedded on a site or be attached to a booking calendar, and can be imported from Typeform, Tally, HubSpot or GoHighLevel, and two buttons, Create your first form and Import one instead." />
 </Frame>
 
 ### What each card tells you
 
-One card is one form. It shows four things.
+One card is one form. It shows five things.
 
-- **The name**, at the top. Click it to open the builder.
+- **The name**, at the top, after a coloured dot. Click the name to open the builder. The dot only helps you tell your forms apart on this list: you pick its colour under **Form colour** in the builder, and visitors never see it.
 - **The on and off switch**, on the right of the name. Green means the form is live.
-- **The counts**: how many questions it has, how many booking calendars use it, and the day it was last changed.
-- **The ending of its web address**, such as `/f/contact-us`.
+- **The counts**: how many questions it has, how many booking calendars use it (only when one does), how many submissions it has had, and how many times its page was viewed. Click the submissions count to see each submission, or the views count to see where the visits came from.
+- **The endings line**, once people have finished the form in the last 30 days: how many of them reached each ending, such as *Form's own ending 14*.
+- **The ending of its web address**, such as `/contact-us`. Your full Form link puts your handle in front of it: `https://app.usecortana.ai/your-handle/contact-us`.
+
+Along the bottom sit **Edit**, a link button that opens **Share**, and the three-dot menu. The box at the top left of the card selects the form, for deleting several at once (section 5).
 
 A form that is off looks faded. Its card still shows the web address it will use, but an off form has no page to open.
 
+If your business has no handle yet, the card shows a longer address with your business id in it, such as `/f/8f3c…/contact-us`. Cortana gives your business its handle the first time you open **Share**, and the card shows the short ending from then on.
+
 <Frame caption="One form card. The web address opens the form once it is live.">
-  <img className="block dark:hidden" src="/images/forms/create/02-form-card.png" alt="A single form card highlighted in the Forms list, showing the form name, a green on and off switch, the question count, the day it was last updated and the ending of its web address, with Edit and an actions button along the bottom." />
-  <img className="hidden dark:block" src="/images/forms/create/02-form-card-dark.png" alt="A single form card highlighted in the Forms list, showing the form name, a green on and off switch, the question count, the day it was last updated and the ending of its web address, with Edit and an actions button along the bottom." />
+  <img src="/images/forms/create/02-form-card.png" alt="The Contact Us card highlighted on the Forms list: a tick box, a green dot and the name, a green on and off switch, the counts 6 questions, 48 submissions and 312 views, the line Form's own ending 14, the address ending /contact-us, and along the bottom Edit, a link button and a three-dot menu." />
 </Frame>
 
-The count is questions, not answers. Answers are saved onto each person's contact, and [Where your answers go](/forms-answers) shows you where to read them.
+The first count is questions, not answers. Each answer is saved onto the person's contact, and [Where your answers go](/forms-answers) shows you where to read them.
 
 ## 2. Add a blank form
 
 **Add form** sits at the top right of the Forms list, next to **Import**. There is no dialog and nothing to fill in. The form is made the moment you click.
 
 <Frame caption="Add form makes the form straight away. There is nothing to confirm.">
-  <img className="block dark:hidden" src="/images/forms/create/03-add-form.png" alt="The top of the Forms list with the Add form button highlighted at the top right, beside the Import button." />
-  <img className="hidden dark:block" src="/images/forms/create/03-add-form-dark.png" alt="The top of the Forms list with the Add form button highlighted at the top right, beside the Import button." />
+  <img src="/images/forms/create/03-add-form.png" alt="The Forms list with the Add form button highlighted at the top right, beside the Import button." />
 </Frame>
 
 Cortana opens the builder for you. Your new form is called **Untitled form** and it is **Off**.
 
-The name sits at the top left, in big text. Type over it. Your name is stored when you click somewhere else, or when you press **Enter**.
+The name sits at the top left, in big text. Type over it. Your name is stored when you click somewhere else, or when you press **Enter**. The **Form** box at the top of the left column shows the same name, and you can type over it there too.
 
 <Frame caption="A brand new form. The big name at the top left is a box you can type in.">
-  <img className="block dark:hidden" src="/images/forms/create/04-untitled-form.png" alt="The form builder for a brand new form, with the form name box reading Untitled form highlighted at the top left. The header also shows Off, Share and Saved, and the middle column reads Add a question and it appears here." />
-  <img className="hidden dark:block" src="/images/forms/create/04-untitled-form-dark.png" alt="The form builder for a brand new form, with the form name box reading Untitled form highlighted at the top left. The header also shows Off, Share and Saved, and the middle column reads Add a question and it appears here." />
+  <img src="/images/forms/create/04-untitled-form.png" alt="The form builder for a brand new form, with the form name box reading Untitled form highlighted at the top left. The header also shows Test a variant, the Off switch, Share and Saved. The left column reads No questions yet. Click Add question, the middle column reads Add a question and it appears here, and the right column shows the form's themes." />
 </Frame>
 
 <Warning>
   **Name it properly now, because the name sets the web address.**
 
-  The first real name you give a form becomes the ending of its link. `Contact Us` becomes `/f/contact-us`.
+  The first real name you give a form becomes the ending of its link. `Contact Us` becomes `/contact-us`, so the Form link is `https://app.usecortana.ai/your-handle/contact-us`. If another form or a booking calendar already uses that ending, a number goes on the end, such as `/contact-us-2`.
 
   That happens once, while the form is still called **Untitled form** and still off. After that the address is fixed: rename the form as often as you like and every link you already sent out keeps working.
 
@@ -90,8 +92,7 @@ Cortana can rebuild a form you already have somewhere else. Four tools are suppo
 A box opens, headed **Import a form**, with the line *Bring a form over from another platform. It arrives as a draft so you can check it first.* Three step names sit under it: **Platform**, **Paste** and **Review**.
 
 <Frame caption="Import is beside Add form. It walks you through three steps.">
-  <img className="block dark:hidden" src="/images/forms/create/05-import-button.png" alt="The top of the Forms list with the Import button highlighted at the top right, to the left of the Add form button." />
-  <img className="hidden dark:block" src="/images/forms/create/05-import-button-dark.png" alt="The top of the Forms list with the Import button highlighted at the top right, to the left of the Add form button." />
+  <img src="/images/forms/create/05-import-button.png" alt="The Forms list with the Import button highlighted at the top right, to the left of the Add form button." />
 </Frame>
 
 ### Pick the tool
@@ -108,24 +109,22 @@ Four tools are offered. Each tile carries a short line of its own on screen.
 Click one and Cortana moves you to **Paste**.
 
 <Frame caption="The four tools Cortana can read a form from. There are no others.">
-  <img className="block dark:hidden" src="/images/forms/create/06-import-platform.png" alt="The Import a form box on its Platform step, showing Typeform, Tally, HubSpot and GoHighLevel as four tiles, with the Typeform tile highlighted. Each tile carries a line saying where that tool's copy of the form comes from." />
-  <img className="hidden dark:block" src="/images/forms/create/06-import-platform-dark.png" alt="The Import a form box on its Platform step, showing Typeform, Tally, HubSpot and GoHighLevel as four tiles, with the Typeform tile highlighted. Each tile carries a line saying where that tool's copy of the form comes from." />
+  <img src="/images/forms/create/06-import-platform.png" alt="The Import a form box on its Platform step, showing Typeform, Tally, HubSpot and GoHighLevel as four tiles, with the Typeform tile highlighted. Each tile carries a line saying where that tool's copy of the form comes from." />
 </Frame>
 
 ### Paste the form
 
-The box now reads **Paste the form definition**. This is the one hard part. Cortana does not connect to the other tool for you, so you paste the other tool's own copy of the form, as text.
+The box now reads **Paste the form definition**, with the tool's line under it and *Nothing is saved until you have reviewed it.* This is the one hard part. Cortana does not connect to the other tool for you, so you paste the other tool's own copy of the form, as text.
 
 That text is called JSON. You get it by asking the other tool's API, which is the technical door into that tool. Whoever set it up for you can fetch it in a minute.
 
 Paste the whole thing, including the outer `{` and `}`. Then click **Review it**.
 
 <Frame caption="Paste the other tool's own copy of the form here. Nothing is stored yet.">
-  <img className="block dark:hidden" src="/images/forms/create/07-import-paste.png" alt="The Import a form box on its Paste step, with the large text area highlighted. Above it the label reads Paste the form definition and below sit a Back button and a Review it button." />
-  <img className="hidden dark:block" src="/images/forms/create/07-import-paste-dark.png" alt="The Import a form box on its Paste step, with the large text area highlighted. Above it the label reads Paste the form definition and below sit a Back button and a Review it button." />
+  <img src="/images/forms/create/07-import-paste.png" alt="The Import a form box on its Paste step, with a Typeform form's JSON pasted into the large text box, which is highlighted. Above it the label reads Paste the form definition, and below sit a Back button and a Review it button." />
 </Frame>
 
-Paste something that is not JSON and you see **That is not valid JSON. Copy the whole response, including the outer &#123; &#125;.**
+Paste something that is not JSON and you see **That is not valid JSON. Copy the whole response, including the outer &#123; &#125;.** Paste JSON that is not that tool's form and you see **That does not look like a form definition from this platform. Check you copied the whole thing.**
 
 ### Read the warnings
 
@@ -133,51 +132,44 @@ Cortana shows you what it understood. Nothing has been stored yet.
 
 You get a **Name** box, a question count, and every question in a list with its kind. Above the list sits **Worth checking**, in orange. Read it. It is the reason this step exists.
 
-A warning tells you something did not come across perfectly. A question we do not have becomes a plain text box. Branching rules are never brought over.
+A warning tells you something did not come across perfectly. A question we do not have becomes a plain text box.
+
+Branching comes over from Typeform only. Its jumps become paths in your form when they can be carried exactly, and the count line says how many, such as *2 paths on 3 pages*. A jump that cannot be carried is listed under **Worth checking**. Branching in a Tally, HubSpot or GoHighLevel form is not brought over: add the paths yourself in the builder.
 
 <Frame caption="Worth checking lists everything that did not come across perfectly.">
-  <img className="block dark:hidden" src="/images/forms/create/08-import-review.png" alt="The Import a form box on its Review step, with the orange Worth checking panel highlighted. It lists three warnings, and below it every imported question appears with its kind and whether it is required." />
-  <img className="hidden dark:block" src="/images/forms/create/08-import-review-dark.png" alt="The Import a form box on its Review step, with the orange Worth checking panel highlighted. It lists three warnings, and below it every imported question appears with its kind and whether it is required." />
+  <img src="/images/forms/create/08-import-review.png" alt="The Import a form box on its Review step for a Typeform form called Website enquiry: the Name box, the line 6 questions, 2 paths on 3 pages, and the orange Worth checking panel highlighted, listing three warnings. Below it every imported question appears with its kind and whether it is required." />
 </Frame>
 
-Change the **Name** if you want, then click **Import as a draft**. A draft simply means a form that is off.
+Change the **Name** if you want, then click **Import as a draft**. The name you leave here also sets the form's web address, and an imported form keeps that address when you rename it later. A draft simply means a form that is off.
 
 ### Open it and check it
 
-You see how many questions were brought over, and the line *It is saved as a draft called "your form name". Open it to check the questions and publish when you are happy.*
+You see how many questions were brought over, and how many paths for a Typeform form with jumps, then the line *It is saved as a draft called "your form name". Open it to check the questions and publish when you are happy.*
 
 Click **Open the form**. An imported form is always off. Read every question before you switch it on.
 
 <Frame caption="The form is made, and it is off. Open it and read every question.">
-  <img className="block dark:hidden" src="/images/forms/create/09-import-done.png" alt="The Import a form box showing a green tick, the line six questions imported, a note that the form is saved as a draft, and the Open the form button highlighted." />
-  <img className="hidden dark:block" src="/images/forms/create/09-import-done-dark.png" alt="The Import a form box showing a green tick, the line six questions imported, a note that the form is saved as a draft, and the Open the form button highlighted." />
+  <img src="/images/forms/create/09-import-done.png" alt="The Import a form box showing a green tick, the line 6 questions and 2 paths imported, a note that the form is saved as a draft called Website enquiry, and the Open the form button highlighted." />
 </Frame>
 
 <Warning>
   **A GoHighLevel form is a guess, not a copy.**
 
-  The wizard builds it from answers people have already sent you, not from the form itself. A question nobody has answered yet will be missing, and a question with a small set of answers may come across as free text.
+  The GoHighLevel tile reads *Rebuilt from your submissions*. The wizard builds the form from answers people have already sent you, not from the form itself. A question nobody has answered yet will be missing, and a question with a small set of answers may come across as free text.
 
   Check a GoHighLevel import question by question, against the real form.
 </Warning>
 
-<Note>
-  **The wording on the GoHighLevel tile is out of date.**
-
-  On screen it reads *"Rebuilt from your submissions, since GHL exposes no form schema"*. A schema is the form's design.
-
-  The first half is right. The reason is not. GoHighLevel does hand out a form's design. This wizard just does not read it.
-</Note>
-
 ## 4. Copy a form
 
-On the card, click the button with the three dots, to the right of **Edit**. Then click **Duplicate**.
+On the card, click the three dots at the bottom right. The menu offers **Edit**, **Copy Link**, **Duplicate** and **Delete**. Click **Duplicate**.
 
-The copy appears straight away, named after the first with **(copy)** on the end. It is always off, even when the form you copied is live. There is no name box and nothing to confirm.
+The copy appears straight away, named after the first with **(copy)** on the end, and *Form duplicated* shows for a moment. It is always off, even when the form you copied is live. There is no name box and nothing to confirm.
+
+The copy's web address comes from that name, such as `/contact-us-copy`, and stays that way when you rename the copy.
 
 <Frame caption="Duplicate copies the whole form, its questions and its look. The copy is off.">
-  <img className="block dark:hidden" src="/images/forms/create/10-duplicate.png" alt="A form card's actions menu open on the Forms list, showing Share, Open form, Duplicate and Archive, with Duplicate highlighted." />
-  <img className="hidden dark:block" src="/images/forms/create/10-duplicate-dark.png" alt="A form card's actions menu open on the Forms list, showing Share, Open form, Duplicate and Archive, with Duplicate highlighted." />
+  <img src="/images/forms/create/10-duplicate.png" alt="The Contact Us card's three-dot menu open on the Forms list, showing Edit, Copy Link, Duplicate and Delete, with Duplicate highlighted." />
 </Frame>
 
 <Tip>
@@ -188,24 +180,32 @@ The copy appears straight away, named after the first with **(copy)** on the end
   So if you want to try something, copy the form first and change the copy.
 </Tip>
 
-## 5. Put a form away
+## 5. Delete a form
 
-Click the three dots on the card, then **Archive**. The form disappears from the list at once. There is no "are you sure".
+Click the three dots on the card, then **Delete**. A box opens headed **Delete form**, asking *Are you sure you want to delete "Strategy call form"? This cannot be undone.*
 
-<Frame caption="Archive is the only way to remove a form. There is no delete.">
-  <img className="block dark:hidden" src="/images/forms/create/11-archive.png" alt="A form card's actions menu open on the Forms list, showing Share, Open form, Duplicate and Archive, with Archive highlighted in red at the bottom." />
-  <img className="hidden dark:block" src="/images/forms/create/11-archive-dark.png" alt="A form card's actions menu open on the Forms list, showing Share, Open form, Duplicate and Archive, with Archive highlighted in red at the bottom." />
+Under that, the box tells you what goes with the form before anything happens:
+
+- how many submissions are deleted with it, or *There are no submissions to delete*;
+- that your conversions, revenue and attribution are stored separately and are **not affected**;
+- any booking calendar showing the form, which will be left with no questions;
+- any conversion source watching the form: it stops tracking this form, or is switched off when this was the only form it tracked.
+
+Click **Delete** to confirm, or **Cancel** to keep the form.
+
+<Frame caption="Delete tells you what goes with the form before anything is removed.">
+  <img src="/images/forms/create/11-delete.png" alt="The Delete form box over the Forms list, asking whether to delete Strategy call form and saying this cannot be undone. 1 marks the panel listing what happens: 35 submissions deleted, conversions, revenue and attribution not affected, and an orange warning that the Strategy call calendar will be left with no questions. 2 marks the red Delete button, beside Cancel." />
 </Frame>
 
 <Warning>
-  **Archive only when you are finished with a form.**
+  **Delete only when you are finished with a form.**
 
-  Once a form leaves the list you cannot bring it back yourself. Turn the form **off** instead if you only want to stop people filling it in: an off form stays on the list and switches back on any time.
-
-  If you archive something by mistake, message support before you rebuild it.
+  A deleted form and its submissions are gone for good. Turn the form **off** instead if you only want to stop people filling it in: an off form stays on the list and switches back on any time.
 </Warning>
 
-If a booking calendar still uses the form, you see **This form is still used by 1 booking calendar. Archiving it here would not stop those calendars from showing it, unlink it there first.** Go to that booking calendar's **Questions** tab, point it at a different form, then come back and archive.
+If a booking calendar still shows the form, give that calendar another form first. Open the booking calendar's **Questions** tab, point it at a different form, then come back and delete.
+
+To delete several forms at once, tick the box at the top left of each card. **Delete selected** appears at the top of the list, beside how many forms you picked. It opens the same box, headed **Delete forms**.
 
 <AccordionGroup>
   <Accordion title="Settings reference">
@@ -213,14 +213,16 @@ If a booking calendar still uses the form, you see **This form is still used by 
 
     | Setting | What it does | Default | We recommend | Watch out for |
     | --- | --- | --- | --- | --- |
+    | **Card and table view** | Shows your forms as cards or as a table. | Cards | Use the table to see the day each form was last changed. | A narrow window shows fewer of the table's columns. |
     | **Add form** | Makes a blank form called **Untitled form** and opens it. | Not applicable | Rename it before you do anything else. | No dialog. The form exists the moment you click. |
     | **Import** | Rebuilds a form from Typeform, Tally, HubSpot or GoHighLevel. | Not applicable | Read every **Worth checking** warning before importing. | You must paste the other tool's own copy of the form as text. No file upload, no link. |
     | **On and off switch** | Puts the form's page online, or takes it down. | Off for a new form | Leave it off until the form is finished. | Nothing checks the form first. A form with no questions can be switched on. |
-    | **Edit** | Opens the builder. Same as clicking the name. | Not applicable | Use it. It is the only way to edit anything. | The builder has no Save button. It saves by itself. |
+    | **Edit** *(button or menu)* | Opens the builder. Same as clicking the name. | Not applicable | Use it. It is the only way to edit anything. | The builder has no Save button. It saves by itself. |
     | **Share** *(link button, beside the three-dot menu)* | Opens the **Share** box: the short link, the form link, the QR code, the website code and the one-time link. | Not applicable | Turn the form on first, or there is nothing to share. | On an off form it only says *Turn this form on first. Until then it has no public address to share.* |
-    | **Open form** *(menu)* | Opens the form's public page in a new tab. | Not applicable | Always look at your own form before you send it out. | Only shows on a live form. An off form has no page. |
+    | **Copy Link** *(menu)* | Copies the form's link, with your handle in it. | Not applicable | Use it when you only need the link. | Greyed out while the form is off. An off form has no page. |
     | **Duplicate** *(menu)* | Copies the form, its questions and its look. | Not applicable | Copy before changing anything on a live form. | The copy is named **(copy)** and is always off. No name box. |
-    | **Archive** *(menu)* | Removes the form from the list. | Not applicable | Only when you are sure. Turn it off instead if you are not. | No confirmation, and no way back from the app. |
+    | **Delete** *(menu)* | Deletes the form and its submissions. | Not applicable | Only when you are sure. Turn it off instead if you are not. | It asks first and lists what goes with the form. There is no way back. |
+    | **Tick box** and **Delete selected** | Deletes several forms at once. | Nothing ticked | Tick only the forms you are finished with. | The same **Delete forms** box and the same rules as **Delete**. |
   </Accordion>
 
   <Accordion title="Troubleshooting">
@@ -228,13 +230,17 @@ If a booking calendar still uses the form, you see **This form is still used by 
 
     **The import says That is not valid JSON.** You pasted something the other tool did not give you, or only part of it. Copy the whole response, from the first `{` to the last `}`. Do not paste the web address of your form.
 
+    **The import says That does not look like a form definition from this platform.** The text is JSON, but not that tool's copy of a form. Check you picked the right tool on the first step, then paste the whole response again.
+
     **My imported form is missing questions.** **GoHighLevel** imports are rebuilt from answers people already sent you, so a question nobody has answered cannot be seen. Add those by hand. For the other three, read the **Worth checking** list again: nothing is ever dropped silently.
 
     **My multiple choice question came across with no answers to pick from.** That is the **options missing** warning, shown in red on the review step. Open the question in the builder and type the choices in.
 
-    **Archive did nothing and a message appeared.** A booking calendar is using this form. Open that calendar, go to its **Questions** tab, and give it a different form. Then archive.
+    **Delete warns that a calendar will be left with no questions.** A booking calendar shows this form. Click **Cancel**, open that calendar, go to its **Questions** tab, and give it a different form. Then delete.
 
-    **I archived the wrong form.** Message support using the button in the bottom right, before you rebuild it. The form and its answers are still stored. Include the form's name so they can find it quickly.
+    **Copy Link is greyed out.** The form is off, so it has no link yet. Turn it on with the switch on its card, then copy.
+
+    **I want to stop a form without losing it.** Turn it off with the switch on its card instead of deleting it. An off form keeps its questions and its submissions, and switches back on any time.
   </Accordion>
 </AccordionGroup>
 
@@ -242,7 +248,7 @@ If a booking calendar still uses the form, you see **This form is still used by 
 
 <AccordionGroup>
   <Accordion title="Can I rename a form?">
-    Yes, but only inside the builder. Click the name at the top left and type over it. There is no rename on the list.
+    Yes, but only inside the builder. Click the name at the top left, or the name in the **Form** box at the top of the left column, and type over it. There is no rename on the list.
   </Accordion>
 
   <Accordion title="Will renaming change my link?">
@@ -250,7 +256,7 @@ If a booking calendar still uses the form, you see **This form is still used by 
   </Accordion>
 
   <Accordion title="How do I take a form away?">
-    Use **Archive** on the card's three-dot menu. To stop people filling it in without archiving it, turn the form off instead. It stays on the list, ready to switch back on.
+    Use **Delete** on the card's three-dot menu. It deletes the form and its submissions for good, after a box that lists what goes with it. To stop people filling it in without deleting it, turn the form off instead. It stays on the list, ready to switch back on.
   </Accordion>
 
   <Accordion title="Which tools can I bring a form over from?">
