@@ -67,7 +67,6 @@
               "platform/overview",
               "platform/onboarding-survey",
               "platform/cortana-vip",
-              "platform/weekly-attribution-report",
               {
                 "group": "Control Centre",
                 "icon": "gauge",
@@ -721,6 +720,10 @@
   },
   "openapi": "api-reference/openapi.json",
   "redirects": [
+    {
+      "source": "/platform/weekly-attribution-report",
+      "destination": "/platform/cortana-vip"
+    },
     {
       "source": "/3",
       "destination": "/3-contact-tracking"
