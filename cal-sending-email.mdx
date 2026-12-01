@@ -44,7 +44,7 @@ Do this before you send real invitations. Email from your own checked domain is 
     | **Sender email** | The address people see in the "From" line. It must end in the domain above. | `bookings@acme.com` |
     | **Sender name** *(optional)* | The name people see next to the address. | `Acme Bookings` |
 
-    Now click **Add domain**. The first domain you add becomes your default automatically.
+    Now click **Add domain**. The first domain you add becomes your default straight away. Emails only go out from it once it is verified.
   </Step>
 
   <Step title="Add the DNS records">
@@ -53,14 +53,16 @@ Do this before you send real invitations. Email from your own checked domain is 
     You add them wherever you bought or manage your web address. That is the company you bought it from, or whoever runs its settings for you.
 
     Copy each line exactly as shown. One wrong character stops it from ever finishing.
+
+    No lines showing? The page says *The DNS records did not come back. Remove this domain and add it again to get them.* They are not fetched later, so click **Remove** on the domain, then add it again.
   </Step>
 
-  <Step title="Wait for verification">
-    The check starts on its own once your lines of text are live.
+  <Step title="Click Verify">
+    Nothing checks your domain on its own. The page says so: *Add these DNS records at your DNS provider, then press Verify. Nothing checks them until you do.*
 
-    A change like this can take up to 48 hours to spread across the internet. It is often much faster. The check finishes once it has spread.
+    Once your lines of text are added, click **Verify** on the domain. A change like this can take up to 48 hours to spread across the internet. It is often much faster. Not verified yet? Wait a while, then click **Verify** again.
 
-    Until it finishes, your emails keep going out from the default address. Nothing is lost in the meantime.
+    Until it is verified, your emails keep going out from the default address. Nothing is lost in the meantime.
   </Step>
 </Steps>
 
@@ -78,7 +80,7 @@ The quickest test is one you already know how to do.
 2. Wait for the confirmation email to arrive.
 3. Look at the **From** line. The name and address should be yours, not the default.
 
-Still showing the default address? Your domain has not finished being checked yet. Wait, then test again.
+Still showing the default address? Your domain is not verified yet. Click **Verify** on the sending domains page, then test again.
 
 ---
 
@@ -99,19 +101,23 @@ Still showing the default address? Your domain has not finished being checked ye
   <Accordion title="My domain still isn't verified">
     Open your DNS provider and compare each line against what the page shows. Check it character by character.
 
-    A dot on the end, or a missing piece at the front, is enough to break it. Fix any difference, then wait. The change can take up to 48 hours to spread.
+    A dot on the end, or a missing piece at the front, is enough to break it. Fix any difference, then click **Verify** again. Nothing checks it until you do. The change can take up to 48 hours to spread, so a domain that still fails may just need more time.
 
     Some DNS providers add your domain name to the end for you. Check you have not ended up with a doubled name like `mail.acme.com.acme.com`. If you have, delete the extra part.
   </Accordion>
 
+  <Accordion title="My domain shows no DNS records">
+    The page says *The DNS records did not come back. Remove this domain and add it again to get them.* Cortana does not fetch them later. Click **Remove** on the domain, then add it again with the same details.
+  </Accordion>
+
   <Accordion title="Emails are still coming from the default address">
-    Two things cause this. Either the domain has not been checked yet, or it is not set as your default.
+    Two things cause this. Either the domain is not verified yet (click **Verify** on it), or it is not set as your default.
 
     Open the sending domains page. Both are shown there, so you can see which one it is.
   </Accordion>
 
   <Accordion title="Confirmations are landing in spam">
-    This page is the fix. A domain that has not been checked falls back to a shared default address, and mail servers filter those more often.
+    This page is the fix. Until a domain is verified, emails fall back to a shared default address, and mail servers filter those more often.
 
     Add your own domain, add the DNS records, and send from an address on that domain.
   </Accordion>

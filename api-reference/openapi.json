@@ -2562,7 +2562,7 @@
               "type": "string",
               "format": "date-time"
             },
-            "description": "Only appointments at or after this time (ISO 8601)"
+            "description": "Only appointments at or after this time: a full date and time in UTC, such as `2026-11-24T00:00:00Z`. A time with an offset (`+02:00`) or a date alone is refused."
           },
           {
             "name": "to",
@@ -2571,7 +2571,7 @@
               "type": "string",
               "format": "date-time"
             },
-            "description": "Only appointments at or before this time (ISO 8601)"
+            "description": "Only appointments at or before this time: a full date and time in UTC, such as `2026-11-30T23:59:59Z`. A time with an offset (`+02:00`) or a date alone is refused."
           },
           {
             "name": "sort",
@@ -10653,7 +10653,7 @@
         ],
         "operationId": "setCalendarHours",
         "summary": "Set a calendar's hours",
-        "description": "Sets when the calendar can be booked, as the hours in its editor do, on the business's clock.\n\n`week` is the whole week: each day with its windows, and a day left out is closed. On an open day each window ends after it starts, and windows may touch (9 to 12, then 12 to 5) but not overlap. `dateOverrides` replaces every dated exception: a holiday closed (`isAvailable: false`), or a date with its own windows. An empty `dateOverrides` removes them all. Read the calendar first to keep what is there.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 a change to a calendar whose hours come from GoHighLevel, Calendly, HubSpot or iClosed (\"This calendar's hours come from GoHighLevel. Change them there.\"), a day other than 0 to 6, a day listed twice (\"Monday is listed twice.\"), a window that ends before it starts (\"Monday: window 1 must end after it starts.\"), two windows that overlap (\"Monday: window 2 overlaps window 1.\"), a date that does not exist (`\"2026-02-30\" is not a date like 2026-12-24.`); 404 \"Calendar not found\".",
+        "description": "Sets when the calendar can be booked, as the hours in its editor do, on the business's clock.\n\n`week` is the whole week: each day with its windows, and a day left out is closed. On an open day each window ends after it starts, and windows may touch (9 to 12, then 12 to 5) but not overlap. `dateOverrides` replaces every dated exception: a holiday closed (`isAvailable: false`), or a date with its own windows. An empty `dateOverrides` removes them all. Read the calendar first to keep what is there.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 a change to a calendar whose hours come from GoHighLevel, Calendly, HubSpot or iClosed (\"This calendar's hours come from GoHighLevel. Change them there.\"), a day other than 0 to 6, a day listed twice (\"Monday is listed twice.\"), a window that ends before it starts (\"Monday: window 1 must end after it starts.\"), two windows that overlap (\"Monday: window 2 overlaps window 1.\"), a date that does not exist (`\"2026-02-30\" is not a date like 2026-12-24.`); 404 \"Calendar not found\"; 409 with `dateOverrides`, when another change to this calendar was saving at the same moment (\"Another change to this calendar was saving at the same time, so this one did not save. Try again.\"): nothing was saved, so send it again.",
         "security": [
           {
             "BearerAuth": []
@@ -10978,6 +10978,22 @@
               }
             }
           },
+          "409": {
+            "description": "Another change to this calendar was saving at the same moment (with `dateOverrides`): nothing was saved; send it again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Another change to this calendar was saving at the same time, so this one did not save. Try again."
+                  }
+                }
+              }
+            }
+          },
           "429": {
             "$ref": "#/components/responses/RateLimited"
           }
@@ -10991,7 +11007,7 @@
         ],
         "operationId": "setCalendarTeam",
         "summary": "Set a calendar's team",
-        "description": "Sets who the calendar books with, as the team in its editor does. `members` is the whole team: anyone not listed comes off it.\n\nPeople are the business's own Cortana users (its members and its owner, as `GET /calendar-people` lists them), by user id; their name and email come from their account. Someone already on the team keeps what you leave out. Naming a primary makes everyone else not primary. On a team with nobody on it yet, the first person is the primary unless you name one.\n\n**Meeting places:** someone new to the team sent with no `locationType` meets at the first place they can hold, as the editor's **Add team member** picks it: Google Meet, Zoom, Microsoft Teams, Phone, then In person. A place that needs something connected must be one the person can hold: Google Meet needs their Google Calendar connected as their Primary at this business, Microsoft Teams their Outlook the same way, Zoom their Zoom or a Zoom link they added, and Phone (`PHONE_CALL_HOST`) a phone number on their account. `GET /calendar-people` says who can hold what. `locationType: null` meets at the calendar's own place, held to the same rule. A place someone already meets at is never checked again. A new `locationType` sent without `locationValue` clears the old value.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 two primaries (\"A calendar has one primary person. Name only one.\"), a place the person cannot hold (\"Ben Ortiz cannot meet by Google Meet yet. Connect Google Calendar for this user to use Google Meet.\"), or a change to the team or `distributionMode` of a calendar whose team comes from GoHighLevel, Calendly, HubSpot or iClosed (\"This calendar's team comes from GoHighLevel. Change it there.\"); 404 \"A team member is not part of this business. Add them in Settings, Users first.\", or \"Calendar not found\".",
+        "description": "Sets who the calendar books with, as the team in its editor does. `members` is the whole team: anyone not listed comes off it.\n\nPeople are the business's own Cortana users (its members and its owner, as `GET /calendar-people` lists them), by user id; their name and email come from their account. Someone already on the team keeps what you leave out. Naming a primary makes everyone else not primary. On a team with nobody on it yet, the first person is the primary unless you name one.\n\n**Meeting places:** someone new to the team sent with no `locationType` meets at the first place they can hold, as the editor's **Add team member** picks it: Google Meet, Zoom, Microsoft Teams, Phone, then In person. A place that needs something connected must be one the person can hold: Google Meet needs their Google Calendar connected as their Primary at this business, Microsoft Teams their Outlook the same way, Zoom their Zoom or a Zoom link they added, and Phone (`PHONE_CALL_HOST`) a phone number on their account. `GET /calendar-people` says who can hold what. `locationType: null` meets at the calendar's own place, held to the same rule. A place someone already meets at is never checked again. A new `locationType` sent without `locationValue` clears the old value.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 two primaries (\"A calendar has one primary person. Name only one.\"), a place the person cannot hold (\"Ben Ortiz cannot meet by Google Meet yet. Connect Google Calendar for this user to use Google Meet.\"), or a change to the team or `distributionMode` of a calendar whose team comes from GoHighLevel, Calendly, HubSpot or iClosed (\"This calendar's team comes from GoHighLevel. Change it there.\"); 404 \"A team member is not part of this business. Add them in Settings, Users first.\", or \"Calendar not found\"; 409 with `distributionMode`, when another change to this calendar was saving at the same moment (\"Another change to this calendar was saving at the same time, so this one did not save. Try again.\"): nothing was saved, so send it again.",
         "security": [
           {
             "BearerAuth": []
@@ -11271,6 +11287,22 @@
                         "message": "Calendar not found"
                       }
                     }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another change to this calendar was saving at the same moment (with `distributionMode`): nothing was saved; send it again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Another change to this calendar was saving at the same time, so this one did not save. Try again."
                   }
                 }
               }
@@ -14316,7 +14348,7 @@
                             "date",
                             "statement"
                           ],
-                          "description": "`name`, `email`, `phone`, `website`: contact details, which fill the contact record. `address`: an address, saved to the custom field of its words. `short_text`, `long_text`, `number`, `date`, `yesno`: an answer. `single`, `multiple`, `dropdown`: choices (`options` required). `statement`: text shown, no answer."
+                          "description": "`name`, `email`, `phone`, `website`: contact details, which fill the contact record. `address`: an address, saved to the contact as a custom field named by its label. `short_text`, `long_text`, `number`, `date`, `yesno`: an answer. `single`, `multiple`, `dropdown`: choices (`options` required). `statement`: text shown, no answer."
                         },
                         "label": {
                           "type": "string",
@@ -16519,7 +16551,7 @@
                         "time",
                         "score"
                       ],
-                      "note": "Rules run top to bottom; the first match wins, else the default screen shows. A condition tests a question on this form (subject \"answer\", its questionId) or the lead score (subject \"score\", a number). A redirect's urlParams add answers (questionIds), your own key=value pairs (custom), the built-ins (event_name, date and time carry a booking made in the form's Calendar block; score the lead score) and the payment (payment: { off, idKey })."
+                      "note": "Rules run top to bottom; the first match wins, else the default screen shows. A condition tests a question on this form (subject \"answer\", its questionId) or the lead score (subject \"score\", its value text, such as \"50\", compared by one of scoreOperators: EQUALS, NOT_EQUALS, GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL or LESS_THAN_OR_EQUAL). A redirect's urlParams add answers (questionIds), your own key=value pairs (custom), the built-ins (event_name, date and time carry a booking made in the form's Calendar block; score the lead score) and the payment (payment: { off, idKey })."
                     },
                     "hiddenFields": {
                       "max": 50,
@@ -20271,7 +20303,7 @@
         ],
         "operationId": "saveFormPaths",
         "summary": "Save a form's paths",
-        "description": "Sets a form's paths as the form builder's page rules do: after a page, when its answers (or the lead score) match, go to a later page or end on a named ending; where each page goes when none matches (`otherwise`; none: the next page); and the named endings (a message, or a redirect). `paths` is the whole set, pages by number from 0: rules and endings left out are removed, and `null` removes every path. Rules on one page run top to bottom, and the first that matches decides.\n\nKeep the ids you read. Leave `id` out of new rules and endings and the save gives them one; an ending sent without its id under the name of exactly one saved ending keeps that ending's id, so submissions that ended there keep its name. A rule or `otherwise` may point at an ending by its id or its name. Paths with no rule and no `otherwise` are no paths: the form's endings go with them.\n\n`dryRun: true` without `paths` reads the paths as saved, in the shape you send them, with every warning the builder would show and the layout's version. With `paths`, it runs every check and answers the builder's warnings (a page nothing reaches, rules that never run, a duplicate rule, an answer the question no longer offers), saving nothing. A real save is one line in the form's history.\n\nChanging the paths never stops a synced copy's sync, so this route takes no `confirmStopSync`.\n\n**Authentication:** the `forms:write` scope.\n\n**Changed since you read:** send `expectedVersion`, the layout's `version` (from a dry run, the last pages or paths save, or `layoutVersion` in `GET /forms/{formId}`). When the form's pages or paths changed since, the save is refused with 409 \"This changed since you read it.\" and nothing is written.\n\n**Refusals:**\n- 400 \"Send paths (null removes every path), or dryRun: true to read them as saved.\", a page the form does not have (\"Rule 1: this form has no Page 6.\"), a page that holds questions but has no saved title (save the pages once with `PUT …/pages` and no operations, then the paths), an ending that cannot be found (\"Rule 2: there is no ending \\\"Not a fit\\\" in endings. Add it there, or point at one by its id.\"), an id the form does not have, two \"otherwise\" for one page, a rule the builder refuses (a loop, a question no visitor can have answered by that page, two checkouts on one path), an ending a Calendar block's route ends on (\"…Choose another destination before removing this ending.\"), \"The paths no longer match the form's pages. Save the page layout again to fix them.\" (save the pages with no operations, then the paths again), \"These paths are too large to save. Please simplify them.\"\n- 404 \"Form not found\" (a form of another business too).\n- 409 \"This changed since you read it.\"",
+        "description": "Sets a form's paths as the form builder's page rules do: after a page, when its answers (or the lead score) match, go to a later page or end on a named ending; where each page goes when none matches (`otherwise`; none: the next page); and the named endings (a message, or a redirect). `paths` is the whole set, pages by number from 0: rules and endings left out are removed, and `null` removes every path. Rules on one page run top to bottom, and the first that matches decides.\n\nA Calendar block is tested by its outcome: its answer is `Booked` or `Left without booking` (the two `options` `GET /forms/{formId}` lists for it), compared with `EQUALS`. A visitor the calendar turned away whom no rule sends on ends the form there, never down the path booked visitors take.\n\nKeep the ids you read. Leave `id` out of new rules and endings and the save gives them one; an ending sent without its id under the name of exactly one saved ending keeps that ending's id, so submissions that ended there keep its name. A rule or `otherwise` may point at an ending by its id or its name. Paths with no rule and no `otherwise` are no paths: the form's endings go with them.\n\n`dryRun: true` without `paths` reads the paths as saved, in the shape you send them, with every warning the builder would show and the layout's version. With `paths`, it runs every check and answers the builder's warnings (a page nothing reaches, rules that never run, a duplicate rule, an answer the question no longer offers), saving nothing. A real save is one line in the form's history.\n\nChanging the paths never stops a synced copy's sync, so this route takes no `confirmStopSync`.\n\n**Authentication:** the `forms:write` scope.\n\n**Changed since you read:** send `expectedVersion`, the layout's `version` (from a dry run, the last pages or paths save, or `layoutVersion` in `GET /forms/{formId}`). When the form's pages or paths changed since, the save is refused with 409 \"This changed since you read it.\" and nothing is written.\n\n**Refusals:**\n- 400 \"Send paths (null removes every path), or dryRun: true to read them as saved.\", a page the form does not have (\"Rule 1: this form has no Page 6.\"), a page that holds questions but has no saved title (save the pages once with `PUT …/pages` and no operations, then the paths), an ending that cannot be found (\"Rule 2: there is no ending \\\"Not a fit\\\" in endings. Add it there, or point at one by its id.\"), an id the form does not have, two \"otherwise\" for one page, a rule the builder refuses (a loop, a question no visitor can have answered by that page, two checkouts on one path), an ending a Calendar block's route ends on (\"…Choose another destination before removing this ending.\"), \"The paths no longer match the form's pages. Save the page layout again to fix them.\" (save the pages with no operations, then the paths again), \"These paths are too large to save. Please simplify them.\"\n- 404 \"Form not found\" (a form of another business too).\n- 409 \"This changed since you read it.\"",
         "security": [
           {
             "BearerAuth": []
@@ -28441,7 +28473,7 @@
         ],
         "operationId": "updateCalendarLook",
         "summary": "Change a calendar's booking page look",
-        "description": "Changes a calendar's booking page look, as the **Calendar** panel of its editor and its Save do. Send only what changes, by the names `GET …/look` answers: each key you leave out stays as it is. `null` clears a colour, the font, the subtitle's or the countdown's words, the button's word (back to \"Continue\") or the logo.\n\nA `theme` sets light or dark mode and the five colours; a colour sent with it wins. `reset: true` first puts the theme and typography back to the default (the default theme for the page's light or dark mode, the default font and 16 px), as the editor's \"Reset theme and typography\". A new `language` takes its own time format unless you send `timeFormat` with it.\n\nThe logo comes as a link (`logoUrl`) or as the file's bytes in base64 (`logoBase64`), never both: a PNG, JPG or WebP picture of at most 2 MB, which Cortana copies to its own storage. A link must be a public http or https address. Sending the link of the logo the calendar already has keeps it as it is. This route takes a request body of at most 1 MB, so send a logo of more than about 750 KB by link.\n\nThe answer holds the look as it now reads, `changed` (the names that changed; empty when the page already looked that way and nothing was written) and `notes`: re-copy the embed snippet wherever the page is embedded when the layout, the \"Powered by\" line, the countdown or the subtitle changed, and the link preview card updates within an hour. The calendar's history records the change and names your key. A calendar that books into GoHighLevel, Calendly or iClosed takes a look too: its booking page is Cortana's.\n\n**Authentication:** the `appointments:write` scope.\n\n**Changed since you read:** send `version`, the one `GET …/look` answered. If the look changed since, the request is refused with 409 \"This changed since you read it.\" and nothing is written: read the look again and resend. Without it, a save that lands between this request's own read and its write is refused the same way, never overwritten.\n\n**Refusals:**\n- 400 a value out of bounds, in the editor's words: \"Text size must be a whole number from 12 to 24 px.\", \"The countdown must be a whole number of seconds from 30 to 600.\", \"The countdown message must be at most 60 characters.\", \"The subtitle must be at most 120 characters.\", \"The button wording must be at most 20 characters.\", a colour that is not `#rrggbb` (\"Button color must be a 6-digit hex code like #188bf6.\"); a logo it cannot copy (\"The logo must be a PNG, JPG or WebP picture.\", \"The logo is larger than 2 MB.\", \"That picture link points to a private or internal address, so Cortana will not fetch it.\", \"That picture link took longer than 10 seconds to answer.\"); \"Send the logo as a link or as a file, not both.\"; \"Validation failed\" for a body with nothing to change (its `details` say \"Send at least one part of the look to change.\"), a key this body does not take, or a value of the wrong type.\n- 404 \"Calendar not found\".\n- 409 \"This changed since you read it.\", or \"Another change to this calendar was saving at the same time, so this one did not save. Try again.\"\n- 413 \"Request body exceeds 1MB limit\".",
+        "description": "Changes a calendar's booking page look, as the **Calendar** panel of its editor and its Save do. Send only what changes, by the names `GET …/look` answers: each key you leave out stays as it is. `null` clears a colour, the font, the subtitle's or the countdown's words, the button's word (back to \"Continue\") or the logo.\n\nA `theme` sets light or dark mode and the five colours; a colour sent with it wins. `reset: true` first puts the theme and typography back to the default (the default theme for the page's light or dark mode, the default font and 16 px), as the editor's \"Reset theme and typography\". A new `language` takes its own time format unless you send `timeFormat` with it.\n\nThe logo comes as a link (`logoUrl`) or as the file's bytes in base64 (`logoBase64`), never both: a PNG, JPG or WebP picture of at most 2 MB, which Cortana copies to its own storage. A link must be a public http or https address. Sending the link of the logo the calendar already has keeps it as it is. This route takes a request body of up to about 2.87 MB, room for a 2 MB logo in base64 with line breaks and the rest of the look.\n\nThe answer holds the look as it now reads, `changed` (the names that changed; empty when the page already looked that way and nothing was written) and `notes`: re-copy the embed snippet wherever the page is embedded when the layout, the \"Powered by\" line, the countdown or the subtitle changed, and the link preview card updates within an hour. The calendar's history records the change and names your key. A calendar that books into GoHighLevel, Calendly or iClosed takes a look too: its booking page is Cortana's.\n\n**Authentication:** the `appointments:write` scope.\n\n**Changed since you read:** send `version`, the one `GET …/look` answered. If the look changed since, the request is refused with 409 \"This changed since you read it.\" and nothing is written: read the look again and resend. Without it, a save that lands between this request's own read and its write is refused the same way, never overwritten.\n\n**Refusals:**\n- 400 a value out of bounds, in the editor's words: \"Text size must be a whole number from 12 to 24 px.\", \"The countdown must be a whole number of seconds from 30 to 600.\", \"The countdown message must be at most 60 characters.\", \"The subtitle must be at most 120 characters.\", \"The button wording must be at most 20 characters.\", a colour that is not `#rrggbb` (\"Button color must be a 6-digit hex code like #188bf6.\"); a logo it cannot copy (\"The logo must be a PNG, JPG or WebP picture.\", \"The logo is larger than 2 MB.\", \"That picture link points to a private or internal address, so Cortana will not fetch it.\", \"That picture link took longer than 10 seconds to answer.\"); \"Send the logo as a link or as a file, not both.\"; \"Validation failed\" for a body with nothing to change (its `details` say \"Send at least one part of the look to change.\"), a key this body does not take, or a value of the wrong type.\n- 404 \"Calendar not found\".\n- 409 \"This changed since you read it.\", or \"Another change to this calendar was saving at the same time, so this one did not save. Try again.\"\n- 413 \"Request body exceeds 2.87MB limit\" for a body over about 2.87 MB, refused before the key is read.",
         "security": [
           {
             "BearerAuth": []
@@ -28716,7 +28748,7 @@
             }
           },
           "413": {
-            "description": "The request body is over 1 MB",
+            "description": "The request body is over about 2.87 MB",
             "content": {
               "application/json": {
                 "schema": {
@@ -28725,7 +28757,7 @@
                 "example": {
                   "error": {
                     "code": "PAYLOAD_TOO_LARGE",
-                    "message": "Request body exceeds 1MB limit"
+                    "message": "Request body exceeds 2.87MB limit"
                   }
                 }
               }
@@ -29756,7 +29788,7 @@
         ],
         "operationId": "setCalendarRouting",
         "summary": "Set a calendar's lead routing",
-        "description": "Sets a calendar's lead routing, as its **Lead routing** card's Save does: send every rule, in the order they run, and `afterBooking`. The list replaces the one there: a rule left out is removed. Start from `GET …/routing`'s `rules` and send each rule you keep with its `id`, so a lead's matched rule stays found; a rule with no id, or an id this calendar does not have, is a new rule and gets a new id.\n\nA rule's `when` holds conditions, or groups of conditions with their own `match`. `subject: \"answer\"` tests the answer to a question the booking page asks before the booking (`questionId` from the read's `questions`); `subject: \"score\"` compares the lead score, in raw points, with a number. Its `then` is `show_calendar`, `book_member` (`userId`), `book_pool` (`userIds`, and `mode` `availability` or `equal`), `book_calendar` (another calendar's `calendarId`) or `disqualify`. A Calendly or HubSpot calendar cannot book a team member or a pool: book another calendar instead. A disqualify needs its `screen`, shown instead of the calendar; a booking rule's `screen` is optional (none: the Default's). A screen is a message (a headline or a body, and an optional button) or a redirect (`url`, and `urlParams`: booking details from `event_name`, `date`, `time` and `score`, answers by `questionIds`, and your own `custom` pairs; left out, the defaults). Addresses start with https:// or http://.\n\nEvery rule is checked before anything is written, and a refusal names the rule: its name, else \"Rule 1\", \"Rule 2\" by its place, and \"Default\" for `afterBooking`. The card's own rules and the bounds hold for every rule. A rule sent back exactly as stored is not proved again against today's questions, team and calendars (it was when saved), unless it is being switched back on. The save is one change in the calendar's history, naming your key.\n\nThe answer holds `changed` (false when the rules already read that way: nothing was written), `warnings` (a rule comparing an answer its question does not offer is saved, but never matches) and `data`: the routing as it now reads, with its new `version` and a new rule's id. When the save landed but could not be read back, `data` is null and `note` says to read the routing again for its version.\n\n**Authentication:** the `appointments:write` scope.\n\n**Changed since you read:** send `version`, the one `GET …/routing` answered. If the rules changed since, the request is refused with 409 \"This changed since you read it.\" and nothing is written: read the routing again and resend. Without it, a save that lands between this request's own read and its write is refused the same way, never overwritten.\n\n**Refusals:**\n- 400 in the card's words, after the rule's name (\"Budget too small: Pick a question for the condition.\"): \"Add at least one condition.\", \"A group needs at least one condition.\", \"Pick a question for the condition.\", \"Enter a value for the condition.\", \"A score condition compares a number. Pick equals, greater than or less than.\", \"The score must be a number.\", \"Pick a team member to book with.\", \"Pick at least one member for the pool.\", \"Pick a calendar to book.\", \"That is this calendar. Pick another calendar to book.\", \"That calendar is not one of this business's. Pick another.\", \"That team member is not on this calendar. Pick another.\", \"Choose a message or a redirect for the screen.\", \"A message screen needs a headline or body.\", \"A redirect screen needs a URL.\", \"A redirect's address must start with https:// or http://.\", \"A message's button link must start with https:// or http://.\", a question the form does not ask before the booking (\"it checks a question this form does not ask before the booking, so it cannot work as written. Pick another question.\"), a team member route on a Calendly or HubSpot calendar (\"Not available with Calendly. …\"); and the bounds: \"A calendar takes up to 50 rules.\", \"A rule takes up to 50 conditions, and a group up to 50.\", \"A condition's value must be at most 2,000 characters.\", \"A rule's name must be at most 100 characters.\", \"A message's headline must be at most 255 characters.\", \"A message's body must be at most 5,000 characters.\", \"An address must be at most 2,000 characters.\".\n- 404 \"Calendar not found\".\n- 409 \"This changed since you read it.\"",
+        "description": "Sets a calendar's lead routing, as its **Lead routing** card's Save does: send every rule, in the order they run, and `afterBooking`. The list replaces the one there: a rule left out is removed. Start from `GET …/routing`'s `rules` and send each rule you keep with its `id`, so a lead's matched rule stays found; a rule with no id, or an id this calendar does not have, is a new rule and gets a new id.\n\nA rule's `when` holds conditions, or groups of conditions with their own `match`. `subject: \"answer\"` tests the answer to a question the booking page asks before the booking (`questionId` from the read's `questions`); `subject: \"score\"` compares the lead score, in raw points, with a number. Its `then` is `show_calendar`, `book_member` (`userId`), `book_pool` (`userIds`, and `mode` `availability` or `equal`), `book_calendar` (another calendar's `calendarId`) or `disqualify`. A Calendly or HubSpot calendar cannot book a team member or a pool: book another calendar instead. A disqualify needs its `screen`, shown instead of the calendar; a booking rule's `screen` is optional (none: the Default's). A screen is a message (a headline or a body, and an optional button) or a redirect (`url`, and `urlParams`: booking details from `event_name`, `date`, `time` and `score`, answers by `questionIds`, and your own `custom` pairs; left out, the defaults). Addresses start with https:// or http://.\n\nEvery rule is checked before anything is written, and a refusal names the rule: its name, else \"Rule 1\", \"Rule 2\" by its place, and \"Default\" for `afterBooking`. The card's own rules and the bounds hold for every rule. A rule sent back exactly as stored is not proved again against today's questions, team and calendars (it was when saved), unless it is being switched back on. That includes a `book_calendar` rule read with `calendarId: null` (the calendar it books was renamed or removed since): sent back as read, it keeps what is stored; changed, it must name a calendar again. The save is one change in the calendar's history, naming your key.\n\nThe answer holds `changed` (false when the rules already read that way: nothing was written), `warnings` (a rule comparing an answer its question does not offer is saved, but never matches) and `data`: the routing as it now reads, with its new `version` and a new rule's id. When the save landed but could not be read back, `data` is null and `note` says to read the routing again for its version.\n\n**Authentication:** the `appointments:write` scope.\n\n**Changed since you read:** send `version`, the one `GET …/routing` answered. If the rules changed since, the request is refused with 409 \"This changed since you read it.\" and nothing is written: read the routing again and resend. Without it, a save that lands between this request's own read and its write is refused the same way, never overwritten.\n\n**Refusals:**\n- 400 in the card's words, after the rule's name (\"Budget too small: Pick a question for the condition.\"): \"Add at least one condition.\", \"A group needs at least one condition.\", \"Pick a question for the condition.\", \"Enter a value for the condition.\", \"A score condition compares a number. Pick equals, greater than or less than.\", \"The score must be a number.\", \"Pick a team member to book with.\", \"Pick at least one member for the pool.\", \"Pick a calendar to book.\", \"That is this calendar. Pick another calendar to book.\", \"That calendar is not one of this business's. Pick another.\", \"That team member is not on this calendar. Pick another.\", \"Choose a message or a redirect for the screen.\", \"A message screen needs a headline or body.\", \"A redirect screen needs a URL.\", \"A redirect's address must start with https:// or http://.\", \"A message's button link must start with https:// or http://.\", a question the form does not ask before the booking (\"it checks a question this form does not ask before the booking, so it cannot work as written. Pick another question.\"), a team member route on a Calendly or HubSpot calendar (\"Not available with Calendly. …\"); and the bounds: \"A calendar takes up to 50 rules.\", \"A rule takes up to 50 conditions, and a group up to 50.\", \"A condition's value must be at most 2,000 characters.\", \"A rule's name must be at most 100 characters.\", \"A message's headline must be at most 255 characters.\", \"A message's body must be at most 5,000 characters.\", \"An address must be at most 2,000 characters.\".\n- 404 \"Calendar not found\".\n- 409 \"This changed since you read it.\"",
         "security": [
           {
             "BearerAuth": []
@@ -31706,7 +31738,7 @@
         ],
         "operationId": "setCalendarSyncMapping",
         "summary": "Map a person to a teammate",
-        "description": "Sets which Cortana teammate a booking tool's person is, or clears it (`cortanaUserId: null`), as the card's mapping dropdown does. A mapping rewrites the rep on that person's bookings in Cortana (a booking someone reassigned by hand keeps its rep). A GoHighLevel user mapped to a member of the business also takes the deals GoHighLevel assigned to them that nobody here owns.\n\nThe teammate must be on the business's team, or the login with that person's exact email; the card's `teammates` lists the team. `connectionId` scopes a Calendly mapping to one account (a person in two Calendly accounts is two rows). A mapping moves at most the person's latest 5,000 bookings: older ones keep their rep.\n\nThe answer counts the bookings moved and, for a GoHighLevel user mapped to a member, the deals (`deals`, `null` otherwise): some are claimed before the answer (`claimed`) and `rest` says where the others stand: `none`, `queued` (being claimed in the background; they appear within a few minutes), or `unqueued` or `failed` (send the mapping again with `confirm: true` to claim them).\n\n**Authentication:** the `appointments:write` scope.\n\n**Confirm first:** a call without `confirm: true` writes nothing and answers `mapped: false` with the plan: who the person is, who they map to now (`from`) and after (`to`), how many of their bookings would change rep (`bookings`, counted to 5,000; `bookingsCapped` when only their latest 5,000 would move), and whether deals follow (`claimsDeals`). Send the same body with `confirm: true` to map.\n\n**Refusals:** 400 `hubspot`, a teammate outside the rule (\"That person is not on this business’s team, and their Cortana email is not this GoHighLevel user’s email.\"; a Calendly user or an iClosed host in place of a GoHighLevel user); 404 an unknown provider, or a person not synced (\"That GHL user is not in the synced directory — sync first.\", and the same words for a Calendly user and an iClosed user).",
+        "description": "Sets which Cortana teammate a booking tool's person is, or clears it (`cortanaUserId: null`), as the card's mapping dropdown does. A mapping rewrites the rep on that person's bookings in Cortana (a booking someone reassigned by hand keeps its rep). A GoHighLevel user mapped to a member of the business also takes the deals GoHighLevel assigned to them that nobody here owns.\n\nThe teammate must be on the business's team, or the login with that person's exact email; the card's `teammates` lists the team. `connectionId` scopes a Calendly mapping to one account (a person in two Calendly accounts is two rows). A mapping moves every one of the person's bookings: the latest 5,000 before the answer, and the older ones in the background within a few minutes.\n\nThe answer counts the bookings moved before it (`bookingsMoved`), and `bookingsRest` says where the older ones stand: `none` (every booking moved), `queued` (they follow in the background within a few minutes) or `unqueued` (they could not be queued just now: send the mapping again with `confirm: true` to move them). For a GoHighLevel user mapped to a member it also counts the deals (`deals`, `null` otherwise): some are claimed before the answer (`claimed`) and `rest` says where the others stand: `none`, `queued` (being claimed in the background; they appear within a few minutes), or `unqueued` or `failed` (send the mapping again with `confirm: true` to claim them).\n\n**Authentication:** the `appointments:write` scope.\n\n**Confirm first:** a call without `confirm: true` writes nothing and answers `mapped: false` with the plan: who the person is, who they map to now (`from`) and after (`to`), how many of their bookings would change rep (`bookings`, counted to 5,000; `bookingsCapped` when they have more than 5,000 here: the latest 5,000 move at once and the older ones follow in the background within a few minutes), and whether deals follow (`claimsDeals`). Send the same body with `confirm: true` to map.\n\n**Refusals:** 400 `hubspot`, a teammate outside the rule (\"That person is not on this business’s team, and their Cortana email is not this GoHighLevel user’s email.\"; a Calendly user or an iClosed host in place of a GoHighLevel user); 404 an unknown provider, or a person not synced (\"That GHL user is not in the synced directory — sync first.\", and the same words for a Calendly user and an iClosed user).",
         "security": [
           {
             "BearerAuth": []
@@ -31844,7 +31876,17 @@
                               "const": true
                             },
                             "bookingsMoved": {
-                              "type": "integer"
+                              "type": "integer",
+                              "description": "Bookings moved before the answer: at most the latest 5,000"
+                            },
+                            "bookingsRest": {
+                              "type": "string",
+                              "enum": [
+                                "none",
+                                "queued",
+                                "unqueued"
+                              ],
+                              "description": "The bookings older than the latest 5,000: `none` (every booking moved), `queued` (they follow in the background within a few minutes) or `unqueued` (not queued just now: send the mapping again with `confirm: true` to move them)"
                             },
                             "claimsDeals": {
                               "type": "boolean"
@@ -31863,6 +31905,7 @@
                           "required": [
                             "mapped",
                             "bookingsMoved",
+                            "bookingsRest",
                             "claimsDeals",
                             "deals"
                           ]
@@ -31903,6 +31946,7 @@
                       "data": {
                         "mapped": true,
                         "bookingsMoved": 128,
+                        "bookingsRest": "none",
                         "claimsDeals": true,
                         "deals": {
                           "claimed": 37,
@@ -32297,7 +32341,7 @@
         ],
         "operationId": "inviteCalendarSyncPerson",
         "summary": "Invite a GoHighLevel user as a teammate",
-        "description": "GoHighLevel only. Invites a synced GoHighLevel user to Cortana as a teammate of this business and maps the two, as the card's Invite does. An email not yet in Cortana gets a new seat (a manager of this business) and an email with how to sign in; an email already on the business's team is mapped without a new seat. Their bookings move to them, and so do the deals GoHighLevel assigned to them that nobody here owns.\n\n`email` may correct the GoHighLevel one (it is trimmed and lowercased); `name` defaults to their GoHighLevel name.\n\nIn the answer, `outcome` is `invited` (a new seat) or `matched` (already on the team). `emailed: false` means the seat exists but the invite email did not send: resend it from Settings → Team. `propagated: true` means their bookings and deals are all theirs already. Otherwise `deals.rest` says where the rest of their deals stand, as for a mapping; when it is `none`, their bookings did not move, and `PUT /calendar-sync/ghl/mappings/{ghlUserId}` with `confirm: true` moves them.\n\n**Authentication:** the `appointments:write` scope. The key's owner must be allowed to add users, as on the Team page: an agency, an admin, or a manager allowed to manage this business's users, on an active plan.\n\n**Refusals:**\n- 400 any provider but `ghl`.\n- 403 \"Only agencies and admins can create users\", \"You need an active plan to create users\", \"You are not authorized to create users for this business\".\n- 404 \"That GoHighLevel user is not in the synced directory. Sync users first.\"\n- 409 \"That GoHighLevel user is already matched to a teammate.\", \"That email already has a Cortana account outside this business. Match them from the dropdown once they are on the team.\", \"That email was just invited. Refresh and match them instead.\", \"That GoHighLevel user was just matched by someone else.\"",
+        "description": "GoHighLevel only. Invites a synced GoHighLevel user to Cortana as a teammate of this business and maps the two, as the card's Invite does. An email not yet in Cortana gets a new seat (a manager of this business) and an email with how to sign in; an email already on the business's team is mapped without a new seat. Their bookings move to them, and so do the deals GoHighLevel assigned to them that nobody here owns.\n\n`email` may correct the GoHighLevel one (it is trimmed and lowercased); `name` defaults to their GoHighLevel name.\n\nIn the answer, `outcome` is `invited` (a new seat) or `matched` (already on the team). `emailed: false` means the seat exists but the invite email did not send: resend it from Settings → Team. `propagated: true` means every one of their bookings and deals is theirs already. Otherwise `bookingsRest` and `deals.rest` say where each stands. `bookingsRest` is `none` (every booking moved), `queued` (their latest 5,000 moved; the older ones follow in the background within a few minutes), `unqueued` (their latest 5,000 moved; the older ones could not be queued just now) or `failed` (their bookings did not move just now); after `unqueued` or `failed`, `PUT /calendar-sync/ghl/mappings/{ghlUserId}` with `confirm: true` moves them. `deals.rest` reads as for a mapping.\n\n**Authentication:** the `appointments:write` scope. The key's owner must be allowed to add users, as on the Team page: an agency, an admin, or a manager allowed to manage this business's users, on an active plan.\n\n**Refusals:**\n- 400 any provider but `ghl`.\n- 403 \"Only agencies and admins can create users\", \"You need an active plan to create users\", \"You are not authorized to create users for this business\".\n- 404 \"That GoHighLevel user is not in the synced directory. Sync users first.\"\n- 409 \"That GoHighLevel user is already matched to a teammate.\", \"That email already has a Cortana account outside this business. Match them from the dropdown once they are on the team.\", \"That email was just invited. Refresh and match them instead.\", \"That GoHighLevel user was just matched by someone else.\"",
         "security": [
           {
             "BearerAuth": []
@@ -32401,10 +32445,22 @@
                           ]
                         },
                         "emailed": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "`invited`: whether the invite email left (`false`: the seat exists, the email did not send). Always `false` for `matched`: an existing teammate gets no email."
                         },
                         "propagated": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "`true`: every one of their bookings and deals is theirs already"
+                        },
+                        "bookingsRest": {
+                          "type": "string",
+                          "enum": [
+                            "none",
+                            "queued",
+                            "unqueued",
+                            "failed"
+                          ],
+                          "description": "Their bookings: `none` (every one moved), `queued` (the latest 5,000 moved; the older ones follow in the background within a few minutes), `unqueued` (the latest 5,000 moved; the older ones could not be queued just now) or `failed` (they did not move just now). After `unqueued` or `failed`, mapping them again with `confirm: true` moves them."
                         },
                         "deals": {
                           "$ref": "#/components/schemas/CalendarSyncDealClaim"
@@ -32416,6 +32472,7 @@
                         "outcome",
                         "emailed",
                         "propagated",
+                        "bookingsRest",
                         "deals"
                       ]
                     }
@@ -32431,6 +32488,7 @@
                     "outcome": "invited",
                     "emailed": true,
                     "propagated": true,
+                    "bookingsRest": "none",
                     "deals": {
                       "claimed": 12,
                       "rest": "none"
@@ -32638,7 +32696,7 @@
         ],
         "operationId": "pullCalendarSyncCalendars",
         "summary": "Pull a booking tool's calendars",
-        "description": "Pulls a booking tool's calendars into Cortana now, as the card's Pull does: each becomes or refreshes a mirrored calendar with its team. It pulls GoHighLevel's primary subaccount (the 2-hourly pull reads every subaccount), every connected Calendly account, or the iClosed account: a live call that can take minutes. The body may be left out.\n\nThe answer comes within 45 seconds. A pull that finishes by then answers 200 with what it saw (`seen`, `created`, `updated`); `error` carries the provider's words when part of it failed (one Calendly account of several), or \"skipped: concurrent sync in progress\" when a pull was already running. A pull still running at 45 seconds answers 202 (`pulling: true`) and keeps going: its calendars appear as it finishes, at the latest with the next 2-hourly pull.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 `hubspot` (HubSpot's read-only words); 404 an unknown provider; 502 a pull that failed, a provider not connected included, in its words: \"The pull from GoHighLevel failed: `<the provider's words>`.\"",
+        "description": "Pulls a booking tool's calendars into Cortana now, as the card's Pull does: each becomes or refreshes a mirrored calendar with its team. It pulls GoHighLevel's primary subaccount (the 2-hourly pull reads every subaccount), every connected Calendly account, or the iClosed account: a live call that can take minutes. The body may be left out.\n\nThe answer comes within 45 seconds. A pull that finishes by then answers 200 with what it saw (`seen`, `created`, `updated`); `error` carries the provider's words when part of it failed (one Calendly account of several), or \"skipped: concurrent sync in progress\" when a pull was already running. iClosed not connected answers 200 with `seen: 0`: there is nothing to pull. A pull still running at 45 seconds answers 202 (`pulling: true`) and keeps going: its calendars appear as it finishes, at the latest with the next 2-hourly pull.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 `hubspot` (HubSpot's read-only words); 404 an unknown provider; 502 a pull that failed, GoHighLevel or Calendly not connected included, in its words: \"The pull from GoHighLevel failed: `<the provider's words>`.\"",
         "security": [
           {
             "BearerAuth": []
@@ -33617,7 +33675,7 @@
         ],
         "operationId": "setCalendarConnectionRole",
         "summary": "Make a calendar Primary or Secondary",
-        "description": "Makes one of a rep's Google or Outlook calendars at this business their Primary or a Secondary, as My Profile's \"Make primary\" does. `PRIMARY`: bookings are written to it, and their old Primary of that provider here becomes a Secondary. `SECONDARY`: its busy times still block their open times. The role it already has is no change (`changed: false`).\n\n**Authentication:** the `appointments:write` scope. The key's owner must be the rep, the owner of the agency the rep belongs to, or Cortana staff.\n\n**Refusals:** 400 a Zoom connection (\"Zoom has no Primary or Secondary: a rep has one Zoom.\"); 403 \"You do not have permission to manage this user's integrations.\"; 404 \"Team member not found\", \"Calendar connection not found\" (another rep's connection, or a calendar connected at another business).",
+        "description": "Makes one of a rep's Google or Outlook calendars at this business their Primary or a Secondary, as My Profile's \"Make primary\" does. `PRIMARY`: bookings are written to it, and their old Primary of that provider here becomes a Secondary. `SECONDARY`: its busy times still block their open times. The role it already has is no change (`changed: false`). A rep's only Primary Google or Outlook calendar here is never set to `SECONDARY`, since bookings are written to it: make another of their calendars `PRIMARY` instead, and this one becomes a Secondary.\n\n**Authentication:** the `appointments:write` scope. The key's owner must be the rep, the owner of the agency the rep belongs to, or Cortana staff.\n\n**Refusals:** 400 a Zoom connection (\"Zoom has no Primary or Secondary: a rep has one Zoom.\"), or the rep's only Primary of that calendar set to `SECONDARY` (\"This is the rep’s only Primary Google Calendar here, where bookings are written. Make another calendar Primary first.\", and the same words for an Outlook Calendar); 403 \"You do not have permission to manage this user's integrations.\"; 404 \"Team member not found\", \"Calendar connection not found\" (another rep's connection, or a calendar connected at another business).",
         "security": [
           {
             "BearerAuth": []
@@ -33766,10 +33824,24 @@
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
-                "example": {
-                  "error": {
-                    "code": "VALIDATION_ERROR",
-                    "message": "Zoom has no Primary or Secondary: a rep has one Zoom."
+                "examples": {
+                  "zoom": {
+                    "summary": "A Zoom connection",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_ERROR",
+                        "message": "Zoom has no Primary or Secondary: a rep has one Zoom."
+                      }
+                    }
+                  },
+                  "onlyPrimary": {
+                    "summary": "The rep's only Primary of that calendar, set to SECONDARY",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_ERROR",
+                        "message": "This is the rep’s only Primary Google Calendar here, where bookings are written. Make another calendar Primary first."
+                      }
+                    }
                   }
                 }
               }
@@ -34642,6 +34714,629 @@
         }
       }
     },
+    "/api/v1/businesses/{businessId}/calendar-connections/calendly/{connectionId}/label": {
+      "put": {
+        "tags": [
+          "Calendars"
+        ],
+        "operationId": "renameCalendlyAccount",
+        "summary": "Rename a Calendly account",
+        "description": "Renames one of the business's Calendly accounts, as the Manage table on the Calendly card does. The name is the one Cortana shows for the account (in its account lists and Calendar Sync); it is never sent to Calendly. `null` or `\"\"` clears it, and the lists show the account's email again. The same name again is no change (`changed: false`). The answer's `label` is the name the lists now show.\n\n**Authentication:** the `appointments:write` scope. The key's owner needs the Manage integrations permission.\n\n**Refusals:** 400 a name over 120 characters (\"A Calendly account’s name is at most 120 characters.\"), a key this body does not take; 403 \"You do not have permission to manage integrations.\"; 404 \"Calendly account not found\" (another business's account included).",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          },
+          {
+            "name": "connectionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The Calendly account, from `GET /calendar-connections/{userId}` `calendlyAccounts`"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "label"
+                ],
+                "properties": {
+                  "label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120,
+                    "description": "The name, up to 120 characters (trimmed); `null` or `\"\"` clears it"
+                  }
+                }
+              },
+              "examples": {
+                "rename": {
+                  "summary": "Give it a name",
+                  "value": {
+                    "label": "Sales team"
+                  }
+                },
+                "clear": {
+                  "summary": "Clear the name",
+                  "value": {
+                    "label": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The account's name as Cortana now shows it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "connectionId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "label": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "The name the lists now show: the name set, else the account's own (see the description)"
+                        },
+                        "changed": {
+                          "type": "boolean",
+                          "description": "`false`: it already had that name; nothing was written"
+                        }
+                      },
+                      "required": [
+                        "connectionId",
+                        "label",
+                        "changed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "connectionId": "d5b2f3c4-8e7a-4b9c-8d1e-2f3a4b5c6d7e",
+                    "label": "Sales team",
+                    "changed": true
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "description": "A rule broken, or a body this route does not take",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "A Calendly account’s name is at most 120 characters."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "The key does not hold `appointments:write`, or its owner lacks the Manage integrations permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "scope": {
+                    "summary": "The key does not hold `appointments:write`",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Insufficient scope. Required: appointments:write"
+                      }
+                    }
+                  },
+                  "noPermission": {
+                    "summary": "No Manage integrations permission",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "You do not have permission to manage integrations."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Calendly account not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/api/v1/businesses/{businessId}/calendar-connections/ghl/{connectionId}": {
+      "patch": {
+        "tags": [
+          "Calendars"
+        ],
+        "operationId": "setGhlPrimarySubaccount",
+        "summary": "Make a GoHighLevel subaccount the primary",
+        "description": "Makes one of the business's GoHighLevel subaccounts the primary, as \"Set as primary\" in the GoHighLevel card's Manage table does: the subaccount everything with no subaccount of its own uses. The subaccount that was primary stops being it. The primary already is no change (`changed: false`). A subaccount stops being the primary only when another one is made primary, so `isPrimary` takes only `true`.\n\n**Authentication:** the `appointments:write` scope. Any key on the business may, as anyone who can open the business may in the app.\n\n**Refusals:** 400 a disconnected subaccount (\"That GoHighLevel subaccount is disconnected. Reconnect it before making it primary.\"), `isPrimary` other than `true`; 404 \"GoHighLevel subaccount not found\" (another business's subaccount included).",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          },
+          {
+            "name": "connectionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The GoHighLevel subaccount, from `GET /calendar-sync/ghl` `accounts` (`id`)"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "isPrimary"
+                ],
+                "properties": {
+                  "isPrimary": {
+                    "type": "boolean",
+                    "const": true,
+                    "description": "Only `true`"
+                  }
+                }
+              },
+              "examples": {
+                "primary": {
+                  "summary": "Make it the primary",
+                  "value": {
+                    "isPrimary": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The subaccount is the primary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "connectionId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "isPrimary": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "connectionId",
+                        "isPrimary",
+                        "changed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "connectionId": "7c1e9a2b-4d3f-4a6b-9c8d-1e2f3a4b5c6d",
+                    "isPrimary": true,
+                    "changed": true
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "description": "A rule broken, or a body this route does not take",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "That GoHighLevel subaccount is disconnected. Reconnect it before making it primary."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "The key does not hold `appointments:write`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "scope": {
+                    "summary": "The key does not hold `appointments:write`",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Insufficient scope. Required: appointments:write"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "GoHighLevel subaccount not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/api/v1/businesses/{businessId}/calendar-connections/ghl/{connectionId}/label": {
+      "put": {
+        "tags": [
+          "Calendars"
+        ],
+        "operationId": "renameGhlSubaccount",
+        "summary": "Rename a GoHighLevel subaccount",
+        "description": "Renames one of the business's GoHighLevel subaccounts, as the Manage table on the GoHighLevel card does. The name is the one Cortana shows for the subaccount (in its account lists, Calendar Sync and the inbox); it is never sent to GoHighLevel. `null` or `\"\"` clears it, and the lists show the subaccount's own name in GoHighLevel again. The same name again is no change (`changed: false`). The answer's `label` is the name the lists now show.\n\n**Authentication:** the `appointments:write` scope. Any key on the business may, as anyone who can open the business may in the app.\n\n**Refusals:** 400 a name over 80 characters (\"A GoHighLevel subaccount’s name is at most 80 characters.\"), a key this body does not take; 404 \"GoHighLevel subaccount not found\" (another business's subaccount included).",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          },
+          {
+            "name": "connectionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The GoHighLevel subaccount, from `GET /calendar-sync/ghl` `accounts` (`id`)"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "label"
+                ],
+                "properties": {
+                  "label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80,
+                    "description": "The name, up to 80 characters (trimmed); `null` or `\"\"` clears it"
+                  }
+                }
+              },
+              "examples": {
+                "rename": {
+                  "summary": "Give it a name",
+                  "value": {
+                    "label": "Durham HQ"
+                  }
+                },
+                "clear": {
+                  "summary": "Clear the name",
+                  "value": {
+                    "label": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The account's name as Cortana now shows it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "connectionId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "label": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "The name the lists now show: the name set, else the account's own (see the description)"
+                        },
+                        "changed": {
+                          "type": "boolean",
+                          "description": "`false`: it already had that name; nothing was written"
+                        }
+                      },
+                      "required": [
+                        "connectionId",
+                        "label",
+                        "changed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": {
+                    "connectionId": "7c1e9a2b-4d3f-4a6b-9c8d-1e2f3a4b5c6d",
+                    "label": "Durham HQ",
+                    "changed": true
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "description": "A rule broken, or a body this route does not take",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "A GoHighLevel subaccount’s name is at most 80 characters."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "The key does not hold `appointments:write`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "scope": {
+                    "summary": "The key does not hold `appointments:write`",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Insufficient scope. Required: appointments:write"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "GoHighLevel subaccount not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
     "/api/v1/businesses/{businessId}/calendar-sync/iclosed/connect": {
       "post": {
         "tags": [
@@ -34951,7 +35646,7 @@
         ],
         "operationId": "addSendingDomain",
         "summary": "Add a sending domain",
-        "description": "Adds a domain the business's emails can send from, as Settings → Sending Email does. `senderEmail` must be an address on that domain or one of its subdomains (`mail.acme.com` takes `noreply@mail.acme.com`). The domain is trimmed and lowercased.\n\nThe answer carries the DNS records (`dnsRecords`) a person must add where the domain's DNS is managed (its registrar): Cortana cannot add them. Once they are added, check them with `POST /sending-domains/{domainId}/verify`. The list is empty when our email service had no records ready at that moment.\n\nThe business's first domain is made its default at once (`isDefault: true`); emails send from it once it is verified.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 \"Validation failed\" with the rule's words in `details` (\"Enter a valid domain (e.g. mail.acme.com)\", \"Sender email must be an address on mail.acme.com (e.g. noreply@mail.acme.com).\"), \"This domain is already added for this business.\", or our email service's own words when it refuses the domain.",
+        "description": "Adds a domain the business's emails can send from, as Settings → Sending Email does. `senderEmail` must be an address on that domain or one of its subdomains (`mail.acme.com` takes `noreply@mail.acme.com`). The domain is trimmed and lowercased.\n\nThe answer carries the DNS records (`dnsRecords`) a person must add where the domain's DNS is managed (its registrar): Cortana cannot add them. Once they are added, check them with `POST /sending-domains/{domainId}/verify`: nothing checks the domain on its own. The list is empty when our email service had no records ready at that moment, and nothing fetches them later: remove the domain in Settings → Sending Email and add it again to get them.\n\nThe business's first domain is made its default at once (`isDefault: true`); emails send from it once it is verified.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 \"Validation failed\" with the rule's words in `details` (\"Enter a valid domain (e.g. mail.acme.com)\", \"Sender email must be an address on mail.acme.com (e.g. noreply@mail.acme.com).\"), \"This domain is already added for this business.\", or \"The email service could not add that domain. Check it is written like mail.acme.com and is not already in use.\" when our email service refuses it.",
         "security": [
           {
             "BearerAuth": []
@@ -35361,7 +36056,7 @@
         ],
         "operationId": "verifySendingDomain",
         "summary": "Verify a sending domain",
-        "description": "Checks a sending domain's DNS records now, as Settings → Sending Email's Verify does, and stores the status it reads. `authenticated`: emails can send from it (`authenticatedAt` says since when). Still `pending`: DNS can take a while to spread, so check again later. The body may be left out.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 our email service's own words when it cannot check the records (such as \"DNS records may not be configured correctly\"); 404 \"Sending domain not found.\" (another business's domain included).",
+        "description": "Checks a sending domain's DNS records now, as Settings → Sending Email's Verify does, and stores the status it reads. Nothing checks a domain on its own: call this once its DNS records are set. `authenticated`: emails can send from it (`authenticatedAt` says since when). Still `pending`: DNS can take a while to spread, so check again later. The body may be left out.\n\n**Authentication:** the `appointments:write` scope.\n\n**Refusals:** 400 \"The email service could not verify that domain: its DNS records may not be set correctly yet. Check them where the domain's DNS is managed, then verify again.\"; 404 \"Sending domain not found.\" (another business's domain included), or \"The email service could not find that domain.\"",
         "security": [
           {
             "BearerAuth": []
@@ -35491,7 +36186,7 @@
                 "example": {
                   "error": {
                     "code": "VALIDATION_ERROR",
-                    "message": "DNS records may not be configured correctly"
+                    "message": "The email service could not verify that domain: its DNS records may not be set correctly yet. Check them where the domain's DNS is managed, then verify again."
                   }
                 }
               }
@@ -44882,7 +45577,8 @@
           },
           "scheduledAt": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "The start: a full date and time in UTC, such as `2026-12-02T20:00:00Z`. A time with an offset (`+02:00`) is refused."
           },
           "timezone": {
             "type": "string",
@@ -44936,7 +45632,8 @@
           },
           "scheduledAt": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "The new start: a full date and time in UTC, such as `2026-12-02T20:00:00Z`. A time with an offset (`+02:00`) is refused."
           },
           "timezone": {
             "type": "string",
@@ -48369,7 +49066,7 @@
           "scheduledAt": {
             "type": "string",
             "format": "date-time",
-            "description": "The start. It must be a whole minute that exists once in `timezone` (an open time from `GET /calendars/{calendarId}/slots`)."
+            "description": "The start: a full date and time in UTC, such as `2026-12-02T20:00:00Z` (a time with an offset, `+02:00`, is refused). It must be a whole minute that exists once in `timezone` (an open time from `GET /calendars/{calendarId}/slots`)."
           },
           "timezone": {
             "type": "string",
@@ -51352,7 +52049,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Its choices, in order. A question saving to a choice custom field shows that field's choices, as the builder and the live form do"
+            "description": "Its choices, in order. A question saving to a choice custom field shows that field's choices, as the builder and the live form do. A Calendar block's are the two answers a page rule tests it for, `Booked` and `Left without booking`: sent back unchanged they change nothing, and any other list is refused."
           },
           "display": {
             "type": [
@@ -51713,7 +52410,7 @@
               "null"
             ],
             "maxLength": 2000,
-            "description": "What it compares with, as text (a score's number too, such as `\"50\"`), up to 2,000 characters"
+            "description": "What it compares with, as text (a score's number too, such as `\"50\"`), up to 2,000 characters. A choice is one of the question's `options` as `GET /forms/{formId}` lists them; a Calendar block's answer is `Booked` or `Left without booking`."
           }
         },
         "required": [
@@ -54394,7 +55091,7 @@
           },
           "logoBase64": {
             "type": "string",
-            "description": "The logo file's bytes in base64 instead of a link (PNG, JPG or WebP, at most 2 MB; a `data:image/…;base64,` start is allowed). This route takes a body of at most 1 MB, so a larger logo goes by link."
+            "description": "The logo file's bytes in base64 instead of a link (PNG, JPG or WebP, at most 2 MB; a `data:image/…;base64,` start is allowed). The route takes a body of up to about 2.87 MB, room for a 2 MB logo in base64."
           },
           "hidePoweredBy": {
             "type": "boolean",
@@ -55169,7 +55866,7 @@
                   "null"
                 ],
                 "maxLength": 64,
-                "description": "Another calendar of this business, from `GET …/routing`'s `calendars` or `GET /calendars`. Reads null when the calendar it booked was renamed or removed since; a save needs one."
+                "description": "Another calendar of this business, from `GET …/routing`'s `calendars` or `GET /calendars`. Reads null when the calendar it booked was renamed or removed since: sent back as read, the rule keeps what is stored; a new or changed rule must name a calendar (\"Pick a calendar to book.\" for a new one)."
               }
             },
             "required": [
@@ -56227,7 +56924,7 @@
           },
           "bookingsCapped": {
             "type": "boolean",
-            "description": "`true`: they have more than 5,000 bookings here, and a mapping moves only their latest 5,000; older ones keep their rep"
+            "description": "`true`: they have more than 5,000 bookings here. Every one moves: the latest 5,000 at once, and the older ones in the background within a few minutes"
           },
           "claimsDeals": {
             "type": "boolean",
@@ -56466,7 +57163,7 @@
               "string",
               "null"
             ],
-            "description": "A Primary removed: the account of their oldest Secondary of that provider here, which became Primary; `null` when none was left"
+            "description": "A Primary removed: the account (its email) of their oldest Secondary of that provider here, which became Primary; that connection's id when it has no email on record; `null` when none was left"
           },
           "zoomLink": {
             "type": [
@@ -56683,7 +57380,7 @@
             "items": {
               "$ref": "#/components/schemas/SendingDomainDnsRecord"
             },
-            "description": "The records to add; empty when our email service had none ready when the domain was added"
+            "description": "The records to add; empty when our email service had none ready when the domain was added. Nothing fetches them later: remove the domain and add it again"
           }
         },
         "required": [

@@ -488,7 +488,7 @@ A contact's booking-page journey: each of their leads, the furthest step it reac
 | --- | --- | --- | --- |
 | `contactId` | string | Yes | From the contact tools, or `open_lead_contact` |
 
-The contact's booking page views are in its journey with every other page view, not here.
+The contact's booking page views are in its journey with every other page view, not here. A connector you set up with an API key reads a journey only when the key has **Read responses** ticked under Forms, since it is what the contact sent your booking pages; without it the answer is "This API key cannot read what people answered" and nothing is read.
 
 **Returns:** each lead with its status, the furthest step it reached (`PARTIAL`, `SUBMITTED`, `BOOKED` or `DISQUALIFIED`; older leads may read `POTENTIAL` or `QUALIFIED`), when it started the form, and its calendar. The newest 100, with `truncated` when there are more.
 
@@ -665,7 +665,7 @@ A condition tests the answer to a question the booking page asks before the book
 }
 ```
 
-Every rule is checked before anything is saved, and a refusal names the rule and says why in the card's words ("Budget too small: Choose a message or a redirect for the screen."): a question the form does not ask before the booking, a team member not on this calendar, a team member route on a Calendly or HubSpot calendar, a calendar that is not one of yours, and the bounds (50 rules, 50 conditions, 2,000-character values, 100-character names). The card's own rules and the bounds hold for every rule; a rule sent back exactly as stored is not proved again against today's questions, team and calendars, unless it is being switched back on. A version that no longer matches is refused "This changed since you read it. Call get_calendar_routing for the latest, then resend your change with its version."
+Every rule is checked before anything is saved, and a refusal names the rule and says why in the card's words ("Budget too small: Choose a message or a redirect for the screen."): a question the form does not ask before the booking, a team member not on this calendar, a team member route on a Calendly or HubSpot calendar, a calendar that is not one of yours, and the bounds (50 rules, 50 conditions, 2,000-character values, 100-character names). The card's own rules and the bounds hold for every rule; a rule sent back exactly as stored is not proved again against today's questions, team and calendars, unless it is being switched back on. That includes a rule that books another calendar renamed or removed since, which reads `calendarId: null`: sent back as read, it keeps what is stored; changed, it must name a calendar again. A version that no longer matches is refused "This changed since you read it. Call get_calendar_routing for the latest, then resend your change with its version."
 
 **Returns:** "Saved the lead routing of Intro Call." (or that it already read that way and nothing changed), the warnings (a rule comparing an answer its question does not offer is saved but never matches), and the rules as they now read with the new `version`, a new rule's id included.
 
@@ -792,9 +792,9 @@ Set which Cortana teammate a booking tool's person is, or clear it, as the card'
 | `connectionId` | string | No | Calendly only: the account the mapping is scoped to |
 | `confirm` | boolean | No | `true` maps, after the first call showed what changes and you said yes |
 
-Your AI asks first: the first call changes nothing and answers what would change (who the person maps to now and after, how many of their bookings would move, whether deals follow). It maps only when the call carries `confirm: true`, after you said yes. A mapping moves at most the person's latest 5,000 bookings; older ones keep their rep, and the first answer says so. The teammate must be on the business's team, or the login with that person's exact email; anyone else is refused ("That person is not on this business’s team, and their Cortana email is not this GoHighLevel user’s email."). A person not synced yet is refused: sync first.
+Your AI asks first: the first call changes nothing and answers what would change (who the person maps to now and after, how many of their bookings would move, whether deals follow). It maps only when the call carries `confirm: true`, after you said yes. A mapping moves every one of the person's bookings: the latest 5,000 at once, and the older ones in the background within a few minutes. The first answer says so when they have more than 5,000. The teammate must be on the business's team, or the login with that person's exact email; anyone else is refused ("That person is not on this business’s team, and their Cortana email is not this GoHighLevel user’s email."). A person not synced yet is refused: sync first.
 
-**Returns:** a line such as "Mapped: 128 of their bookings moved; the 37 deals GoHighLevel assigned to them that nobody here owned are theirs now." When there are many deals, the rest are claimed in the background and appear within a few minutes; the line says so.
+**Returns:** a line such as "Mapped: 128 of their bookings moved; the 37 deals GoHighLevel assigned to them that nobody here owned are theirs now." When there are many deals, the rest are claimed in the background and appear within a few minutes; the line says so. Past their latest 5,000 bookings, the line adds that the older ones follow in the background within a few minutes (`bookingsRest: "queued"`). If they could not be queued just now (`unqueued`), it says to map them again with `confirm: true`, which moves them. `bookingsRest` is `none` when every booking moved.
 
 **Ask it:** "Sarah in GoHighLevel is our Sarah." · "That Calendly host is Ben." · "Unmatch this iClosed host."
 
@@ -810,7 +810,7 @@ Invite a synced GoHighLevel user to Cortana as a teammate of this business and m
 
 Every invite follows the Team page's rule: only an agency, an admin, or a manager allowed to manage this business's users, on an active plan, may invite ("Only agencies and admins can create users", "You need an active plan to create users"). An email with a Cortana account outside this business is refused ("That email already has a Cortana account outside this business. Match them from the dropdown once they are on the team."), and so is a user already matched to a teammate.
 
-**Returns:** a line such as "Invite sent to ben.ortiz@acme.com: a new seat, mapped. Their deals and bookings are theirs here now.", and the invite. When the invite email did not send, the line says to resend it from Settings → Team.
+**Returns:** a line such as "Invite sent to ben.ortiz@acme.com: a new seat, mapped. Their deals and bookings are theirs here now.", and the invite. When the invite email did not send, the line says to resend it from Settings → Team. When the deals or the bookings are not all theirs yet, the line says where each stands: their older bookings following in the background within a few minutes, or, when the older bookings could not be queued or the bookings did not move, `map_provider_rep` with `confirm: true` to move them. The invite's `propagated` is `true` only when every booking and deal is theirs, and `bookingsRest` reads `none`, `queued`, `unqueued` or `failed`.
 
 **Ask it:** "Add Ben from GoHighLevel to Cortana." · "Invite our GoHighLevel reps."
 
@@ -908,20 +908,20 @@ The link works once, within 30 minutes, and connects the account of whoever open
 
 ### `set_calendar_connection_role`
 
-Make one of a rep's Google or Outlook calendars at this business their Primary or a Secondary, as My Profile's "Make primary" does; or make one of the business's Calendly accounts the primary.
+Make one of a rep's Google or Outlook calendars at this business their Primary or a Secondary, as My Profile's "Make primary" does; or make one of the business's Calendly accounts, or one of its GoHighLevel subaccounts, the primary.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `provider` | enum | Yes | `google`, `outlook`, or `calendly` (the business's account) |
-| `connectionId` | string | Yes | From `get_calendar_connections` |
+| `provider` | enum | Yes | `google`, `outlook`, `calendly` (the business's account) or `ghl` (the business's GoHighLevel subaccount) |
+| `connectionId` | string | Yes | From `get_calendar_connections`; for `ghl`, from `get_calendar_sync`'s `accounts` (provider `ghl`) |
 | `role` | enum | Yes | `PRIMARY` or `SECONDARY` |
 | `userId` | string | No | `google` and `outlook`: the rep, from `list_reps`. Left out: you. |
 
-`PRIMARY` writes bookings to that calendar and turns their old Primary into a Secondary; a `SECONDARY` calendar's busy times still block their open times. The primary Calendly account is the one every calendar with no account of its own uses. An account stops being the primary only when another is made primary, so Calendly takes `PRIMARY` only, and a disconnected account is refused ("That Calendly account is disconnected. Reconnect it before making it primary."). A rep's calendars: for the rep, the owner of the rep's agency, or Cortana staff. A Calendly account: for someone with the Manage integrations permission ("You do not have permission to manage integrations.").
+`PRIMARY` writes bookings to that calendar and turns their old Primary into a Secondary; a `SECONDARY` calendar's busy times still block their open times. A rep's only Primary Google or Outlook calendar here is never made a Secondary, since bookings are written to it: make another of their calendars `PRIMARY` instead, and this one becomes a Secondary. Asked anyway, it is refused: "This is the rep’s only Primary Google Calendar here, where bookings are written. Make another calendar Primary first." The primary Calendly account is the one every calendar with no account of its own uses. An account stops being the primary only when another is made primary, so Calendly takes `PRIMARY` only, and a disconnected account is refused ("That Calendly account is disconnected. Reconnect it before making it primary."). The primary GoHighLevel subaccount is the one everything with no subaccount of its own uses, as the GoHighLevel card's "Set as primary" does: `PRIMARY` only, and a disconnected subaccount is refused ("That GoHighLevel subaccount is disconnected. Reconnect it before making it primary."). A rep's calendars: for the rep, the owner of the rep's agency, or Cortana staff. A Calendly account: for someone with the Manage integrations permission ("You do not have permission to manage integrations."). A GoHighLevel subaccount: for anyone who can open the business, as in the app. Another business's account or subaccount is not found ("GoHighLevel subaccount not found").
 
-**Returns:** a line such as "Done: it is their Primary: bookings are written to it." or "That Calendly account is the primary now."
+**Returns:** a line such as "Done: it is their Primary: bookings are written to it.", "That Calendly account is the primary now." or "That GoHighLevel subaccount is the primary now."
 
-**Ask it:** "Book into my work Google calendar, not my personal one." · "Make the sales Calendly account the main one."
+**Ask it:** "Book into my work Google calendar, not my personal one." · "Make the sales Calendly account the main one." · "Make the Durham subaccount our main GoHighLevel."
 
 ### `disconnect_calendar_connection`
 
@@ -939,6 +939,22 @@ Your AI asks first: the first call says what would change and changes nothing. I
 **Returns:** a line such as "Disconnected. Disconnecting sarah@acme.com (Google Calendar, Primary): bookings stop being written to it and its busy times stop blocking; sarah.lee@gmail.com becomes their Primary."
 
 **Ask it:** "Disconnect my old Outlook." · "Ben left: remove his Google Calendar." · "Remove that Calendly account."
+
+### `rename_provider_account`
+
+Rename one of the business's Calendly accounts or GoHighLevel subaccounts, as the Manage table on its Calendar Sync card does. The name is the one Cortana shows for it (in the account lists, Calendar Sync and the inbox); it is never sent to Calendly or GoHighLevel.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `calendly` (a Calendly account) or `ghl` (a GoHighLevel subaccount) |
+| `connectionId` | string | Yes | From `get_calendar_connections` (`calendly`) or `get_calendar_sync`'s `accounts` |
+| `label` | string or null | Yes | The name, up to 120 characters for a Calendly account and 80 for a GoHighLevel subaccount; `null` or `""` clears it |
+
+Cleared, the lists show the account's email (Calendly) or the subaccount's own name in GoHighLevel again. The same name again changes nothing. A name past the limit is refused ("A Calendly account’s name is at most 120 characters."). A Calendly account: for someone with the Manage integrations permission ("You do not have permission to manage integrations."). A GoHighLevel subaccount: for anyone who can open the business, as in the app. Another business's account is not found.
+
+**Returns:** a line such as `That Calendly account is named "Sales team" now.`, with `changed`, `connectionId` and `label` (the name the lists now show).
+
+**Ask it:** "Call the sales Calendly account Sales team." · "Rename the Durham subaccount to Durham HQ."
 
 ### `set_zoom_link`
 
@@ -977,15 +993,15 @@ Add a domain the business's emails can send from, as Settings → Sending Email 
 | `senderEmail` | string | Yes | The address emails send from, on that domain, like `bookings@mail.acme.com` |
 | `senderName` | string | No | The name emails show, like "Acme Bookings" |
 
-The sender must be an address on that domain or one of its subdomains ("Sender email must be an address on mail.acme.com (e.g. noreply@mail.acme.com)."), and a domain already added is refused ("This domain is already added for this business."). The business's first domain is made its default at once; emails send from it once it is verified. Once the records are added, `verify_sending_domain` checks them.
+The sender must be an address on that domain or one of its subdomains ("Sender email must be an address on mail.acme.com (e.g. noreply@mail.acme.com)."), and a domain already added is refused ("This domain is already added for this business."). The business's first domain is made its default at once; emails send from it only once it is verified, and until then they send from the address they use today. Nothing checks the domain on its own: once the records are added, `verify_sending_domain` checks them.
 
-**Returns:** a line such as "Added mail.acme.com (pending). Add the DNS records below where the domain’s DNS is managed (its registrar), then call verify_sending_domain. DNS can take a while to spread.", and the domain with its `dnsRecords` (each a `type`, `host` and `value`).
+**Returns:** a line such as "Added mail.acme.com (pending). Add the DNS records below where the domain’s DNS is managed (its registrar), then call verify_sending_domain. DNS can take a while to spread.", and the domain with its `dnsRecords` (each a `type`, `host` and `value`). When the records did not come back, the line says so: nothing fetches them later, so remove the domain in Settings → Sending Email and add it again to get them.
 
 **Ask it:** "Send our booking emails from bookings@acme.com." · "Set up our own sending domain."
 
 ### `verify_sending_domain`
 
-Check a sending domain's DNS records now, as Settings → Sending Email's Verify does. Authenticated: emails can send from it. Still pending: DNS can take a while to spread, so check again later.
+Check a sending domain's DNS records now, as Settings → Sending Email's Verify does. Nothing checks a domain on its own: your AI calls this once the records are set. Authenticated: emails can send from it. Still pending: DNS can take a while to spread, so check again later.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |

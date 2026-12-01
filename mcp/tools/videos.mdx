@@ -58,7 +58,7 @@ A video still uploading or processing is re-checked with the video service when 
 
 ### `get_video_embed`
 
-One video's embed code, to paste on any page (a Framer site, your own code): the same code the video's **Share** tab copies. It is our player, with its tracking, sized to the video's shape. It also gives the video's watch page.
+One video's embed code, to paste on any page (any website builder or custom code): the same code the video's **Share** tab copies. It is our player, with its tracking, sized to the video's shape. It also gives the video's watch page.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -249,7 +249,7 @@ Exactly one of `imageUrl`, `imageBase64` or `remove: true`: "Send exactly one of
 
 ### `set_video_thumbnail`
 
-Set the picture a video shows before it plays, as the video editor's **Thumbnail** does: a picture from a link, a picture your AI holds, or back to the video's automatic frame. Embeds show the new thumbnail on their next load, and the video's **History** names who changed it ("Claude, for Sarah Lee").
+Set the picture a video shows before it plays, as the video editor's **Thumbnail** does: a picture from a link, a picture your AI holds, or back to the video's automatic frame. Embeds show the new thumbnail on their next load, and its history names who changed it ("Claude, for Sarah Lee"): [`get_history`](/mcp/tools/history) reads it, and **Settings → Activity** lists the change.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -424,7 +424,7 @@ A cursor this tool did not give is refused "That cursor is not one list_video_tr
 
 ### `restore_video`
 
-Bring a video back from Trash, as the **Trash** dialog's **Restore** does. It goes back into its folder (when that folder was deleted meanwhile, the folder its videos moved up to), and the pages it is embedded on load it again. The video's **History** names who restored it.
+Bring a video back from Trash, as the **Trash** dialog's **Restore** does. It goes back into its folder (when that folder was deleted meanwhile, the folder its videos moved up to), and the pages it is embedded on load it again. Its history names who restored it: [`get_history`](/mcp/tools/history) reads it, and **Settings → Activity** lists the change.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |

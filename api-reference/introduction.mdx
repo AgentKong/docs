@@ -127,7 +127,7 @@ Every error answers `{ "error": { "code", "message", "details"? } }`. The `messa
 | `404` | `NOT_FOUND` | The business, or the record, is not one your key can reach |
 | `405` | `METHOD_NOT_ALLOWED` | The path exists but not with this method. The `Allow` header lists the methods it takes. |
 | `409` | `CONFLICT` | The record changed since you read it, the time is taken, the request clashes with what is there, or the change must be confirmed first (see [Asking first](#asking-first)) |
-| `413` | `PAYLOAD_TOO_LARGE` | The request body is over 1 MB, or over the route's own limit where it takes a picture: about 4.06 MB on `POST /form-media`, 2 MB on `PUT /videos/{videoId}/logo`, 4 MB on `PUT /videos/{videoId}/thumbnail`. A body over 4.5 MB is refused before it reaches Cortana. |
+| `413` | `PAYLOAD_TOO_LARGE` | The request body is over 1 MB, or over the route's own limit where it takes a picture: about 4.06 MB on `POST /form-media`, 2 MB on `PUT /videos/{videoId}/logo`, 4 MB on `PUT /videos/{videoId}/thumbnail`, about 2.87 MB on `PATCH /calendars/{calendarId}/look` (a 2 MB logo). A body over 4.5 MB is refused before it reaches Cortana. |
 | `429` | `RATE_LIMITED` | Over 60 requests a minute for this API key. Wait `Retry-After` seconds. |
 | `500` | `INTERNAL_ERROR` | Something failed on our side. `details[0].requestId` names your request: quote it to support. |
 | `502` | `UPSTREAM_ERROR` | GoHighLevel, Calendly or iClosed refused a booking, a sync or a pull, or did not answer; or the video service did not answer (a video's Trash, restore or thumbnail: `POST /videos/{videoId}/trash`, `POST /videos/{videoId}/restore`, `PUT /videos/{videoId}/thumbnail`) |
