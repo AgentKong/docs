@@ -5,9 +5,9 @@ description: "The Cortana AI Public REST API v1"
 
 # API Reference
 
-The Cortana AI Public API provides programmatic access to contacts, conversations, messages, agents, appointments and calendars, pipelines and deals, custom metrics, the history of who changed what, conversions, tracking sessions, tags, custom fields, financial data (Stripe, Shopify, Whop), voice call logs/transcripts, and **creating businesses** for automated agency onboarding.
+The Cortana AI Public API provides programmatic access to contacts, conversations, messages, agents, appointments and calendars, forms and their responses, video tracking, pipelines and deals, custom metrics, the history of who changed what, conversions, tracking sessions, tags, custom fields, financial data (Stripe, Shopify, Whop), voice call logs/transcripts, and **creating businesses** for automated agency onboarding.
 
-Bookings into a calendar, and every change to an appointment, a calendar, a deal, a stage or a custom metric, run the same steps as the same change in the app: a booking holds its time and emails the lead, a deal move tells your CRM, and the record's history names your key ("Moved to Proposal · Acme Scheduler, via API").
+Bookings into a calendar, and every change to an appointment, a calendar, a form, a video, a deal, a stage or a custom metric, run the same steps as the same change in the app: a booking holds its time and emails the lead, a deal move tells your CRM, and the record's history names your key ("Moved to Proposal · Acme Scheduler, via API").
 
 ## Base URL
 
@@ -83,6 +83,38 @@ A deal or a custom metric can be changed by your teammates while your app holds 
 - `expectedUpdatedAt` on `PATCH /deals/{dealId}` and `PATCH /custom-metrics/{metricId}`: the `updatedAt` you read.
 - `fromStageId` and `fromStatus` on `POST /deals/{dealId}/move`: where you saw the deal.
 
+Forms, calendars and videos can also be open in their editor while your app changes them. Each of these reads answers a version; send it back and a change made since is refused with `409` "This changed since you read it." and nothing is written. Read again, then send your change. Most of these versions are optional: a change sent without one is saved as sent. The video billing choices need theirs.
+
+| Send | On | The version from |
+| --- | --- | --- |
+| `expectedVersion` | `PATCH /forms/{formId}/design`, `PUT /forms/{formId}/endings`, `PUT /forms/{formId}/hidden-fields` | `designVersion` in `GET /forms/{formId}`, or the `version` the last of these answered |
+| `expectedVersion` | `PATCH` and `DELETE /forms/{formId}/questions/{questionId}`, and its `calendar-block`, `payment-step`, and `POST /form-media` | the question's `version`, in `GET /forms/{formId}` and in every answer about the question |
+| `expectedVersion` | `PUT /forms/{formId}/pages`, `PUT /forms/{formId}/paths` | `layoutVersion` in `GET /forms/{formId}`, a dry run, or the last save |
+| `expectedVersion` | `PUT …/questions/{questionId}/points`, `PATCH …/questions/{questionId}/field` | the `version` their dry run or last save answered |
+| `version` | `PUT /calendars/{calendarId}/notifications`, `PATCH /calendars/{calendarId}/look`, `PUT /calendars/{calendarId}/routing` | the matching `GET` |
+| `settingsVersion` | `PATCH /videos/{videoId}/settings`, `PUT /videos/{videoId}/logo` | `GET /videos/{videoId}` |
+| `version` | `POST /videos/{videoId}/restore` | `GET /video-trash` |
+| `version`, `termsVersion`, `includedWatchHours`, `includedStorageGb` | `POST /video-billing/free`, and `POST /video-billing/paid-usage` turning paid usage off (required) | the `choice` in `GET /video-billing` |
+
+## Asking first
+
+A change that would stop something people already use, or that cannot be taken back in one click, asks first. The first call writes nothing and says what would happen; send it again with the confirm flag once the person behind your app has said yes.
+
+| Flag | On | Without it |
+| --- | --- | --- |
+| `confirmLive` | `POST /forms/{formId}/status` with `PUBLISHED` | `200` with `published: false`, the address it would go live on and any warnings |
+| `confirmOffline` | `POST /forms/{formId}/status` taking a live form to `DRAFT` or `ARCHIVED` | `200` with `changed: false`, the address that stops answering and the calendars that show it |
+| `confirmStopSync` | a form's rename, and its questions and pages, on a form Cortana keeps in sync with Typeform, Tally, HubSpot or GoHighLevel | `409`: the change stops that sync for good |
+| `confirmAddressChange` | `PATCH /forms/{formId}` moving a live form's address | `409` |
+| `confirmDropChoices` | `POST /forms/{formId}/questions` and `PATCH …/questions/{questionId}` when the choice list would take choices off a custom field other questions share | `409` |
+| `confirm` | `POST /forms/{formId}/links`, `POST /calendars/{calendarId}/short-links` (a link that would stop a live one), `PUT /booking-handle` (a new handle) | `409`, with what stops and what replaces it in `error.details` |
+| `confirm` | `POST /form-tests/{testId}/finish` keeping B | `200` with `finished: false` and the plan |
+| `confirm` | `PUT /calendar-sync/{provider}/mappings/{externalUserId}`, `POST /calendar-sync/{provider}/mirrors/{calendarId}/unsync` | `200` with the plan, nothing changed |
+| `confirmShared` | `PUT /calendars/{calendarId}/form` with a form other calendars already show | `400` |
+| `confirm` | `POST /videos/{videoId}/trash` (`{ "confirm": true }` in the body), and `DELETE /video-folders/{folderId}` (as `?confirm=true`) | `200` with what would happen |
+
+Some routes also take `dryRun: true`, which answers what a change would do and writes nothing: a form's pages, paths, points and question field, and `POST /form-imports`.
+
 ## Errors
 
 Every error answers `{ "error": { "code", "message", "details"? } }`. The `message` is written for a person: show it as it is.
@@ -91,16 +123,16 @@ Every error answers `{ "error": { "code", "message", "details"? } }`. The `messa
 | --- | --- | --- |
 | `400` | `VALIDATION_ERROR` | A value is missing or out of range, or the request names a field the route does not take. The calendar, pipeline, deal and custom metric routes refuse a body field they do not list, and the deal, custom metric and history lists a query parameter they do not list, rather than ignoring it. |
 | `401` | `UNAUTHORIZED` | The key is missing, wrong or expired |
-| `403` | `FORBIDDEN` | The key lacks the scope ("Insufficient scope. Required: deals:read"), or its owner lacks the permission in Cortana |
+| `403` | `FORBIDDEN` | The key lacks the scope ("Insufficient scope. Required: deals:read"), or its owner lacks the permission in Cortana. A key whose owner has a read-only account reads but writes nothing: "This account has read-only access. Write operations are not permitted." |
 | `404` | `NOT_FOUND` | The business, or the record, is not one your key can reach |
 | `405` | `METHOD_NOT_ALLOWED` | The path exists but not with this method. The `Allow` header lists the methods it takes. |
-| `409` | `CONFLICT` | The record changed since you read it, the time is taken, or the request clashes with what is there |
-| `413` | `PAYLOAD_TOO_LARGE` | The request body is over 1 MB |
+| `409` | `CONFLICT` | The record changed since you read it, the time is taken, the request clashes with what is there, or the change must be confirmed first (see [Asking first](#asking-first)) |
+| `413` | `PAYLOAD_TOO_LARGE` | The request body is over 1 MB, or over the route's own limit where it takes a picture: about 4.06 MB on `POST /form-media`, 2 MB on `PUT /videos/{videoId}/logo`, 4 MB on `PUT /videos/{videoId}/thumbnail`. A body over 4.5 MB is refused before it reaches Cortana. |
 | `429` | `RATE_LIMITED` | Over 60 requests a minute for this API key. Wait `Retry-After` seconds. |
 | `500` | `INTERNAL_ERROR` | Something failed on our side. `details[0].requestId` names your request: quote it to support. |
-| `502` | `UPSTREAM_ERROR` | GoHighLevel, Calendly or iClosed refused a booking or did not answer |
+| `502` | `UPSTREAM_ERROR` | GoHighLevel, Calendly or iClosed refused a booking, a sync or a pull, or did not answer; or the video service did not answer (a video's Trash, restore or thumbnail: `POST /videos/{videoId}/trash`, `POST /videos/{videoId}/restore`, `PUT /videos/{videoId}/thumbnail`) |
 
-Nothing in this API deletes a calendar, a pipeline, a stage, a deal or a custom metric: a `DELETE` on a calendar, a stage, a deal or a custom metric answers `405`. Switch a calendar or a metric off, or mark a deal lost or abandoned, and you can undo it. `DELETE /appointments/{appointmentId}` cancels the appointment and answers it with `200`.
+Nothing in this API deletes a calendar, a form, a video, a pipeline, a stage, a deal or a custom metric: a `DELETE` on a calendar, a stage, a deal or a custom metric answers `405`. Switch a calendar or a metric off, archive a form, move a video to Trash for 30 days, or mark a deal lost or abandoned, and you can undo it. `DELETE /forms/{formId}/questions/{questionId}` switches the question off and keeps it with its answers. `DELETE /video-folders/{folderId}` removes the folder and moves its videos and folders up a level. `DELETE /appointments/{appointmentId}` cancels the appointment and answers it with `200`.
 
 `/businesses/{businessId}`, `/contacts/{contactId}/tags`, `/contacts/{contactId}/tags/{tagId}` and `/webhooks/{webhookId}/rotate-secret` also answer a method they do not take with `405` and `Allow`, where they used to answer `404`.
 
@@ -115,7 +147,13 @@ Nothing in this API deletes a calendar, a pipeline, a stage, a deal or a custom 
     Create a new client business (`POST /api/v1/businesses`) and list agency templates (`GET /api/v1/businesses/templates`) for `templateId`
   </Card>
   <Card title="Appointments & calendars" icon="calendar" href="/api-reference/endpoint/list-calendars">
-    Open times, booking, rescheduling and cancelling, and each calendar's settings, hours and team
+    Open times, booking, rescheduling and cancelling; each calendar's settings, hours, team, form, booking page, notifications and routing; booking defaults, Calendar Sync, reps' connections and the sending email
+  </Card>
+  <Card title="Forms" icon="clipboard-list" href="/api-reference/endpoint/list-forms">
+    Build forms, their questions, pages, paths and look; publish, share, A/B test and import them; read their responses
+  </Card>
+  <Card title="Videos" icon="video" href="/api-reference/endpoint/list-videos">
+    Upload videos, set their player, organise the library, read plays and retention, Trash and video billing
   </Card>
   <Card title="Pipelines & deals" icon="columns-3" href="/api-reference/endpoint/list-pipelines">
     Pipelines and stages, and deals added, changed, moved, won and lost
@@ -124,7 +162,7 @@ Nothing in this API deletes a calendar, a pipeline, a stage, a deal or a custom 
     The Ad Tracking table's formula columns, and their values
   </Card>
   <Card title="History" icon="clock-rotate-left" href="/api-reference/endpoint/list-business-history">
-    Who changed what, and from where. Get each change as it happens with [webhook events](/webhook-events).
+    Who changed what, and from where. Get appointment and deal events as they happen with [webhook events](/webhook-events).
   </Card>
   <Card title="Contacts" icon="address-book" href="/api-reference/endpoint/list-contacts">
     CRUD + tag management for CRM contacts
