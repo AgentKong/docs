@@ -116,6 +116,10 @@
     {
       "name": "History",
       "description": "Who changed what, and from where"
+    },
+    {
+      "name": "Meta Ads",
+      "description": "Pause campaigns, ad sets and ads on the business's connected Meta ad account."
     }
   ],
   "paths": {
@@ -43639,6 +43643,206 @@
           }
         }
       }
+    },
+    "/api/v1/businesses/{businessId}/ads/pause": {
+      "post": {
+        "tags": [
+          "Meta Ads"
+        ],
+        "operationId": "pauseMetaEntity",
+        "summary": "Pause a Meta campaign, ad set or ad",
+        "description": "Pauses one campaign, ad set or ad on the business's connected Meta ad account. It stops its spend. It is the same pause as the AI connection's `pause_entity` tool.\n\n**Authentication:** Bearer API key with the **`ads:pause`** scope (**Meta Ads → Pause** when generating the key). This scope can only pause. It never turns anything on. A key limited to chosen businesses can pause only in those.\n\n**Before you call:** the business needs Meta connected in Cortana, with an ad account selected.\n\n**Which ids work:** only this business's own campaigns, ad sets and ads. Cortana checks the id against its copy of the business's Meta ads. That copy updates every hour. Something made in Meta in the last hour can answer 404 until then.\n\n**When it fails:**\n- **404:** the id is not one of this business's campaigns, ad sets or ads. Or it is not in Cortana's copy yet.\n- **409:** a person must fix something first. Meta is not connected, the connection expired, no ad account is selected, or Meta said no in a way a retry cannot change (a missing permission, or the item was deleted). The message has Meta's own words. Do not retry.\n- **502:** Meta had a short problem, hit its rate limit, or did not answer. Wait, then try again.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PauseMetaEntityRequest"
+              },
+              "examples": {
+                "adSet": {
+                  "summary": "Pause an ad set",
+                  "value": {
+                    "entityId": "120210000000000001",
+                    "entityType": "ad_set"
+                  }
+                },
+                "ad": {
+                  "summary": "Pause an ad",
+                  "value": {
+                    "entityId": "120210000000000002",
+                    "entityType": "ad"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Paused on Meta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PauseMetaEntityResponse"
+                },
+                "example": {
+                  "data": {
+                    "entityId": "120210000000000001",
+                    "entityType": "ad_set",
+                    "status": "PAUSED"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "description": "The body is not valid JSON, a field is missing or wrong, or it has a field this endpoint does not take",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "Validation failed"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "The key does not have the ads:pause scope, or it may not reach this business",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "FORBIDDEN",
+                    "message": "Insufficient scope. Required: ads:pause"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not one of this business's campaigns, ad sets or ads, or not in Cortana's copy yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "That ad_set was not found in this business"
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only POST is allowed. The Allow header says POST.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "METHOD_NOT_ALLOWED",
+                    "message": "Method not allowed. Allowed: POST"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A person must act first: connect or reconnect Meta, select an ad account, or fix the permission Meta names. Do not retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Facebook access token expired. Please reconnect the Facebook account."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "502": {
+            "description": "Meta had a short problem, hit its rate limit, or did not answer. Wait, then try again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "UPSTREAM_ERROR",
+                    "message": "An unexpected error has occurred. Please retry your request later."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -59225,6 +59429,58 @@
           "result",
           "paidUsage"
         ]
+      },
+      "PauseMetaEntityRequest": {
+        "type": "object",
+        "required": [
+          "entityId",
+          "entityType"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "entityId": {
+            "type": "string",
+            "pattern": "^\\d{1,30}$",
+            "description": "The Meta id of the campaign, ad set or ad. Digits only. Copy it from the ID column in Meta Ads Manager.",
+            "example": "120210000000000001"
+          },
+          "entityType": {
+            "type": "string",
+            "enum": [
+              "campaign",
+              "ad_set",
+              "ad"
+            ],
+            "description": "What the id is."
+          }
+        }
+      },
+      "PauseMetaEntityResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "entityId": {
+                "type": "string"
+              },
+              "entityType": {
+                "type": "string",
+                "enum": [
+                  "campaign",
+                  "ad_set",
+                  "ad"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PAUSED"
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "responses": {

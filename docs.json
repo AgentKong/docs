@@ -725,6 +725,12 @@
                 ]
               },
               {
+                "group": "Meta Ads",
+                "pages": [
+                  "api-reference/endpoint/pause-meta-entity"
+                ]
+              },
+              {
                 "group": "Pipelines & Deals",
                 "pages": [
                   "api-reference/endpoint/list-pipelines",
