@@ -1,62 +1,808 @@
 ---
 title: "Forms"
-description: "Every booking-form submission: what each lead answered and where they came from."
+description: "Build, publish, share and test your Cortana forms, bring one over from another platform, and read what people sent them and your booking pages."
 ---
 
-`get_form_submissions` lets your AI read your booking-form leads at every stage (started, submitted, booked), with the exact answers each person gave and their attribution: UTMs, click IDs and referrer.
+These tools let your AI build and run your Cortana forms the way you do on the Forms page and in the form builder. It creates and copies a form, adds and changes its questions, pages, page rules and endings, scores answers for the lead score, and sets up the Calendar block, the payment step, pictures and videos. It sets the form's look, puts it live or takes it off, and hands out its link, embed codes, short links and QR code. It also runs an A/B test, brings a form over from Typeform, Tally, HubSpot or GoHighLevel, and reads what people sent a form and what they answered on a calendar's booking page.
+
+Every change goes through the same step as the app, and the form's history names who made it and from where ("Published (Live) · Claude, for Sarah Lee"). Ask [`get_history`](/mcp/tools/history) about the form to read it. When a question change is saved but reading the question back fails, the answer says so: `question` is `null`, `questionId` names it, and a note says the change is saved, so your AI reads the form again instead of sending the change twice.
 
 <Note>
-  Every tool takes an optional `businessId` when your connection reaches more than one business.
+  On every connection, with nothing extra to tick on the consent screen. Each call uses your own access to the business in Cortana: on a read-only account your AI reads your forms with the read tools and changes nothing. `save_form_paths`, `set_question_points`, `update_question_field` and `set_calendar_block` can also read without changing anything, but they are change tools, so a read-only account is refused even their reads: `get_form` carries the paths and every question's settings. Lead-score points and a question's custom field also need your **Edit custom fields** permission. Every tool but `get_form_design_options` and `get_form_field_types` takes an optional `businessId` when your connection reaches more than one business.
 </Note>
 
-## Submissions
+Nothing is deleted from here, except the questions **Keep B** removes at the end of an A/B test, which it names to you first. Archiving is how your AI deletes a form: an archived form keeps its submissions and can be restored. Taking a question off switches it off and keeps it with its answers, ready to come back.
+
+Some changes ask you first: putting a form live, taking a live one off, renaming a copy synced from another platform, moving a live form's address, replacing a live short link, changing the questions or pages of a form Cortana keeps in sync with another platform (that stops the sync for good), taking a custom field's choices off every form that uses it, importing a form, and keeping B at the end of an A/B test. Your AI tells you what would happen and acts only on your yes. A change can also carry the version your AI read: when someone changed the form in the builder since, it is refused "This changed since you read it." instead of overwriting their work.
+
+## Your forms
+
+### `list_forms`
+
+Your forms as the Forms page lists them: drafts and live forms, each with the numbers its card shows. A/B test challengers are left out. Your own forms come first, then copies synced from another platform, newest change first, 500 at most.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `archived` | boolean | No | `true`: the archived forms instead, newest change first, as the Forms list's **Show archived** shows them |
+
+**Returns:** each form's id, name and status, whether it is live, its address (where it answers once live), its dot colour, whether an A/B test runs on it, its question and calendar counts, its submissions and page views, how many visitors reached each ending in the last 30 days, and `syncedFrom` for a copy synced from Typeform or another platform. `truncated` is true when the list reached 500, so there may be more.
+
+**Ask it:** "Which of my forms are live?" · "How many submissions did the strategy call form get?" · "Show me my archived forms."
+
+### `get_form`
+
+One form in full, as the builder shows it: its pages, its questions in order with every setting, its theme and settings, its paths and endings, its look, its address, the booking calendars that show it (a change shows on all of them), whether an A/B test runs on it, and, for a synced copy, where its sync stands.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `includeSwitchedOffFields` | boolean | No | Also a custom field's switched-off questions, which the builder keeps in its library. Left out, they are skipped and counted. |
+
+**Returns:** the form, with `designVersion` (your AI sends it back when it changes the look, the endings or the hidden fields), `layoutVersion` and each question's `version`. A Calendar block's `options` are the two answers a page rule can test it for: `Booked` and `Left without booking`. For a synced copy, `syncedFrom` says whether renaming it, or changing its page titles or questions, would stop its sync.
+
+**Ask it:** "Open my strategy call form." · "What does the webinar form ask?"
+
+### `create_form`
+
+Create a new draft form, as the Forms page's **Add form** does: by name alone, or with its first questions in order on one page. A name, email, phone or website question fills the contact record; every other question that takes an answer, an address included, saves to your custom field of the same words, made when there is none. The form's tracking is set up with it. It is not live until you publish it.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | Yes | The form's name in Cortana, up to 255 characters. Its address is made from it. |
+| `questions` | array | No | Its first questions, up to 50. Left out: an empty draft. |
+
+Each question takes:
+
+- `kind` (required): `name`, `email`, `phone` or `website` for contact details, which fill the contact record; `address` for an address, saved to the contact as a custom field named by its label; `short_text`, `long_text`, `number`, `date` or `yesno` for an answer; `single`, `multiple` or `dropdown` for choices; `statement` for text with no answer.
+- `label` (required): the question as the visitor reads it, up to 500 characters.
+- `required`: false unless sent. A statement is never required.
+- `description` (up to 1,000 characters) and `placeholder` (up to 255).
+- `options`: 2 to 50 choices, for `single`, `multiple` and `dropdown` only.
+
+A choice question with fewer than 2 options, or options on a kind that takes none, is refused before anything is made ("… Nothing was created."). A form with no email or phone question is made, but a submission reaches no contact, and through it no ad: the answer says so. When a choice question links to one of your custom fields that already has its own choices, the field keeps them, and the answer names each such question in words to tell you. The theme, logic and other question types are set with the other form tools or in the builder.
+
+**Returns:** the new form's id, name, address and status (`DRAFT`), its question count, and what comes next: publish it on your yes, get its embed code, and add it to a Cortana form conversion source (`save_conversion_source`) so its submissions count as conversions.
+
+**Ask it:** "Make a form for free strategy calls that asks for name, email and monthly ad spend." · "Create an empty form called Webinar sign-up."
+
+### `update_form`
+
+Rename a form, change its address (the part of its link after the domain) or change its dot colour on the Forms list, as the builder does. Only what is sent changes.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `name` | string | No | Up to 255 characters |
+| `slug` | string | No | The new address, up to 180 characters. Made lowercase with dashes; a taken one gets a number, and the answer says so. |
+| `color` | string | No | A 6-digit hex, such as `#a855f7`. Visitors never see it. |
+| `confirmStopSync` | boolean | No | True only after you heard that renaming this synced copy stops its sync, and said yes |
+| `confirmAddressChange` | boolean | No | True only after you heard that the live form's old address stops working, and said yes |
+
+A rename keeps the address, so links already shared keep working. Only an "Untitled form" that is off and still on the address that name gave it takes an address from its first real name.
+
+Two changes ask first. The first call changes nothing and answers `updated: false`, with the question in `needsConfirm`:
+
+- Renaming a copy of a Typeform, Tally, HubSpot or GoHighLevel form (or of a calendar's Calendly, iClosed or HubSpot questions) stops its sync for good. It acts only with `confirmStopSync: true`.
+- Moving a live form's address stops the old one: every link, embed, short link and QR code already shared with it stops working. It acts only with `confirmAddressChange: true`.
+
+Changing a synced copy's address or colour never stops its sync. An A/B challenger cannot have an address of its own. A call with none of `name`, `slug` and `color` is refused: "Send a name, a slug or a color to change. Nothing was changed."
+
+**Returns:** `updated`, the parts that changed, and the form's id, name, address, status and colour, with its full link when the address moved.
+
+**Ask it:** "Rename the webinar form to Spring webinar." · "Make the quiz's dot green." · "Change the strategy form's address to strategy-call."
+
+### `duplicate_form`
+
+Copy a form, as the Forms list's **Duplicate** does: a draft named `<name> (copy)`, or the name you give, on its own address, with the original's pages, questions and their rules and settings, theme, settings, paths and endings. Its dot colour is not copied, and the copy is not live.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form to copy, from `list_forms` |
+| `name` | string | No | The copy's name, up to 255 characters. Left out: `<name> (copy)`. |
+
+**Returns:** the copy's id, name, address and status, and what comes next: publish it on your yes, and add it to a Cortana form conversion source so it counts.
+
+**Ask it:** "Duplicate the strategy call form for the spring campaign."
+
+
+## Question types
+
+### `get_form_field_types`
+
+Everything a form can ask, as the builder's **Add a question** offers it. Your AI reads it before it builds questions.
+
+This tool takes no parameters.
+
+**Returns:** each question type with its `type` key, its name and group, what it is for and the words it starts with; the controls it takes (help text, placeholder, options, buttons or dropdown, required); and its own settings with their limits and defaults (a scale's range, a file upload's size, a matrix's rows, a currency). With them: the limits every question shares, the ready-made option lists, the contact columns a question can fill, the types a new custom field can be, and a visibility rule's shape and twelve comparisons. A setting marked `setBy` is set with the tool it names (`set_form_media`, `set_payment_step` or `set_calendar_block`), never through a question's `settings`.
+
+```json
+{
+  "type": "stars",
+  "name": "Star rating",
+  "group": "Rating",
+  "what": "One to five stars",
+  "startsAs": "How would you rate us?",
+  "takes": { "label": true, "helpText": true, "placeholder": false, "options": false, "display": false, "required": true },
+  "settings": [{ "key": "max", "label": "How many stars?", "kind": "whole", "min": 1, "max": 10, "default": 5 }]
+}
+```
+
+**Ask it:** "What kinds of questions can a form have?" · "Can a form take a signature?"
+
+
+## Questions
+
+### `add_form_question`
+
+Add a question to a form, as the builder's **Add a question** does, with its whole first state in one call. It lands last on its page, and a line in the form's history names who added it.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `type` | string | One of four | The question type, a key from `get_form_field_types` (`short_text`, `email`, `single`, `matrix`, `consent`, `scheduler`…) |
+| `customFieldId` | string | One of four | One of your custom fields: the question takes its type, words and choices |
+| `newCustomField` | object | One of four | A custom field to make first: `{ "label", "type", "options" }`. A single or multi select needs two or more options. |
+| `contactColumn` | enum | One of four | A contact column to fill: `name`, `firstName`, `lastName`, `email`, `phone`, `website`, `city`, `state`, `zipCode` or `country` |
+| `calendarId` | string | No | A Calendar block on a form a calendar shows: which of those calendars it books. Default: the first of them. Ignored on a form no calendar shows: the block starts with no calendar, and `set_calendar_block` picks one. |
+| `label` | string | No | The question as the visitor reads it, up to 500 characters. Default: the type's starting words, or the field's or column's name. |
+| `helpText` | string | No | Shown under the question, up to 1,000 characters. A Text block's words and a Terms checkbox's line are their help text (links allowed). |
+| `placeholder` | string | No | Example text inside the box, up to 255 characters (types with a text box) |
+| `required` | boolean | No | They cannot continue without answering |
+| `shown` | boolean | No | `false` adds it switched off |
+| `revealAfterPrevious` | boolean | No | Hide it until the previous field on its page is completed |
+| `options` | array | No | The choices, in order: up to 100, each up to 500 characters. Not with `customFieldId` or `newCustomField`. |
+| `optionsPreset` | string | No | A ready-made list from `get_form_field_types`, instead of `options` |
+| `display` | enum | No | `buttons` or `dropdown` (single choice, multiple choice and dropdown) |
+| `textSizePx` | number | No | Its own text size, 12 to 24 |
+| `spaceAbovePx` | number | No | Its own space above, 0 to 96 |
+| `settings` | object | No | The type's own settings by key, as `get_form_field_types` lists them |
+| `visibility` | object | No | When it shows: `{ "mode": "show" or "hide", "match": "ALL" or "ANY", "conditions": [{ "questionId", "operator", "value" }] }`, testing questions earlier on the form |
+| `page` | number | No | The page it goes on, 0 the first (the default). A page past the last lands on the last on a form with page rules; on any other form it is kept as sent, with empty pages before it. |
+| `confirmStopSync` | boolean | No | Sent only after you agreed the form's sync stops |
+| `confirmDropChoices` | boolean | No | Sent only after you agreed to take a custom field's choices off |
+
+Say what it asks with exactly one of `type`, `customFieldId`, `newCustomField` or `contactColumn`. With a `type` or a `contactColumn`, each value is held to the controls that type shows: an option on a type that lists none, a placeholder where no box shows one, or a setting the type does not have is refused in words ("A Star rating question takes no options."). Choices sent with `customFieldId` or `newCustomField` are refused ("This question takes its choices from the custom field it saves to."): a new field's choices go in its own `options`. A custom field already on the form is refused ("This custom field is already on the form."); one the form holds switched off is switched back on, on the page you name. A new custom field is pushed to your connected CRMs (GoHighLevel, HubSpot…), and the answer says so. Choices given to a question whose words match one of your choice fields become that field's choices, on every form using it: a choice the field holds that was left out is refused by name until your AI sends it, or sends `confirmDropChoices: true` after you agreed to take it off every form using the field.
+
+On a form Cortana keeps in sync with Typeform, Tally, HubSpot or GoHighLevel, the first call changes nothing and says the sync would stop for good; your AI adds the question only with `confirmStopSync: true`, after you said yes. Making a custom field needs your **Edit custom fields** permission.
+
+**Returns:** the question as it now reads, with its `id` and `version`; `switchedBackOn: true` when a switched-off question came back; and, for a new custom field, its id with a note that it goes to your CRMs.
+
+**Ask it:** "Add a budget question with Under $1k, $1k to $5k and Over $5k." · "Ask for their company website." · "Add a 1 to 10 scale on page 2."
+
+### `update_form_question`
+
+Change a question, as its **Field settings** in the builder do. Send only what changes. `type` changes its type, as **Change type** does, and the new type's starting choices and settings come with it.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form the question is on |
+| `questionId` | string | Yes | The question, from `get_form` or `add_form_question` |
+| `expectedVersion` | string | No | The question's `version` as last read |
+| `type` | string | No | A new type, a key from `get_form_field_types` |
+| `label` | string | No | The question as the visitor reads it, up to 500 characters |
+| `helpText` | string | No | Shown under the question, up to 1,000 characters. `null` clears it. |
+| `placeholder` | string | No | Example text inside the box, up to 255 characters. `null` clears it. |
+| `required` | boolean | No | They cannot continue without answering |
+| `shown` | boolean | No | `false` switches it off without deleting anything; `true` puts it back |
+| `revealAfterPrevious` | boolean | No | Hide it until the previous field on its page is completed |
+| `options` | array | No | The choices, in order: the whole list |
+| `optionsPreset` | string | No | A ready-made list from `get_form_field_types`, instead of `options` |
+| `display` | enum | No | `buttons` or `dropdown`; `null` clears it |
+| `textSizePx` | number | No | Its own text size, 12 to 24; `null` matches the form |
+| `spaceAbovePx` | number | No | Its own space above, 0 to 96; `null` matches the form's spacing |
+| `settings` | object | No | The type's own settings by key: only the keys sent change, and `null` removes one |
+| `visibility` | object | No | When it shows, testing questions earlier on the form; `null` always shows it |
+| `page` | number | No | Move it to another page, 0 the first. A page past the last lands on the last on a form with page rules; on any other form it is kept as sent, with empty pages before it. |
+| `confirmStopSync` | boolean | No | Sent only after you agreed the form's sync stops |
+| `confirmDropChoices` | boolean | No | Sent only after you agreed to take a custom field's choices off |
+
+Each value is held to the controls of the question's type (the new type's, on a retype), and a setting it does not have is refused in words. A Calendar block's `options` sent back as read (`Booked`, `Left without booking`) change nothing; any other list is refused, since its two answers are fixed. A question picked from a custom field keeps that field's type ("This question saves to a custom field, so its type follows that field."). A question saving to a choice custom field shows that field's choices, shared by every form using it: a list that leaves out a choice the field holds and this question never listed is refused, naming it, until your AI sends it, or sends `confirmDropChoices: true` after you agreed to take it off every form. A choice renamed in a list keeps its picture and its lead-score points. Switching a question off, moving it or retyping it is checked against the form's page rules, and a rule it would break refuses in the builder's words.
+
+Your AI sends the `version` it read, so an edit made meanwhile in the builder or by someone else is never overwritten: the change is refused "This changed since you read it." and your AI reads the form again. On a synced form, the first call runs every check, changes nothing and says the sync would stop for good; your AI sends `confirmStopSync: true` only after you said yes.
+
+**Returns:** the question as it now reads, with its new `version`, and `changed: false` when everything sent was already so.
+
+**Ask it:** "Make the email question required." · "Rename it to 'What's your budget?'" · "Turn it into a dropdown." · "Show it only when they answer Yes."
+
+### `remove_form_question`
+
+Take a question off a form. Nothing is deleted: the question is switched off, as the builder's **Show on the form** switch does, and its answers, settings and custom field stay. `update_form_question` with `shown: true` puts it back.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form the question is on |
+| `questionId` | string | Yes | The question |
+| `expectedVersion` | string | No | The question's `version` as last read |
+| `confirmStopSync` | boolean | No | Sent only after you agreed the form's sync stops |
+
+A page rule that tests the question refuses ("This change would break a page rule: Rule on Page 2 tests a question that is no longer on the form (deleted or switched off)."). A question that changed since your AI read it is refused "This changed since you read it." On a synced form, the first call changes nothing and says the sync would stop; your AI sends `confirmStopSync: true` only after you said yes.
+
+**Returns:** the question, now switched off, with a note: "Switched off and kept: it no longer shows on the form, and its answers, settings and custom field stay. shown: true puts it back." A question already off is left as it is.
+
+**Ask it:** "Remove the phone question." · "Take the budget question off the form."
+
+
+## Pages and paths
+
+### `save_form_pages`
+
+Change a form's pages as the builder's page rail does: add, rename, move and delete pages, and move questions within and across them. The operations run in order like clicks, each on the pages as the one before left them (after deleting page 2, the old page 3 is page 2).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `operations` | array | Yes | The clicks, in order (up to 200). `[]` saves the pages as they are. |
+| `removeRulesOfDeletedPages` | boolean | No | Sent only after you agreed a deleted page takes its page rules along |
+| `expectedVersion` | string | No | The layout's `version`, from a dry run, the last pages or paths save, or `get_form` |
+| `confirmStopSync` | boolean | No | Sent only after you agreed the form's sync stops |
+| `dryRun` | boolean | No | Run every check and answer the pages as they would be, keeping nothing |
+
+Pages are numbered from 0 (`get_form` lists them with their questions). Each operation is one of:
+
+- `{ "op": "add_page", "title", "at" }`: a new page, at a page number (the pages from there move down one) or at the end.
+- `{ "op": "rename_page", "page", "title" }`: `""` leaves it untitled.
+- `{ "op": "move_page", "page", "to" }`: the page and its questions; the pages between shift by one.
+- `{ "op": "delete_page", "page", "questions" }`: the page goes, its questions never do. `"move"` puts them on the page before (from the first page, on the new first page); `"switch_off"` switches them off and keeps them, back on any time. A form keeps at least one page.
+- `{ "op": "move_question", "questionId", "page", "before" or "after" }`: right before or after another question on that page, else last on it.
+
+The first operation that cannot be done refuses the whole call, naming it ("Operation 2 (delete_page): this form has no Page 5; it has 3 pages at that point."), and nothing is kept. A page's paths move with it. A delete that would take page rules with it is refused, naming the rule ("Page 3 has page rules of its own. Delete them with the page, or move them first."), until you agree and your AI sends `removeRulesOfDeletedPages: true`; when the form's last rule goes, its named endings go too, and the answer says so. On a form calendars show, the new page titles show on every one of them. A change made since your AI read the layout is refused "This changed since you read it." On a synced form, the first call runs every check, changes nothing and says the sync would stop for good; your AI sends `confirmStopSync: true` only after you said yes.
+
+**Returns:** every page with its number, title and questions in order (as they would be, on a dry run), the questions a deleted page switched off, notes on what went from the paths, and the layout's `version` for the next pages or paths save.
+
+**Ask it:** "Add a page called Budget." · "Move the email question to the first page." · "Swap pages 2 and 3." · "Delete the last page."
+
+### `save_form_paths`
+
+Set a form's paths as the builder's page rules do: after a page, when its answers (or the lead score) match, go to a later page or end on a named ending; where each page goes when none matches ("otherwise"; none: the next page); and the named endings, each a message or a redirect.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `paths` | object | No | The whole set: `{ "endings", "rules", "otherwise" }`. Rules and endings left out are removed; `null` removes every path. |
+| `expectedVersion` | string | No | The layout's `version`, from a dry run, the last pages or paths save, or `get_form` |
+| `dryRun` | boolean | No | Without `paths`: read them as saved. With `paths`: run every check and answer the warnings, saving nothing. |
+
+Pages go by number from 0. A rule is `{ "page", "conditions", "conditionLogic": "ALL" (default) or "ANY", "to": { "page" } or { "ending": its id or name } }`. A condition tests an answer (`{ "subject": "answer", "questionId", "operator", "value" }`) or the lead score (`{ "subject": "score", "operator", "value" }`, the number written as text, such as `"50"`; a score takes only `EQUALS`, `NOT_EQUALS`, `GREATER_THAN`, `LESS_THAN`, `GREATER_THAN_OR_EQUAL` or `LESS_THAN_OR_EQUAL`), or is a group `{ "logic", "conditions" }`. A Calendar block's answer is `Booked` or `Left without booking` (the two `options` `get_form` lists for it): test it with `EQUALS`, such as `{ "subject": "answer", "questionId": "<the block>", "operator": "EQUALS", "value": "Left without booking" }`. A visitor the calendar turned away whom no rule sends on ends the form there, never down the path booked visitors take. `operator` is one of 14 comparisons, written in capitals (lower case, such as `equals`, is refused): `EQUALS`, `NOT_EQUALS`, `GREATER_THAN`, `LESS_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL`, `CONTAINS`, `NOT_CONTAINS`, `IN`, `NOT_IN`, `STARTS_WITH`, `ENDS_WITH`, `IS_EMPTY` and `IS_NOT_EMPTY` (the last two take no value). A `value` is always text, up to 2,000 characters. Rules on one page run top to bottom, and the first that matches wins. Your AI keeps the ids it read and leaves `id` out of new rules and endings; an ending sent without its id under the name of exactly one saved ending keeps that ending's id, so the submissions that ended there keep its name.
+
+A refusal names the page and the rule in the builder's words ("Rule 1: this form has no Page 6."). One saying to save the page layout again means `save_form_pages` with no operations, then the paths again. An ending a Calendar block's route ends on cannot be removed until the route points elsewhere. A change made since your AI read the layout is refused "This changed since you read it." Changing the paths never stops a synced copy's sync, so there is nothing to confirm.
+
+**Returns:** the paths as saved, in the shape your AI sends them, with every id; the pages a path can use; the builder's warnings (a page nothing reaches, rules that never run, a duplicate rule, an answer the question no longer offers); and the layout's `version`. A dry run with paths answers "Nothing refused it." with its warnings.
+
+**Ask it:** "If their budget is under $1k, end the form with a not-a-fit message." · "Skip the payment page when they choose a call." · "Send scores over 50 to the calendar page."
+
+
+## Lead score and custom fields
+
+### `set_question_points`
+
+Set a question's lead-score points, as the builder's **Lead score** boxes do.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form the question is on |
+| `questionId` | string | Yes | The question, from `get_form` |
+| `points` | object | No | `{ "choices": { "<choice's exact words>": points } }`, or `{ "ranges": [{ "min", "max", "points" }] }`; `null` takes every point off |
+| `expectedVersion` | string | No | The points' `version` from the last read or save |
+| `dryRun` | boolean | No | Without `points`: read them as saved. With `points`: answer them as they would be, saving nothing. |
+
+A single choice, multiple choice or dropdown question scores by choice: only the choices named change, and `0` or `null` takes a choice's points off. A number question scores by ranges: the whole list in order, the first range the answer falls in wins, and a blank `min` or `max` is open-ended. A call names 1 to 100 choices, or up to 50 ranges, each from -1,000,000 to 1,000,000 points.
+
+The points live on the custom field the question saves to, so every form and calendar using that field scores with them; on an A/B test's B they are B's own until B is kept. A question needs a custom field to score: one still carrying the library's starting words ("Choose one") has none ("Give this question its real words first, so it has a custom field to score."). The wrong kind is refused ("A Number question scores by ranges: send ranges."), and so is a choice the question does not offer, by name. A choice renamed with `update_form_question` keeps its points. Points changed since your AI read them are refused "This changed since you read it." Setting points, or a dry run with points, needs your **Edit custom fields** permission; reading them does not.
+
+**Returns:** the question's id and words, its points as they now stand (`{ "choices": … }`, `{ "ranges": … }` or `null`), their `version`, and where they live.
+
+**Ask it:** "Give 'Over $5k' 50 points." · "Score budgets over 10,000 higher." · "Take the points off the timeline question."
+
+### `update_question_field`
+
+Change the custom field a question saves to, as the builder's **Edit custom field** does: its name, its type, and a single or multi select's choices. The field is shared: every form, calendar and contact card using it changes, and a new type moves every form question picked from the field onto that type.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form the question is on |
+| `questionId` | string | Yes | The question whose custom field changes |
+| `label` | string | No | The field's new name, 1 to 255 characters |
+| `type` | enum | No | `TEXT`, `NUMBER`, `DATE`, `EMAIL`, `PHONE`, `URL`, `SINGLE_SELECT` or `MULTI_SELECT` |
+| `options` | array | No | A single or multi select's choices: the whole list, in order, no choice twice. A choice renamed in its place keeps its lead-score points. |
+| `expectedVersion` | string | No | The field's `version` from the last read or change |
+| `confirmStopSync` | boolean | No | Sent only after you agreed the form's sync stops |
+| `dryRun` | boolean | No | With a change: answer the field as it would be and how many questions would take a new type, saving nothing. Alone: read the field as saved. |
+
+Only a question picked from a custom field takes this. A question whose field follows its own words changes with `update_form_question` ("This question's custom field follows its own words and choices: change the question itself, and its field follows."), and a question saving to a contact column has no custom field to change. On an A/B test's B, the field is changed from A's form. A change made since your AI read the field is refused "This changed since you read it." On a synced form, the first call runs every check, changes nothing and says the sync would stop for good; your AI sends `confirmStopSync: true` only after you said yes. Needs your **Edit custom fields** permission.
+
+**Returns:** the field as it now reads (its name, type, choices and `version`), the question, and how many form questions took its new type.
+
+**Ask it:** "Rename the Budget field to Monthly budget." · "Add 'Over $20k' to the budget options everywhere." · "Make the team size field a number."
+
+
+## Calendar block, payment step and media
+
+### `set_calendar_block`
+
+Set a form's Calendar block, as the builder's **Calendar** section and **Routes** do: the calendar it books, the words above its time picker, and its routes. Add the block first with `add_form_question` (type `scheduler`).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form the block is on |
+| `questionId` | string | Yes | The Calendar block |
+| `calendarId` | string | No | One of your calendars that books on Cortana, from `list_calendars`; `null` takes it off |
+| `intro` | string | No | The words above the time picker, up to 500 characters; `null` clears them |
+| `routes` | array | No | The routes, the whole list in order (up to 20); `[]` takes every route off |
+| `expectedVersion` | string | No | The question's `version` as last read |
+| `confirmStopSync` | boolean | No | Sent only after you agreed the form's sync stops |
+
+A route is `{ "conditions", "conditionLogic", "then" }`. Its conditions test answers given on a page before the block, or the lead score, as a path's do: an answer by the same 14 comparisons, and the score by its six (`EQUALS`, `NOT_EQUALS`, `GREATER_THAN`, `LESS_THAN`, `GREATER_THAN_OR_EQUAL` or `LESS_THAN_OR_EQUAL`), its `value` written as text, such as `"50"`. Its `then` books a team member of the block's calendar (`{ "kind": "member", "memberId" }`), a pool of them (`{ "kind": "pool", "memberIds", "mode" }`, with `mode` `ROUND_ROBIN_AVAILABILITY`, by availability and the default, or `ROUND_ROBIN_EQUAL`, equally), another calendar (`{ "kind": "calendar", "calendarId" }`), or ends the form (`{ "kind": "ending", "ending" }`, a named ending's id or name, or none for its usual ending). The first route that matches decides; when none does, the block shows its calendar. Your AI keeps the ids of routes it read; new routes get theirs.
+
+With none of `calendarId`, `intro` or `routes`, it answers the block as saved, its calendar's team (each `memberId`, and whether the calendar can book them) and the form's named endings, changing nothing. A calendar that books on Calendly's own page is refused, since the form cannot tell that a visitor booked there, and so is a switched-off calendar newly picked. A route the builder would refuse is refused, named ("Route 2: That team member is not on this calendar. Pick another."). On a form a calendar shows, the block books one of the calendars showing it, and a form has one Calendar block per calendar. A change made since your AI read the question is refused "This changed since you read it." On a synced form, the first call changes nothing and says the sync would stop; your AI sends `confirmStopSync: true` only after you said yes.
+
+**Returns:** the block as it now reads (its calendar, intro and routes with their ids) and the question.
+
+**Ask it:** "Let them book a call at the end of the form." · "Send budgets over $10k to Alice's calendar." · "End the form when the score is under 20."
+
+### `set_payment_step`
+
+Pick the checkout a form's payment step sells, as the builder's **Checkout** list does. Add the step first with `add_form_question` (type `payment`).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form the step is on |
+| `questionId` | string | Yes | The payment step |
+| `checkoutId` | string | Yes | One of your embedded checkouts from Sales, from `get_embedded_checkouts` (`create_embedded_checkout` makes one). A newly picked one must be switched on. |
+| `expectedVersion` | string | No | The question's `version` as last read |
+| `confirmStopSync` | boolean | No | Sent only after you agreed the form's sync stops |
+
+A checkout of another business is refused ("That checkout isn't one of this business's."), and so is a switched-off one newly picked ("That checkout is switched off, so visitors could not pay. Turn it back on in Sales, or pick another."). The checkout the step already sells stays picked even while it is switched off, and the answer notes it. A form takes one payment per visitor path: a second checkout on a path is refused where a step is added, switched on or moved, and when the form's paths already cross two, the answer says so (neither sells until a path skips one). A change made since your AI read the question is refused "This changed since you read it." On a synced form, the first call changes nothing and says the sync would stop; your AI sends `confirmStopSync: true` only after you said yes.
+
+**Returns:** the checkout the step sells (its id, title and whether it is switched on), the question, and notes when the checkout is switched off or a path crosses two checkouts.
+
+**Ask it:** "Take the $297 deposit on the last page." · "Switch the payment step to the new checkout."
+
+### `set_form_media`
+
+Put a picture or a video on a form question, as the builder's media panel does. Add the block first with `add_form_question` (type `image`, `video` or `picture`).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form the question is on |
+| `questionId` | string | Yes | The Image block, Video block or picture choice question |
+| `imageUrl` | string | No | A link to the picture: a JPG, PNG, WebP or GIF up to 8 MB |
+| `imageBase64` | string | No | The picture's file as base64 instead of a link, up to 3 MB |
+| `description` | string | No | An Image block: what a screen reader says, up to 1,000 characters; `null` clears it |
+| `videoUrl` | string | No | A Video block: a YouTube, Vimeo, Loom, Google Drive, Wistia, Vidyard, Dailymotion, Streamable or Dropbox link, a video file's https link, or an embed code |
+| `choice` | string | No | A picture choice: the choice's exact words, whose picture this sets |
+| `remove` | `true` | No | Takes the picture (the choice's, for a picture choice) or the video off. Only `true` is taken. |
+| `expectedVersion` | string | No | The question's `version` as last read |
+| `confirmStopSync` | boolean | No | Sent only after you agreed the form's sync stops |
+
+An Image block takes `imageUrl` or `imageBase64`, and `description`. A picture choice takes `choice` with `imageUrl` or `imageBase64`. A Video block takes `videoUrl` or `remove` only. A picture is copied to Cortana's own storage, so visitors never load it from anywhere else: Cortana fetches a link from public addresses only and judges what the file is by its own bytes. A link to a private address, a page or a file that is too large is refused in words ("That picture link points to a private or internal address, so Cortana will not fetch it."), and so is a video link the form cannot play ("That link cannot be played. Paste the video's share link or its embed code."). A change made since your AI read the question is refused "This changed since you read it." On a synced form, the first call changes nothing and says the sync would stop; your AI sends `confirmStopSync: true` only after you said yes.
+
+**Returns:** the question as it now reads: its `settings` hold the picture's address in Cortana's storage, or the video's address the form plays.
+
+**Ask it:** "Add our logo at the top of the form." · "Put the welcome video on page 1." · "Give each plan choice its picture."
+
+
+## Look, endings and hidden fields
+
+### `get_form_design_options`
+
+What a form's look can be set to, as the builder's **Form** pane offers it: the 12 theme tiles with their light or dark mode and five colours, what a colour box takes, the fonts, the text size range and default, the button wording's length and default, the transitions, the progress band, the reset and the Forms list's dot colours. It also says what ending rules and hidden fields take. It takes no parameters and reads no form.
+
+**Returns:** those lists, for example:
+
+```json
+{
+  "themes": [
+    { "key": "sage", "name": "Sage", "appearance": "light", "backgroundColor": "#F1F6F3", "textColor": "#13211B", "accentColor": "#0E7C66", "buttonColor": "#0E7C66", "buttonTextColor": "#FFFFFF" }
+  ],
+  "fonts": ["Inter", "Roboto", "Open Sans", "Lato", "Poppins", "Montserrat", "System"],
+  "textSizePx": { "min": 12, "max": 24, "default": 13 },
+  "transitions": ["vertical", "horizontal"]
+}
+```
+
+**Ask it:** "What themes can my forms use?"
+
+### `update_form_design`
+
+Change a form's look, as the builder's **Form** pane does. Only what is sent changes, and `null` puts back the default.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `reset` | boolean | No | True: **Reset theme and typography** first (Sage, or Midnight on a dark form, the default font and 13px), then anything else sent |
+| `theme` | enum | No | A theme tile: `sage`, `snow`, `cream`, `azure`, `blush`, `lavender`, `midnight`, `royal`, `obsidian`, `forest`, `ember` or `rose`. It sets its light or dark mode and its five colours before any colour sent with it. |
+| `appearance` | enum | No | `light` or `dark` |
+| `backgroundColor` | string | No | The page behind the form. A hex colour, rgb(a) or hsl(a). Null: the theme's own. |
+| `textColor` | string | No | Null: the theme's own |
+| `accentColor` | string | No | Null: the theme's own |
+| `buttonColor` | string | No | The button. Null: the theme's own. |
+| `buttonTextColor` | string | No | Null: the theme's own |
+| `font` | enum | No | `Inter`, `Roboto`, `Open Sans`, `Lato`, `Poppins`, `Montserrat` or `System`. Null: the default font. |
+| `textSizePx` | number | No | The base size of the whole form, a whole number from 12 to 24. Null: 13. |
+| `buttonWording` | string | No | What the button that moves visitors on says, up to 20 characters. Null or empty: "Continue" ("Submit" on the last page). |
+| `checkMarkOnly` | boolean | No | True: the button shows the check mark alone |
+| `transition` | enum | No | `vertical` or `horizontal`: how the form moves between pages |
+| `progressBand` | boolean | No | The form name and how far along the visitor is, above the questions |
+| `expectedVersion` | string | No | The `designVersion` from `get_form`, or the `version` the last change answered |
+
+With `expectedVersion`, a change made in the builder since is refused ("This changed since you read it.") instead of overwritten. A synced copy's look changes without stopping its sync. The form's dot on the Forms list is `update_form`'s `color`. A call that sends nothing is refused ("Send at least one part of the design to change. Nothing was changed."), and so is a colour that is not one ("Theme colours must be hex, rgb(a) or hsl(a) values.").
+
+**Returns:** the look as it now reads, the parts that changed, and its new `version` for the next change. When it already looked that way: "It already read that way: nothing was changed."
+
+**Ask it:** "Make the strategy form dark, in Poppins." · "Change the button to say Next." · "Reset the quiz's look."
+
+### `save_form_endings`
+
+Set what a form shows after it is sent, as the builder's **Ending rules & redirects** sheet does: the ending rules, top to bottom (the first that matches wins), and the Default screen when none matches.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `endings` | object | Yes | The whole set: `{ rules, fallback }`, as `get_form` reads it. Null takes every rule and the Default screen off, so "Thank you" shows. |
+| `expectedVersion` | string | No | The `designVersion` from `get_form`, or the `version` the last change answered |
+
+<Accordion title="What a rule holds">
+  - **`rules`**: up to 50. Rules not sent are removed. Each keeps its `id`; a new rule gets one.
+  - **Conditions**: each tests an answer to a question on this form (`subject: "answer"`, its `questionId`, an `operator` and a `value`), or the lead score (`subject: "score"`, its `value` a number written as text, such as `"50"`), with a path's comparisons: 14 for an answer, and for the score only `EQUALS`, `NOT_EQUALS`, `GREATER_THAN`, `LESS_THAN`, `GREATER_THAN_OR_EQUAL` or `LESS_THAN_OR_EQUAL`. A rule matches on all of its conditions, or any with `conditionLogic: "ANY"`, and a group joins its own conditions by its `logic`.
+  - **A screen** is a message (`headline`, `body`, and a button with its `buttonLabel` and `buttonUrl`, which the page shows under the message; the builder has no box for the button) or a redirect (an http or https `redirectUrl`, and `urlParams` adding answers, your own pairs, the built-in values and the payment's id).
+  - **`fallback`**: the Default screen. Left out: "Thank you".
+</Accordion>
+
+Each refusal names its rule, in the sheet's own words: "Rule 2: A rule needs at least one condition.", "Default: A redirect screen needs a URL.", "Rule 1: The score must be a number.", or a condition on a question that is not on this form. A condition already saved is not checked again against the form's questions, so a rule that tests a question deleted since still saves as it is. With `expectedVersion`, a change made in the builder since is refused ("This changed since you read it.").
+
+**Returns:** the endings as saved, each rule with its id, the design's new `version`, and whether anything changed.
+
+**Ask it:** "Send leads who spend over $20k to my booking page, and thank everyone else." · "Take the endings off the quiz."
+
+### `set_form_hidden_fields`
+
+Set which values a form takes from its link (URL prefill), and which of those questions stay hidden: never shown, with the value kept on the response. The public page honours them; the builder has no control for them.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `fields` | array | Yes | Every parameter, up to 50: each `{ param, questionId, hidden }`. `?plan=pro` answers the question `"pro"`; `hidden: true` keeps it off the page. An empty list takes them all off. |
+| `expectedVersion` | string | No | The `designVersion` from `get_form`, or the `version` the last change answered |
+
+The list replaces the one stored. A parameter name is 1 to 64 letters, digits, dots, dashes or underscores, used once, and fills a question on this form that takes an answer. UTMs, click ids (`fbclid`, `gclid`…) and `ak_` names, which Cortana's pixel reads itself, and `embed` and `cx_` names, which the form's page reads itself, are refused. With `expectedVersion`, a change made in the builder since is refused ("This changed since you read it.").
+
+**Returns:** the hidden fields as saved, the design's new `version`, and whether anything changed.
+
+**Ask it:** "Fill the plan question from ?plan= in the link." · "Pass a hidden partner id through the link."
+
+
+## Live, off and archived
+
+### `set_form_status`
+
+Put a form live, turn it off, archive it or restore it, as the Forms list's switch and the builder's **Live/Off** do.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `status` | enum | Yes | `PUBLISHED` (live), `DRAFT` (off; also restores an archived form) or `ARCHIVED` |
+| `confirmLive` | boolean | No | With `PUBLISHED`: true only after you heard where it goes live and said yes |
+| `confirmOffline` | boolean | No | With `DRAFT` or `ARCHIVED` on a live form: true only after you heard what stops answering and said yes |
+
+Putting a form live asks first. The first call publishes nothing: it answers the address the form goes live on, or what would refuse it (a blog post of yours at that address, an A/B challenger, an archived form), and warns when the form asks for no email or phone. Only a call carrying `confirmLive: true`, after you said yes, publishes it. A form with no address gets one, made from its name.
+
+Taking a live form off asks first too. The first call changes nothing: it answers the address that stops answering, and the booking calendars that show the form (they keep showing it). Only a call carrying `confirmOffline: true`, after you said yes, takes it off. A form that is not live changes at once.
+
+Archiving is how a form is deleted from here, and nothing is deleted. The form leaves the Forms list (`list_forms` with `archived: true` shows it), stops answering at its address, keeps its submissions, and is restored with `DRAFT`, as Off. It never goes straight from archived to live. A form that booking calendars show cannot be archived until it is unlinked there: "This form is still used by 2 booking calendars. Archiving it here would not stop those calendars from showing it — unlink it there first."
+
+**Returns:** on a first call, `published: false` with `wouldPublish` (and any `warnings`), `published: false` with `wouldRefuse` and the reason, or `changed: false` with `wouldTakeOffline`. Once it acts, `published: true` with the live address, or the form's new status and a line on what it means.
+
+**Ask it:** "Put the strategy call form live." · "Turn off the webinar form." · "Delete the old quiz." · "Bring back the archived lead magnet form."
+
+### `publish_form`
+
+Put a form live at its public address: the same step as `set_form_status` with `PUBLISHED`.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` or `create_form` |
+| `confirmLive` | boolean | No | True only after you heard where it goes live and said yes |
+
+The first call publishes nothing: it answers the address the form goes live on, or what would refuse it, and warns when the form asks for no email or phone. Only a call carrying `confirmLive: true`, after you said yes, publishes it.
+
+**Returns:** the same as `set_form_status` with `PUBLISHED`. Once live, the address and what comes next: `get_form_embed` for the code, and a Cortana form conversion source so it counts.
+
+**Ask it:** "Publish the webinar form."
+
+
+## Sharing a form
+
+### `get_form_embed`
+
+A live form's share codes, as its **Share** dialog shows them, without changing anything: its link on each of your shareable domains and on Cortana's own address, your booking handle, the short link (or none yet), the embed code to paste on any site or page builder, in each layout, and the QR code.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | A live form, from `list_forms` |
+| `host` | string | No | One of your shareable domains, or Cortana's address, to build the link, the embed code and the QR code on. Left out: the host the dialog settles on (the short link's, else your own domain, else Cortana's address). |
+| `layout` | enum | No | One layout only: `inline` (in the page, grows with the form), `card` (a box of a set size), `popup` (a button that opens the form) or `fullpage`. Left out: all four. |
+| `widthPx` | number | No | The width, snapped into 280 to 1600. Left out, or 0 or less: inline 552, card and popup 720. |
+| `heightPx` | number | No | The height of a card or popup, snapped into 320 to 2000. Left out: card 700, popup 720. Null, or 0 or less: no height of its own, the frame follows the form. |
+| `buttonLabel` | string | No | The popup button's words, up to 60 characters. Left out: "Open the form". |
+
+It never claims a booking handle or makes a short link, as opening the dialog does: it says when there is none, and how to make one. A domain that is not shareable is listed with the reason. A form that is not live has nothing to share: "Turn this form on first. Until then it has no public address to share."
+
+**Returns:** each host with its state and the form link on it, the handle, the short link, each layout's code with its size, and notes. The QR code comes as a picture to show or save, with its file name.
+
+**Ask it:** "Give me the embed code for the strategy call form." · "I need a QR code for the webinar form." · "Give me the popup code, 600 wide."
+
+### `create_form_link`
+
+Make a live form's short link, as its **Share** dialog does.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | A live form, from `list_forms` |
+| `kind` | enum | Yes | `persistent`, `one_time`, `custom_ending` or `regenerate` (below) |
+| `host` | string | No | One of your shareable domains. Left out: the dialog's own. |
+| `ending` | string | No | `custom_ending` only: up to 12 letters, digits, `-` or `_` |
+| `confirm` | boolean | No | True only after you heard which live link stops working and said yes |
+
+- `persistent`: the form's short link. It is made when there is none, and answered as it is when there is one. Naming another shareable domain moves it there, as the dialog's **Domain** picker does.
+- `one_time`: a new single-use link. It stops working after one submission; opening it does not use it up.
+- `custom_ending`: the short link's own ending, on Cortana's address or your own connected domain.
+- `regenerate`: a new random code.
+
+A custom ending, a regenerate or a move stops the live short link, so it asks first. The first call changes nothing and answers `made: false`, with the link that stops and where it goes. It acts only with `confirm: true`, after you said yes. A short link on Cortana's address needs your booking handle: one is claimed from your business's name if there is none yet, and the answer says so. A form that is not live is refused ("Publish the form first, then create a link for it."), and so is an ending already taken ("That short link is already taken").
+
+**Returns:** `made: true` with the link, its domain and code, the link it stopped, any booking handle it claimed, and notes (a one-time link's own warning among them).
+
+**Ask it:** "Make a short link for the strategy call form." · "Give me a one-time link for Jane." · "Change the short link's ending to strategy."
+
+
+## A/B tests
+
+### `start_form_test`
+
+Start an A/B test on a form, as **Test a variant** in the form builder does. The form you name is A, and it stays the form: its link, embed, calendars and conversions never move. B starts as a copy of the form as it is stored, with no address of its own, served only through A's link and embed. While A is live, each visitor sees one version and keeps it, and each submission counts for the version it showed.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form to test (A), from `list_forms` |
+| `splitPct` | number | No | B's share of visitors, in percent: a whole number from 1 to 99. Default 50, as the builder starts a test. |
+| `variantName` | string | No | A name for B, up to 255 characters. Default: the form's name with " (variant B)". |
+
+A form runs one test at a time: a second start is refused "This form already has a test running. End it before starting another." A test's B is never itself tested ("An A/B challenger cannot itself be tested."). While A is off, nobody is split until it goes live. The start is one line in the form's history, naming who started it.
+
+**Returns:** a line such as "Started an A/B test. B ("Application form (variant B)", form …) gets 50% of visitors now.", B's `variantFormId`, and the test as `get_form_test` reads it. Your AI changes B with the form tools on that `variantFormId`; A is untouched.
+
+**Ask it:** "Test a shorter version of the application form." · "A/B test the quiz's first question, with 30% of visitors on the new one."
+
+### `get_form_test`
+
+Read a form's A/B test and each version's numbers, as the builder's test panel shows them. Each version counts its views, its starts (anyone who answered something), its submissions, its rate (submissions out of views; `null` with no views) and its settled revenue per currency, all since the test began, or up to its end once it ended. It also gives B's share of visitors, whether visitors are split now (the test runs and the form is live) and, once ended, the version kept.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `testId` | string | No | A test, running or ended |
+| `formId` | string | No | A form (A or its B): the test it is in now |
+
+Send one of the two. With neither, it answers "Send testId, or the formId of the form under test." A form with no test running answers "No A/B test is running on this form. Start one with start_form_test."
+
+**Returns:** the test, with each version's numbers (revenue in the currency's minor unit, such as cents):
+
+```json
+"numbers": {
+  "A": { "name": "Application form", "views": 412, "started": 96, "submitted": 61, "conversionRate": 0.14805825242718446, "revenue": [] },
+  "B": { "name": "Application form (variant B)", "views": 398, "started": 110, "submitted": 74, "conversionRate": 0.18592964824120603, "revenue": [{ "currency": "USD", "minor": 59400 }] }
+}
+```
+
+**Ask it:** "How is the A/B test doing?" · "Is B winning?" · "Is a test running on the application form?"
+
+### `set_form_test_split`
+
+Change how many visitors see B in a running test, as **Apply** in the builder's test panel does. Visitors are kept on a version by their cookie against the split, so a change moves some of them to the other version, at once while the form is live.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `testId` | string | Yes | The test, from `start_form_test` or `get_form_test` |
+| `splitPct` | number | Yes | B's share of visitors, in percent: a whole number from 1 to 99 (A gets the rest) |
+
+An ended test is refused: "This test has ended, so its split cannot be changed." The same share again changes nothing.
+
+**Returns:** "B now gets 70% of visitors (it was 50%). Changing the split moves some visitors to the other version.", and the test as it now reads.
+
+**Ask it:** "Send 70% of visitors to B." · "Give the variant less traffic."
+
+### `finish_form_test`
+
+End an A/B test, as **Keep A**, **Keep B** and **End the test** in the builder's test panel do. Every ending archives B, keeps the test and its numbers (`get_form_test` still reads them) and stops splitting visitors. Nothing deletes the test, and there is no automatic winner: you pick.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `testId` | string | Yes | The test, from `start_form_test` or `get_form_test` |
+| `keep` | enum | Yes | `A` keeps the form as it is, `B` gives the form B's questions and design, `none` ends the test with no winner |
+| `confirm` | boolean | No | Keep B only: `true` keeps B, after its first call showed what changes and you said yes |
+
+<Accordion title="The three endings">
+  - **A**: A stays the form. B is archived; its numbers stay with the test.
+  - **B**: A takes B's questions, page titles, design and settings, and keeps its own link, embed, calendars and conversions. B is archived; its numbers stay with the test. The questions B dropped are deleted from A.
+  - **none**: the test stops with no winner. A stays the form, and B is archived.
+</Accordion>
+
+Keep B asks first. Its first call changes nothing and answers which questions A loses, which questions only B has, and what still tests a question A would lose (a conversion's check, a calendar's ending rule). On a copy of a form another platform syncs, it also says that keeping B stops that sync for good. It keeps B only when the call carries `confirm: true`, after you said yes. While something still tests a question A would lose, Keep B is refused in that thing's own words, such as "A calendar's ending rule tests this question. Change the rule first." A test that already ended is refused "This test has already ended."
+
+**Returns:** a line such as "Kept B: the form now asks what B asked, and visitors are no longer split.", with the test as it now reads. Keep B's first call answers "Nothing was changed yet. Keeping B: …" with the questions it would remove and add, and how to go ahead.
+
+**Ask it:** "B won, make it the form." · "Stop the test and keep the original." · "End the test."
+
+
+## Importing a form
+
+### `import_form`
+
+Bring a form over from Typeform, Tally, HubSpot or GoHighLevel as a new Cortana draft, as **Import a form** on the Forms list does: every question with its settings, its pages, Typeform's jumps as paths, each question linked to the contact record, up to 500 questions. Your AI sends the form's definition (the JSON its platform's API returns), or, when that platform is connected to the business in Cortana, the form's id or a link to it, and Cortana reads the form from the connected account.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `platform` | enum | Yes | `TYPEFORM`, `TALLY`, `HUBSPOT` or `GHL` (GoHighLevel) |
+| `definition` | object | No | The form's definition as its platform's API returns it. Leave out to read the form by `formId` or `link`. |
+| `formId` | string | No | The form's id on its platform, read from the connected account |
+| `link` | string | No | A link to the form on its platform's own site, such as `form.typeform.com/to/AbC123xY`. Cortana reads the id from it, never the page. |
+| `locationId` | string | No | GoHighLevel only: the location the form is in, when the business connects more than one |
+| `name` | string | No | The new form's name in Cortana, up to 255 characters. Default: the form's own name. |
+| `confirm` | boolean | No | `true` creates the form, after the first call's answer was shown to you and you said yes |
+
+It asks first. The first call creates nothing: it answers what would be created (the questions, pages and paths), every warning to show you (a question that could not map, a dropped rule, a form rebuilt from submissions), a synced copy of the same form the business already holds, and each question that will show the choices its custom field already has instead of the imported ones. It creates the form only when the call carries `confirm: true`, after you said yes. The form arrives as a draft on no public address, and your AI publishes it with `publish_form` on your yes. An imported form is a copy of its own and never syncs.
+
+A link off the platform's own site is refused before anything is read ("That link is not on Typeform's own site, so Cortana will not read it. …"), and so is a white-label GoHighLevel link: send that form's id instead. A platform the business has not connected answers "Typeform is not connected to this business in Cortana, so its forms cannot be read. Connect Typeform in Integrations, or paste the form's definition instead." A form of more than 500 questions is refused, and so is a definition over 1 MB.
+
+**Returns:** on the first call, a line such as "Nothing was created yet. "Website enquiry" from Typeform: 6 questions on 3 pages, with 2 paths. Show the customer the 1 warning first.", and the preview. Once created, "Imported "Website enquiry" as a draft with 6 questions (form …).", with the new form, its warnings and any paths that could not be saved.
+
+**Ask it:** "Bring my Typeform application form into Cortana." · "Import this Tally form: tally.so/r/w4ZxYq." · "Copy our HubSpot contact form into Cortana."
+
+
+## Responses and numbers
+
+### `get_form_responses`
+
+Read what people sent a Cortana form, as the submissions count on the form's card and a contact's **Form submissions** tab show it. Each response has its answers in words in the form's order (an answer past 2,000 characters is cut), its lead score with the answers that scored it, its payment, its path (the pages walked, a Calendar block's booking or turn-away, the payment), the ending it reached, and who sent it with the contact it reached.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | No | A form: its responses, newest first, page by page |
+| `responseId` | string | No | One response, by the id a page gives |
+| `contactId` | string | No | A contact: their responses across the business's forms, the newest 50 |
+| `stage` | enum | No | With `formId`: `SUBMITTED` (default: sent in full, the number on the form's card), `PARTIAL` (started, never sent) or `ALL` |
+| `page` | number | No | With `formId`: the page, from 1. Default 1. |
+| `pageSize` | number | No | With `formId`: responses per page, 1 to 50. Default 10. |
+
+Send exactly one of `formId`, `responseId` or `contactId`. A test's B has no responses of its own: the responses it received are listed with the tested form's, each marked with the version it showed. These are a form's responses: what people answered on a calendar's booking page is read with `get_form_submissions`. A connector you set up with an API key reads responses only when the key has **Read responses** ticked under Forms; without it the answer is "This API key cannot read what people answered" and nothing is read.
+
+**Returns:** a line such as "This form has 48 sent responses, newest first: 1 to 10 on page 1 of 5. Ask for page 2 for more.", where the page sits, and each response (some fields left out here):
+
+```json
+{
+  "id": "0f54bfbc-ee28-4f6c-ba03-7f5bc77dfe41",
+  "formName": "Application form",
+  "status": "Sent",
+  "submittedAt": "2026-11-28T16:05:40.000Z",
+  "name": "Sam Rivera",
+  "email": "sam.rivera@example.com",
+  "answers": [
+    { "label": "What's your monthly ad spend?", "text": "$10k to $25k" },
+    { "label": "Pick a time", "text": "Booked a time", "bookedAt": "2026-12-02T20:00:00.000Z" }
+  ],
+  "score": 72,
+  "ending": { "name": "See you soon", "decidedBy": "page_rule", "type": "MESSAGE" }
+}
+```
+
+**Ask it:** "Who filled out the application form this week?" · "What did Sam answer on the quiz?" · "Show the people who started the form but never sent it."
+
+### `get_form_stats`
+
+Read a form's numbers as its card on the Forms page counts them: submissions (responses sent in full, all time; one only started is not counted), views (page views on every address the form answers on), and how many sent responses reached each ending in the last 30 days, most reached first.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `formId` | string | Yes | The form, from `list_forms` |
+
+A test's B has no numbers of its own: its visitors are counted in the test, which `get_form_test` reads.
+
+**Returns:**
+
+```json
+{
+  "stats": {
+    "formId": "706b1060-25e8-4993-9d34-d1d0ddf32c66",
+    "name": "Application form",
+    "status": "PUBLISHED",
+    "submissions": 48,
+    "views": 312,
+    "endings": { "days": 30, "counts": [{ "name": "Form's own ending", "decidedBy": "default", "count": 14 }] }
+  }
+}
+```
+
+**Ask it:** "How many submissions does the application form have?" · "How many people viewed my quiz?" · "Which ending do most people reach?"
+
+
+## Booking page submissions
 
 ### `get_form_submissions`
+
+Your calendars' booking page submissions: the leads who filled in a booking page at any stage, as the app's **Form Submitted** list (Appointments → Events) shows them. Each has the lead's name, email and phone, the calendar, the answers they gave, their lead score and the answers that scored it, where the lead routing sent them and why they were turned away, their attribution (UTMs, click IDs, referrer, landing page), and the appointment once they booked. Never the visitor's IP address, browser or session. On every connection; a connector you set up with an API key reads them only when the key has **Read responses** ticked under Forms.
+
+These are booking pages' submissions. A standalone Cortana form's responses are `get_form_responses`.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `mode` | enum | Yes | `list` or `get` |
 | `submissionId` | string | For `get` | The submission |
-| `status` | enum | No | `PARTIAL` (started), `SUBMITTED` (completed the form), `BOOKED` (booked a slot), `POTENTIAL`, `QUALIFIED` or `DISQUALIFIED` |
-| `eventTypeId` | string | No | Only this booking form |
-| `contactId` | string | No | Only this contact |
-| `from` / `to` | string | No | Date range by submission date, ISO 8601 |
-| `sort` | string | No | `createdAt` or `-createdAt` (default: newest first) |
-| `limit` | number | No | Page size. Default 20, max 100 |
+| `search` | string | No | A part of the lead's name, email or phone, as the list's search box takes it (up to 255 characters) |
+| `statusGroup` | enum | No | The list's status filter: `partial` (started, not sent), `submitted` (sent, not booked), `booked`, `disqualified` (turned away) |
+| `status` | enum | No | One stored status: `PARTIAL`, `SUBMITTED`, `BOOKED`, `DISQUALIFIED`, or the older names `POTENTIAL` and `QUALIFIED` (of `PARTIAL` and `SUBMITTED`) |
+| `eventTypeId` | string | No | Only this calendar's booking page, from `list_calendars` |
+| `contactId` | string | No | Only this contact's submissions |
+| `from` / `to` | string | No | When the submission was started, as a UTC time such as `2026-11-24T00:00:00Z`. A date alone, or a time with an offset, is refused. |
+| `sort` | string | No | `-createdAt` (default: newest first) or `createdAt` |
+| `limit` | number | No | Page size. Default 20, up to 100. |
 | `page` | number | No | Page number |
 
+Send `statusGroup` or `status`, not both: both together are refused "Send status or statusGroup, not both." A group takes in the older status names too, so `statusGroup: "submitted"` finds every lead who sent the form and did not book.
+
 <Accordion title="The two modes">
-  - **list**: submissions matching your filters. Each has the name, email and phone, the answers (`formData`), the attribution, the status, and `convertedToAppointmentId` when the lead booked.
-  - **get**: one submission in full.
+  - **list**: the submissions matching your search and filters, a page at a time, with `pagination` (`total`, `page`, `limit`, `hasMore`).
+  - **get**: one submission by its id. A submission of another business is not found.
 </Accordion>
 
-**Returns:** an example row from `list`:
+**Returns:** each submission. An example row from `list`:
 
 ```json
 {
-  "id": "a1b2c3d4-...",
-  "eventTypeName": "Discovery Call",
-  "status": "SUBMITTED",
-  "name": "Jane Doe",
-  "email": "jane@example.com",
+  "id": "f3b7d2a9-4c1e-4a86-9e5b-2d8c6f1a7e30",
+  "eventTypeId": "3f6c2a9e-8b1d-4e7a-9c55-2d0b7e41a8f3",
+  "eventTypeName": "Intro Call",
+  "contactId": "7c1e9a52-3d8f-4b60-a2e7-5f0b9c4d1e83",
+  "status": "DISQUALIFIED",
+  "name": "Jordan Lee",
+  "email": "jordan@example.com",
+  "phone": "+15125550199",
   "formData": {
-    "What's your monthly ad spend?": "$10k–$25k",
-    "Biggest challenge": "Attribution is broken"
+    "Monthly ad budget": "Under $1k",
+    "Decision maker": "No"
   },
+  "score": 10,
+  "scoreBreakdown": [{ "label": "Monthly ad budget: Under $1k", "points": 10 }],
+  "outcome": { "label": "Ending", "ruleId": "e4a1c9d2-6b3f-4a87-9d05-8c2e7f1b4a36" },
+  "turnAwayReason": "Matched rule: e4a1c9d2-6b3f-4a87-9d05-8c2e7f1b4a36",
   "attribution": {
     "utmSource": "facebook",
     "utmMedium": "paid",
-    "utmCampaign": "q2-leadgen",
-    "fbclid": "IwAR...",
-    "landingPage": "https://acme.com/book"
+    "utmCampaign": "q4-leadgen",
+    "utmContent": null,
+    "utmTerm": null,
+    "fbclid": "IwAR3xYz...",
+    "gclid": null,
+    "ttclid": null,
+    "referrer": null,
+    "landingPage": "https://www.example.com/book"
   },
   "convertedToAppointmentId": null,
-  "createdAt": "2026-06-21T14:03:00.000Z"
+  "createdAt": "2026-11-30T17:21:04.000Z",
+  "updatedAt": "2026-11-30T17:23:41.000Z"
 }
 ```
 
+- `formData`: the answers, by question label.
+- `score`: the lead score, 0 to 100; `scoreBreakdown`: the answers that scored it, each with its points.
+- `outcome`: where the lead routing sent them, as the list's Outcome column reads it. `Routed` (a rule sent them on to book; `ruleId` is one of `get_calendar_routing`'s rules), `Calendar` (on to the calendar with no rule deciding) or `Ending` (shown an ending instead of the calendar). `null` for a submission that was never routed.
+- `turnAwayReason`: why they were turned away, when they were.
+- `convertedToAppointmentId`: the appointment they booked, for `get_appointment`.
+
 <Tip>
-  `status: "SUBMITTED"` (or `PARTIAL`) with no `convertedToAppointmentId` finds the leads who filled the form but never booked. Add `eventTypeId` to stay on one form.
+  `statusGroup: "submitted"` finds the leads who filled in the booking page but never booked. Add `eventTypeId` to stay on one calendar, or `statusGroup: "disqualified"` to see who was turned away and why.
 </Tip>
 
-**Ask it:** "Who filled out the Discovery Call form this week but didn't book?"
+**Ask it:** "Who filled out the Intro Call booking page this week but didn't book?" · "Which leads were turned away this week, and why?" · "Find the submission from jordan@example.com." · "What did this lead answer on the booking page?"
+
+<Card title="Do the same from your own app" icon="code" href="/api-reference/endpoint/list-forms">
+  Every one of these is also in the REST API, under Forms, with the `forms:read` and `forms:write` scopes. A form's responses also need **Read responses** (`form_submissions:read`), and booking page submissions need it alone.
+</Card>

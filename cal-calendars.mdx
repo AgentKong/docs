@@ -3,7 +3,7 @@ title: "1) Creating Your Booking Calendar"
 description: "Make a booking page, choose the questions you ask, send people down their own path, set the hours you are free, and share a link people can book on."
 ---
 
-{/* last-verified: 2026-11-28 (booking page v2: the Calendar panel, the three calendar types, the countdown, routing on Standard, the questions spaced and centred, the embed holding one height while it loads (Calendar Combo too), the test booking) · route: /business/[businessId]/appointments, Calendars tab */}
+{/* last-verified: 2026-11-28 (booking page v2: the Calendar panel, the three calendar types, the countdown, routing on Standard, the questions spaced and centred, the embed holding one height while it loads (Calendar Combo too), the test booking) · 2026-12-01: the "This changed since you opened it" notice and its Reload, against the app's code · route: /business/[businessId]/appointments, Calendars tab */}
 
 {/* TODO: verify. No Loom walkthrough was supplied for this page. Add the embed + a
     verbatim transcript inside an <Accordion title="Video transcript"> here once recorded,
@@ -83,6 +83,8 @@ It has four tabs. **Details**, **Questions**, **Availability** and **Notificatio
   It reads **Saved** when everything is stored. It turns into a blue **Save** button the moment you change something. So if it says **Save**, click it. You have work that is not stored yet.
 
   The **Ending rules & redirects** panel is separate. It has its own **Cancel** and **Save** buttons.
+
+  If your AI, an app using your API key, or someone in another tab changed this calendar after you opened it, **Save** does not store over their change. A line under the top of the editor says *This changed since you opened it. Reload to see the latest.*, and **Save** stays greyed out. Your edits stay on screen until you click **Reload**, which opens the calendar as it is now. The edits you had not saved are gone, so note any you want to make again. The **Ending rules & redirects** panel does the same for its rules, with its own **Reload**. On the **Questions** tab, the same line over your questions reloads the questions only, as in [Build your form](/forms-build).
 </Tip>
 
 <Steps>
@@ -776,6 +778,12 @@ Always book your own calendar once before you send it to anyone.
 
   <Accordion title="The countdown ran out and the lead could still book">
     That is how it works. At zero the top bar says *Try booking your slot to confirm it's still available.* The times are never hidden or blocked, and the picked time stays picked. The booking itself checks the time is still free. See [The booking countdown](#the-booking-countdown).
+  </Accordion>
+
+  <Accordion title="The editor says This changed since you opened it">
+    Your AI, an app using your API key, or someone in another tab changed this calendar after you opened it. Cortana kept their change and did not store yours over it.
+
+    Note the edits you want to keep, click **Reload**, and make them again on the calendar as it is now.
   </Accordion>
 
   <Accordion title="I edited a question and it changed on another calendar">

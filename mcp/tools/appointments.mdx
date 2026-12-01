@@ -1,21 +1,25 @@
 ---
 title: "Appointments & calendars"
-description: "Find open times, book, move and cancel appointments, mark how they went, and set up the calendars they go into."
+description: "Find open times, book, move and cancel appointments, and set up your calendars: their booking page, form, notifications, routing, booking defaults, Calendar Sync, reps' connections and sending email."
 ---
 
-These tools let your AI run your calendar the way your team does in Cortana. It finds the times a lead would see on your booking page, books, moves, cancels and hands off appointments, marks how they went, and creates and changes your calendars.
+These tools let your AI run your calendar the way your team does in Cortana. It finds the times a lead would see on your booking page, books, moves, cancels and hands off appointments, and marks how they went.
 
-Every change goes through the same steps as the app: the time is held, the lead gets their emails, Google, Outlook and GoHighLevel follow, and the appointment's **History** names who did it ("Rescheduled · Claude, for Sarah Lee").
+It also sets up your calendars the way the calendar editor and Settings do: creates, copies and changes a calendar, sets its hours and team, chooses whether it books with Cortana or into GoHighLevel, Calendly or iClosed, writes its emails and texts, gives it a form, and runs its booking page: the look, the share codes and short links, your booking handle, and the lead routing with the screen after booking. Around your calendars, it sets the booking time zone and slot length, each rep's working hours, Calendar Sync, reps' calendar connections and the domains your appointment emails send from.
+
+Every change goes through the same steps as the app: the time is held, the lead gets their emails, Google, Outlook and GoHighLevel follow, and the record's **History** names who did it ("Rescheduled · Claude, for Sarah Lee").
 
 <Note>
   On every connection, with nothing extra to tick on the consent screen. Each call uses your own access to the business in Cortana. Every tool takes an optional `businessId` when your connection reaches more than one business.
 </Note>
 
+A calendar that books into GoHighLevel, Calendly, HubSpot or iClosed takes its hours and team (and, on some, its length and scheduling rules) from that system, so a change to them is refused with where to make it. Calendars are never deleted: switching one off is how you retire it. A step only a person can take stays theirs: your AI hands you the link a rep opens to connect their Google, Outlook or Zoom, and the DNS records to add where your domain's DNS is managed. A change that would stop a link people already have, or that moves deals and bookings between people, is said to you first and made only on your yes.
+
 ## Finding a time and booking
 
 ### `find_appointment_slots`
 
-A calendar's open times, day by day: exactly the times a lead sees on its booking page.
+A calendar's open times, day by day: exactly the times a lead sees on its booking page, ready for `book_appointment`.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -23,11 +27,11 @@ A calendar's open times, day by day: exactly the times a lead sees on its bookin
 | `from` | string | No | First day, `YYYY-MM-DD`. Default: today. |
 | `to` | string | No | Last day, `YYYY-MM-DD`. Needs `from`. |
 | `timezone` | string | No | The clock the times read on, such as `America/Toronto`. Default: the business's own. |
-| `repUserId` | string | No | Only the times this rep can take (a rep on the calendar's team) |
+| `repUserId` | string | No | Only the times this rep can take: a rep on the calendar's team, on a Cortana calendar |
 
-Up to 14 days a call, 7 by default. A calendar that books into GoHighLevel, Calendly or iClosed is asked one day at a time, so a slow answer comes back with the days read so far and the date to ask from next.
+Up to 14 days a call, 7 by default. A calendar that books into GoHighLevel, Calendly, HubSpot or iClosed is asked one day at a time, so a slow answer comes back with the days read so far and `moreFrom`, the date to ask from next; so does a range longer than 14 days. A rep on a calendar that books into another system is refused: that system picks the rep, so leave the rep out to see its open times.
 
-**Returns:** each day with its open times ("3:00 PM"), and a note when the calendar's own system did not answer.
+**Returns:** each day with its open times ("3:00 PM"), the clock they read on, and a note when the calendar's own system did not answer.
 
 **Ask it:** "When can Jane come in next week?" · "Is Sarah free Thursday afternoon?"
 
@@ -48,7 +52,11 @@ Book a contact into one of your calendars, as the **Book** button in the app doe
 | `description` | string | No | Up to 2,000 characters |
 | `idempotencyKey` | string | No | Makes each new booking distinct. Leave it out and a retried call never books twice. |
 
-**Returns:** a line such as "Booked Jane Doe for Wed Dec 2, 3:00 PM EST with Sarah Lee on Intro Call", and the appointment. A booking on a GoHighLevel, Calendly or iClosed calendar is made there first; its Cortana copy arrives with that system's next sync.
+A time that is no longer open is refused with a pointer to `find_appointment_slots`. A rep or a custom time on a calendar that books into GoHighLevel, Calendly, HubSpot or iClosed is refused: "This calendar books into another system, which picks the rep and the open times. Choose Auto and an open time." A rep not on the team is refused "That rep is not on this calendar's team."
+
+A retried booking answers the booking already made: "Already booked: Jane Doe, Wed Dec 2, 3:00 PM EST with Sarah Lee. Nothing new was booked." (or that it has since moved, or was cancelled, so nothing new was booked). An `idempotencyKey` that already holds a booking for another contact, calendar or time is refused: send a new key for a new booking.
+
+**Returns:** a line such as "Booked Jane Doe for Wed Dec 2, 3:00 PM EST with Sarah Lee on Intro Call.", and the appointment's card (see `list_appointments`), with the lead's phone, where it was booked from, the lead score and the calendar's colour. A booking on a GoHighLevel, Calendly or iClosed calendar is made there first: when Cortana's copy is not there yet, the answer says "Booked in the calendar's own system. Cortana's copy arrives with its next sync."
 
 **Ask it:** "Book Jane for Tuesday at 3 with Sarah." · "Put Bob on the intro call calendar tomorrow morning."
 
@@ -60,19 +68,41 @@ Your appointments, a page at a time, soonest first.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `from` / `to` | string | No | A day (`YYYY-MM-DD`, on the business's clock) or an exact time. With no `from`, `to` or `contactId`, it lists from the start of today. |
+| `from` / `to` | string | No | A day (`YYYY-MM-DD`, on the clock `timezone` names, else the business's) or an exact time. With no `from`, `to` or `contactId`, it lists from the start of today. |
 | `status` | array | No | Any of `BOOKED`, `RESCHEDULED`, `CANCELLED`, `COMPLETED`, `SHOWED`, `NO_SHOW` |
 | `calendarId` | string | No | One calendar's appointments |
 | `repUserId` | string | No | One rep's appointments |
 | `contactId` | string | No | One contact's appointments |
 | `order` | enum | No | `asc` (default) or `desc` |
 | `limit` | number | No | Up to 100, 25 by default |
-| `cursor` | string | No | The `nextCursor` of the previous page |
-| `timezone` | string | No | The clock to read times on |
+| `cursor` | string | No | The `nextCursor` of the previous page, with the same filters |
+| `timezone` | string | No | The clock to read times on. Default: the business's own. |
 
-**Returns:** each appointment's time, contact, calendar, rep, status, title, location and meeting link, and `nextCursor` when there are more.
+**Returns:** each appointment as its card reads, the clock its times read on, and `nextCursor` when there are more. A card is what the Appointments screen shows about a booking: when (on that clock), how long, its status, the contact with their phone (as the Phone column shows it), the calendar with its colour, the rep, the title, where it happens and its meeting link, where it was booked from (`source`: `BOOKING_PAGE` the booking page, `DASHBOARD` the app, `CHROME_EXTENSION` the Chrome extension, `AGENT_KONG` an AI or the API, `GHL`, `CALENDLY`, `ICLOSED` or `HUBSPOT` the system it was mirrored from, `OUTSIDE` an external calendar), the lead score and the answers that scored it (the Lead Score column and its why), and the lead's own time zone. A cancelled appointment also carries its reason, when one was given.
 
-**Ask it:** "What's booked this week?" · "Who no-showed in November?" · "Sarah's calls tomorrow."
+```json
+{
+  "id": "c2e8a4f1-7b3d-4f69-a1c5-6e9d2b8f4a07",
+  "when": "Tue Dec 8, 2:00 PM CST",
+  "scheduledAt": "2026-12-08T20:00:00.000Z",
+  "durationMinutes": 30,
+  "status": "BOOKED",
+  "contact": { "id": "9a4f2c7e-1d8b-4e35-b6a2-0f7c3e9d5b18", "name": "Jordan Lee", "email": "jordan@example.com", "phone": "+15125550147" },
+  "calendar": { "id": "3f6c2a9e-8b1d-4e7a-9c55-2d0b7e41a8f3", "name": "Intro Call", "color": "#0E7C66" },
+  "rep": { "userId": "5d2a8f61-0c3b-4e9a-b7d4-1f6e2c9a3b80", "name": "Dana Ortiz" },
+  "title": "Intro Call",
+  "location": "Google Meet",
+  "meetingUrl": "https://meet.google.com/abc-defg-hij",
+  "source": "BOOKING_PAGE",
+  "leadScore": 72,
+  "scoreBreakdown": [{ "label": "Monthly ad budget: $5k–$25k", "points": 30 }],
+  "leadTimezone": "America/Chicago"
+}
+```
+
+A contact with no phone reads `"phone": null`, and a booking with no score `"leadScore": null` and no `scoreBreakdown`. A cursor from a list sorted the other way is refused: use the same `order` as the page it came from.
+
+**Ask it:** "What's booked this week?" · "Who no-showed in November?" · "Sarah's calls tomorrow." · "Which of this week's calls have a lead score over 70?"
 
 ### `get_appointment`
 
@@ -83,9 +113,9 @@ One appointment, with the notes it carries (the lead's booking answers).
 | `appointmentId` | string | Yes | From `list_appointments` |
 | `timezone` | string | No | The clock to read times on |
 
-**Returns:** who, when, the calendar, the rep, its status, where it happens, its description and notes.
+**Returns:** the appointment's card (see `list_appointments`), with its description and notes (each up to 2,000 characters shown). One that is not in the business answers "That appointment is not in this business."
 
-**Ask it:** "Tell me about Jane's call."
+**Ask it:** "Tell me about Jane's call." · "What's Jordan's phone number for tomorrow's call?"
 
 ### `reschedule_appointment`
 
@@ -98,9 +128,9 @@ Move an appointment to a new date and time, as dragging it in the app's calendar
 | `time` | string | Yes | "4:00 PM" or "16:00" |
 | `timezone` | string | No | Default: the business's own |
 
-A time the rep already has is refused, and so is a time in the past. A cancelled appointment is not moved: book it again. A booking that lives in Calendly, iClosed or HubSpot is not moved here: the answer says "This booking lives in Calendly. Move it there and Cortana follows." Move it in Calendly, iClosed or HubSpot, and Cortana's copy follows at that system's next sync.
+A time the rep already has is refused, and so is a time in the past ("That time has already passed. Pick a time ahead."). A cancelled appointment is not moved: book it again. A booking that lives in Calendly, iClosed or HubSpot is not moved here: the answer says "This booking lives in Calendly. Move it there and Cortana follows." Move it in Calendly, iClosed or HubSpot, and Cortana's copy follows at that system's next sync. When a teammate changed the appointment a moment before, nothing changes and the answer says what it is now ("This appointment changed a moment ago (now cancelled). Nothing was changed; check it and try again.").
 
-**Returns:** a line with the new time, and the appointment.
+**Returns:** a line with the new time and what Cortana updated too ("Moved Jane Doe's appointment to Thu Dec 3, 4:00 PM EST with Sarah Lee. Cortana updates Google Calendar too."), and the appointment's card with its phone, source, score and colour.
 
 **Ask it:** "Move Jane's call to Thursday at 4." · "Push Bob's demo an hour later."
 
@@ -115,7 +145,7 @@ Cancel an appointment, as **Cancel** in the app does. The record stays, the time
 
 A booking that lives in Calendly, iClosed or HubSpot is not cancelled here: the answer says "This booking lives in Calendly. Cancel it there and Cortana follows." Cancel it in Calendly, iClosed or HubSpot, and Cortana's copy follows at that system's next sync. Asking again for one already cancelled says that it is.
 
-**Returns:** "Cancelled Jane Doe's appointment on Wed Dec 2, 3:00 PM EST. The time is open again."
+**Returns:** "Cancelled Jane Doe's appointment on Wed Dec 2, 3:00 PM EST. The time is open again.", and the appointment's card with its phone, source, score and colour, and the reason when one was given.
 
 **Ask it:** "Cancel Jane's call on Tuesday." · "Bob can't make it, cancel it."
 
@@ -132,6 +162,8 @@ To cancel, use `cancel_appointment`. A cancelled appointment takes no status her
 
 Marking an appointment showed or completed sends the lead a review request when the business has set one up for that calendar.
 
+**Returns:** "Marked Jane Doe's appointment on Wed Dec 2, 3:00 PM EST as showed.", and the appointment's card.
+
 **Ask it:** "Jane showed." · "Mark Bob as a no-show."
 
 ### `reassign_appointment`
@@ -143,7 +175,9 @@ Hand an appointment to another rep, as the reassign menu in the app does. The ti
 | `appointmentId` | string | Yes | From `list_appointments` |
 | `repUserId` | string or null | Yes | A rep of the business (from `list_calendars`' teams), or `null` to take the rep off |
 
-A rep who already has that time is refused.
+A rep who already has that time is refused. Someone who is not one of the business's reps is refused "That person is not a rep on this business's calendars. Call list_calendars for the team."
+
+**Returns:** "Jane Doe's appointment on Wed Dec 2, 3:00 PM EST is now with Ana Ruiz." (or that it no longer has a rep), and the appointment's card.
 
 **Ask it:** "Give Jane's call to Sarah." · "Mike is out, move his 3pm to Ana."
 
@@ -151,13 +185,13 @@ A rep who already has that time is refused.
 
 ### `list_calendars`
 
-The calendars a booking can go into.
+The calendars a booking can go into: up to 500, switched-on first, then by name.
 
 No parameters.
 
-**Returns:** each calendar's id, name, length, whether it is on, which system it books into (Cortana, or GoHighLevel, Calendly or iClosed, which then pick the rep and the times), and its team.
+**Returns:** each calendar's id, name, length, whether it is on, which system it books into (Cortana, or GoHighLevel, Calendly, iClosed or HubSpot, which then pick the rep and the times), whether bookings go round robin, its team (the people switched on for new bookings; none when another system picks the host), and whether a rep can be picked. With each one's form (its id, its name, and how many calendars show it), its layout (`standard`, `calendar_combo` or `application_and_calendar`), its dot colour and its booking link. `truncated` says when the business has more than 500.
 
-**Ask it:** "What calendars do we have?"
+**Ask it:** "What calendars do we have?" · "Which calendars use the Discovery form?"
 
 ### `get_calendar`
 
@@ -167,13 +201,15 @@ One calendar with everything you set on it.
 | --- | --- | --- | --- |
 | `calendarId` | string | Yes | From `list_calendars` |
 
-**Returns:** its name and link, length, time between start times, buffers, minimum notice, daily and per-time limits, booking window, whether a lead may reschedule or cancel, its location, how bookings are shared, its weekly and dated hours, and its team. A calendar that books into GoHighLevel, Calendly or iClosed also says what that system sets, so you change those there.
+**Returns:** its name and link, length, time between start times, buffers, minimum notice, daily and per-time limits, booking window, whether a lead may reschedule or cancel, its location, whether it is on, how bookings are shared, which system it books into, its weekly and dated hours, and its team with each person's meeting place. Also its form (`form`: its id, its name and `calendarsUsingIt`, since edits to its questions reach every calendar showing it; `null` when it has none), its layout, its dot colour and its booking link (`bookingUrl`, as **Copy Link** gives it).
 
-**Ask it:** "How is the Intro Call calendar set up?" · "Who is on the Sales calendar?"
+A calendar that books into GoHighLevel, Calendly, HubSpot or iClosed also says under `managedBy` what that system sets, so you change those there. The setting names are the ones `update_calendar` takes, and the hours and team are what `set_calendar_hours` and `set_calendar_team` take. A calendar's questions are its form's: your AI changes them with the form tools, by the form's id.
+
+**Ask it:** "How is the Intro Call calendar set up?" · "Who is on the Sales calendar?" · "Send me the demo calendar's booking link."
 
 ### `create_calendar`
 
-Make a new booking calendar, as **New calendar** in the app does. It opens Monday to Friday, 9 AM to 5 PM on the business's clock, sends the lead a confirmation and a reminder the day before, and gets its own booking page. Only `name` is required.
+Make a new booking calendar, as **New calendar** in the app does. It opens Monday to Friday, 9 AM to 5 PM on the business's clock, sends the lead a confirmation and a reminder the day before, and gets its own booking page and tracking. Only `name` is required.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -191,59 +227,803 @@ Make a new booking calendar, as **New calendar** in the app does. It opens Monda
 | `locationType` | enum | No | `GOOGLE_MEET`, `ZOOM`, `MICROSOFT_TEAMS`, `PHONE_CALL_HOST`, `PHONE_CALL_INVITEE`, `IN_PERSON`, `CUSTOM` or `ASK_INVITEE` |
 | `location` | string | No | The address, phone number or meeting link, for the types that take one |
 | `locationLabel` | string | No | How the location reads on the booking page, up to 255 characters |
+| `booksInto` | object | No | Which system it books into: `{ "provider": "GHL", "targetId": "…" }`, with `GHL`, `CALENDLY` or `ICLOSED` and a `targetId` from `list_booking_targets`. Leave it out to book on its own hours and team. |
 
-**Returns:** a line naming its length, link and hours, and the calendar. Then set its team with `set_calendar_team`.
+A calendar that books into GoHighLevel, Calendly or iClosed lets that system offer the times and pick the host. The pick is found in that system's list by its id before the calendar is made; one that is not there, or a system that is not connected, is refused with what to do ("GoHighLevel isn’t connected yet. Connect it from Integrations, then pick a calendar here."). A GoHighLevel calendar's length and scheduling rules come over at once, and its team at the next 2-hourly pull. A HubSpot calendar only comes over from HubSpot, so `HUBSPOT` is refused. A link that is a published blog post on one of your domains is refused too, since the calendar's page would take it over.
 
-**Ask it:** "Make a 30-minute Intro Call calendar."
+**Returns:** a line naming its length and link, then its hours or where it books ("Made Intro Call (30 minutes) at the link intro-call. It is on and open Monday 9:00 AM to 5:00 PM; …"), and the calendar as `get_calendar` reads it. Then set its team with `set_calendar_team`.
+
+**Ask it:** "Make a 30-minute Intro Call calendar." · "Make a calendar that books into our GoHighLevel Discovery Call."
 
 ### `update_calendar`
 
-Change a calendar's settings, as its editor in the app does. Send only what changes, by the names above, with `calendarId`.
+Change a calendar's settings, as its editor in the app does. Send `calendarId` and only what changes, by the names `create_calendar` takes (all but `booksInto`).
 
-A setting the calendar's own system sets (GoHighLevel, Calendly or iClosed) is refused with where to change it. A link another calendar or a form already uses is refused.
+A setting the calendar's own system sets (`managedBy` in `get_calendar`) is refused with where to change it: "This calendar's length and scheduling rules come from GoHighLevel. Change them there." A link another calendar or a form already uses is refused ("A calendar with this slug already exists", "A form already uses this link. Pick a different one."), and so is a link that is a published blog post on one of your domains. To switch a calendar on or off, use `set_calendar_active`; to change where it books, `set_calendar_books_into`. Hours, team and notifications have their own tools.
 
-**Ask it:** "Make the Intro Call 45 minutes." · "No bookings less than 2 hours ahead."
+**Returns:** what moved ("Saved Intro Call: durationMinutes 30 → 45."), or that nothing changed, and the calendar.
 
-### `set_calendar_hours`
-
-Set when a calendar can be booked, on the business's clock.
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `calendarId` | string | Yes | From `list_calendars` |
-| `week` | array | No | The whole week: each open `day` (`monday` … `sunday`) with its `windows` (`{ "start": "09:00", "end": "17:00" }`; two windows for a break). A day left out is closed. |
-| `dates` | array | No | Replaces every dated exception: `{ "date": "2026-12-24", "open": false }` for a day off, or a date with its own `windows`. An empty list removes them all. |
-
-Send `week`, `dates` or both: up to 24 windows a day and 366 dates. A calendar whose hours come from GoHighLevel, Calendly or iClosed is refused.
-
-**Ask it:** "Weekdays 9 to 5." · "Closed on December 24."
-
-### `set_calendar_team`
-
-Set who a calendar books with: only the business's own people in Cortana. Name each person by their user id, email, full name, or a first name only one of them has.
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `calendarId` | string | Yes | From `list_calendars` |
-| `add` | array | No | People to put on the team |
-| `remove` | array | No | People to take off the team |
-| `members` | array | No | The whole team instead (anyone not listed comes off): each `person`, `primary` for who a one-person calendar books first, and `active: false` to keep someone on the team without new bookings |
-| `sharing` | enum | No | `SINGLE` (the primary), `ROUND_ROBIN_AVAILABILITY` (whoever is free) or `ROUND_ROBIN_EQUAL` (evenly) |
-
-Send `members`, or `add` and `remove`, not both. A team holds up to 500 people. Each person keeps their round-robin count and their own meeting location.
-
-**Ask it:** "Add Ben to the Sales calendar." · "Sarah and Ben take the intro calls, round robin."
+**Ask it:** "Make the Intro Call 45 minutes." · "No bookings less than 2 hours ahead." · "Rename the demo calendar."
 
 ### `set_calendar_active`
 
-Switch a calendar on or off. Off, its booking page takes no new bookings and the appointments already booked stay. Switching one on is refused when its link is a published blog post on one of your domains, which the calendar's page would take over. Calendars are never deleted: off is how you retire one, and you can switch it back on.
+Switch a calendar on or off, as its switch in the app does. Off, its booking page takes no new bookings and the appointments already booked stay. Calendars are never deleted: off is how you retire one, and you can switch it back on. Your AI confirms with you before switching one off.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `calendarId` | string | Yes | From `list_calendars` |
 | `active` | boolean | Yes | `false` switches it off, `true` back on |
 
+Switching one on is refused when its link is a published blog post on one of your domains, which the calendar's page would take over.
+
+**Returns:** "Demo is off: its booking page takes no new bookings, and the appointments already booked stay. Switch it back on with set_calendar_active.", or that it already was, and the calendar.
+
 **Ask it:** "Turn off the Demo calendar." · "Switch the webinar calendar back on."
+
+### `copy_calendar`
+
+Copy a calendar, as **Duplicate** on the Calendars list does: `<name> (Copy)` at the next free `<link>-copy`. The copy has the original's settings, layout, look and dot colour, its weekly and dated hours, its team (each person with their own meeting place), its notifications, its lead routing rules, its own copy of the form (never shared with the original) and its own booking page tracking.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | The calendar to copy, from `list_calendars` |
+
+The copy is on or off as the original is. It books with Cortana: a calendar that booked into GoHighLevel, Calendly, HubSpot or iClosed is not linked there, so point the copy with `set_calendar_books_into`. Someone on the original's team who is not one of this business's own people is left off the copy, and a copied lead routing rule that booked them books only the rest; the answer names each. A copy of a calendar that is on is refused when its link would be a published blog post on one of your domains.
+
+**Returns:** a line such as "Made "Intro Call (Copy)" at the link intro-call-copy, a copy of "Intro Call": its settings, look, hours, team, 3 notifications, 1 lead routing rule and its own copy of the form. It is on, as the original is.", and the copy as `get_calendar` reads it.
+
+**Ask it:** "Duplicate the Intro Call calendar." · "Same calendar, but for the Spain team."
+
+## Hours, team and where a calendar books
+
+### `set_calendar_hours`
+
+Set when a calendar can be booked, as the hours in its editor do, on the business's clock.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+| `week` | array | No | The whole week: each open `day` (`monday` … `sunday`) with its `windows` (`{ "start": "09:00", "end": "17:00" }`; two windows for a break). A day left out, or sent with no windows, is closed. |
+| `dates` | array | No | Replaces every dated exception: `{ "date": "2026-12-24", "open": false }` for a day off, or a date with its own `windows`. An empty list removes them all. |
+
+Send `week`, `dates` or both: up to 24 windows a day and 366 dates. Your AI reads the calendar first to keep what is there. On an open day each window must end after it starts, and windows may touch (9 to 12, then 12 to 5) but not overlap ("Monday: window 2 overlaps window 1."). A calendar whose hours come from GoHighLevel, Calendly, HubSpot or iClosed is refused: "This calendar's hours come from GoHighLevel. Change them there."
+
+**Returns:** the hours in words ("Intro Call is open Monday 9:00 AM to 5:00 PM; Tuesday 9:00 AM to 5:00 PM. 1 date has hours of their own."), and the calendar.
+
+**Ask it:** "Weekdays 9 to 5." · "Open Saturdays 10 to 2 too." · "Closed on December 24."
+
+### `list_calendar_people`
+
+The people a calendar's team can hold, as the team picker in a calendar's editor lists them: the business's members and its owner, with where each one can meet.
+
+No parameters.
+
+A place that needs something connected is one the person sets up themselves in Cortana: Google Meet needs their Google Calendar connected as their Primary at this business, Microsoft Teams their Outlook the same way, Zoom their Zoom (or a Zoom link they added), and Phone a phone number on their account. Your AI cannot connect these for them. In person and Custom need nothing.
+
+**Returns:** each person's `userId` (what `set_calendar_team` takes), name and email; `meetsBy`, the places they can meet at in the editor's order (the first is where someone added with no place meets); and `cannot`, each place they cannot hold yet with what it needs ("Connect Google Calendar for this user to use Google Meet."). Up to 500 people, with `truncated` when there are more: name anyone not listed by their email.
+
+**Ask it:** "Who can take the intro calls?" · "Can Ben do Google Meet?"
+
+### `set_calendar_team`
+
+Set who a calendar books with, as the team in its editor does: only the business's own people in Cortana. Name each person by their user id, email, full name, or a first name only one of them has; a name two people share is asked about by email.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+| `add` | array | No | People to put on the team |
+| `remove` | array | No | People to take off the team |
+| `members` | array | No | The whole team instead (anyone not listed comes off): each `person`, `primary` for who a one-person calendar books first, `active: false` to keep someone on the team without new bookings, and their `meetsBy` and `location` |
+| `places` | array | No | Where people meet, with `add` and `remove` or alone: each `person` (on the team, or added in the same call) with `meetsBy` and `location` |
+| `sharing` | enum | No | `SINGLE` (the primary, else the first), `ROUND_ROBIN_AVAILABILITY` (whoever is free) or `ROUND_ROBIN_EQUAL` (evenly) |
+
+`meetsBy` is `GOOGLE_MEET`, `ZOOM`, `MICROSOFT_TEAMS`, `PHONE_CALL_HOST`, `IN_PERSON` or `CUSTOM`, or `null` to meet at the calendar's own place. `location` is the address for In person, or the link or details for Custom.
+
+Send `members`, or `add`, `remove` and `places`, not both. A team holds up to 500 people. Each person keeps their round-robin count and their own meeting place. Someone added with no place meets at the first one they can hold, as the editor picks it: Google Meet, Zoom, Microsoft Teams, Phone, then In person. A new place that needs something connected must be one the person can hold, or the call is refused with what to connect ("Ben Ortiz cannot meet by Google Meet yet. Connect Google Calendar for this user to use Google Meet."); `list_calendar_people` says who can hold what. A calendar whose team comes from GoHighLevel, Calendly, HubSpot or iClosed is refused: "This calendar's team comes from GoHighLevel. Change it there."
+
+**Returns:** "Intro Call books with Sarah Lee and Ben Ortiz (ROUND_ROBIN_AVAILABILITY).", and the calendar.
+
+**Ask it:** "Add Ben to the Sales calendar." · "Sarah and Ben take the intro calls, round robin." · "Ben meets on Zoom."
+
+### `list_booking_targets`
+
+What a calendar can book into in one system, and whether that system is connected, as the Calendar picker in a calendar's editor lists them.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `GHL` (GoHighLevel's calendars, each with the subaccount it lives in), `CALENDLY` (the event types of your Calendly account, with each one's length, whether it is on, its round-robin kind and its page), `ICLOSED` (your iClosed events, the first 200) or `HUBSPOT` (your HubSpot meeting links, each with the Cortana calendar that books into it) |
+
+Calendly, iClosed and HubSpot are asked live, which can take a few seconds. GoHighLevel's list is the copy Cortana keeps of your GoHighLevel calendars, so one just made there shows on a later call. An iClosed event with no booking link is not offered, and the answer counts them. A system that is not connected answers `connected: false` with what to do ("Calendly isn’t connected yet. Connect it from Integrations, then pick a calendar here."): connecting is a person's click in Integrations.
+
+**Returns:** the system, whether it is connected, and its targets, each with the `id` that `set_calendar_books_into` and `create_calendar`'s `booksInto` take; `problem` says why a list is empty or could not be read.
+
+**Ask it:** "Which GoHighLevel calendars can the demo calendar book into?" · "Is Calendly connected?"
+
+### `set_calendar_books_into`
+
+Set which system a calendar books into, as the Calendar picker and **Save** in its editor do. It changes where every new booking goes, so your AI confirms with you first.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+| `provider` | enum | Yes | `CORTANA` (its own hours and team), `GHL`, `CALENDLY` or `ICLOSED` (that system offers the times and picks the host), or `HUBSPOT` |
+| `targetId` | string | No | The GoHighLevel calendar, Calendly event type or iClosed event, from `list_booking_targets`. Not for `CORTANA`. |
+
+The pick is found in that system's list by its id: a system that is not connected, or an id that is not in its list, is refused with what to do. `HUBSPOT` is only for a calendar that came over from HubSpot, back to its own meeting link ("HubSpot calendars come over from HubSpot: open the one for the meeting link you want."). A GoHighLevel calendar's length and rules come over now, and its team at the next 2-hourly pull. A calendar that came over from GoHighLevel, Calendly, HubSpot or iClosed and is pointed elsewhere becomes Cortana's own. When a calendar goes back to booking with Cortana, anyone the other system had put on its team who is not one of your people comes off it.
+
+**Returns:** what happened ("Intro Call books into GoHighLevel's "Discovery Call" now: GoHighLevel offers the times. …"), or that it already did, and the calendar when it changed.
+
+**Ask it:** "Make the demo calendar book into our GoHighLevel Discovery Call." · "Book the sales calendar with Cortana again."
+
+## Notifications
+
+### `get_calendar_notifications`
+
+A calendar's notifications, as its Notifications tab shows them: each email or text its bookings send, when it goes (on confirmation, on a cancel or a reschedule, as a reminder before the meeting or a follow up after it), to whom, its subject and message, and whether it is on.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+
+**Returns:** each notification in words ("Reminder 1 hour before, text to the invitee") and by the fields `set_calendar_notifications` takes back; the `{{variables}}` a subject or message may hold (the twelve built-ins such as `{{name}}`, `{{date}}` and `{{meeting_link}}`, each with what it fills, and each answer from the calendar's form as `{{answer:…}}`); whether the business can send texts (`texts`: its own Twilio, with a number that can text); and the `version` to send back.
+
+**Ask it:** "What emails does the Intro Call calendar send?" · "Is there a reminder on the demo calendar?"
+
+### `set_calendar_notifications`
+
+Set a calendar's notifications, as its Notifications tab and **Save** do. `notifications` is the whole list: one left out is removed, and an empty list removes them all. Your AI reads them first with `get_calendar_notifications` and sends back what stays with your changes.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+| `notifications` | array | Yes | The whole list, at most 20, each as below |
+| `version` | string | No | From `get_calendar_notifications`: a change made since is refused, never overwritten |
+
+Each notification:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `trigger` | enum | Yes | `BOOKING_CONFIRMED`, `BOOKING_CANCELLED`, `BOOKING_RESCHEDULED`, `REMINDER` or `FOLLOW_UP` |
+| `timingMinutes` | number | For reminders and follow ups | Minutes before or after the meeting, a whole number from 1 to 525,600 (60 is an hour, 1440 a day) |
+| `timingDirection` | enum | No | `BEFORE` (the default) or `AFTER` |
+| `channel` | enum | No | `EMAIL` (the default) or `SMS` |
+| `recipient` | enum | No | `INVITEE` (the default), `HOST` or `BOTH` |
+| `subject` | string | No | Up to 500 characters |
+| `body` | string | No | The message, up to 65,535 characters |
+| `active` | boolean | No | On (the default) or off |
+
+A text needs the business's own Twilio connection with a number that can text ("Connect Twilio to enable SMS notifications."), goes to the invitee only, and is never sent on a cancel or a reschedule (those go by email). A subject or message may hold only the `{{variables}}` that `get_calendar_notifications` lists: any other is refused with the list to use. These rules hold for a new or changed notification: one the calendar already has, sent back as it is or only switched on or off, is never refused. The whole list saves at once, or nothing does. If the notifications changed since your AI read them, the call is refused: "This changed since you read it."
+
+Reminders and follow ups already scheduled for existing bookings keep the words they were scheduled with, and still send if switched off or removed here. The change applies to bookings made from now on, and to cancel and reschedule messages sent from now on.
+
+**Returns:** "Saved. Intro Call has 3 notifications, 3 on. …", or "Nothing changed: Intro Call already had these notifications.", with the list and its new `version`.
+
+**Ask it:** "Send a reminder a day before the Intro Call." · "Text the invitee an hour before." · "Turn off the follow up email."
+
+## A calendar's form
+
+A calendar's questions are its form's. These tools give a calendar its form; your AI changes what the form asks with the form tools, by the form's id.
+
+### `create_calendar_form`
+
+Give a calendar with no form one, as **Create a form** on its Questions tab does: a form named `<calendar> Form` that asks Name and Email, then Phone once the email is filled in. The calendar's booking page asks it from now on.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+
+A calendar that has a form already is refused ("Calendar already has a form"): `link_calendar_form` swaps it. On the Calendar Combo layout, a calendar with no description gets a fill-in template for the callout beside the calendar; your AI writes its words with `update_calendar`.
+
+**Returns:** "Made "Intro Call Form": it asks Name and Email, then Phone once the email is in. The calendar's booking page asks it from now on.", and the form's id and name.
+
+**Ask it:** "Give the Intro Call calendar a form."
+
+### `link_calendar_form`
+
+Make a calendar's booking page ask an existing form, as **Select a form** and **Change** on its Questions tab do. The form is swapped in, never merged, and the form it asked before stays in Forms.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+| `formId` | string | Yes | From `list_forms`, or another calendar's form in `get_calendar` |
+| `confirmShared` | boolean | No | Yes to a form other calendars already show |
+
+What it asks first: a form other calendars already show is live-linked, so edits to its questions reach them all. The first call changes nothing and answers in the words of the app's "Use a shared form?" dialog; it links only when the call carries `confirmShared: true`, after you said yes. An archived form, or the B side of an A/B test, is refused. A form of another business is not found.
+
+**Returns:** the form the calendar asks now and how many calendars show it, the form it left, and the calendar's lead routing rules that check a question the new form does not ask: they never match until you change them in the calendar's Lead routing.
+
+**Ask it:** "Use the Discovery form on the demo calendar." · "Make the Sales calendar ask the same questions as the Intro Call."
+
+### `import_calendar_questions`
+
+Bring a calendar's own questions over from GoHighLevel, Calendly or iClosed and make them its form, as **Import questions from …** on its form card does. It is for a calendar that came over from one of them, has no form, and that your booking page has booked. It reads the questions live from that system, which can take up to about 20 seconds.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+
+A calendar your booking page never booked gets its questions with the next sync by itself, and a calendar that did not come over from one of them has none to import: the answer says so. Whatever stops an import is said in plain words ("Calendly is busy right now. Try again in a minute."), with `tryAgainLater` when a later call may work.
+
+**Returns:** what happened in the button's words ("Questions imported from GoHighLevel"), its `status` (`imported`, `has_form`, `not_eligible` or `refused`), the system, and the form it asks now.
+
+**Ask it:** "Bring the GoHighLevel questions into the demo calendar."
+
+## Bookings, page views and leads
+
+### `get_calendar_stats`
+
+A calendar's numbers, as **See data** on the Calendars list and the Form Submitted funnel show them.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | From `list_calendars` |
+| `page` | integer | No | The page of bookings, from 1 (the default) |
+| `pageSize` | integer | No | Bookings per page, 1 to 50 (10 by default) |
+
+Counting the page views can take a few seconds on a busy page.
+
+**Returns:** its bookings, newest first: upcoming, completed and shown ones, each with its time, status, length, host and contact (cancelled ones, and past ones never marked completed or shown, are left out). Its booking page's views, counted to 10,000 ("10,000+" past that), with the links counted. And its funnel: views, partial (started the form), submitted (finished it), booked and disqualified.
+
+**Ask it:** "How many bookings does the Intro Call calendar have?" · "How is the demo calendar converting?" · "Who is booked next on the sales calendar?"
+
+### `open_lead_contact`
+
+Open a booking-page lead as a contact, as clicking its row on the Form Submitted tab does (a partial lead has no contact yet). It is the lead's own contact when it has one; else your contact with the lead's email, then its phone; else a new contact made from the lead's name, email and phone, synced to GoHighLevel in the background when you use GoHighLevel. The lead is linked to it, so opening it again finds the same contact.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `leadId` | string | Yes | A booking-page lead, from `get_form_submissions` |
+
+A lead of another business is not found: "That lead is not in this business. get_form_submissions lists its booking-page leads."
+
+**Returns:** what it did ("Jane Doe was already a contact (matched by email or phone): the lead is linked to it now."), the `contactId` for the contact tools and `get_booking_journey`, and whether a contact was made.
+
+**Ask it:** "Open this lead's contact." · "Make yesterday's partial lead a contact."
+
+### `get_booking_journey`
+
+A contact's booking-page journey: each of their leads, the furthest step it reached, on which calendar, and when it started the form, newest first. Leads are matched by the contact and by its email and phone.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contactId` | string | Yes | From the contact tools, or `open_lead_contact` |
+
+The contact's booking page views are in its journey with every other page view, not here. A connector you set up with an API key reads a journey only when the key has **Read responses** ticked under Forms, since it is what the contact sent your booking pages; without it the answer is "This API key cannot read what people answered" and nothing is read.
+
+**Returns:** each lead with its status, the furthest step it reached (`PARTIAL`, `SUBMITTED`, `BOOKED` or `DISQUALIFIED`; older leads may read `POTENTIAL` or `QUALIFIED`), when it started the form, and its calendar. The newest 100, with `truncated` when there are more.
+
+**Ask it:** "Did Jane book?" · "Which calendars has this contact filled in?" · "Did the lead finish the form?"
+
+## Your booking page's look
+
+### `get_calendar_look`
+
+A calendar's booking page look, as the **Calendar** panel of its editor shows it: the layout, whether the title and the meeting length are hidden, the subtitle, the countdown, the transition, sticky contact, the font and its size, light or dark mode and the theme tile its colours match, the five colours, the button's word, the page's language and time format, the logo, whether "Powered by" is hidden, and the calendar's dot colour on the Appointments calendar. Nothing changes.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | The calendar, from `list_calendars` |
+
+**Returns:** the look, by the same names `set_calendar_look` takes, and its `version`. It also reads `mode` (`light` or `dark`), which the set does not take: a theme sets it. A colour, font or words that read `null` are the default.
+
+**Ask it:** "What does the Intro Call booking page look like?" · "Which theme is the demo page on?"
+
+### `set_calendar_look`
+
+Change a calendar's booking page look, as the **Calendar** panel of its editor and its Save do. Your AI sends only what changes, with the `version` it read, so a change made in the app since is never overwritten. The calendar's history names who did it ("Claude, for Sarah Lee").
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | The calendar, from `list_calendars` |
+| `layout` | enum | No | `standard` (the times, then the questions), `calendar_combo` (the form beside the calendar) or `application_and_calendar` (the questions, then the times) |
+| `hideTitle` | boolean | No | Hide the title (and, on Standard, the description) |
+| `hideDuration` | boolean | No | Hide the meeting length (Standard) |
+| `subtitleShown` | boolean | No | Show the subtitle line above the questions |
+| `subtitle` | string or null | No | The subtitle's words, up to 120 characters. `null`: the default ("Where should we send the invite?") |
+| `countdownOn` | boolean | No | Show the booking countdown |
+| `countdownSeconds` | number | No | The countdown's length, a whole number of seconds from 30 to 600 |
+| `countdownText` | string or null | No | The countdown's message, up to 60 characters. `null`: the default |
+| `transition` | enum | No | `vertical` (questions slide up) or `horizontal` (they slide in from the right) |
+| `stickyContact` | boolean | No | Fill in what a visitor entered last time in this browser |
+| `font` | enum or null | No | `Inter`, `Roboto`, `Open Sans`, `Lato`, `Poppins`, `Montserrat` or `System`. `null`: the default |
+| `textSizePx` | number | No | The text size, a whole number from 12 to 24 px |
+| `theme` | enum | No | A theme tile: `sage`, `snow`, `cream`, `azure`, `blush`, `lavender` (light), `midnight`, `royal`, `obsidian`, `forest`, `ember`, `rose` (dark) |
+| `backgroundColor` / `textColor` / `accentColor` / `buttonColor` / `buttonTextColor` | string or null | No | A colour as `#rrggbb`. `null` clears it. |
+| `buttonWord` | string or null | No | The advance button's word, up to 20 characters. `""` shows just the check mark; `null` the default ("Continue"). |
+| `language` | enum | No | The language the page writes its own buttons, dates and messages in: `en`, `es`, `fr`, `pt`, `de`, `it`, `nl`, `zh`, `hi` or `ru` |
+| `timeFormat` | enum | No | `12h` or `24h` |
+| `logoUrl` | string or null | No | A public link to the logo. `null` removes the logo. |
+| `logoBase64` | string | No | The logo file's bytes in base64, instead of a link |
+| `hidePoweredBy` | boolean | No | Hide the "Powered by" line |
+| `calendarColor` | string or null | No | The calendar's dot colour on the Appointments calendar, as `#rrggbb`. `null` clears it. |
+| `reset` | boolean | No | `true` first puts the theme and typography back to the default, as the editor's "Reset theme and typography" |
+| `version` | string | No | The `version` `get_calendar_look` returned |
+
+A theme sets light or dark mode and the five colours; a colour sent with it wins. `reset: true` puts the default theme for the page's mode, the default font and 16 px back first, then applies the rest. A new language brings its own time format unless `timeFormat` comes with it. The logo, by link or by bytes, is a PNG, JPG or WebP picture of at most 2 MB, and Cortana copies it to its own storage, so your page never draws from someone else's server. A calendar that books into GoHighLevel, Calendly or iClosed takes a look too: its booking page is Cortana's.
+
+It refuses in the editor's words: a size outside 12 to 24 px, a countdown outside 30 to 600 seconds, words over their limit, a colour that is not `#rrggbb` ("Button color must be a 6-digit hex code like #188bf6."), a logo link and a file together, a picture that is not a PNG, JPG or WebP or is over 2 MB, a link to a private address. A version that no longer matches is refused "This changed since you read it. Call get_calendar_look for the latest, then resend your change with its version."
+
+**Returns:** a line such as "Saved Intro Call's booking page: mode, theme, backgroundColor, textColor, accentColor, buttonColor.", what changed, the notes, and the look with its new `version`. The notes say to re-copy the embed snippet wherever the page is embedded when the layout, the "Powered by" line, the countdown or the subtitle changed, and that the link preview card updates within an hour.
+
+**Ask it:** "Make the Intro Call page dark, Midnight." · "Switch it to Calendar Combo." · "Put this logo on it." · "Change the button to Book." · "Make the page Spanish." · "Hide Powered by."
+
+## Sharing a calendar
+
+### `get_calendar_share_codes`
+
+A calendar's share codes, as its **Share** dialog shows them, without changing anything: the booking link on each of your shareable domains and on Cortana's address, each host with its state (and why a connected domain is not offered), your booking handle, the calendar's short link (or none yet), the embed code in each layout, and the QR code of the booking link.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | The calendar, from `list_calendars` |
+| `host` | string | No | One of your shareable domains, or Cortana's address, to build the link, the embed code and the QR code on. Default: the one the dialog would show. |
+| `layout` | enum | No | One embed layout only: `inline`, `card`, `popup` or `fullpage`. Default: all four. |
+| `widthPx` | number | No | The embed's width (inline, card, popup), snapped to 280–1600 px |
+| `heightPx` | number | No | The embed's height (card, popup), snapped to 320–2000 px |
+| `buttonLabel` | string | No | The popup button's words, up to 60 characters. Default: "Book a call". |
+
+The link, the embed code and the QR code are built on the host the dialog would show: the short link's, else your own domain, else Cortana's address. Unlike opening the dialog, it never claims a booking handle or makes a short link: with no handle yet, Cortana's address has no booking link to give, and the answer says how to get one. A calendar that is off says so: its page answers 404 on every link until it is switched on. A host that is not one of your shareable domains is refused with the ones you can use.
+
+**Returns:** the booking links, the short link, the embed code in each layout with the width, height and popup words it carries, and the QR code as a picture your AI can show you (a 512 px PNG, with the file name to save it as).
+
+**Ask it:** "What's the link to the Intro Call calendar?" · "Give me the embed code as a popup button." · "A QR code for the booking page."
+
+### `create_calendar_short_link`
+
+Make a calendar's short link, as its **Share** dialog does.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | The calendar, from `list_calendars` |
+| `kind` | enum | Yes | `persistent`, `one_time`, `custom_ending` or `regenerate` |
+| `host` | string | No | One of your shareable domains, or Cortana's address. Default: the dialog's own. |
+| `ending` | string | For `custom_ending` | Up to 12 letters, digits, hyphens or underscores |
+| `repUserId` | string | No | `one_time` only: the rep the link books with |
+| `confirm` | boolean | No | `true` only after you said yes to the link that stops |
+
+- **persistent**: the calendar's short link. Made when it has none; when it has one, given back as it is. Naming another of your shareable domains moves it there, as the dialog's Domain picker does.
+- **one_time**: a new single-use link. It stops once a booking is made through it; opening it does not use it up. With a rep, it books only with them, and the rep must be able to take bookings on this calendar.
+- **custom_ending**: the short link's own ending, on Cortana's address or on one of your connected domains whose routing works.
+- **regenerate**: a new random code.
+
+A custom ending, a regenerate or a move to another domain stops the live short link, so anyone who has it in an ad, an email or a post reaches nothing. The first call changes nothing and answers which link stops and what it becomes. Your AI tells you, and acts only when you say yes, with `confirm: true`. The first short link, a one-time link, or the ending it already has stops nothing.
+
+A short link on Cortana's address needs your booking handle: when there is none yet, one is claimed from the business's name, and the answer names it. It refuses in the dialog's words: "Custom link endings are only available on your own connected domains", "That short link is already taken", an ending over 12 characters or with other characters, an ending that is one of your published blog posts on that domain, and "That rep cannot take bookings on this calendar right now."
+
+Who may: the people Cortana lets make share links for the business (the account's owner or an admin, or a manager on the business). Anyone else is refused "You don't have access to this business's calendars in Cortana, so they cannot be changed. Nothing was changed. An admin of the business can add you to it."
+
+**Returns:** the short link, the link it stopped, the booking handle it claimed, and notes (a one-time link works for one booking; the calendar is off). Before a confirm: `made: false`, the link that `stops`, what it `becomes`, and the words to tell you.
+
+**Ask it:** "Make me a short link for the Intro Call." · "A one-time link for Dana." · "A booking link only for Sam." · "Change the short link to /intro." · "Regenerate the short link."
+
+### `get_booking_handle`
+
+Your business's booking handle, without changing anything: the `{handle}` in every booking and form link on Cortana's address (`app.usecortana.ai/{handle}/{link}`), as Settings' **Booking handle** field shows it, or none yet.
+
+No parameters.
+
+**Returns:** the handle, Cortana's address, what your links look like with it, and a note: links at the root of your own domains do not carry it, or, with none yet, how to get one.
+
+**Ask it:** "What's our booking handle?" · "Why do our links say /brightside-dental/?"
+
+### `set_booking_handle`
+
+Claim your business's booking handle, as Settings' **Booking handle** field does: 3 to 63 lowercase letters, digits and hyphens (not at the start or end), free across Cortana. Every booking and form link on Cortana's address starts with it.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `handle` | string | Yes | The handle you want |
+| `confirm` | boolean | No | `true` only after you said yes to the links that stop |
+
+Changing a handle you already have changes every booking and form link on Cortana's address, and links already shared with the old handle stop working. The first call changes nothing and answers what changes. Your AI tells you, and acts only when you say yes, with `confirm: true`. Claiming your first handle stops nothing.
+
+What moves with it: your booking and form short links that led to the old handle now lead to the new one, so they keep working, and the answer says how many. When some could not be moved just now, it says so: make each one again from its Share dialog. Links at the root of your own domains do not change. It refuses in Settings' words: "That handle is already taken", "That handle is reserved and cannot be used", and a handle that breaks the rules above. Who may: as for `create_calendar_short_link`.
+
+**Returns:** the handle now, the one it replaced, and a line saying what happened. Before a confirm: `changed: false`, `from`, `to`, and the words to tell you.
+
+**Ask it:** "Change our booking handle to brightside." · "Make our links say /brightside-dental/."
+
+## Lead routing and the screen after booking
+
+### `get_calendar_routing`
+
+A calendar's lead routing, as its **Lead routing** card shows it: the rules in the order they run (the first that matches decides), and the Default screen after a booking no rule changed. It also says what a rule may use. Nothing changes.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | The calendar, from `list_calendars` |
+
+**Returns:**
+- each rule with its `id`, its name, whether it is on, its `when` (all or any of its conditions; a group is all or any of its own), its `then` (`show_calendar`, `book_member`, `book_pool` with its mode, `book_calendar` for another calendar, or `disqualify`) and its `screen` (a message, or a redirect with its URL parameters);
+- `afterBooking`, the Default screen;
+- the form's questions: only those the booking page asks before the booking can be tested, each with its answers (the first 50, and `moreChoices` with how many more a longer list has);
+- the team members this calendar can book, what its system supports (a Calendly or HubSpot calendar cannot book a team member or a pool), and your other calendars, up to 100;
+- `scoreNote`: a lead score in a rule is raw points, the sum of the points the answers carry, not the 0–100 score a lead shows;
+- the card's own warnings, and the `version` `set_calendar_routing` takes back.
+
+**Ask it:** "How are leads routed on the Intro Call calendar?" · "What happens after someone books?"
+
+### `set_calendar_routing`
+
+Set a calendar's lead routing, as its **Lead routing** card's Save does. Your AI sends every rule, in the order they run, and the Default screen, with the `version` it read. The list replaces the one there: a rule left out is removed, so your AI starts from `get_calendar_routing` and sends each rule it keeps with its `id`, and a lead's matched rule stays found.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `calendarId` | string | Yes | The calendar, from `list_calendars` |
+| `rules` | array | Yes | Every rule, in order, up to 50: its `id` (left out for a new rule), `name`, `active`, `when`, `then` and `screen` |
+| `afterBooking` | object | Yes | The Default: the screen after a booking no rule changed |
+| `version` | string | No | The `version` `get_calendar_routing` returned |
+
+A condition tests the answer to a question the booking page asks before the booking, or the lead score in raw points against a number. `book_member` and `book_pool` take team members this calendar can book; a pool shares bookings by `availability` (the first free) or `equal` turns. `book_calendar` takes another of your calendars by its id. A turn-away (`disqualify`) needs its screen, shown instead of the calendar; a booking rule's screen is optional, and without one the Default shows. A screen is a message (a headline or a body, and an optional button) or a redirect with its URL parameters. Addresses start with https:// or http://. A calendar that never set its Default reads `afterBooking` as a redirect with an empty address, and sending that back is refused ("Default: A redirect screen needs a URL."), so your AI chooses the Default's screen in its first save.
+
+```json
+{
+  "name": "Budget too small",
+  "when": { "match": "all", "conditions": [{ "subject": "answer", "questionId": "a7d3f1c8-9e2b-4c56-8f04-3b1e6d9a2c75", "operator": "IN", "value": "Under $1k,$1k–$5k" }] },
+  "then": { "action": "disqualify" },
+  "screen": { "type": "message", "headline": "Thanks for your interest", "buttonLabel": "Get the guide", "buttonUrl": "https://www.example.com/guide" }
+}
+```
+
+Every rule is checked before anything is saved, and a refusal names the rule and says why in the card's words ("Budget too small: Choose a message or a redirect for the screen."): a question the form does not ask before the booking, a team member not on this calendar, a team member route on a Calendly or HubSpot calendar, a calendar that is not one of yours, and the bounds (50 rules, 50 conditions, 2,000-character values, 100-character names). The card's own rules and the bounds hold for every rule; a rule sent back exactly as stored is not proved again against today's questions, team and calendars, unless it is being switched back on. That includes a rule that books another calendar renamed or removed since, which reads `calendarId: null`: sent back as read, it keeps what is stored; changed, it must name a calendar again. A version that no longer matches is refused "This changed since you read it. Call get_calendar_routing for the latest, then resend your change with its version."
+
+**Returns:** "Saved the lead routing of Intro Call." (or that it already read that way and nothing changed), the warnings (a rule comparing an answer its question does not offer is saved but never matches), and the rules as they now read with the new `version`, a new rule's id included.
+
+**Ask it:** "Turn away anyone whose budget is under $5k." · "Send leads scoring 40 or more to Dana." · "Book enterprise leads on the Enterprise Demo calendar." · "After booking, send them to our welcome page."
+
+## Booking defaults and reps' hours
+
+### `get_booking_defaults`
+
+The business's booking defaults, as Settings → Schedule shows them: the time zone its calendars and reps' hours run on, and the default slot length. It takes no parameters.
+
+**Returns:** a line naming the zone and the slot length, and `bookingDefaults`: `timezone` (an IANA zone such as `America/New_York`, `null` when none is set), `timezoneName` (its name on the Schedule screen, such as "(UTC-05:00) Eastern Time (US & Canada)") and `slotMinutes`. A business that never saved its defaults reads as no time zone and 30-minute slots. The API's `GET /booking-settings` answers the same values as `timezoneLabel` and `slotDuration`.
+
+**Ask it:** "What time zone are our bookings in?" · "How long are our default slots?"
+
+### `set_booking_defaults`
+
+Set the business's booking time zone, its default slot length, or both, as Settings → Schedule does. Leave one out to keep it.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `timezone` | string | No | An IANA zone such as `America/Chicago` or `Europe/London` (any case, or an old name like `US/Eastern`), or a name the Schedule screen offers. Up to 64 characters. |
+| `slotMinutes` | number | No | The default slot length: whole minutes, 15 to 240 |
+
+The zone is stored as the Schedule screen's name for it when that name keeps the same clock, so the answer may name another zone with the same clock: `America/Toronto` comes back as `America/New_York`. It refuses a call with neither ("Send timezone, slotMinutes or both."), a zone that is not one ("\"Pacific\" is not a time zone. Send one like America/New_York or Europe/London.") and a slot length outside the rule ("A slot is a whole number of minutes from 15 to 240.").
+
+**Returns:** the defaults as they now stand, as `get_booking_defaults` reads them (`timezone`, `timezoneName`, `slotMinutes`). The API's `PATCH /booking-settings` takes and answers the slot length as `slotDuration`, and the zone's name as `timezoneLabel`.
+
+**Ask it:** "Our bookings are in Pacific time." · "Make the default slot 45 minutes."
+
+### `list_reps`
+
+Everyone whose working hours `get_rep_hours` and `set_rep_hours` take at the business, each once, with why they keep hours here. It takes no parameters.
+
+**Returns:** `reps`, each with the `userId` their hours are stored under, their `name`, `email` and `source`: `schedule` (the reps Settings → Schedule lists, first), `calendar_team` (on a calendar team the Schedule screen leaves out: someone switched off on a team, or a GoHighLevel, Calendly or iClosed calendar's host who is not a member), `member` (a seat at the business, its owner, or an admin of its agency) or `calendar_sync` (a person its Calendar Sync maps).
+
+**Ask it:** "Who are our reps?" · "Whose hours can I set?"
+
+### `get_rep_hours`
+
+One rep's weekly working hours at the business, on the business's clock (`get_booking_defaults`). A rep's hours narrow every Cortana calendar they are on; a rep with none set is bookable whenever their calendars are.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `userId` | string | Yes | The rep, from `list_reps` |
+
+Someone who is not one of the business's reps is refused: "That person is not one of this business’s reps. Call list_reps for its reps."
+
+**Returns:** the rep's name and email, whether any hours are set (`configured`), each day set (`day`, `open`, `windows`), and a line that reads the week ("Monday 9:00am to 5:00pm; Tuesday 9:00am to 5:00pm") or says "no hours set: bookable whenever their calendars are".
+
+**Ask it:** "When is Sarah available?" · "What are Ben's hours?"
+
+### `set_rep_hours`
+
+Set a rep's weekly working hours at the business, as Settings → Schedule and My Profile do, on the business's clock. `week` is the whole week: each open day with its windows. A day left out, or sent with no windows, is closed.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `userId` | string | Yes | The rep, from `list_reps` |
+| `week` | array | Yes | Up to 7 days, each `day` (`sunday` to `saturday`) with its `windows`: up to 24, each a `start` and an `end` such as `09:00` or `9:00am`, on the quarter hour |
+
+On a day, each window ends after it starts and the windows never overlap (they may touch: 9 to 12, then 12 to 5); use more than one window for a break. Your AI reads `get_rep_hours` first to keep what is there. It refuses in the hours editor's words, such as "Monday: window 2 overlaps window 1." or "Monday: times are on the quarter hour, like 9:00am or 9:15am.". Only a rep of the business has hours here: someone on one of its calendars' teams, a member of the business, or a person its Calendar Sync maps. Hours have no rule of their own: anyone who can reach the business can set any of its reps' hours.
+
+**Returns:** a line such as "Sarah Lee's hours: Monday 9:00am to 5:00pm; Tuesday 9:00am to 5:00pm.", and the rep's week as `get_rep_hours` reads it.
+
+**Ask it:** "Sarah works weekdays 9 to 5." · "Ben is off on Fridays."
+
+## Calendar Sync
+
+### `connect_iclosed`
+
+Connect iClosed to the business with the API key you give your AI (in iClosed: Settings → Developers → API Keys), as the Calendar Sync card's dialog does. The key is checked with iClosed first, so a key that fails changes nothing; then it is stored encrypted. A business already connected takes the new key. Its bookings and hosts come in on the next poll, every 5 minutes.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `apiKey` | string | Yes | The iClosed API key, up to 512 characters |
+
+The key is never repeated back, logged or written to history, and your AI is told not to repeat it either. A key iClosed turns down is refused ("Invalid API key. Double-check the key in iClosed: Settings → Developers → API Keys."), and so is a call iClosed does not answer ("Could not reach iClosed. Double-check your key.").
+
+**Returns:** "iClosed is connected" (or "iClosed now uses the new key"): its bookings and hosts come in within 5 minutes, and `get_calendar_sync` shows them.
+
+**Ask it:** "Connect our iClosed, here's the key." · "Our iClosed key changed."
+
+### `get_calendar_sync`
+
+A booking tool's Calendar Sync card, as Settings → Calendar Sync shows it: whether it is connected, its accounts, GoHighLevel's default owner and attribution fallback, its synced people and the teammate each maps to, the teammates a person may be mapped to, and its mirrored calendars (the calendars Cortana copies from it every 2 hours, with their bookings and team).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `ghl` (GoHighLevel), `calendly`, `iclosed`, or `hubspot` (read only) |
+| `connectionId` | string | No | A GoHighLevel subaccount or Calendly account, from `accounts`. Left out: every account's people, and the primary subaccount's GoHighLevel settings. |
+| `cursor` | string | No | The `nextCursor` of the previous answer |
+
+Up to 100 people (the ones not yet matched first) and 100 mirrored calendars an answer; `totals` counts them all, and when `truncated` is true, `nextCursor` reads the next ones. After a mapping or an unsync, your AI reads the card again from the start: the people not yet matched come first, so the first answer is the work left. HubSpot is read only: its card has its connection and mirrored calendars, and no people. Each person's `status` is `matched`, `unmapped`, `missing_account` (mapped to an account that no longer exists) or `outside_team` (GoHighLevel: mapped to someone who is neither on the business's team nor the login with that user's email).
+
+**Returns:** a line such as "GoHighLevel is connected: 42 synced people, 39 matched to a teammate; 12 mirrored calendars, pulled every 2 hours.", the card (`calendarSync`), `totals`, `truncated` and `nextCursor`.
+
+**Ask it:** "Is GoHighLevel syncing?" · "Which Calendly hosts aren't matched to anyone?"
+
+### `sync_provider_people`
+
+Sync a booking tool's users into Cortana now, as the card's Sync does: a live call to GoHighLevel, Calendly or iClosed. Each person is matched to a teammate by email (by name when the email finds no one). A mapping, set by hand or not, is kept while its teammate is on the business's team or is the login with that person's email; a sync clears any other. iClosed has no list of users, so its hosts come from its recent bookings.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `ghl` (GoHighLevel), `calendly` or `iclosed` |
+| `connectionId` | string | No | A GoHighLevel subaccount or Calendly account. Left out: the primary. |
+
+When the booking tool fails or is not connected, the answer says so in its words and nothing changes: "Could not sync iClosed's people: iClosed is not connected. Nothing changed."
+
+**Returns:** a line such as "Synced 42 GoHighLevel people: 39 matched to a teammate, 3 not.", and the counts.
+
+**Ask it:** "Pull in our GoHighLevel team." · "Resync our Calendly hosts."
+
+### `map_provider_rep`
+
+Set which Cortana teammate a booking tool's person is, or clear it, as the card's mapping dropdown does. It rewrites the rep on that person's bookings in Cortana (a booking someone reassigned by hand keeps its rep). A GoHighLevel user mapped to a member of the business also takes the deals GoHighLevel assigned to them that nobody here owns.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `ghl` (GoHighLevel), `calendly` or `iclosed` |
+| `externalUserId` | string | Yes | The person, from `get_calendar_sync`'s `people` |
+| `cortanaUserId` | string or null | Yes | The teammate, from `get_calendar_sync`'s `teammates`; `null` clears the mapping |
+| `connectionId` | string | No | Calendly only: the account the mapping is scoped to |
+| `confirm` | boolean | No | `true` maps, after the first call showed what changes and you said yes |
+
+Your AI asks first: the first call changes nothing and answers what would change (who the person maps to now and after, how many of their bookings would move, whether deals follow). It maps only when the call carries `confirm: true`, after you said yes. A mapping moves every one of the person's bookings: the latest 5,000 at once, and the older ones in the background within a few minutes. The first answer says so when they have more than 5,000. The teammate must be on the business's team, or the login with that person's exact email; anyone else is refused ("That person is not on this business’s team, and their Cortana email is not this GoHighLevel user’s email."). A person not synced yet is refused: sync first.
+
+**Returns:** a line such as "Mapped: 128 of their bookings moved; the 37 deals GoHighLevel assigned to them that nobody here owned are theirs now." When there are many deals, the rest are claimed in the background and appear within a few minutes; the line says so. Past their latest 5,000 bookings, the line adds that the older ones follow in the background within a few minutes (`bookingsRest: "queued"`). If they could not be queued just now (`unqueued`), it says to map them again with `confirm: true`, which moves them. `bookingsRest` is `none` when every booking moved.
+
+**Ask it:** "Sarah in GoHighLevel is our Sarah." · "That Calendly host is Ben." · "Unmatch this iClosed host."
+
+### `invite_provider_person`
+
+Invite a synced GoHighLevel user to Cortana as a teammate of this business and map the two, as the card's Invite does. An email not yet in Cortana gets a new seat and an email with how to sign in; an email already on the team is mapped without a new seat. Their bookings, and the deals GoHighLevel assigned to them that nobody here owns, become theirs.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ghlUserId` | string | Yes | The GoHighLevel user, from `get_calendar_sync`'s `people` (provider `ghl`) |
+| `email` | string | Yes | Where the invite goes; it may correct the GoHighLevel one |
+| `name` | string | No | Up to 255 characters. Default: their GoHighLevel name. |
+
+Every invite follows the Team page's rule: only an agency, an admin, or a manager allowed to manage this business's users, on an active plan, may invite ("Only agencies and admins can create users", "You need an active plan to create users"). An email with a Cortana account outside this business is refused ("That email already has a Cortana account outside this business. Match them from the dropdown once they are on the team."), and so is a user already matched to a teammate.
+
+**Returns:** a line such as "Invite sent to ben.ortiz@acme.com: a new seat, mapped. Their deals and bookings are theirs here now.", and the invite. When the invite email did not send, the line says to resend it from Settings → Team. When the deals or the bookings are not all theirs yet, the line says where each stands: their older bookings following in the background within a few minutes, or, when the older bookings could not be queued or the bookings did not move, `map_provider_rep` with `confirm: true` to move them. The invite's `propagated` is `true` only when every booking and deal is theirs, and `bookingsRest` reads `none`, `queued`, `unqueued` or `failed`.
+
+**Ask it:** "Add Ben from GoHighLevel to Cortana." · "Invite our GoHighLevel reps."
+
+### `set_provider_default_owner`
+
+Set or clear a GoHighLevel subaccount's default owner, as the card's "Default GoHighLevel owner" does. When Cortana writes a booking into GoHighLevel and the booking's rep is not a GoHighLevel user on that calendar's team, the default owner takes it there (when they are on that team), so it is never ownerless.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ghlUserId` | string or null | Yes | A user of that subaccount's synced people (`get_calendar_sync`); `null` clears it |
+| `connectionId` | string | No | The subaccount. Left out: the primary. |
+
+A user outside that subaccount's synced people is refused: "That GoHighLevel user is not in this subaccount’s synced users. Sync its users first (sync_provider_people), then pick one of them."
+
+**Returns:** "Default owner set." or "No default owner now.", with the subaccount and its owner.
+
+**Ask it:** "Unassigned bookings should go to our shared inbox user." · "Clear the default owner."
+
+### `set_provider_attribution_fallback`
+
+Turn "Use GoHighLevel as an attribution fallback" on or off, as the GoHighLevel integration's switch does. On (the default), a lead Cortana's pixel did not track takes their original ad click from GoHighLevel; off, they stay Direct/Organic. It applies to events from now on.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `on` | boolean | Yes | `true`: use GoHighLevel as the fallback (the default); `false`: never |
+
+With GoHighLevel not connected, it answers "No GHL integration found for this business".
+
+**Returns:** "GoHighLevel is the attribution fallback again, for future events." or "GoHighLevel is no longer an attribution fallback, for future events."
+
+**Ask it:** "Stop crediting old ads from GoHighLevel." · "Use GoHighLevel's attribution when we have none."
+
+### `pull_provider_calendars`
+
+Pull a booking tool's calendars into Cortana now, as the card's Pull does: each becomes or refreshes a mirrored calendar with its team. It pulls GoHighLevel's primary subaccount (the 2-hourly pull reads every subaccount), every Calendly account, or the iClosed account: a live call that can take a few minutes.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `ghl` (GoHighLevel), `calendly` or `iclosed` |
+
+When a pull is already running, it says so: its calendars land in a few minutes. A pull that fails answers in the booking tool's words, and nothing else changes.
+
+**Returns:** a line such as "Pulled from Calendly: 9 calendars seen, 2 new, 7 refreshed.", and the counts.
+
+**Ask it:** "I just made a calendar in Calendly." · "Refresh our GoHighLevel calendars."
+
+### `unsync_mirrored_calendar`
+
+Stop mirroring one calendar a booking tool owns, as the card's Unsync and Confirm do. It becomes a switched-off Cortana calendar and keeps its bookings and history; the pull never brings it back, so it cannot be mirrored again.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `ghl` (GoHighLevel), `calendly` or `iclosed` |
+| `calendarId` | string | Yes | The calendar, from `get_calendar_sync`'s `mirrors` |
+| `confirm` | boolean | No | `true` unsyncs, after the first call named it and you said yes |
+
+Your AI asks first: the first call names the calendar and its bookings and changes nothing. It unsyncs only when the call carries `confirm: true`, after you said yes. HubSpot's calendars are read only. A calendar that is not that tool's mirror is refused ("That event type is not a GHL mirror — only mirrored calendars can be unsynced.").
+
+**Returns:** a line such as "Unsynced \"Old Strategy Call\": switched off and no longer mirrored. Its bookings were kept."
+
+**Ask it:** "Stop syncing that old GoHighLevel calendar." · "Remove this Calendly event type from Cortana."
+
+## Reps' calendar connections
+
+A tool here that acts on a rep's own connections (the rep in `userId`, or you when it is left out) refuses someone who is not one of the business's reps: "That person is not one of this business’s reps. Call list_reps for its reps."
+
+### `get_calendar_connections`
+
+A rep's calendar connections, as My Profile's cards show them: their Google and Outlook calendars at this business, their Zoom, and the pasted Zoom link their bookings here use. It also lists the business's Calendly accounts (Settings → Calendar Sync).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `userId` | string | No | The rep, from `list_reps`. Left out: you. |
+
+Each Google or Outlook account is `PRIMARY` (bookings are written to it) or `SECONDARY` (its busy times also block). Zoom is the rep's own, across every business. `zoomLinkSource` says whether the pasted link is the one for this business (`business`) or their link for every business (`default`). For the rep, the owner of the rep's agency, or Cortana staff; anyone else is refused ("You do not have permission to manage this user's integrations.").
+
+**Returns:** a line such as "Sarah Lee. Google: sarah@acme.com (Primary). Outlook: not connected. Zoom: sarah@acme.com; no pasted Zoom link here. The business has 1 Calendly account.", and each connection with the `connectionId` the other tools take.
+
+**Ask it:** "Is Sarah's Google Calendar connected?" · "Which calendar do my bookings go to?"
+
+### `get_calendar_connect_link`
+
+The link that connects a rep's Google Calendar, Outlook Calendar or Zoom, as My Profile's Connect button does. Only a person can sign in at Google, Microsoft or Zoom, so your AI hands you the link and says who must open it: the rep, signed in to the account to connect.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `google` (Google Calendar), `outlook` (Outlook Calendar) or `zoom` |
+| `userId` | string | No | The rep, from `list_reps`. Left out: you. |
+
+The link works once, within 30 minutes, and connects the account of whoever opens it as that rep's: a calendar at this business (the rep's first one becomes Primary), or their Zoom for every business. Nothing is connected until they open it; `get_calendar_connections` then shows it. For the rep, the owner of the rep's agency, or Cortana staff.
+
+**Returns:** the link and who must open it: "Open it yourself" when it is yours, or "Send it to Ben Ortiz (ben.ortiz@acme.com): only they should open it".
+
+**Ask it:** "Connect my Google Calendar." · "Send Ben the link to hook up his Outlook."
+
+### `set_calendar_connection_role`
+
+Make one of a rep's Google or Outlook calendars at this business their Primary or a Secondary, as My Profile's "Make primary" does; or make one of the business's Calendly accounts, or one of its GoHighLevel subaccounts, the primary.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `google`, `outlook`, `calendly` (the business's account) or `ghl` (the business's GoHighLevel subaccount) |
+| `connectionId` | string | Yes | From `get_calendar_connections`; for `ghl`, from `get_calendar_sync`'s `accounts` (provider `ghl`) |
+| `role` | enum | Yes | `PRIMARY` or `SECONDARY` |
+| `userId` | string | No | `google` and `outlook`: the rep, from `list_reps`. Left out: you. |
+
+`PRIMARY` writes bookings to that calendar and turns their old Primary into a Secondary; a `SECONDARY` calendar's busy times still block their open times. A rep's only Primary Google or Outlook calendar here is never made a Secondary, since bookings are written to it: make another of their calendars `PRIMARY` instead, and this one becomes a Secondary. Asked anyway, it is refused: "This is the rep’s only Primary Google Calendar here, where bookings are written. Make another calendar Primary first." The primary Calendly account is the one every calendar with no account of its own uses. An account stops being the primary only when another is made primary, so Calendly takes `PRIMARY` only, and a disconnected account is refused ("That Calendly account is disconnected. Reconnect it before making it primary."). The primary GoHighLevel subaccount is the one everything with no subaccount of its own uses, as the GoHighLevel card's "Set as primary" does: `PRIMARY` only, and a disconnected subaccount is refused ("That GoHighLevel subaccount is disconnected. Reconnect it before making it primary."). A rep's calendars: for the rep, the owner of the rep's agency, or Cortana staff. A Calendly account: for someone with the Manage integrations permission ("You do not have permission to manage integrations."). A GoHighLevel subaccount: for anyone who can open the business, as in the app. Another business's account or subaccount is not found ("GoHighLevel subaccount not found").
+
+**Returns:** a line such as "Done: it is their Primary: bookings are written to it.", "That Calendly account is the primary now." or "That GoHighLevel subaccount is the primary now."
+
+**Ask it:** "Book into my work Google calendar, not my personal one." · "Make the sales Calendly account the main one." · "Make the Durham subaccount our main GoHighLevel."
+
+### `disconnect_calendar_connection`
+
+Disconnect one of a rep's own connections, as My Profile's Disconnect does: a Google or Outlook calendar, or their Zoom; or one of the business's Calendly accounts. Only that connection goes: no booking, no calendar. The rep reconnects with a new link (`get_calendar_connect_link`).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `google`, `outlook`, `zoom` or `calendly` |
+| `connectionId` | string | No | From `get_calendar_connections`; `zoom` needs none |
+| `userId` | string | No | `google`, `outlook` and `zoom`: the rep, from `list_reps`. Left out: you. |
+| `confirm` | boolean | No | `true` disconnects, after the first call said what changes and you said yes |
+
+Your AI asks first: the first call says what would change and changes nothing. It disconnects only when the call carries `confirm: true`, after you said yes. A Primary calendar removed hands Primary to their oldest Secondary here. Their Zoom is theirs at every business, so it goes for all of them. A Calendly account stops syncing and its bookings stay, but its teammate matches are deleted with it: the first call says how many, and a match made by hand must be made again after reconnecting. A removed primary hands primary to the oldest other account; with no account left, booking pages that rely on Calendly stop showing open times. A rep's connections: for the rep, the owner of the rep's agency, or Cortana staff. A Calendly account: for someone with the Manage integrations permission.
+
+**Returns:** a line such as "Disconnected. Disconnecting sarah@acme.com (Google Calendar, Primary): bookings stop being written to it and its busy times stop blocking; sarah.lee@gmail.com becomes their Primary."
+
+**Ask it:** "Disconnect my old Outlook." · "Ben left: remove his Google Calendar." · "Remove that Calendly account."
+
+### `rename_provider_account`
+
+Rename one of the business's Calendly accounts or GoHighLevel subaccounts, as the Manage table on its Calendar Sync card does. The name is the one Cortana shows for it (in the account lists, Calendar Sync and the inbox); it is never sent to Calendly or GoHighLevel.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `provider` | enum | Yes | `calendly` (a Calendly account) or `ghl` (a GoHighLevel subaccount) |
+| `connectionId` | string | Yes | From `get_calendar_connections` (`calendly`) or `get_calendar_sync`'s `accounts` |
+| `label` | string or null | Yes | The name, up to 120 characters for a Calendly account and 80 for a GoHighLevel subaccount; `null` or `""` clears it |
+
+Cleared, the lists show the account's email (Calendly) or the subaccount's own name in GoHighLevel again. The same name again changes nothing. A name past the limit is refused ("A Calendly account’s name is at most 120 characters."). A Calendly account: for someone with the Manage integrations permission ("You do not have permission to manage integrations."). A GoHighLevel subaccount: for anyone who can open the business, as in the app. Another business's account is not found.
+
+**Returns:** a line such as `That Calendly account is named "Sales team" now.`, with `changed`, `connectionId` and `label` (the name the lists now show).
+
+**Ask it:** "Call the sales Calendly account Sales team." · "Rename the Durham subaccount to Durham HQ."
+
+### `set_zoom_link`
+
+Set or clear the Zoom link a rep pasted for this business, as My Profile's Zoom card does: an `https://` link, reused for every booking of theirs here, before their connected Zoom.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `link` | string or null | Yes | An `https://` link such as `https://zoom.us/j/1234567890`, up to 2,048 characters; `null` or `""` clears it |
+| `userId` | string | No | The rep, from `list_reps`. Left out: you. |
+
+Clearing it here also stops their link for every business being used here. A link that is not `https://` is refused ("A Zoom link is an https:// link, like https://zoom.us/j/1234567890."). For the rep, the owner of the rep's agency, or Cortana staff.
+
+**Returns:** which link their bookings here use now, such as "Their bookings here use the Zoom link pasted for this business (https://zoom.us/j/4815162342).", with `zoomLink` and `zoomLinkSource`.
+
+**Ask it:** "Use my personal meeting room for my calls." · "Stop using that static Zoom link."
+
+## Sending email
+
+### `list_sending_domains`
+
+The business's sending domains, as Settings → Sending Email shows them: each domain, its sender address and name, its status, whether it is the default its appointment emails send from, and the DNS records to add where the domain's DNS is managed. It takes no parameters.
+
+A domain's `status` is `pending` (its DNS records have not verified yet), `authenticated` or `failed`. Emails send only from an authenticated domain; with none, they send from Cortana's own address.
+
+**Returns:** `sendingDomains`, the default first.
+
+**Ask it:** "Which address do our booking emails come from?" · "Is our domain verified?"
+
+### `add_sending_domain`
+
+Add a domain the business's emails can send from, as Settings → Sending Email does. It answers the DNS records a person must add where the domain's DNS is managed (its registrar): Cortana cannot add them for you.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `domain` | string | Yes | The domain or subdomain, like `mail.acme.com`; up to 253 characters |
+| `senderEmail` | string | Yes | The address emails send from, on that domain, like `bookings@mail.acme.com` |
+| `senderName` | string | No | The name emails show, like "Acme Bookings" |
+
+The sender must be an address on that domain or one of its subdomains ("Sender email must be an address on mail.acme.com (e.g. noreply@mail.acme.com)."), and a domain already added is refused ("This domain is already added for this business."). The business's first domain is made its default at once; emails send from it only once it is verified, and until then they send from the address they use today. Nothing checks the domain on its own: once the records are added, `verify_sending_domain` checks them.
+
+**Returns:** a line such as "Added mail.acme.com (pending). Add the DNS records below where the domain’s DNS is managed (its registrar), then call verify_sending_domain. DNS can take a while to spread.", and the domain with its `dnsRecords` (each a `type`, `host` and `value`). When the records did not come back, the line says so: nothing fetches them later, so remove the domain in Settings → Sending Email and add it again to get them.
+
+**Ask it:** "Send our booking emails from bookings@acme.com." · "Set up our own sending domain."
+
+### `verify_sending_domain`
+
+Check a sending domain's DNS records now, as Settings → Sending Email's Verify does. Nothing checks a domain on its own: your AI calls this once the records are set. Authenticated: emails can send from it. Still pending: DNS can take a while to spread, so check again later.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `domainId` | string | Yes | From `list_sending_domains` |
+
+**Returns:** "mail.acme.com is verified: emails can send from it." or "mail.acme.com is still pending: DNS can take a while to spread. Try again later.", and the domain.
+
+**Ask it:** "I added the DNS records." · "Is our sending domain verified yet?"
+
+### `set_default_sending_domain`
+
+Make a verified sending domain the one the business's appointment emails send from, as "Send appointment emails from" does.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `domainId` | string | Yes | From `list_sending_domains` |
+
+Only an authenticated domain can be the default: "Only a verified sending domain can be the default. Add its DNS records at your registrar, verify it, then make it the default."
+
+**Returns:** a line such as "Appointment emails send from bookings@mail.acme.com (mail.acme.com) now.", and the domain.
+
+**Ask it:** "Send from our new domain from now on."
 
 <Card title="Do the same from your own app" icon="code" href="/api-reference/endpoint/list-calendars">
   Every one of these is also in the REST API, under Calendars and Appointments.
