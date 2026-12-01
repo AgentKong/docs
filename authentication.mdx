@@ -81,6 +81,7 @@ Instead of a preset, scroll the permission list and check the specific scopes yo
 | `webhooks:read` / `webhooks:write` | Read, or add, change and remove, your webhook endpoints. Subscribing an endpoint to [appointment or deal events](/webhook-events) also needs `appointments:read` or `deals:read`, and `contacts:read`: each event carries its contact. |
 | `embedded_checkouts:read` / `embedded_checkouts:write` | Read, or create and change, embedded checkouts. Write can sell on your connected Stripe. |
 | `stripe:write` | Create products and prices on your connected Stripe accounts (**Product Creation** on the key screen) |
+| `ads:pause` | [Pause](/api-reference/endpoint/pause-meta-entity) your Meta campaigns, ad sets and ads (**Meta Ads → Pause** on the key screen). It only stops spend. It never turns anything on. |
 
 <Note>
   Programmatic onboarding (`businesses:write`) is included in All Access, or you can select it on its own a la carte.
