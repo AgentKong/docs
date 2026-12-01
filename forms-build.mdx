@@ -3,7 +3,7 @@ title: "2) Build your form"
 description: "Add questions, pick from 31 kinds, split them over pages, send each person down their own path, and take a payment or a booking inside the form."
 ---
 
-{/* last-verified: 2026-11-16 · route: /business/[businessId]/forms/[formId] */}
+{/* last-verified: 2026-11-16 · 2026-12-01: the "This changed since you opened it" notice and its Reload, against the app's code · route: /business/[businessId]/forms/[formId] */}
 
 The builder is where you write the questions people answer. It has three columns: the list on the left, the real form in the middle, and the settings on the right.
 
@@ -31,6 +31,8 @@ You type straight into the middle column, and what you see there is what your vi
   **The top right corner tells you whether your work is stored.**
 
   It reads **Saved** when everything is stored, and **Saving** while it is being sent. If it turns red and reads **Not saved. Retry**, click it. Nothing is lost until you close the tab.
+
+  If it turns red and reads only **Not saved**, a line above the columns says *This changed since you opened it. Reload to see the latest.* Someone changed the same part of the form after you opened it: your AI, an app using your API key, or someone with the form open in another tab. Your change there was not stored, so it never overwrites theirs. It stays on screen until you click **Reload**, and your other changes keep saving. **Reload** stores everything still waiting, then opens the form as it is now. The change that was refused is gone, so copy any wording you want to keep first.
 </Tip>
 
 ## 2. Add a question
@@ -384,6 +386,8 @@ Answer the last page and press the tick. The preview shows your ending screen an
 
   <Accordion title="Troubleshooting">
     **The top right says Not saved. Retry.** Your last change did not reach us. Click the red button. If it keeps failing, check your internet and do not close the tab.
+
+    **The top right says Not saved, and a line reads This changed since you opened it.** Your AI, an app using your API key, or another tab changed the same part of the form after you opened it. Copy any wording you want to keep, click **Reload**, and make your change again on the form as it is now.
 
     **My choice question has nothing to pick from.** It has no choices yet. Hover it in the middle column and click **Edit choices**, or use the **Options** box in **Field settings**. One choice per line.
 

@@ -3,7 +3,7 @@ title: "2) Set Up Your Player"
 description: "Set how your Cortana video starts and plays: smart autoplay, the sound prompt, resume, the Rapid Progress bar, player controls, colors, thumbnail and logo."
 ---
 
-{/* last-verified: 2026-11-05 · route: /business/[businessId]/video-tracking/[videoId] (Playback and Branding tabs) */}
+{/* last-verified: 2026-11-05 · 2026-12-01: the Save's "A few things to check" box and the "This changed since you opened it" notice, against the app's code · route: /business/[businessId]/video-tracking/[videoId] (Playback and Branding tabs) */}
 
 ## Overview
 
@@ -139,12 +139,19 @@ The **Playback** tab has four groups, from top to bottom: **Autoplay**, **Resume
 
 <Steps>
   <Step title="Click Save changes">
-    **Unsaved changes** shows at the top while you have changes. Click **Save changes**. The button reads **Saved** when it is done.
+    **Unsaved changes** shows at the top while you have changes. Click **Save changes**. The button reads **Saved** when it is done, and *Saved. Changes are live.* shows for a moment.
+  </Step>
+  <Step title="Read what to check">
+    If the player will skip or hide something you set, a box under the top reads **Saved. A few things to check:** and lists each one. For example, *Form 1 ("Free Strategy Session") isn't published yet, so viewers go straight past it. Publish it to ask it.*, or *The calendar "Strategy call" is turned off, so the Book a call button won't show. Turn it on to show it.* Your settings are saved either way. Fix each one, and the list goes at your next save.
   </Step>
   <Step title="Your video updates everywhere">
     Every page where the video is embedded, and its own link, show the new settings the next time they load. You don't paste the embed code again.
   </Step>
 </Steps>
+
+<Note>
+  If your AI, an app using your API key, or someone in another tab changed this video's settings after you opened the editor, **Save changes** does not store over their change. When you click it, a line under the top says *This changed since you opened it. Reload to see the latest.*, and **Save changes** stays greyed out. Your changes stay in the editor until you click **Reload**, which opens the settings as they are now. The changes you had not saved are gone, so note any you want to make again.
+</Note>
 
 <Accordion title="What happens when a viewer right-clicks the video">
   Instead of the browser's menu, a small box offers a link to Cortana. That also keeps **Save video as** out of reach, on both player styles.

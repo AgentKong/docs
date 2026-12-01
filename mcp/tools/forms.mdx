@@ -673,7 +673,7 @@ Read what people sent a Cortana form, as the submissions count on the form's car
 | `page` | number | No | With `formId`: the page, from 1. Default 1. |
 | `pageSize` | number | No | With `formId`: responses per page, 1 to 50. Default 10. |
 
-Send exactly one of `formId`, `responseId` or `contactId`. A test's B has no responses of its own: the responses it received are listed with the tested form's, each marked with the version it showed. These are a form's responses: what people answered on a calendar's booking page is read with `get_form_submissions`.
+Send exactly one of `formId`, `responseId` or `contactId`. A test's B has no responses of its own: the responses it received are listed with the tested form's, each marked with the version it showed. These are a form's responses: what people answered on a calendar's booking page is read with `get_form_submissions`. A connector you set up with an API key reads responses only when the key has **Read responses** ticked under Forms; without it the answer is "This API key cannot read what people answered" and nothing is read.
 
 **Returns:** a line such as "This form has 48 sent responses, newest first: 1 to 10 on page 1 of 5. Ask for page 2 for more.", where the page sits, and each response (some fields left out here):
 
@@ -728,9 +728,9 @@ A test's B has no numbers of its own: its visitors are counted in the test, whic
 
 ### `get_form_submissions`
 
-Your calendars' booking page submissions: the leads who filled in a booking page at any stage, as the app's **Form Submitted** list (Appointments → Events) shows them. Each has the lead's name, email and phone, the calendar, the answers they gave, their lead score and the answers that scored it, where the lead routing sent them and why they were turned away, their attribution (UTMs, click IDs, referrer, landing page), and the appointment once they booked. Never the visitor's IP address, browser or session. On every connection.
+Your calendars' booking page submissions: the leads who filled in a booking page at any stage, as the app's **Form Submitted** list (Appointments → Events) shows them. Each has the lead's name, email and phone, the calendar, the answers they gave, their lead score and the answers that scored it, where the lead routing sent them and why they were turned away, their attribution (UTMs, click IDs, referrer, landing page), and the appointment once they booked. Never the visitor's IP address, browser or session. On every connection; a connector you set up with an API key reads them only when the key has **Read responses** ticked under Forms.
 
-These are booking pages' submissions. A standalone Cortana form's responses are `get_form_responses`'.
+These are booking pages' submissions. A standalone Cortana form's responses are `get_form_responses`.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |

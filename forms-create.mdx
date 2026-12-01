@@ -3,11 +3,11 @@ title: "1) Create your form"
 description: "Open Forms, add a blank form or bring one over from Typeform, Tally, HubSpot or GoHighLevel, then copy or delete it."
 ---
 
-{/* last-verified: 2026-11-30 (the whole page against the app: the Forms list and its menu entry, the card and its three-dot menu, Add form and the new form in the builder, the import wizard on all three steps and its last screen, Duplicate, the Delete form box and the empty state; every picture retaken from today's app with Northstar Growth's demo forms, one light picture each) · route: /business/[businessId]/forms */}
+{/* last-verified: 2026-11-30 (the whole page against the app: the Forms list and its menu entry, the card and its three-dot menu, Add form and the new form in the builder, the import wizard on all three steps and its last screen, Duplicate, the Delete form box and the empty state; every picture retaken from today's app with Northstar Growth's demo forms, one light picture each) · 2026-12-01: Show archived and Restore, a synced form archived instead of deleted, and the import's custom-field choices note, against the app's code (no picture retaken) · route: /business/[businessId]/forms */}
 
 There are two ways to make a form. Start blank, or bring one over from another tool. Both land you in the same place: the builder, with your form open and ready to edit.
 
-This page also covers the other things you do to a whole form. Copy it, and delete it when you are finished with it.
+This page also covers the other things you do to a whole form. Copy it, delete it when you are finished with it, and bring back one that was archived.
 
 <Note>
   **Before you start.** You need a business you are signed in to, and nothing else. No domain, no pixel, no paid plan.
@@ -22,10 +22,12 @@ Click **Forms** in the menu on the left of your business. It sits below **Calend
 The page opens with the heading **Forms** and the line *Turn a form on or off, or add a new one*.
 
 <Frame caption="The Forms list. Every form in the business is a card.">
-  <img src="/images/forms/create/01-forms-list.png" alt="The Forms list with the page heading Forms and the line Turn a form on or off, or add a new one highlighted at the top left. Six form cards fill the page, three of them switched on. At the top right sit the card and table view buttons, Import and Add form." />
+  <img src="/images/forms/create/01-forms-list.png" alt="The Forms list with the page heading Forms and the line Turn a form on or off, or add a new one highlighted at the top left. Six form cards fill the page, three of them switched on. At the top right sit the Show archived switch, the card and table view buttons, Import and Add form." />
 </Frame>
 
 The two small buttons at the top right, left of **Import**, switch the list between cards and a table. The table shows the same forms, one per row, with the day each one was last changed.
+
+The **Show archived** switch, left of those two buttons, adds your archived forms to the end of the list. Section 5 explains where they come from and how to bring one back.
 
 If you have never made a form, you see **No forms yet** instead of the cards, with both ways to start on it.
 
@@ -134,6 +136,8 @@ You get a **Name** box, a question count, and every question in a list with its 
 
 A warning tells you something did not come across perfectly. A question we do not have becomes a plain text box.
 
+A grey note above **Worth checking** names any question that lands on a custom field which already has its own choices, such as *"Budget" will show the choices its custom field already has (Under $1k, $1k to $5k, Over $5k), not the imported ones.* A field's choices are shared by every form and booking page that asks it, so the import leaves them as they are. A path keyed on an imported choice will not fire until you review that question in the builder. The last screen repeats the note once the form is made.
+
 Branching comes over from Typeform only. Its jumps become paths in your form when they can be carried exactly, and the count line says how many, such as *2 paths on 3 pages*. A jump that cannot be carried is listed under **Worth checking**. Branching in a Tally, HubSpot or GoHighLevel form is not brought over: add the paths yourself in the builder.
 
 <Frame caption="Worth checking lists everything that did not come across perfectly.">
@@ -175,7 +179,7 @@ The copy's web address comes from that name, such as `/contact-us-copy`, and sta
 <Tip>
   **Copy a form before you change a live one.**
 
-  A live form has no draft and no history. Every edit you make is on the page people are filling in right now.
+  A live form has no draft and no undo. Every edit you make is on the page people are filling in right now.
 
   So if you want to try something, copy the form first and change the copy.
 </Tip>
@@ -189,7 +193,8 @@ Under that, the box tells you what goes with the form before anything happens:
 - how many submissions are deleted with it, or *There are no submissions to delete*;
 - that your conversions, revenue and attribution are stored separately and are **not affected**;
 - any booking calendar showing the form, which will be left with no questions;
-- any conversion source watching the form: it stops tracking this form, or is switched off when this was the only form it tracked.
+- any conversion source watching the form: it stops tracking this form, or is switched off when this was the only form it tracked;
+- any synced form, which is archived instead of deleted (below).
 
 Click **Delete** to confirm, or **Cancel** to keep the form.
 
@@ -207,6 +212,26 @@ If a booking calendar still shows the form, give that calendar another form firs
 
 To delete several forms at once, tick the box at the top left of each card. **Delete selected** appears at the top of the list, beside how many forms you picked. It opens the same box, headed **Delete forms**.
 
+### A synced form is archived, not deleted
+
+A synced form is one Cortana keeps in sync with Typeform, Tally, HubSpot or GoHighLevel, or the questions Cortana copies from a booking calendar in Calendly, iClosed or HubSpot. Deleted, it would come straight back at the next sync. So **Delete** archives it instead, and the box says so before you click, naming where it comes from: *1 synced form (Typeform) will be archived instead of deleted, so the next sync does not bring it back. Restore it from Show archived.* A calendar's copied questions read *(Calendly)* or *(iClosed)* there.
+
+- An archived form keeps its submissions and its links. It is off the list and has no page.
+- A booking calendar that showed it is left with no questions, as with a delete.
+- When every form you picked is a synced one, the box leaves out *This cannot be undone.* When you pick both kinds, it says how many are really deleted, such as *2 forms will be deleted, and that cannot be undone.*
+- Afterwards a note says what happened, such as *2 forms deleted · 1 synced form archived instead*.
+- A synced form that is archived already is left as it is: the box says *1 synced form is already archived.*
+
+### Bring back an archived form
+
+Turn on **Show archived** at the top of the list. Your archived forms join the end of the list, each marked **Archived**, with a **Restore** button where its on and off switch would be.
+
+An archived form is usually one of two things: a synced form you deleted, or a form [your AI or an app using your API key](/mcp/tools/forms) archived. When your AI is asked to delete a form, it archives it. There is no **Archive** button in the app: turn a form **off** to take it offline.
+
+Click **Restore**. You see *Form restored. It is off until you turn it on.* The form is back on the list, off. It never goes straight back to live, so check it and turn it on when you are ready. A booking calendar that showed it before does not get it back: open that calendar's **Questions** tab and pick the form again.
+
+With nothing archived, the list ends on *Nothing archived. Synced forms you delete, and forms your AI or the API archives, show here.*
+
 <AccordionGroup>
   <Accordion title="Settings reference">
     Every control on the Forms list.
@@ -221,8 +246,10 @@ To delete several forms at once, tick the box at the top left of each card. **De
     | **Share** *(link button, beside the three-dot menu)* | Opens the **Share** box: the short link, the form link, the QR code, the website code and the one-time link. | Not applicable | Turn the form on first, or there is nothing to share. | On an off form it only says *Turn this form on first. Until then it has no public address to share.* |
     | **Copy Link** *(menu)* | Copies the form's link, with your handle in it. | Not applicable | Use it when you only need the link. | Greyed out while the form is off. An off form has no page. |
     | **Duplicate** *(menu)* | Copies the form, its questions and its look. | Not applicable | Copy before changing anything on a live form. | The copy is named **(copy)** and is always off. No name box. |
-    | **Delete** *(menu)* | Deletes the form and its submissions. | Not applicable | Only when you are sure. Turn it off instead if you are not. | It asks first and lists what goes with the form. There is no way back. |
+    | **Delete** *(menu)* | Deletes the form and its submissions. A synced form is archived instead. | Not applicable | Only when you are sure. Turn it off instead if you are not. | It asks first and lists what goes with the form. There is no way back, except for a synced form, which you restore from **Show archived**. |
     | **Tick box** and **Delete selected** | Deletes several forms at once. | Nothing ticked | Tick only the forms you are finished with. | The same **Delete forms** box and the same rules as **Delete**. |
+    | **Show archived** | Adds your archived forms to the end of the list, each marked **Archived**. | Off | Turn it on when a form seems to be missing. | It lists synced forms you deleted and forms your AI or the API archived. |
+    | **Restore** *(on an archived form)* | Puts the form back on the list, off. | Not applicable | Check the form, then turn it on. | A booking calendar that showed it does not get it back. Pick it again on that calendar's **Questions** tab. |
   </Accordion>
 
   <Accordion title="Troubleshooting">
@@ -241,6 +268,8 @@ To delete several forms at once, tick the box at the top left of each card. **De
     **Copy Link is greyed out.** The form is off, so it has no link yet. Turn it on with the switch on its card, then copy.
 
     **I want to stop a form without losing it.** Turn it off with the switch on its card instead of deleting it. An off form keeps its questions and its submissions, and switches back on any time.
+
+    **A form is gone from the list.** It may be archived: a synced form you deleted, or one your AI archived. Turn on **Show archived** at the top of the list, then click **Restore** on it.
   </Accordion>
 </AccordionGroup>
 
@@ -257,6 +286,8 @@ To delete several forms at once, tick the box at the top left of each card. **De
 
   <Accordion title="How do I take a form away?">
     Use **Delete** on the card's three-dot menu. It deletes the form and its submissions for good, after a box that lists what goes with it. To stop people filling it in without deleting it, turn the form off instead. It stays on the list, ready to switch back on.
+
+    A synced form (section 5) is archived instead, so the next sync does not bring it back. You find it under **Show archived**.
   </Accordion>
 
   <Accordion title="Which tools can I bring a form over from?">
