@@ -4,6 +4,7 @@ description: "Start your attribution table from a funnel template, drag columns 
 ---
 
 {/* last-verified: 2026-09-29 against the app source (sprint column-preset-templates). Screenshots: TODO. */}
+{/* last-verified: 2026-12-02 · Breakdown "By last rep" (COR-4245, src/components/analytics/attribution-breakdown-picker.tsx) and the Sales Capacity formula inputs (COR-4244, src/lib/custom-metrics/capacity-inputs.ts). */}
 
 <iframe src="https://www.loom.com/embed/b08959b957a3477f8a3ab8f8f11867f8" title="Loom video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
@@ -239,6 +240,10 @@ Every business comes with two ready-made custom metrics, and every funnel templa
 - **Change what it counts.** Opt-in Rate is a normal custom metric: open it in the **Custom Metrics** tab and swap Lead for another conversion (for example, Purchase for an e-commerce store).
 - **Deleting one is permanent.** A standard metric you delete stays deleted: picking a template later leaves its column out instead of bringing it back.
 
+### Sales Capacity numbers in a formula
+
+**Select metric** also lists eight **Capacity:** numbers, such as **Capacity: Open Hours Next 72h**. They show when a calendar is ticked as a sales call. See [Use capacity in your own formulas](/sales/sales-capacity#use-capacity-in-your-own-formulas).
+
 ---
 
 ## FAQ
@@ -304,6 +309,24 @@ Segment your main rows into layered sub-rows using inputs pulled directly via na
 
 - **By Custom Field:** Drill into metric groups based on properties like customer revenue tiers (e.g., separating pipelines into \$0–\$10k vs. \$10k–\$20k cohorts).
 - **By Tag:** Slice your attribution table via applied CRM organization tags.
+- **By last rep:** Split every row by sales rep. See below.
+
+#### Split your numbers by rep
+
+1. Click the **Gear Icon** to open **Display settings**.
+2. Under **Breakdown**, click **Select breakdown…**.
+3. Click **By last rep**.
+
+<Frame caption="Breakdown: By last rep. Hover the i to see where the rep comes from.">
+  <img className="block dark:hidden" src="/images/ad-tracking/breakdown/01-by-last-rep.png" alt="Display settings with the Breakdown list open. By last rep is highlighted and numbered 1, above By custom field and By tag. Beside it, a tooltip shows a contact's Last Call Booked With field with its Edit button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/breakdown/01-by-last-rep-dark.png" alt="Display settings with the Breakdown list open. By last rep is highlighted and numbered 1, above By custom field and By tag. Beside it, a tooltip shows a contact's Last Call Booked With field with its Edit button." />
+</Frame>
+
+Each row now splits by rep. The rep comes from each contact's **Last Call Booked With** field. Cortana fills that field from their calls.
+
+An onboarding call can move a contact to the wrong rep. So first choose which calls count. See [Last Call Booked With](/platform/business/contacts#last-call-booked-with).
+
+**By last rep** shows once a contact has a booked call with a rep.
 
 ### Count Conversions On
 
