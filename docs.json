@@ -130,11 +130,7 @@
               "7-customizing-your-dashboard",
               "8-customer-journey-views",
               "10-chrome-extension",
-              "11-instagram-messenger-dms",
-              "12-tracking-links",
-              "13-google-local-services-ads",
-              "14-instagram-facebook-comments",
-              "15-nmi"
+              "12-tracking-links"
             ],
             "expanded": true
           },
@@ -865,6 +861,10 @@
   },
   "openapi": "api-reference/openapi.json",
   "redirects": [
+    {
+      "source": "/11-instagram-messenger-dms",
+      "destination": "/1-connect-integrations#connecting-instagram--messenger-dms"
+    },
     {
       "source": "/platform/weekly-attribution-report",
       "destination": "/platform/cortana-vip"

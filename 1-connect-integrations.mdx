@@ -410,7 +410,7 @@ NMI brings in payments, subscriptions, refunds and voids.
   </Step>
 </Steps>
 
-You see **NMI is connected**. The full guide, with pictures, is [14) NMI payments](/15-nmi).
+You see **NMI is connected**. The full guide, with pictures, is [NMI payments](/15-nmi).
 
 **Next:** count NMI payments as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **NMI**.
 
@@ -983,19 +983,185 @@ This lets you see which ads start DM chats. You can also reply to Instagram and 
 
 **How it connects:** it uses your Meta connection. You add one more permission for messages.
 
+<Note>
+  **Before you start**
+
+  - Your Instagram account must be a **Professional** account: Business or Creator. It must be linked to your Facebook Page. A personal account does not show up.
+  - You need **admin** access to the Page and the Instagram account. Use the same Meta login you connected Cortana with.
+</Note>
+
+<Warning>
+  **There is no backfill.** Meta does not send old messages. Cortana only sees DMs that arrive after you subscribe a Page. Older DMs never show up, and they can never be credited to an ad. Connect before a campaign starts.
+</Warning>
+
 <Steps>
   <Step title="Connect Meta Ads first">
     The card says **Connect**? Then connect the **Meta Ads** card first.
   </Step>
   <Step title="Grant messaging permission">
     The card now says **Grant access**. Click it. Facebook opens. Approve every permission it asks for. You come back to Cortana.
+
+    Connecting Meta Ads does not cover messages. Meta asks for them separately. Do not untick anything on Facebook's screen. If you do, the card goes back to **Grant access** and no DMs arrive.
   </Step>
-  <Step title="Subscribe your accounts">
-    The card now says **Manage**. Click it. Subscribe your Instagram accounts on the **Instagram** tab. Subscribe your Facebook Pages on the **Messenger** tab.
+  <Step title="Subscribe your Instagram accounts">
+    The card now says **Manage**. Click it. The **Instagram & Messenger DMs** box opens on the **Instagram** tab. Nothing is subscribed yet.
+
+    Tick the accounts you want. Click **Subscribe**. A row that says **Not linked** has no Instagram account on that Page. Link one in Meta, then click **Refresh**.
+  </Step>
+  <Step title="Subscribe your Facebook Pages">
+    Open the **Messenger** tab. Tick your Pages. Click **Subscribe**. Every Page can be ticked here, with or without a linked Instagram account.
+
+    The two tabs are separate. Subscribing a Page for Messenger does not subscribe its Instagram account. Do both tabs if you want both.
+  </Step>
+  <Step title="Check the status">
+    Each row now says **Subscribed**. Cortana reads new DMs from now on.
+
+    A Page is missing? Click **Refresh**. Still missing? Click **Add Page** and give Cortana access to it in Meta.
   </Step>
 </Steps>
 
-The full guide is in [10) Instagram & Messenger DMs](/11-instagram-messenger-dms).
+<Tip>
+  Subscribe only the Pages you run ads to or check. Everyone who DMs a subscribed Page becomes a contact, organic DMs included.
+</Tip>
+
+<AccordionGroup>
+  <Accordion title="What Cortana does with a DM">
+    When someone DMs a subscribed Page or account:
+
+    - **A contact is made.** Every DM makes one, organic DMs too. It shows an Instagram or Messenger badge.
+    - **A thread opens** in **Conversations**, next to your SMS and email.
+    - **The ad is recorded**, if the DM started from a click-to-message ad.
+    - **The journey gets an entry:** **Instagram DM Started** or **Messenger DM Started**.
+    - **The name is filled in** from the Meta profile.
+    - **Email and phone are saved** only if the person types them in the chat.
+
+    Meta never gives Cortana an email or phone number for a DM. It sends only a name, a handle and an ID. That is why [tracking links](/12-tracking-links) exist.
+  </Accordion>
+  <Accordion title="How ad attribution shows up">
+    Only a DM that started from a **click-to-message ad** carries an ad. Meta attaches the ad's ID to the first message. Cortana never guesses an ad from a name or from timing.
+
+    The ad shows in three places: the contact panel in the conversation, the customer journey, and the Attribution Table.
+
+    Cortana sorts every DM into one of three groups:
+
+    | Group | Where the DM came from |
+    | --- | --- |
+    | Ad | A click-to-message ad. Meta sent an ad ID. |
+    | Link | An `ig.me` or `m.me` link with a reference tag. |
+    | Organic | Someone found your profile and messaged you. |
+
+    Link and organic DMs show in their own organic rows. That is correct: they did not come from an ad.
+
+    Even on real ad DMs, expect about **85 to 95 percent** to carry the ad. Meta does not attach it every time. This is normal.
+  </Accordion>
+  <Accordion title="Replying, and the 24-hour rule">
+    You reply in **Conversations**. Meta lets you reply only within 24 hours of the person's last message. Each new message from them opens a fresh 24 hours. This is Meta's rule, so you cannot turn it off.
+
+    Outside that window, Cortana greys out the message box before you type. It says:
+
+    > Outside the 24-hour reply window for Instagram/Messenger — Meta blocks new messages until the customer replies again.
+
+    If the person has never messaged you on that channel, it says:
+
+    > The reply window has not opened yet — the customer has not sent a message on this channel.
+
+    The channel picker next to the box still works. If you have their phone or email, switch channel and reach them there.
+  </Accordion>
+  <Accordion title="Knowing when someone read your message">
+    Cortana shows **Read** and the time under your message, for example **Read 3:41 PM**, or **Read Oct 12** for an earlier day. It shows once per channel, under the newest message they read. Your AI agent's messages get it too. A message that was not delivered never shows **Read**.
+
+    Meta tells Cortana when the person reads, so nothing is guessed. No **Read** yet? They have not opened the chat since your message, or the mark is on its way. It shows within about a minute.
+  </Accordion>
+  <Accordion title="Automatic email and phone capture">
+    Cortana reads every DM for emails and phone numbers. It saves them on the contact. Meta never sends them, so this is the only way they reach a DM contact from the chat.
+
+    **Everything shared is kept.** Cortana takes up to five emails and five phone numbers from each message. It reads every message in the thread.
+
+    | Value | Where it goes |
+    | --- | --- |
+    | The first one, when the field is blank | **Email** or **Phone number** on the contact |
+    | Every one after that | The contact's secondary emails and phones |
+    | Any value, when the field is already filled | Secondaries. A DM never overwrites an email or phone. |
+
+    Secondaries show in the contact modal with a **from an Instagram/Facebook DM** tooltip.
+
+    **A value you already hold merges the records.** If the email or phone is already on another contact, the DM contact merges into it. The ad click, the DM and the CRM record become one person.
+
+    **What is not captured.** A wrong number is worse than none, so Cortana is strict:
+
+    - Postcodes, dates, times, prices and short order numbers are never captured.
+    - A bare ten-digit number is read in context. `Order 2025550123`, or a number after `total:` or `$`, is ignored. `my number: 2025550123` is captured. So is any number with a country code.
+    - Local numbers with no country code, like `0541 546 35 17`, are not captured. Cortana will not guess the country.
+
+    Instagram has no button that asks for an email in a DM. The person types it, or you send a [tracking link](/12-tracking-links).
+  </Accordion>
+  <Accordion title="Automatic first and last name">
+    Cortana splits the Meta profile name. The first word becomes **First name**. The rest becomes **Last name**.
+
+    An older contact with no name gets fixed the next time that person messages, but only when both name fields are empty. Once a rep edits either field, Cortana leaves them alone.
+  </Accordion>
+  <Accordion title="What you cannot send">
+    Replies are text only. There is no attachment button. To send an image, video, voice note or file, use the Instagram or Facebook app.
+
+    Links are fine, including [tracking links](/12-tracking-links).
+  </Accordion>
+  <Accordion title="Your AI agent can answer DMs">
+    Set your agent's Instagram or Messenger channel to Cortana. Add an **Instagram DM**, **Messenger DM**, **Instagram comment** or **Facebook comment** trigger. The agent answers DMs, and opens comments with a private reply. It uses this same connection and the same 24-hour rule. See [Run your AI agent on Instagram and Messenger](/training/ai-agents/instagram-messenger-agents).
+  </Accordion>
+  <Accordion title="Running alongside GoHighLevel">
+    Cortana reads DMs at the same time as GoHighLevel. They do not clash.
+
+    You may briefly see two contacts for one person: one from the DM, one from GoHighLevel. They merge by themselves once the same email or phone is on both.
+
+    A contact from GoHighLevel is only made in Cortana once it has an email or phone. A name-only GoHighLevel lead waits until it gets one. A DM that Cortana reads itself always makes a contact.
+  </Accordion>
+  <Accordion title="Add or remove Pages later">
+    Click **Manage** on the card.
+
+    To add a Page, click **Add Page** and give Cortana access in Meta. Then click **Refresh** and subscribe it.
+
+    To stop a Page, tick it and click **Unsubscribe**. New DMs stop. Contacts, threads and attribution already saved stay.
+  </Accordion>
+  <Accordion title="Disconnect messaging">
+    **Disconnect** on the card removes the messaging permission and unsubscribes every Page. New DMs stop at once.
+
+    It keeps your DM contacts, threads, messages and attribution. It does not disconnect **Meta Ads**.
+
+    To reconnect, click **Grant access** again and re-subscribe your Pages. DMs sent while you were disconnected are lost for good.
+  </Accordion>
+  <Accordion title="The card still says Grant access">
+    Messages need their own permission. Click **Grant access** and approve everything.
+
+    Facebook returned you without listing permissions? That happens when you are already logged in. Click **Grant access** again. Still stuck? Log out of Facebook in that browser, or use a private window, and retry.
+  </Accordion>
+  <Accordion title="An Instagram account is missing from the list">
+    Check these in order:
+
+    1. It is a **Professional** account: Business or Creator.
+    2. It is linked to the Facebook Page in Meta. An unlinked one shows **Not linked**.
+    3. You are admin on both, on the same Meta login.
+
+    Then click **Refresh**. Still missing? Click **Add Page**.
+  </Accordion>
+  <Accordion title="A DM lead has no ad">
+    Three causes, most likely first:
+
+    1. **It was organic.** They found your profile. It shows in an organic row.
+    2. **It came before you subscribed the Page.** There is no backfill.
+    3. **Meta did not attach the ad.** This happens on a few real ad clicks. It cannot be recovered.
+  </Accordion>
+  <Accordion title="DMs stopped arriving">
+    Check these in order:
+
+    1. Open **Manage**. Does the Page still say **Subscribed**?
+    2. Does the card say **Grant access**? A Facebook password change, or removing the app in Meta's Business Integrations settings, removes the permission.
+    3. Is the Page still on your Meta account, with you as admin?
+
+    Re-grant access and re-subscribe to fix all three. DMs sent while it was broken are lost.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** count DMs as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Meta / Instagram DM**.
 
 ### Connecting iMessage
 
