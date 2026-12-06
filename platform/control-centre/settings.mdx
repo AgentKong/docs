@@ -54,6 +54,39 @@ Manage your subscriptions to individual Cortana products like AI Agents and Ad T
 1. Click the **Payment** sub-tab to add, remove, or set a default payment method for your account.
 2. Click the **History** sub-tab to view your billing history and download past invoices for your records.
 
+### When your bank asks you to confirm a payment
+
+When you change your plan, from the cart or from **Billing**, Cortana takes the payment first.
+
+- **Your card is declined:** nothing changes, and the app tells you.
+- **Your bank asks you to confirm:** **Billing** shows a yellow box. It says: *"Your bank asked you to confirm a payment for your plan change. Confirm it on the payment page by (date and time) and your plan changes as soon as it goes through."*
+
+To confirm:
+
+1. Click **Confirm the payment**.
+2. Finish on your bank's page.
+3. Back in **Billing**, click **I've confirmed it**.
+
+<Frame caption="1: Confirm the payment. 3: I've confirmed it. The date and time are an example.">
+  <img className="block dark:hidden" src="/images/settings/billing/01-confirm-payment.png" alt="The Billing tab with a yellow box at the top asking to confirm a payment for a plan change. The Confirm the payment button is marked 1 and the I've confirmed it link is marked 3." />
+  <img className="hidden dark:block" src="/images/settings/billing/01-confirm-payment-dark.png" alt="The Billing tab with a yellow box at the top asking to confirm a payment for a plan change. The Confirm the payment button is marked 1 and the I've confirmed it link is marked 3." />
+</Frame>
+
+Your plan changes as soon as the payment goes through. If you do not confirm in time, the change is dropped. You usually have about 23 hours.
+
+If a renewal payment waits on your bank, we also email you reminders.
+
+### When your plan ends
+
+When your plan is cancelled, or your trial ends, Cortana stops storing new data for your businesses. This covers your integrations, webhooks, syncs, imports and the API.
+
+- Your connections stay set up. Webhooks keep answering, so tools like Typeform, Stripe and Calendly do not switch them off.
+- An import, a **Refresh** or a sync button says: *"This account's plan has ended, so Cortana is not storing new data for this business. Restart the plan, then run this import again."*
+- Connecting a tool says: *"Connected. This account's plan has ended, so nothing will sync until the plan restarts."*
+- A late payment does not stop tracking.
+
+Restart your plan and new data flows in again right away. Anything that came in while the plan was off is not stored. Where a tool has an import, use it to bring that data in. See [Backfill history](/4-backfill-history).
+
 # Usage Tab
 
 This tab gives you a detailed look at which specific services are currently active, tying directly back to your billing plan and limits.

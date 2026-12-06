@@ -64,15 +64,22 @@ You can add URL parameters to your ads (videos below) or custom URL parameters i
 
     ### In Your Attribution Dashboard
 
-    Inside your tracking table, look for the **Tracking** column. This acts as a "root check" for your setup:
+    Inside your tracking table, look for the **URL Params** column. It checks each ad:
 
-    - **Green Checkmark:** You’re good to go! The URL parameters are configured properly.
-    - **Red Triangle:** There is an error in the string.
-    - **Red X:** Parameters are missing entirely.
+    - **Green check** (**URL parameters configured**): you are set.
+    - **Yellow triangle** (**Ad ID set, UTMs incomplete**): the ad ID is there. Some other parameters are missing.
+    - **Red X** (**Missing ad ID parameter** or **No URL parameters configured**): the ad ID is missing.
 
     <Tip>
-      If you see anything other than a green checkmark, simply click the icon to see exactly what is missing or misconfigured so you can fix it quickly.
+      If you see anything other than a green check, click the icon. It shows what is missing and the parameters to paste.
     </Tip>
+
+    <Frame caption="1: the URL Params column. 2: click an ad's icon to open its box.">
+      <img className="block dark:hidden" src="/images/ad-tracking/url-parameters/01-url-params-column.png" alt="The Attribution Table at the Ads level. The URL Params column header is marked 1, and one ad's yellow triangle icon is marked 2." />
+      <img className="hidden dark:block" src="/images/ad-tracking/url-parameters/01-url-params-column-dark.png" alt="The Attribution Table at the Ads level. The URL Params column header is marked 1, and one ad's yellow triangle icon is marked 2." />
+    </Frame>
+
+    Cortana also checks the clicks each ad gets. See [How Cortana checks your URL parameters](#how-cortana-checks-your-url-parameters).
 
     ```jsx
     utm_source=Meta+Ads&utm_medium={{adset.name}}&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&campaign_id={{campaign.id}}&medium_id={{adset.id}}&content_id={{ad.id}}
@@ -165,9 +172,9 @@ You can add URL parameters to your ads (videos below) or custom URL parameters i
 
     Inside your tracking table, look for the **URL Params** column, exactly like Meta, Google, and Bing:
 
-    - **Green Checkmark:** Configured correctly.
-    - **Red Triangle:** There is an error in the string.
-    - **Red X:** Parameters are missing.
+    - **Green check:** configured correctly.
+    - **Yellow triangle:** the ad ID is there. Some other parameters are missing.
+    - **Red X:** the ad ID is missing.
     - **Grey Dash ("Not applicable"):** This ad type cannot have URL parameters — see the Smart+ note below. This is not an error, and nothing needs fixing.
 
     <Tip>
@@ -226,9 +233,9 @@ You can add URL parameters to your ads (videos below) or custom URL parameters i
 
     Inside your tracking table, look for the **URL Params** column, exactly like Meta and Google:
 
-    - **Green Checkmark:** Configured correctly.
-    - **Red Triangle:** There's an error in the string.
-    - **Red X:** Parameters are missing.
+    - **Green check:** configured correctly.
+    - **Yellow triangle:** the ad ID is there. Some other parameters are missing.
+    - **Red X:** the ad ID is missing.
 
     <Tip>
       Click the icon on any ad to see exactly what's missing or misconfigured, and to copy the correct template for that campaign type.
@@ -561,5 +568,46 @@ You can add URL parameters to your ads (videos below) or custom URL parameters i
     <Info>
       If you only fill in **Source** and leave the rest blank, the attribution table will show the source correctly but display "no campaign provided" when you try to drill down. Fill all four with the same value if you want a clean look without extra detail.
     </Info>
+  </Accordion>
+</AccordionGroup>
+
+## How Cortana checks your URL parameters
+
+Cortana checks each ad two ways: its settings, and the clicks it gets.
+
+<AccordionGroup>
+  <Accordion title="Why is my ad green when its URL parameters field is empty?">
+    An ad is not red when its clicks reach your site with its own ad ID. This happens when:
+
+    - you typed the parameters into the ad's website link, not the **URL parameters** field (Meta).
+    - your site or a redirect adds the ad ID to the link.
+    - it is a new ad with no clicks yet. It has the same settings and site as one of your proven ads.
+
+    Cortana reads the ad's newest click in the last 30 days. A newer click without the ad ID makes it red again. If you edit a running Meta or TikTok ad, Cortana waits for a click after your edit.
+
+    The ad then shows green. It shows yellow when other parameters are still missing.
+
+    These always follow the settings only:
+
+    - **Bing** and **LinkedIn** ads. Their clicks do not carry the ad ID.
+    - An ad whose link has another ad's ID written in it, for example a copied ad.
+  </Accordion>
+
+  <Accordion title="What does the box show when I click the icon?">
+    The box shows the codes your ad's clicks arrive with.
+
+    When the ad has no URL parameters saved, Cortana reads them from its visits. The box shows:
+
+    1. **Newest visit** with its date: the codes from the newest click on this ad.
+    2. **Graded on the first visit** (or **an early visit**) with its date: the visit the colour comes from. Its codes show too, when they are different.
+
+    <Frame caption="1: the newest visit's codes. 2: the visit the colour comes from.">
+      <img className="block dark:hidden" src="/images/ad-tracking/url-parameters/02-newest-visit-box.png" alt="The URL parameters box for one ad, titled Ad ID set, UTMs incomplete. The Newest visit codes are marked 1 and the Graded on the first visit line is marked 2." />
+      <img className="hidden dark:block" src="/images/ad-tracking/url-parameters/02-newest-visit-box-dark.png" alt="The URL parameters box for one ad, titled Ad ID set, UTMs incomplete. The Newest visit codes are marked 1 and the Graded on the first visit line is marked 2." />
+    </Frame>
+
+    So after you fix an ad's link, you see the fix under **Newest visit** right away. While the box loads, it says *Reading the newest visit…*
+
+    When the ad has its own URL parameters saved, the box shows them as **Current URL Parameters**.
   </Accordion>
 </AccordionGroup>

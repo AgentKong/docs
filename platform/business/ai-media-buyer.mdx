@@ -1,0 +1,186 @@
+---
+title: "AI Media Buyer"
+description: "Set up your AI Media Buyer in one short chat: what you sell, what a good ad does, your limits and when it checks your ads."
+---
+
+{/* last-verified: 2026-12-06 against the app's code (main) · route: /business/[businessId]/media-buyer */}
+
+The AI Media Buyer reviews your Meta ads for you. It suggests what to turn off, cut or raise.
+
+Setup is one short chat. Cortana suggests each answer. You tap **Yes** or change it.
+
+<Note>
+  The AI Media Buyer is application-only. You see **AI Media Buyers** in the menu once your account has it.
+</Note>
+
+## Open the AI Media Buyer
+
+1. Open your business.
+2. Click **AI Media Buyers** in the menu.
+3. Setup opens as a chat.
+
+## What you see
+
+<Frame caption="1: the chat. 2: How I’ll run this. 3: Tell Cortana.">
+  <img className="block dark:hidden" src="/images/platform/ai-media-buyer/01-setup-chat.png" alt="The AI Media Buyer setup page. The brief card in the chat is marked 1, the How I’ll run this plan on the right is marked 2, and the Tell Cortana message box is marked 3." />
+  <img className="hidden dark:block" src="/images/platform/ai-media-buyer/01-setup-chat-dark.png" alt="The AI Media Buyer setup page. The brief card in the chat is marked 1, the How I’ll run this plan on the right is marked 2, and the Tell Cortana message box is marked 3." />
+</Frame>
+
+1. **The chat.** Each question shows up here, one at a time.
+2. **How I’ll run this.** The plan, built from your answers. It fills in as you agree each part.
+3. **Tell Cortana…** Type, or use the mic, any time. The chat is shared with your team.
+
+## Set it up
+
+<Steps>
+  <Step title="Cortana looks at your ads">
+    It says *"Give me a minute. I'm watching your live ads and looking at where they send people."*
+
+    Then *"Here's what I found."* Check what you sell. Click **Yes**, or **Not quite** to fix it.
+  </Step>
+
+  <Step title="Check your brief">
+    *"I'll fill in what I can. You fix what I got wrong."*
+
+    Each product keeps its claims, competitors and angles. Fix anything that is wrong. Put N/A where a question doesn't apply.
+
+    Click **Done**, or **Save for later**.
+  </Step>
+
+  <Step title="Agree on what a good ad does">
+    *"Next, let's agree on what a good ad does."*
+
+    Cortana suggests one step from your last 30 days, for example **Booked call**. Click **Yes**, or **Pick another**.
+
+    For the other steps, click **Watch it** or **Ignore it**.
+  </Step>
+
+  <Step title="Pick how strict to be">
+    *"How hard should I push for better costs?"*
+
+    Pick **Strict**, **Patient** or **My own numbers**. Each card shows what it would have done in the last 30 days.
+
+    Not sure yet? Click **Decide later**. Cortana asks again before setup ends.
+  </Step>
+
+  <Step title="Set a daily cap">
+    Cortana reads what you spend now. For example: *"You spend about $340 a day. Cap it at $400 a day?"*
+
+    Click **Yes, cap at $400**, or **Change** to set your own limits.
+  </Step>
+
+  <Step title="Say how your account is divided">
+    *"How is your account divided?"* Cortana suggests one way.
+
+    Click **Yes**, or **Different** to pick another.
+  </Step>
+
+  <Step title="Pick when it checks your ads">
+    *"When should I check your ads?"* It suggests every morning at 9, in your time zone.
+
+    Click **Every morning at 9**, or **Another time**.
+  </Step>
+
+  <Step title="Tell it anything else">
+    Type it, or send a voice note. Cortana reads it back as rules. Click **Keep going**.
+
+    Nothing to add? Click **Nothing else**.
+  </Step>
+
+  <Step title="A second thing you advertise">
+    If you advertise more than one thing, Cortana asks about it.
+
+    Click **Its own targets**, or **Same as** your first one.
+  </Step>
+
+  <Step title="Lead scoring">
+    If you have a booking form, Cortana can score each booking from its answers.
+
+    Click **Yes**, **Not now** or **Change what counts**.
+  </Step>
+
+  <Step title="Finish">
+    *"That's everything I need from you for now."*
+
+    Cortana checks your tracking, then runs your first review.
+
+    If Slack isn't connected, click **Connect Slack** to talk there. Click **Open my account** to see your account.
+  </Step>
+</Steps>
+
+*The dollar amounts are examples. Yours come from your own ads.*
+
+## After setup
+
+- **Your first review runs** once Cortana is tracking. It shows on your account page in a few minutes.
+- **It asks first.** *"Until you tell me otherwise, I'll ask before every change."*
+- **It checks your ads** at the time you picked.
+
+## How it works
+
+<AccordionGroup>
+  <Accordion title="Strict, Patient and My own numbers">
+    Cortana looks at what a result costs on your working ads. That is the middle cost.
+
+    | Choice | Goal | Lower the budget | Turn the ad off |
+    | --- | --- | --- | --- |
+    | **Strict** | about 10% under the middle cost | from the middle cost | past 1.2 times the middle cost |
+    | **Patient** | about 10% under the middle cost | from the middle cost | past 1.5 times the middle cost |
+    | **My own numbers** | your number | your number | your number |
+
+    Your own numbers stay where you set them. If your working ads' cost moves far from the goal, Cortana asks before changing it.
+  </Accordion>
+
+  <Accordion title="What Cortana checks before the first review">
+    Before the first review, Cortana checks two things:
+
+    - its pixel has seen a visit to your site.
+    - the conversions it judges your ads on are switched on.
+
+    If one is missing, the chat says what to fix and where. For example: *"Cortana hasn't seen a visit to your site yet. Put your Cortana pixel on your site: Ad Tracking → Tracking Pixels."*
+
+    The first review starts by itself once Cortana is tracking. You do not need to come back.
+  </Accordion>
+
+  <Accordion title="Setup before you track results in Cortana">
+    No results in Cortana yet? Setup uses the numbers Meta reports on your ads.
+
+    Those only set your starting point. Reviews only judge your ads on what Cortana tracks itself.
+  </Accordion>
+
+  <Accordion title="How your account is divided">
+    Cortana judges each part of your account against its own cost.
+
+    So a part that costs more by nature is never judged against a cheaper one.
+  </Accordion>
+
+  <Accordion title="Who approves changes">
+    After setup, Cortana asks before every change: turning an ad off, cutting a budget, or raising one.
+
+    You decide each one, until you change who decides.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I can't see AI Media Buyers in my menu">
+    The AI Media Buyer is application-only. It shows in the menu once your account has it.
+  </Accordion>
+
+  <Accordion title="Why hasn't my first review run yet?">
+    Cortana waits until it is tracking. It needs a visit on your site and your conversions switched on. The chat says what is missing.
+  </Accordion>
+
+  <Accordion title="I clicked Decide later. Where do I set how strict to be?">
+    Cortana asks again before setup ends. Until then, how your ads are judged doesn't change.
+  </Accordion>
+
+  <Accordion title="Will it change my ads without asking?">
+    No. After setup it asks before every change, until you tell it otherwise.
+  </Accordion>
+
+  <Accordion title="Can I use it from Claude or ChatGPT?">
+    Yes. See [AI Media Buyer tools](/mcp/tools/ai-media-buyer).
+  </Accordion>
+</AccordionGroup>

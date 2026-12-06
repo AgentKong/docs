@@ -811,7 +811,7 @@ Every source is added the same way. Follow these six steps, then open your sourc
   </Accordion>
 
   <Accordion title="HubSpot">
-    **What it tracks:** form submissions, meetings, deal stage changes, and contact property changes in HubSpot. Deal events can carry revenue.
+    **What it tracks:** form submissions, meetings, deal stage changes, contact property changes, and new contacts in HubSpot. Deal events can carry revenue.
 
     **Prerequisite integration:** HubSpot. When not connected: `HubSpot is not connected. Go to Settings → Integrations to connect.`
 
@@ -823,7 +823,7 @@ Every source is added the same way. Follow these six steps, then open your sourc
       <Step title="Pick HubSpot, then set When to track">
         Placeholder: **"Select when to count a conversion"**. Options:
 
-        **Form Submitted** · **Meeting Booked** · **Meeting Updated** · **Deal Stage Changed** · **Custom Field Updated**
+        **Form Submitted** · **Meeting Booked** · **Meeting Updated** · **Deal Stage Changed** · **Custom Field Updated** · **Contact Created**
       </Step>
 
       <Step title="Form Submitted: pick the form">
@@ -846,6 +846,26 @@ Every source is added the same way. Follow these six steps, then open your sourc
         - **Contact property** (required) is a searchable combobox. The placeholder is **"Select the property to watch"**. If none: *"No editable properties found on this HubSpot portal."*
         - **Fire on any change (no value filter)** is a checkbox. Tick it to convert on any change to that property.
         - **Target values** (required when the checkbox above is off). If the property has predefined options you get a checkbox list showing each label and its internal value. If it does not, you get a free-text box: type a value and press Enter (or click **Add**) to add it as a chip. The form warns these are matched **case-sensitively**.
+      </Step>
+
+      <Step title="Contact Created: nothing else to set">
+        Each new HubSpot contact counts once.
+
+        1. In **When to track**, pick **Contact Created**.
+
+        <Frame caption="1: Contact Created in the When to track list.">
+          <img className="block dark:hidden" src="/images/ad-tracking/conversion-sources/hubspot/02-when-to-track-contact-created.png" alt="The Create Conversion Source dialog with Integration set to HubSpot. The When to track list is open and Contact Created, the last option, is marked 1." />
+          <img className="hidden dark:block" src="/images/ad-tracking/conversion-sources/hubspot/02-when-to-track-contact-created-dark.png" alt="The Create Conversion Source dialog with Integration set to HubSpot. The When to track list is open and Contact Created, the last option, is marked 1." />
+        </Frame>
+
+        2. Read the note under it. It says: *"Counts each contact once, when HubSpot creates it. Merging two contacts and later edits never count. Nothing else to set."*
+
+        <Frame caption="1: Contact Created picked. 2: the note.">
+          <img className="block dark:hidden" src="/images/ad-tracking/conversion-sources/hubspot/03-contact-created-note.png" alt="The Create Conversion Source dialog with When to track set to Contact Created, marked 1, and the note about counting each contact once, marked 2." />
+          <img className="hidden dark:block" src="/images/ad-tracking/conversion-sources/hubspot/03-contact-created-note-dark.png" alt="The Create Conversion Source dialog with When to track set to Contact Created, marked 1, and the note about counting each contact once, marked 2." />
+        </Frame>
+
+        The source is named **HubSpot: Contact Created**.
       </Step>
 
       <Step title="Save">
