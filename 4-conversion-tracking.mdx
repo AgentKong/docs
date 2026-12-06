@@ -2247,6 +2247,16 @@ Every source is added the same way. Follow these six steps, then open your sourc
         Click **Submit**. A blue **Setup Webhook** button appears on the source row. Click it and copy your unique webhook URL.
       </Step>
 
+      <Step title="Affiliate trackers: put the fields in the link">
+        Some tools send the data in the link itself, as a GET postback. Everflow, CAKE, HitPath, Voluum and RedTrack work this way.
+
+        Add your fields to the end of the webhook URL, for example `?email={email}&payout={payout_amount}`. Use your tool's own field codes.
+
+        Cortana reads them like a normal post. In **Test Webhook**, each field shows by its name in the link.
+
+        If an email or phone loses its **+**, ask your tool to send it as `%2B`. In a link, a + reads as a space.
+      </Step>
+
       <Step title="Paste the URL into your sending platform">
         Add the URL as a webhook action in whichever tool is sending the data, then save and publish that automation.
       </Step>
