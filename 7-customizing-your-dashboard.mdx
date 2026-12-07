@@ -347,6 +347,10 @@ Each box takes one of these:
 - A page with a parameter, like `/offer?variant=b`.
 - A parameter alone, like `variant=b`.
 
+<Tip>
+  Use short variant values, like `a`, `b` or `v2`.
+</Tip>
+
 Under each box, a line says what it matches.
 
 Click **Add variant** for another box.
@@ -397,24 +401,48 @@ These lines show revenue too.
   <Accordion title="Landing page breakdown: parameters Cortana never keeps">
     Some parameters are never stored. So they can never be a variant.
 
-    - `utm_` parameters.
-    - Ad click ids, like `gclid` and `fbclid`.
-    - Cortana's own tracking parameters.
+    Cortana never keeps a parameter whose name is:
+
+    - A `utm_` name.
+    - An ad click id, like `gclid` or `fbclid`.
+    - One of Cortana's own tracking names.
     - Any name ending in `id`.
-    - Anything that looks like an email, a phone, a name, a code or a token.
-    - Values with 7 or more digits.
-    - Long mixes of letters and digits.
-    - Names or values over 32 characters.
+    - About an email, a phone, a code or a token.
+    - A person's name, in several languages, like `name`, `prenom` or `nombre`.
+    - A place, like `city`, `zip` or `country`.
+    - An age, like `age`, `year` or `birth`.
+    - About an answer, a company, a website or a domain.
+    - Another personal or secret word, like `user`, `login` or `key`.
+    - Over 32 characters.
 
-    Paste only one of these, and you see *"Cortana doesn't keep that parameter: utm_ and click ids aren't variants, and anything that looks like an email, a phone number or a token is never stored."*
+    A word can count inside a longer name, like `promo_code`.
 
-    In a full link, `utm_` and click ids are skipped.
+    It never keeps a value that:
 
-    Others are named in a *"Left out"* line.
+    - Looks like a domain, such as `yoursite.com`.
+    - Looks like a phone, an email or a token.
+    - Has 7 or more digits.
+    - Mixes letters and digits, 12 or more in all.
+    - Is 12 or more characters and mixes capitals and small letters.
+    - Has a space, `@`, `+`, `/` or `:`.
+    - Is over 20 characters.
+
+    A visit keeps up to 8 parameters.
+
+    Does a page have more? Variant names are kept first.
+
+    Those are names with `variant`, `test`, `exp`, `split` or `version` in them. Also `v`, `ab` and names starting with `lp`.
+
+    Paste only parameters Cortana never keeps, and you see *"Cortana doesn't keep that parameter: utm_ and click ids aren't variants, and anything that looks like an email, a phone number or a token is never stored."*
+
+    Paste them with a page or a kept parameter? Tracking ones like `utm_` are skipped quietly.
+
+    Others are named, like *"Left out: email (never stored)."*
   </Accordion>
   <Accordion title="Landing page breakdown: messages under a box">
     - *"Paste a link, a page like /offer, or a parameter like variant=b."*
     - *"That address is too long to be a page."*
+    - *"Cortana doesn't keep that parameter: utm_ and click ids aren't variants, and anything that looks like an email, a phone number or a token is never stored."* No parameter in the box is one Cortana keeps.
     - *"Take the ||| out of this one."*
     - *"Same as variant A."* Two boxes match the same thing.
     - *"Every visit this matches also matches variant A. Give each variant its own page or parameter."*
