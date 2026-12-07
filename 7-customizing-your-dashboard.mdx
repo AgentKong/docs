@@ -293,6 +293,113 @@ Highlight your winning or underperforming channels visually using conditional co
 
 ---
 
+## Sort the table
+
+{/* last-verified: 2026-12-08 against src/components/analytics/attribution-sort-menu.tsx, sort-rules-popover.tsx, saved-sorts-section.tsx, sort-rules-editor.tsx, src/hooks/use-attribution-sorting.ts, src/lib/analytics/attribution-sort-rules.ts (built, not yet shipped). App route: Ad Tracking, Attribution Table. */}
+
+Click **Sort** above the table.
+
+The menu shows **Your sorts** and **Current sort**.
+
+### Use a saved sort
+
+1. Click **Sort**.
+2. Under **Your sorts**, click a sort.
+
+The table sorts at once. A tick shows the one in use.
+
+Saved sorts belong to the business. Everyone on it can use them.
+
+{/* TODO: screenshot 01-sort-menu (light + dark pair), images/ad-tracking/sort/01-sort-menu.png + 01-sort-menu-dark.png: the Sort menu open with two saved sorts under Your sorts, one ticked. Box the Sort button (badge 1) and the Your sorts list (badge 2). */}
+
+### Save a new sort
+
+1. Click **Sort**.
+2. Click **Add a new sort**.
+3. Type a **Name**.
+4. Set the columns to sort by.
+5. Click **Save sort**.
+
+It starts from the sort on screen. The table re-sorts as you go.
+
+Use **Add sort** for one more column. Drag a row to change the order.
+
+{/* TODO: screenshot 02-new-sort (light + dark pair), images/ad-tracking/sort/02-new-sort.png + 02-new-sort-dark.png: the New sort form. Box the Name field (badge 3), the column rows with Add sort (badge 4) and the Save sort button (badge 5). */}
+
+### Rename or delete a saved sort
+
+1. Click **Sort**.
+2. Point at a sort under **Your sorts**.
+3. To rename, click the pencil. Type the name. Click the tick.
+4. To delete, click the bin. Then click **Delete**.
+
+Deleting asks *Delete “Top spenders” for everyone?* It goes for the whole team.
+
+Only people with **Manage ad tracking** can do this. They see **Add a new sort**, the pencil and the bin.
+
+### Your sort stays with you
+
+Your sort is saved to your login.
+
+Each tab keeps its own: **Sources**, **Campaigns**, **Medium** and **Ads**.
+
+Each column preset keeps its own too.
+
+Log in on another computer. Your sort is still there.
+
+<AccordionGroup>
+  <Accordion title="Sort menu: every part">
+    - **Your sorts**: the business's saved sorts. Click one to use it.
+    - **Add a new sort**: names the sort and saves it for the team.
+    - **Current sort**: the sort on screen. It says which tab it is saved for.
+    - **Add sort**: adds one more column to sort by.
+    - **Descending** or **Ascending**: the order for that column.
+    - **Clear all**: takes every column off.
+    - The grip on the left of a row: drag it to change the order.
+    - The **X** on the right of a row: takes that column off.
+
+    The first column sorts first. The next one breaks ties.
+
+    Clicking a column name in the table also sorts it. That is saved too.
+  </Accordion>
+  <Accordion title="Saved sort limits and messages">
+    - A saved sort holds up to 10 columns.
+    - A name is 1 to 50 characters.
+    - Two saved sorts cannot share a name. You see *"A sort with this name already exists."*
+    - A business keeps up to 50 saved sorts.
+    - No name? You see *"Give the sort a name."*
+    - No column? You see *"Add at least one column to sort by."*
+    - Without **Manage ad tracking**, saving says *"You do not have permission to create or edit saved sorts."*
+  </Accordion>
+  <Accordion title="A saved sort uses a column this view does not have">
+    A saved sort may name a column your preset does not show.
+
+    Then the sort says *"1 column is not in this view."*
+
+    It still sorts by the columns you have.
+
+    If none of its columns are here, it says *"Its columns are not in this view."* It is greyed out.
+  </Accordion>
+  <Accordion title="The default sort">
+    A tab with no saved sort uses the default.
+
+    That is **Spent**, then **New Revenue**, then **Page Views**. Biggest first.
+  </Accordion>
+  <Accordion title="Where your sort is saved">
+    Your sort is saved to your login, on this business.
+
+    It is kept for each tab and each column preset.
+
+    Nobody else sees your current sort. Saved sorts under **Your sorts** are for everyone.
+
+    Delete a column preset, and the sorts saved on it go too.
+
+    A shared link has no **Your sorts**. Its sort stays in that browser only.
+  </Accordion>
+</AccordionGroup>
+
+---
+
 ## Advanced Display Settings
 
 Click the **Gear Icon** next to your metrics bar to manage structural data behavior across your views.
@@ -336,3 +443,66 @@ This setting fundamentally shifts the date to which conversions are back-dated, 
   - _Note:_ This can cause data to appear uneven week-over-week (e.g., tracking 10 leads one week that result in 0 sales, then registering 6 sales the next week against only 1 new lead because prior leads finally closed).
 - **Date of Click:** Shifts the conversion marker backwards to the exact calendar date the user clicked the ad. If a customer clicks an ad today but buys 45 days later, the revenue metric maps back to today's date to give you a true look at the ad's immediate day-of placement strength.
 - **Date of Lead Qualified:** Back-dates your downstream funnel activities (like product purchases or call attendance) to the exact day that the user originally opted into your system as a qualified lead.
+
+### Rows: hide the ones that are Off
+
+{/* last-verified: 2026-12-08 against src/components/control-center/rows-choice-section.tsx, src/lib/analytics/attribution-rows-choice.ts, attribution-row-status.ts, src/components/analytics/hidden-off-rows-note.tsx (built, not yet shipped). */}
+
+You choose which rows the table lists.
+
+1. Click the **Gear Icon** to open **Display settings**.
+2. Under **Rows**, pick one.
+
+- **With spend or conversions**: the default.
+- **Hide ones that are Off**: campaigns, ad sets and ads that are Off leave the table.
+- **Everything, empty ones too**: adds ones with no spend or conversions.
+
+It changes the **Campaigns**, **Medium** and **Ads** tabs. Not **Sources**.
+
+Your choice is saved to your login.
+
+{/* TODO: screenshot 03-rows-choice (light + dark pair), images/ad-tracking/sort/03-rows-choice.png + 03-rows-choice-dark.png: Display settings open with the Rows choice. Box the Gear Icon (badge 1) and the three Rows options (badge 2). */}
+
+With Off rows hidden, a line shows under the table.
+
+It reads like *"3 campaigns that are Off are hidden."*
+
+Click **Show them** to bring them back.
+
+The gear shows a small count while they are hidden.
+
+{/* TODO: screenshot 04-off-rows-hidden (light + dark pair), images/ad-tracking/sort/04-off-rows-hidden.png + 04-off-rows-hidden-dark.png: the bottom of the Campaigns tab with Off rows hidden. Box the line under the table and its Show them button. */}
+
+<AccordionGroup>
+  <Accordion title="What counts as Off">
+    Off is what the **Status** column shows as Off.
+
+    That is paused at any level, deleted, archived or removed.
+
+    These always stay: **Active**, **In review**, **Rejected** and **No ads**.
+
+    Rows with no ad status stay too, like organic traffic.
+
+    Off rows also leave the totals.
+  </Accordion>
+  <Accordion title="TOTAL numbers while Off rows are hidden">
+    While Off rows are hidden, TOTAL numbers do not open a list.
+
+    Point at one to read *"Open a row to see its list. The TOTAL list is not available while Off rows are hidden."*
+
+    Open a row's number instead.
+
+    The **Unique Visitors** TOTAL shows a dash. One person can come through several rows.
+  </Accordion>
+  <Accordion title="Rows choice: every option">
+    - **With spend or conversions**: *"The default."*
+    - **Hide ones that are Off**: *"Campaigns, ad sets and ads the Status column shows as Off leave the table and its totals."*
+    - **Everything, empty ones too**: *"Adds the ones that are on but had no spend or conversions in the range. Can add many rows on large accounts."*
+
+    **Show them**, under the table, goes back to **With spend or conversions**.
+
+    **Rows** took the place of the old **Show ads with no activity or spend** switch.
+
+    Had that switch on in this browser? You start on **Everything, empty ones too**.
+  </Accordion>
+</AccordionGroup>
