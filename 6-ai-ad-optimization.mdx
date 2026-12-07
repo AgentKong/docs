@@ -205,6 +205,194 @@ Click **Manage** to map your conversion events to Whop's event types.
 
 <Tip>Once everything is set up, use the **Monitoring** tab to see exactly which events are being sent back to your platforms in real-time.</Tip>
 
+## See what was not sent to Meta or Google
+
+{/* last-verified: 2026-12-08 against src/components/tracking/capi-not-sent/copy.ts, not-sent-panel.tsx, not-sent-list.tsx and src/lib/capi-not-sent/ (judge.ts, types.ts, drain.ts), re-read after the review: the 1,000 send cap, the 10-minute settle, Google rows with no contact, a failed row (built, not yet shipped). App route: AI Ad Optimization, Manage, Monitoring tab. */}
+
+Some conversions never reach Meta or Google.
+
+The **Not sent to Meta** and **Not sent to Google** panels list them.
+
+Each one shows why. You can send the ready ones.
+
+### Open the panel
+
+1. Open the **AI Ad Optimization** page.
+2. Click **Manage** on your Meta or Google Ads card.
+3. Click the **Monitoring** tab.
+4. Find **Not sent to Meta** or **Not sent to Google**.
+
+{/* TODO: screenshot 01-not-sent-panel (light + dark pair), images/ad-tracking/ai-ad-optimization/01-not-sent-panel.png + 01-not-sent-panel-dark.png: the Monitoring tab of the Google Ads card with the Not sent to Google panel. Box the Monitoring tab (badge 3) and the panel title (badge 4). */}
+
+### Read the reasons
+
+1. Pick **7 days**, **30 days** or **90 days**.
+2. Each line is one reason, with a count.
+3. Click a line to see its conversions.
+
+The list shows **Conversion**, **Contact**, **Date** and **Why**.
+
+Click **Older** for more. Click **Newer** to go back.
+
+{/* TODO: screenshot 02-not-sent-reasons (light + dark pair), images/ad-tracking/ai-ad-optimization/02-not-sent-reasons.png + 02-not-sent-reasons-dark.png: the panel with the 7 days, 30 days, 90 days switch (badge 1), the reason lines with counts (badge 2) and one line opened to its list (badge 3). */}
+
+### Send the ready ones
+
+Only **Ready to send** conversions go out.
+
+1. Click the send button. It reads like **Send 12 to Google**.
+2. Check the count and the oldest date.
+3. Click **Send 12**.
+
+One press sends up to 1,000. The newest go first.
+
+Have more ready? Press again later for the rest.
+
+It sends in the background. You can close the window.
+
+A bar shows how many went out.
+
+{/* TODO: screenshot 03-not-sent-send (light + dark pair), images/ad-tracking/ai-ad-optimization/03-not-sent-send.png + 03-not-sent-send-dark.png: the confirm box over the panel. Box the count and the oldest date (badge 2) and the Send button (badge 3). */}
+
+<AccordionGroup>
+  <Accordion title="What each not sent reason means">
+    Each conversion gets one reason. Only reasons with a count show.
+
+    Reasons follow your settings today. Change a setting, and they change.
+
+    Conversions received in the last 10 minutes are not counted yet. Cortana's normal sending handles them.
+
+    - **Ready to send**: *"These can go out now."* The send button sends these.
+    - **Held by a setting**: *"Your settings keep these back."* The line names the setting, like **Only send back Meta ads**.
+    - **No mapping**: *"The mapping for this conversion is off."* Or the whole connection is off.
+    - **Too old for Google** or **Too old for Meta**: past the platform's age limit.
+    - **Nothing to match on**: for Google, *"No contact, or no Google click, email, phone or name."* For Meta, *"No contact on the conversion."*
+    - **Refused by Google** or **Refused by Meta**: the platform answered with an error. Each row shows it.
+    - **Test contact**: *"Test contacts are never sent."*
+  </Accordion>
+  <Accordion title="Google and Meta age limits">
+    Age counts from the conversion's own date.
+
+    Google takes conversions up to 90 days old with a Google click.
+
+    A Google click is a `gclid`, `gbraid` or `wbraid`.
+
+    Without a Google click, Google takes them up to 63 days old.
+
+    Meta takes conversions up to 7 days old.
+
+    A Meta mapping set to **Physical Store** takes up to 62 days.
+
+    Older ones show as **Too old for Google** or **Too old for Meta**. They are never sent.
+
+    A Google retry by hand skips them too. It says *"Google Ads only accepts conversions from the last 90 days."*
+
+    With no Google click, it says *"Google Ads only accepts conversions with no Google click from the last 63 days."*
+  </Accordion>
+  <Accordion title="The nothing to match on rule">
+    Google needs one thing to match on.
+
+    That is a Google click, an email, a phone or a name.
+
+    A name alone is enough.
+
+    With none of these, Google refuses it. So Cortana never sends it.
+
+    The row says *"No Google click, email, phone or name to match on"*.
+
+    A Google conversion with no contact lands here too. The row says *"No contact to match on"*.
+
+    Meta needs a contact on the conversion. With no contact, it says *"No contact to match on"*.
+  </Accordion>
+  <Accordion title="How the send works">
+    - Only **Ready to send** conversions go out.
+    - Each one goes through your current settings.
+    - Cortana skips any that were already sent.
+    - One press sends up to 1,000. The newest go first.
+    - It never sends one received in the last 10 minutes. Cortana's normal sending handles those.
+    - One send runs at a time for each platform.
+    - While it runs, the button is greyed out.
+
+    Sometimes Meta or Google asks Cortana to slow down.
+
+    Then sending pauses. The panel says when it starts again.
+
+    Turn sending off, and the send stops.
+
+    One may fail. It counts as not sent, and the send keeps going.
+
+    When it ends, the panel says how many were sent.
+
+    It also says how many could not be sent.
+  </Accordion>
+  <Accordion title="One press sends up to 1,000">
+    One press sends at most 1,000 conversions. The newest go first.
+
+    With more ready, the button reads **Send 1,000 to Google**.
+
+    The confirm box adds *"This sends the newest 1,000 of 4,200 now. Press again later for the rest."*
+
+    When it is done, press again for the next 1,000.
+  </Accordion>
+  <Accordion title="Who can send">
+    You need the **Manage ad tracking** permission.
+
+    Without it, the send is refused.
+
+    A read-only account cannot send either.
+
+    Sending also needs the platform on, with a mapping on.
+
+    If not, the panel says *"Turn on Google sending and a mapping to send these."*
+  </Accordion>
+  <Accordion title="What the panel leaves out">
+    - Conversions already sent, or being sent now.
+    - Refunds. They are never sent.
+    - Google Local Services leads. Google counts those itself.
+    - Conversions with no mapping to this platform at all.
+
+    With nothing mapped, the panel does not show.
+
+    With nothing missing, it says *"Nothing missing."*
+  </Accordion>
+  <Accordion title="On a busy account the count stops early">
+    A very busy account may have too many to count at once.
+
+    Then the panel says *"Counted back to"* and a date.
+
+    Older ones in the window are not counted yet.
+
+    The send still reaches the older days, up to 1,000 a press.
+
+    The confirm box says *"More may be ready in older days of this window. They are sent too."*
+  </Accordion>
+  <Accordion title="Not sent: common questions">
+    **Why does my conversion say too old for Google?**
+
+    Google only takes conversions up to 90 days old. Without a Google click, up to 63 days.
+
+    **Can I send a conversion Meta never got?**
+
+    Yes, if it shows under **Ready to send**. Click the send button.
+
+    **Will sending again count a sale twice?**
+
+    No. Cortana skips any that were already sent.
+
+    **Why is my newest sale not in the panel?**
+
+    It came in less than 10 minutes ago. Cortana's normal sending handles it.
+
+    **I closed the window. Did the send stop?**
+
+    No. It keeps going in the background.
+
+    **Why is my sale under Nothing to match on?**
+
+    For Google, it has no contact, or no Google click, email, phone or name. For Meta, it has no contact.
+  </Accordion>
+</AccordionGroup>
+
 ## Meta CAPI FAQ
 
 ### Do I need a Conversions API access token for Meta?
