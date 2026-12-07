@@ -95,6 +95,7 @@
                   "platform/business/ad-tracking",
                   "platform/business/ai-media-buyer",
                   "platform/business/settings",
+                  "platform/business/claude-plan",
                   {
                     "group": "iMessage line",
                     "icon": "comment",
