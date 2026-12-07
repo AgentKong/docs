@@ -2217,6 +2217,75 @@ Every source is added the same way. Follow these six steps, then open your sourc
         Click **Submit**.
       </Step>
     </Steps>
+
+    ### Change which forms count on a Typeform source
+
+    {/* last-verified: 2026-12-08, against the app code before release · Tracking > Conversion Setup > a conversion's Sources table > Edit Typeform Source · sources: src/components/tracking/typeform-source-event-field.tsx, typeform-event-select.tsx, typeform-source-edit-dialog.tsx, src/lib/typeform/switch-source-event.ts, switch-source-event-trpc.ts, partial-event.ts, crawler-response.ts */}
+
+    You can change a Typeform source you already have.
+
+    Count finished forms, half-filled forms, or both.
+
+    1. Go to **Tracking**, then **Conversion Setup**.
+    2. Click the **gear** on the conversion.
+    3. In its **Sources** table, find the Typeform row.
+    4. Click the edit icon on that row. Its tip reads **Edit Typeform Source**.
+    5. At the top, find **Which forms count?**
+    6. Tick **Finished forms**, **Half-filled forms**, or both.
+    7. Click **Save**.
+
+    {/* TODO: screenshot 02-which-forms-count (light + dark pair, images/ad-tracking/conversion-sources/typeform/02-which-forms-count.png and 02-which-forms-count-dark.png): the Typeform Source edit dialog with Which forms count? at the top, Half-filled forms just ticked and the line about the daily check under the chips; box the chips as 1 and Save as 2 */}
+
+    Half-filled forms count from when you save.
+
+    The next daily check also picks up the day before.
+
+    It stays the same source. Its lead filter and field mapping stay too.
+
+    <AccordionGroup>
+      <Accordion title="What each choice counts">
+        | You tick | What counts |
+        | --- | --- |
+        | **Finished forms** | People who finish and submit the form. |
+        | **Half-filled forms** | People who leave their details and have not finished 30 minutes later. |
+        | Both | Each person once, as soon as they leave their details, finished or not. |
+
+        With half-filled forms, only people already in Cortana count. The form also needs partial submissions turned on in Typeform.
+
+        The source's name shows your pick. It ends in **(half-filled)** or **(finished and half-filled)**. With finished forms only, nothing is added.
+      </Accordion>
+
+      <Accordion title="When half-filled forms start to count">
+        Counting starts when you click **Save**.
+
+        The next daily check reads back to the day before. So those come in too.
+
+        Older half-filled forms are not brought in by the change.
+
+        {/* TODO: verify whether a history import on the changed source brings in older half-filled forms (the import reads the source's pick in strategies/typeform.ts), then link /4-backfill-history here */}
+
+        A form already counted is never counted twice.
+      </Accordion>
+
+      <Accordion title="Why Save says no">
+        Save stops and shows a message. Nothing is changed.
+
+        - *"Tick finished forms, half-filled forms, or both."* Both are unticked. Tick at least one.
+        - *"Reconnect Typeform first: half-filled forms are read from your form responses, which this connection cannot read."* Your Typeform connection is too old for half-filled forms. On the **Integrations** page, click **Reconnect** on the **Typeform** card. Then save again.
+        - *"The webinar "Your webinar" registers people from this source, and a half-filled form is not a registration. Remove this source from that webinar's registration first, then count half-filled forms here."* A webinar signs people up from this form. A half-filled form is not a sign up. Open that webinar's **Settings**. Under **Registration**, take this form out of **What form feeds into this?** Then save here again.
+        - *"This source was changed while you were saving. Close it, open it again and save."* Someone saved it at the same time. Close it, open it again, and save.
+
+        The Typeform and webinar messages show only when you add half-filled forms.
+      </Accordion>
+
+      <Accordion title="Half-filled forms from bots never count">
+        Some bots open forms. Meta's ad checker is one.
+
+        Cortana skips the half-filled answers they leave. They never become a conversion. They are never sent to your ad platforms.
+
+        Finished forms are not checked this way.
+      </Accordion>
+    </AccordionGroup>
   </Accordion>
 
   <Accordion title="Webhook">
