@@ -55,3 +55,59 @@ White Labeling your platform provides significant business advantages:
 - **Custom Access:** Clients access the platform through your domain (e.g., app.yourbusiness.com) instead of app.usecortana.ai.
 - **Trust and Retention:** Clients think this is software you built, increasing trust and retention.
 - **Premium Positioning:** Allows you to charge more, positioning the platform as your own custom and premium product.
+
+## Help links your clients do not see
+
+{/* last-verified: 2026-12-08, against the app code before release · who is a client: Manager access level on an account with a logo uploaded · sources: src/lib/cortana-help/help-access.ts, src/hooks/use-can-see-cortana-help.ts, src/lib/whitelabel-server.ts */}
+
+Your clients see no links to Cortana's help.
+
+This starts once you upload a logo.
+
+Your clients are users with the **Manager** access level.
+
+The **Help Desk** item leaves their menu.
+
+Help links inside pages go away too.
+
+You and your **Admin** users still see them.
+
+{/* TODO: screenshot 01-client-sidebar (light + dark pair, images/platform/white-label/01-client-sidebar.png and 01-client-sidebar-dark.png): the left sidebar of a Manager user on a white-labeled account, with no Help Desk item; box the bottom of the sidebar where Help Desk sits for the owner */}
+
+<AccordionGroup>
+  <Accordion title="Every help link your clients do not see">
+    - The **Help Desk** item, on a computer and on a phone.
+    - **How to install**, when you test a funnel page with no pixel. **Copy pixel code** stays.
+    - **Read our iMessage rules**, on the rules step of iMessage setup.
+    - **How it works**, in a Meta audience's settings. **Meta's guide** stays.
+    - The guide button in the **Your AI** panel of the page editor. It reads **Connect your AI**, **Let it change pages** or **How to work with your AI**.
+    - The line "Visit help.usecortana.ai for PMAX tracking help". It sits under the **PMAX Asset group not tracked** row. The row stays.
+
+    Everything else on these screens stays the same.
+  </Accordion>
+
+  <Accordion title="Who counts as a client">
+    A client is a user with the **Manager** access level.
+
+    These people still see help:
+
+    - You, the account owner.
+    - Users with the **Admin** access level.
+
+    You do not need a custom domain. The logo is enough.
+
+    With no logo, your account is not white labeled. Then everyone sees help as before.
+  </Accordion>
+</AccordionGroup>
+
+### FAQ
+
+<AccordionGroup>
+  <Accordion title="My client says the Help Desk button is gone">
+    That is on purpose. Your app shows your logo. So your clients see no Cortana help. You and your **Admin** users still see it.
+  </Accordion>
+
+  <Accordion title="Why do I still see Help Desk on my white labeled app?">
+    You are the owner or an **Admin**. Only users with the **Manager** access level lose it.
+  </Accordion>
+</AccordionGroup>
