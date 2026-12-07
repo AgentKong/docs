@@ -63,7 +63,7 @@ Data sources bring in your leads, bookings and sales. Find your tool in the grou
 - **CRMs:** GoHighLevel, HubSpot, Salesforce, Close.io.
 - **Payments and stores:** Stripe, PayPal, Shopify, WooCommerce, Whop, Kajabi, Commas (Fanbasis), Shopier, NMI.
 - **Forms and funnels:** Typeform, Tally Forms, ClickFunnels, iClosed.
-- **Calendars, calls and meetings:** Calendly, Cal.com, CallRail, Fathom.
+- **Calendars, calls and meetings:** Calendly, Cal.com, CallRail, Fathom, Fireflies.
 - **Webinars:** Zoom, WebinarJam.
 - **Affiliates and imports:** FirstPromoter, Hyros Data Import.
 
@@ -593,6 +593,191 @@ Fathom brings your call recordings, transcripts and summaries onto your contacts
 </Steps>
 
 **Next:** count Fathom recordings as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Fathom**.
+
+### Connecting Fireflies
+
+{/* last-verified: 2026-12-08 against the app source: src/components/integrations/fireflies/ (connect box, Manage window, card), src/lib/fireflies/ (copy.ts, sync, webhook), src/app/api/webhook/fireflies/route.ts, src/server/api/routers/fireflies.router.ts. Screen: Settings → Integrations → Fireflies card. */}
+
+Fireflies brings your call recordings, transcripts and summaries onto your contacts.
+
+**How it connects:** paste your Fireflies API key. Cortana checks it with Fireflies first.
+
+<Steps>
+  <Step title="Copy your API key in Fireflies">
+    In Fireflies, open **Settings**, then **Developer settings**. Copy your API key.
+
+    Use the key of a Fireflies admin on your team. Then your teammates' calls come in too. A member's key brings in only that person's calls.
+  </Step>
+  <Step title="Paste the key and check it">
+    Click **Connect** on the **Fireflies** card. The **Connect Fireflies** box opens. It shows three steps: **API key**, **History**, **Call types**.
+
+    Paste the key into **Fireflies API key**. Click **Check key**.
+
+    You see **This key belongs to** and the key owner's email. Click **Next**.
+
+    {/* TODO: screenshot 01-check-key (light + dark pair, images/integrations/fireflies/01-check-key.png and 01-check-key-dark.png): the Connect Fireflies box on the API key step, a key pasted (hidden) and the green line This key belongs to with a fake email; box the Fireflies API key field as 1 and Next as 2. Fake names only. */}
+  </Step>
+  <Step title="Pick how far back to go">
+    Cortana asks **How far back should we pull your Fireflies calls?**
+
+    Pick **7 days**, **14 days**, **30 days** or **90 days**. **30 days** is picked to start. It is marked **Recommended**.
+
+    Click **Connect Fireflies**.
+
+    {/* TODO: screenshot 02-history (light + dark pair, images/integrations/fireflies/02-history.png and 02-history-dark.png): the History step with 30 days selected; box the four choices as 1 and Connect Fireflies as 2. */}
+  </Step>
+  <Step title="Sort your calls by type">
+    You see **Categorize your calls**. Cortana sorts each call by phrases in its title.
+
+    **Sales Calls** is already there. Add your own phrases, or click **Add custom call type**.
+
+    Click **Finish setup**.
+
+    {/* TODO: screenshot 03-call-types (light + dark pair, images/integrations/fireflies/03-call-types.png and 03-call-types-dark.png): the Call types step with the Sales Calls card and the live match preview beside it; box Add custom call type as 1 and Finish setup as 2. Fake meeting titles only. */}
+  </Step>
+  <Step title="Sales Call Insights, first time only">
+    You may see **Turn your sales calls into insights**. It charges your wallet.
+
+    Turn it on, or click **Not now**.
+  </Step>
+  <Step title="Done">
+    You see **Fireflies is connected**. Your past calls come in now, a few at a time.
+
+    Click **Done**. The card now shows **Manage**, and **API key of** with the key owner's email.
+  </Step>
+</Steps>
+
+New calls arrive within minutes of Fireflies finishing the transcript. The optional webhook below makes them faster.
+
+<AccordionGroup>
+  <Accordion title="Faster calls with the webhook (optional)">
+    You do not need it. Without it, new calls still arrive within minutes. With it, the key owner's own calls arrive sooner.
+
+    1. Click **Manage** on the **Fireflies** card.
+    2. Under **Faster calls (optional)**, click **Copy** next to **Webhook URL**.
+    3. In Fireflies, open the **Webhooks V2** page.
+    4. Paste the URL there. Choose the event **Transcription complete**.
+    5. Set a signing secret in Fireflies. Copy it.
+    6. Back in Cortana, paste it into **Signing secret**. Click **Save secret**.
+
+    You see **A signing secret is saved.**
+
+    {/* TODO: screenshot 04-webhook (light + dark pair, images/integrations/fireflies/04-webhook.png and 04-webhook-dark.png): the Fireflies Manage window, Overview tab, scrolled to Faster calls (optional); box Copy as 2 and Save secret as 6. Hide the business id in the URL. */}
+
+    {/* TODO: verify where Fireflies keeps its Webhooks V2 page in its own menus. The app only says "the Webhooks V2 page". */}
+
+    Fireflies sends the webhook for the key owner's own calls only. Your teammates' calls still arrive on their own, within minutes.
+
+    The secret needs at least 8 characters. Cortana refuses any webhook call without the right secret.
+
+    **Remove secret** stops Cortana taking webhook calls. Remove the URL in Fireflies too.
+  </Accordion>
+
+  <Accordion title="Which calls come in, and who becomes a contact">
+    Cortana brings in every call your key can see. With an admin's key, that is your whole team's calls.
+
+    Your own team is left out. That is the people in your Fireflies workspace, the person who recorded, and the key owner.
+
+    Anyone on the same company email domain as the recorder or the key owner counts as team too. A free address like Gmail does not.
+
+    Fireflies' own notetaker is never a lead or a contact. That is any address on fireflies.ai.
+
+    Everyone else on the call is a lead. Cortana matches each lead to a contact by email. It checks a contact's other emails too. With no match, Cortana makes a new contact.
+
+    A call with only your team on it is skipped. Nothing is stored for it.
+
+    A new contact from a new call can also go to GoHighLevel, if it is connected.
+  </Accordion>
+
+  <Accordion title="Where your Fireflies calls show">
+    You find them in three places:
+
+    - a contact's **Recordings** tab,
+    - the **Recordings** list on a CRM deal,
+    - the **Call Recordings** tab of the Sales dashboard.
+
+    Each call shows its transcript and AI summary. Cortana has no player for Fireflies calls. Click **Open in Fireflies** to watch one.
+
+    The AI summary can arrive a little after the call. Cortana fills it in once Fireflies has it.
+  </Accordion>
+
+  <Accordion title="Which calls count as conversions">
+    New calls count on a conversion with a Fireflies source. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Fireflies**.
+
+    Past calls from the setup's history never count. They are stored on contacts only. They are not sent to GoHighLevel either.
+  </Accordion>
+
+  <Accordion title="Bring in past calls: Sync last N days">
+    1. Click **Manage** on the **Fireflies** card.
+    2. Under **Sync Meetings**, pick **Last 7 days**, **Last 14 days**, **Last 30 days** or **Last 90 days**.
+    3. Click **Sync**.
+
+    You see **Sync started. It runs in the background.** The bar reads **Bringing in older calls, done up to** a date.
+
+    You can close the window. The sync keeps going.
+
+    Fireflies answers a few requests a minute. So a long range takes a while. New calls keep coming in meanwhile.
+
+    A call already in Cortana is skipped. A call that Sync brings in for the first time works like a new call. So it can count as a conversion.
+
+    Clicking **Sync** again while one runs shows **A sync is already running. Watch the progress bar.**
+  </Accordion>
+
+  <Accordion title="It says: Fireflies didn't accept this key">
+    The key is wrong, was revoked, or the Fireflies account was cancelled.
+
+    Copy the key again from Fireflies: **Settings**, then **Developer settings**. Paste it. Click **Check key**.
+
+    Other messages you may see:
+
+    | Message | What to do |
+    | --- | --- |
+    | **That does not look like a Fireflies API key. Copy it again from Fireflies.** | The paste has a space in it or is cut short. Copy it again. |
+    | **This key is not an admin key, so only this person's calls will come in.** | You can still connect. For the whole team's calls, use an admin's key. |
+    | **Fireflies is busy right now. Try again in a minute.** | Fireflies' request limit was hit. Wait a minute, then click **Check key** again. |
+    | **We couldn't reach Fireflies. Try again in a minute.** | Wait a minute and try again. |
+    | **You do not have permission to manage integrations.** | Ask someone who manages this business's integrations. |
+  </Accordion>
+
+  <Accordion title="The card says Needs reconnect">
+    Fireflies stopped accepting the saved key. New calls stop until you paste a new one.
+
+    1. Click **Reconnect** on the **Fireflies** card.
+    2. You see **Fireflies stopped accepting this key**.
+    3. Paste a new key into **Fireflies API key**. Click **Check key**.
+    4. Click **Connect Fireflies**.
+
+    You see **Fireflies reconnected. Your calls are coming in again.**
+
+    Your settings stay. Calls from the break come in again, back as far as the history you picked at setup.
+
+    {/* TODO: verify whether calls brought back after a reconnect count as conversions. The reconnect reads them back like the setup's history (stored, no conversion), and the conversion import it also queues is not run yet. */}
+  </Accordion>
+
+  <Accordion title="It says: Paused by Fireflies' rate limit">
+    Fireflies limits how many requests a key can make each minute and each day. The limit depends on your Fireflies plan.
+
+    When the daily limit is hit, Cortana pauses. **Manage** shows **Paused by Fireflies' rate limit, resuming automatically**.
+
+    Cortana starts again by itself once Fireflies resets the limit. You do not need to do anything.
+
+    After a long pause, run **Sync** for the last few days. It picks up any call the pause missed. Calls already in Cortana are skipped.
+  </Accordion>
+
+  <Accordion title="Using Fathom and Fireflies together">
+    You can connect both. They share one list of call types.
+
+    Edit that list in either **Manage** window, on the **Call Groups** tab.
+  </Accordion>
+
+  <Accordion title="Disconnecting Fireflies">
+    Click **Manage**, then **Disconnect**.
+
+    Cortana asks **Disconnect Fireflies? New calls stop coming in. Calls already in Cortana stay.** Click **Disconnect**.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** count Fireflies calls as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Fireflies**.
 
 ## Webinars
 

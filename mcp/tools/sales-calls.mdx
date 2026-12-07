@@ -3,10 +3,10 @@ title: "Sales calls & meetings"
 description: "Recorded sales calls and meetings, their transcripts, and what Cortana's call insights found across them."
 ---
 
-These tools give your AI your recorded calls: the meetings you record (Fathom), Cortana's own voice-agent calls, full transcripts, and the patterns across them: pains, objections, questions, competitors and how each rep scores.
+These tools give your AI your recorded calls: the meetings you record (Fathom or Fireflies), Cortana's own voice-agent calls, full transcripts, and the patterns across them: pains, objections, questions, competitors and how each rep scores.
 
 <Note>
-  Recorded meetings and call insights need Fathom connected in Cortana. Every tool takes an optional `businessId` when your connection reaches more than one business.
+  Recorded meetings and call insights need Fathom or Fireflies connected in Cortana. Every tool takes an optional `businessId` when your connection reaches more than one business.
 </Note>
 
 ## Recorded meetings
@@ -21,6 +21,7 @@ Your recorded meetings: the list, one meeting in full, its transcript, or a brea
 | `meetingId` | string | For `get` and `transcript` | The meeting |
 | `contactId` | string | No | Only this contact's meetings |
 | `callTypeId` | string | No | Only this call type (e.g. Sales Call, Discovery) |
+| `platform` | enum | No | `FATHOM` or `FIREFLIES`: only that recorder's meetings. Leave it out for both |
 | `salesRepEmail` | string | No | Only meetings this person recorded |
 | `outcome` | enum | No | `PURCHASED`, `VERBAL_COMMIT`, `PROPOSAL_REQUESTED`, `FOLLOW_UP_SCHEDULED`, `UNDER_REVIEW`, `STALLED`, `LOST` or `NO_DECISION` |
 | `isStructured` | string | No | `true` for meetings with structured insights extracted |
@@ -29,7 +30,7 @@ Your recorded meetings: the list, one meeting in full, its transcript, or a brea
 | `cursor` | string | No | The next page, for `list` |
 
 <Accordion title="The four modes">
-  - **list**: title, date, duration, attendees, outcome, call type, who recorded it, insight counts and tags (what Cortana's call insights found, e.g. "Objection", "Competitor: Acme", "Asked for the close"). Paged with `cursor`.
+  - **list**: title, date, duration, attendees, outcome, call type, who recorded it, which recorder holds it (`platform`), insight counts and tags (what Cortana's call insights found, e.g. "Objection", "Competitor: Acme", "Asked for the close"). Paged with `cursor`.
   - **get**: one meeting in full: the conversation summary, problems, pain points, objections, prospect questions, next steps, action items, attendees, Cortana's AI summary, its topics (each with the second it starts and a link) and its tags.
   - **transcript**: the full transcript, with the speaker, timestamp and text of each line. Up to 2 MB per meeting.
   - **insights**: a breakdown across many meetings: the top problems, pain points, objections and prospect questions (how often each came up, with sample meetings), plus counts by call type, outcome and sales rep. Scans up to 5,000 meetings per call; use the date filters for longer histories.

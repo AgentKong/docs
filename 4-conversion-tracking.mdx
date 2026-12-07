@@ -610,6 +610,45 @@ Every source is added the same way. Follow these six steps, then open your sourc
     </Note>
   </Accordion>
 
+  <Accordion title="Fireflies">
+    **What it tracks:** Fireflies calls, once the transcript is ready and the call is saved to its contacts.
+
+    **Prerequisite integration:** Fireflies. When not connected: `Fireflies is not connected. Go to Settings → Integrations to connect.` See [Connecting Fireflies](/1-connect-integrations#connecting-fireflies).
+
+    {/* TODO: screenshot 01-fireflies-form (light + dark pair, images/ad-tracking/conversion-sources/fireflies/01-fireflies-form.png and 01-fireflies-form-dark.png): Create Conversion Source with Integration set to Fireflies and the When to track dropdown open on its one option, Meeting Recorded; box the dropdown as 2 and Submit as 3. */}
+
+    <Steps>
+      <Step title="Pick Fireflies in the Integration dropdown">
+        While the connection is checked you see **"Checking Fireflies status..."**.
+      </Step>
+
+      <Step title="Set When to track">
+        Placeholder: **"Select when to count a conversion"**. Fireflies has one event:
+
+        | Option | Fires when |
+        | --- | --- |
+        | **Meeting Recorded** | A Fireflies call is transcribed and saved to its contacts |
+      </Step>
+
+      <Step title="Save">
+        Click **Submit**. There is nothing else to set.
+      </Step>
+    </Steps>
+
+    **How it counts:**
+
+    - One conversion per lead per call. A call with two leads makes two.
+    - It is dated at the time of the call.
+    - Credit comes from the lead's own earlier visits. A call carries no UTM.
+    - Your own team and Fireflies' notetaker never count.
+    - Past calls brought in by the Fireflies setup never count.
+    - The event can sit on one conversion only. A second one is refused with **Each Fireflies event can only be used by one conversion to prevent duplicate tracking.**
+
+    <Note>
+      The event fires once Fireflies finishes the transcript, not when the call ends. So expect a short delay.
+    </Note>
+  </Accordion>
+
   <Accordion title="Forms / Appointments">
     **What it tracks:** submissions and bookings on Cortana's own native booking forms. This is the source to use when you built the form inside Cortana rather than in an outside tool.
 
