@@ -305,7 +305,7 @@ Click the **Gear Icon** next to your metrics bar to manage structural data behav
 
 #### Change the currency for the whole business
 
-{/* last-verified: 2026-12-08 against src/components/control-center/business-currency-change.tsx, display-settings-popover.tsx, src/lib/business/display-currency.ts, src/server/lib/business-display-currency.ts, src/lib/mcp/answer-currency.ts (built, not yet shipped). The default from the ad accounts is built but off (AD_ACCOUNT_CURRENCY_DEFAULT): a business nobody set is USD. */}
+{/* last-verified: 2026-12-08 against src/components/control-center/business-currency-change.tsx, display-settings-popover.tsx, src/lib/business/display-currency.ts, src/server/lib/business-display-currency.ts, src/lib/mcp/answer-currency.ts (built, not yet shipped). The default from the ad accounts is built but off (AD_ACCOUNT_CURRENCY_DEFAULT): a business nobody set shows each person their own last pick on that device, or USD. */}
 
 The currency is the same for everyone on the business.
 
@@ -317,7 +317,7 @@ Now everyone on the business sees that currency. Not just you.
 
 Spend and revenue are converted from each account's own currency. Nothing stored changes.
 
-Nobody picked one yet? Then it is USD.
+Nobody picked one yet? Then each person sees the currency they last chose on that device. If they never chose one, it is USD.
 
 You need the same permission as **Timezone**.
 
@@ -341,9 +341,10 @@ AI answers about this business use this currency too.
   </Accordion>
   <Accordion title="Business currency: how it is chosen">
     1. The currency someone picked for the business.
-    2. If nobody picked one: USD.
+    2. If nobody picked one: the currency you last chose on this device.
+    3. If you never chose one: USD.
 
-    It stays USD until someone picks a currency.
+    Once someone picks a currency for the business, it wins for everyone.
   </Accordion>
   <Accordion title="Business currency: permission and messages">
     Changing it needs the **Manage general settings** permission. **Timezone** needs the same one.
@@ -358,7 +359,7 @@ AI answers about this business use this currency too.
 
     Under it: *"Everyone on this business now sees amounts in CAD."*
 
-    Point at the **i** beside **Currency** to read how it works. It says *"Shows every amount on this business in this currency, for every user of this business. Until someone picks one, it is USD."*
+    Point at the **i** beside **Currency** to read how it works. It says *"Picking a currency sets it for every user of this business. Until someone does, each person sees the one they last chose on this device, or USD."*
   </Accordion>
   <Accordion title="Business currency: common questions">
     **I changed the currency and my teammate sees it too. Why?**
@@ -367,7 +368,7 @@ AI answers about this business use this currency too.
 
     **Why is everything in USD? My ad accounts spend in CAD.**
 
-    Nobody picked a currency for this business yet. Until someone does, it is USD.
+    Nobody picked a currency for this business yet. Ask someone who can manage its settings to pick CAD.
 
     **Why can't I change the currency?**
 
