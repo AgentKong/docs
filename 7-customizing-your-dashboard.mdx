@@ -504,6 +504,7 @@ Segment your main rows into layered sub-rows using inputs pulled directly via na
 - **By Custom Field:** Drill into metric groups based on properties like customer revenue tiers (e.g., separating pipelines into \$0–\$10k vs. \$10k–\$20k cohorts).
 - **By Tag:** Slice your attribution table via applied CRM organization tags.
 - **By last rep:** Split every row by sales rep. See below.
+- **Landing page:** Split every row by the A/B test variant people saw. See below.
 
 #### Split your numbers by rep
 
@@ -521,6 +522,160 @@ Each row now splits by rep. The rep comes from each contact's **Last Call Booked
 An onboarding call can move a contact to the wrong rep. So first choose which calls count. See [Last Call Booked With](/platform/business/contacts#last-call-booked-with).
 
 **By last rep** shows once a contact has a booked call with a rep.
+
+#### Split your numbers by landing page
+
+{/* last-verified: 2026-12-08 against src/components/analytics/attribution-breakdown-landing-pages.tsx, attribution-breakdown-picker.tsx, src/lib/analytics/landing-page-variants.ts, attribution-breakdown-landing-pages.ts, src/lib/audiences/page-visit-keys.ts (built, not yet shipped). */}
+
+Testing two landing pages? See which one wins.
+
+1. Click the **Gear Icon** to open **Display settings**.
+2. Under **Breakdown**, click **Select breakdown…**.
+3. Click **Landing page**.
+4. Paste each variant in its own box. You need 2 to 5.
+5. Click **Apply**.
+
+Each box takes one of these:
+
+- A page, like `https://yoursite.com/offer-a` or `/offer-a`.
+- A page with a parameter, like `/offer?variant=b`.
+- A parameter alone, like `variant=b`.
+
+<Tip>
+  Use short variant values, like `a`, `b` or `v2`.
+</Tip>
+
+Under each box, a line says what it matches.
+
+Click **Add variant** for another box.
+
+{/* TODO: screenshot 02-landing-page (light + dark pair), images/ad-tracking/breakdown/02-landing-page.png + 02-landing-page-dark.png: the Landing page step of the Breakdown picker with variants A and B filled in. Box Landing page (badge 3), the two boxes with their lines (badge 4) and Apply (badge 5). */}
+
+Each row now has one line per variant.
+
+Two more lines can show: **Saw more than one** and **Did not visit**.
+
+Each person counts once. So the lines add up to the row.
+
+These lines show revenue too.
+
+{/* TODO: screenshot 03-landing-page-rows (light + dark pair), images/ad-tracking/breakdown/03-landing-page-rows.png + 03-landing-page-rows-dark.png: the table split by landing page, with the note above it and one row opened to its variant lines, Saw more than one and Did not visit. */}
+
+<AccordionGroup>
+  <Accordion title="Landing page breakdown: who goes on which line">
+    - Visited one variant: that variant's line.
+    - Visited two or more: **Saw more than one**.
+    - Visited none: **Did not visit**.
+
+    Visits up to the last day of your date range count.
+
+    Earlier visits count too, up to 360 days back.
+
+    Every variant shows on each row with people. Nobody saw it? It reads 0.
+
+    A line only holds the row's own results. A sale credited to another row stays there.
+
+    Results with no person are on no line.
+
+    Numbers on these lines do not open a list.
+  </Accordion>
+  <Accordion title="Landing page breakdown: how a page or a parameter matches">
+    A page matches exactly. Capitals and one slash at the end do not matter.
+
+    Paste a full link, and the site must match too.
+
+    Paste only a page, like `/offer-a`, and it matches on any of your sites.
+
+    A parameter matches when the visit's own address had it.
+
+    A page with a parameter needs both.
+
+    The line under the box says it, like *"Visits to any page with variant=b."*
+  </Accordion>
+  <Accordion title="Landing page breakdown: parameters Cortana never keeps">
+    Some parameters are never stored. So they can never be a variant.
+
+    Cortana never keeps a parameter whose name is:
+
+    - A `utm_` name.
+    - An ad click id, like `gclid` or `fbclid`.
+    - One of Cortana's own tracking names.
+    - Any name ending in `id`.
+    - About an email, a phone, a code or a token.
+    - A person's name, in several languages, like `name`, `prenom` or `nombre`.
+    - A place, like `city`, `zip` or `country`.
+    - An age, like `age`, `year` or `birth`.
+    - About an answer, a company, a website or a domain.
+    - Another personal or secret word, like `user`, `login` or `key`.
+    - Over 32 characters.
+
+    A word can count inside a longer name, like `promo_code`.
+
+    It never keeps a value that:
+
+    - Looks like a domain, such as `yoursite.com`.
+    - Looks like a phone, an email or a token.
+    - Has 7 or more digits.
+    - Mixes letters and digits, 12 or more in all.
+    - Is 12 or more characters and mixes capitals and small letters.
+    - Has a space, `@`, `+`, `/` or `:`.
+    - Is over 20 characters.
+
+    A visit keeps up to 8 parameters.
+
+    Does a page have more? Variant names are kept first.
+
+    Those are names with `variant`, `test`, `exp`, `split` or `version` in them. Also `v`, `ab` and names starting with `lp`.
+
+    Paste only parameters Cortana never keeps, and you see *"Cortana doesn't keep that parameter: utm_ and click ids aren't variants, and anything that looks like an email, a phone number or a token is never stored."*
+
+    Paste them with a page or a kept parameter? Tracking ones like `utm_` are skipped quietly.
+
+    Others are named, like *"Left out: email (never stored)."*
+  </Accordion>
+  <Accordion title="Landing page breakdown: messages under a box">
+    - *"Paste a link, a page like /offer, or a parameter like variant=b."*
+    - *"That address is too long to be a page."*
+    - *"Cortana doesn't keep that parameter: utm_ and click ids aren't variants, and anything that looks like an email, a phone number or a token is never stored."* No parameter in the box is one Cortana keeps.
+    - *"Take the ||| out of this one."*
+    - *"Same as variant A."* Two boxes match the same thing.
+    - *"Every visit this matches also matches variant A. Give each variant its own page or parameter."*
+
+    **Apply** stays greyed out until every box is fine.
+  </Accordion>
+  <Accordion title="Landing page breakdown: older visits">
+    Before this release, Cortana kept only the page of a visit.
+
+    It did not keep the site or the parameters.
+
+    So older visits match a page variant on the page alone.
+
+    They never match a parameter variant, until they are filled in.
+
+    Cortana fills in older visits after release.
+
+    {/* TODO: verify the history fill (backfill-contact-page-visits.ts with visit keys) has run for every business before this publishes, and when. */}
+  </Accordion>
+  <Accordion title="Landing page breakdown: common questions">
+    **Why is everyone under Did not visit?**
+
+    Check the line under each box. The parameter may be one Cortana never keeps.
+
+    Older visits may not be filled in yet.
+
+    **Why are people under Saw more than one?**
+
+    They visited two or more of your variants.
+
+    **Do the lines add up to the row?**
+
+    Yes. Each person counts once. Results with no person are left out.
+
+    **Can I use utm_content as the variant?**
+
+    No. `utm_` parameters are never a variant. Use your own, like `variant=b`.
+  </Accordion>
+</AccordionGroup>
 
 ### Count Conversions On
 
