@@ -297,7 +297,8 @@
             "pages": [
               "cal-schedule",
               "cal-calendar-sync",
-              "cal-sending-email"
+              "cal-sending-email",
+              "cal-email-design"
             ]
           },
           {
