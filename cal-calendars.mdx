@@ -574,6 +574,137 @@ Use the merge fields to drop in real details. They fill in the person's name, th
   Emails go out from your own web address once you set one up. Do that under **Settings → Sending Email**.
 </Note>
 
+### When Google or Outlook is connected
+
+{/* last-verified: 2026-12-08 against src/lib/booking/invite/ (host-calendar.ts, invite-state.ts, rsvp-poll.ts, rsvp-apply.ts, event-time-drift.ts), src/lib/google-calendar/api-client.ts (a refused invitation), re-read after the review,, src/lib/notifications/booking-email-layout.ts, src/utils/appointment-email.utils.ts, src/components/calendar/notification-audience.tsx, src/lib/notifications/reminder-audience.ts, src/components/tracking/booking-calendar-event-picker.tsx (built, not yet shipped). */}
+
+Connect the rep's Google or Outlook calendar. Or the business's.
+
+Each booking then goes on the rep's calendar. No rep calendar? It goes on the business's.
+
+The booker is the guest. Google or Outlook sends them its own invite.
+
+The invite has **Yes**, **Maybe** and **No**.
+
+Cortana's confirmation email then has no calendar file. It says *"Your calendar invite is on its way. Accept it to confirm you'll be there."*
+
+So the booker has one event, not two.
+
+Cortana checks their answer every hour.
+
+The booking then shows **Confirmed**, **Maybe** or **Declined**. See [See if they confirmed](/cal-business-cal#see-if-they-confirmed).
+
+{/* TODO: screenshot 29-invite-email (light + dark pair), images/appointments/calendars/29-invite-email.png + 29-invite-email-dark.png: Cortana's confirmation email with the line Your calendar invite is on its way, beside the booker's Google invite with Yes, Maybe and No. Box the line and the Yes button. Fake names only. */}
+
+### Remind only people who have not confirmed
+
+1. Open the **Notifications** tab.
+2. Click a reminder, like **Upcoming Booking Reminder**.
+3. Under **Audience**, pick **Only people who haven’t confirmed**.
+4. Click **Save**.
+
+Bookers who said **Yes** to the invite get no reminder now.
+
+**Everyone** is the default. Every reminder you had stays on it.
+
+{/* TODO: screenshot 30-reminder-audience (light + dark pair), images/appointments/calendars/30-reminder-audience.png + 30-reminder-audience-dark.png: the Upcoming Booking Reminder card on the Notifications tab with Audience set to Only people who haven't confirmed. Box the Audience field (badge 3) and Save (badge 4). */}
+
+### Count a confirmed booking as a conversion
+
+1. Go to **Ad Tracking**, then the **Conversion Setup** tab.
+2. Click the conversion event to feed. Under **Sources**, click **Add Source**.
+3. In **Integration**, pick **Cortana Calendars**.
+4. Under **What counts as a conversion?**, click **Booking confirmed**.
+5. Under **Which calendars to track?**, tick your calendars.
+6. Click **Submit**.
+
+Each booking counts once, when Cortana finds the **Yes**.
+
+{/* TODO: screenshot 31-booking-confirmed-source (light + dark pair), images/appointments/calendars/31-booking-confirmed-source.png + 31-booking-confirmed-source-dark.png: Create Conversion Source with Cortana Calendars picked and Booking confirmed chosen. Box Booking confirmed (badge 4) and the calendar list (badge 5). */}
+
+<AccordionGroup>
+  <Accordion title="Calendar invite: how Cortana reads the answer">
+    Cortana reads the booker's answer from the event on the calendar.
+
+    It reads each booking once an hour.
+
+    It reads bookings that start in the next 7 days.
+
+    It also reads a booking all through its first day. Most people answer then.
+
+    It stops when the meeting starts.
+
+    It also stops if the event is deleted or cancelled on the calendar.
+
+    - **Yes** shows **Confirmed**.
+    - **Maybe** shows **Maybe**.
+    - **No** shows **Declined**.
+
+    Each new answer adds a line to the booking's history.
+
+    A reschedule clears the answer. The old Yes was for the old time.
+
+    A move or a cancel tells the booker only if the invite went out.
+
+    A rep moved the event on their own calendar? Cortana does not move the booking.
+
+    While the two times differ, the badge does not change.
+  </Accordion>
+  <Accordion title="Calendar invite: when no invite goes out">
+    No Google or Outlook calendar is connected for the rep or the business.
+
+    Then nobody gets a Google or Outlook invite.
+
+    Sometimes Google refuses to send the invite. Cortana still puts the event on the calendar, without it.
+
+    Either way, Cortana's confirmation email keeps its own calendar file, as before.
+
+    The booking shows no answer badge.
+
+    A reminder set to **Only people who haven’t confirmed** then goes to everyone.
+  </Accordion>
+  <Accordion title="Reminder Audience: every option">
+    **Audience** shows only on a reminder.
+
+    - **Everyone**: every booker gets the reminder. The default.
+    - **Only people who haven’t confirmed**: *"Skipped for bookers who said Yes to the calendar invite."*
+
+    Cortana looks at the answer when the reminder is due.
+
+    Said Yes, then rescheduled? The Yes is cleared. The reminder goes until they say Yes again.
+
+    Copy a calendar, and its reminders keep their **Audience**.
+  </Accordion>
+  <Accordion title="Booking confirmed conversion: the rules">
+    - It needs the rep's or the business's Google or Outlook calendar connected.
+    - It counts once per booking. A second Yes never counts again.
+    - It is dated when Cortana found the Yes.
+    - It goes to your ad platforms through the conversion's own mappings, like any conversion.
+    - A **Lead filter** on the source works on the booking form's answers.
+    - It has no history to import. Cortana counts each Yes as it comes.
+    - You cannot change a source's event later. Make a new source instead.
+  </Accordion>
+  <Accordion title="Calendar invite: common questions">
+    **Why does the confirmation email have no calendar file?**
+
+    The booker gets the Google or Outlook invite instead. Their Yes on it confirms the booking.
+
+    **Why is the booking not showing Confirmed?**
+
+    Cortana checks once an hour. Give it an hour after they say Yes.
+
+    Did a rep move the event on their own calendar? The answer waits until the times match.
+
+    **Does Declined cancel the booking?**
+
+    No. The booking stays as it is.
+
+    **Can I stop reminders for people who confirmed?**
+
+    Yes. Set the reminder's **Audience** to **Only people who haven’t confirmed**.
+  </Accordion>
+</AccordionGroup>
+
 ---
 
 ## 8. Share the Link
@@ -802,6 +933,8 @@ Always book your own calendar once before you send it to anyone.
     No. Your calendar works on its own.
 
     Connecting Google or Outlook adds two things. Anything already in your diary blocks out that time here. And each booking creates a real diary entry with a video link.
+
+    The booker also gets the calendar's own invite, with **Yes**, **Maybe** and **No**. See [When Google or Outlook is connected](#when-google-or-outlook-is-connected).
   </Accordion>
 
   <Accordion title="How do I stop people booking me at the last minute?">
