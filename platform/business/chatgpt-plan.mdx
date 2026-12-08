@@ -1,15 +1,15 @@
 ---
 title: "Run Cortana's AI on your ChatGPT plan"
-description: "Connect the ChatGPT plan you already pay for, and your sales call insights, your ad images and, without a Claude plan, your AI Media Buyer's reviews, ad writing and plans run on it with no charge to your Cortana wallet."
+description: "Connect the ChatGPT plan you already pay for, and your sales call insights, your ad images, your Cortana agents set to GPT-6.2 Sol and, without a Claude plan, your AI Media Buyer and its chat run on it with no charge to your Cortana wallet."
 ---
 
-{/* last-verified: 2026-12-08 (CO6: GPT-6.2 Sol; CO7: the AI Media Buyer without a Claude plan; CO8: ad images; at launch the Cortana agent's tool steps and the AI Media Buyer chat stay off the plan behind a switch, so this page doesn't say they run on it) · routes: /business/[businessId]/settings?tab=integrations (ChatGPT / OpenAI card → "Your ChatGPT plan"), /control-center/media-buyer?tab=overview ("ChatGPT plan" card under the "Claude plan" card, agency admins) */}
+{/* last-verified: 2026-12-08 (CO6: GPT-6.2 Sol; CO7: the AI Media Buyer without a Claude plan; CO8: ad images; 3.11.1: the Cortana agent's cloud runs on GPT-6.2 Sol and the AI Media Buyer chat run on the plan since the switch went on after its live proof, D345; GPT-5 left the agent model picker the same day) · routes: /business/[businessId]/settings?tab=integrations (ChatGPT / OpenAI card → "Your ChatGPT plan"), /control-center/media-buyer?tab=overview ("ChatGPT plan" card under the "Claude plan" card, agency admins) */}
 
 {/* Pictures: none yet. The card needs a live ChatGPT login to show its connected states; add light-mode captures of the sign-in code, the card, the Usage window and the agency card once one can be shot without customer data. */}
 
 ## Overview
 
-You already pay for ChatGPT. Sign in once, and your sales call insights run on that plan, and the ad images Cortana makes for you are drawn on it. If no Claude plan runs your AI Media Buyer, its reviews, ad writing and plans run on your ChatGPT plan too.
+You already pay for ChatGPT. Sign in once, and your sales call insights run on that plan, your Cortana agents set to GPT-6.2 Sol run on it in the cloud, and the ad images Cortana makes for you are drawn on it. If no Claude plan runs your AI Media Buyer, its reviews, ad writing, plans and chat run on your ChatGPT plan too.
 
 What runs on your plan costs nothing from your Cortana wallet. When your plan can't take a call, Cortana carries on as it did before you connected, so nothing stops.
 
@@ -57,10 +57,10 @@ The code ends after 15 minutes, and the box counts it down. If it runs out, clic
 
 | Runs on your ChatGPT plan, at no charge | Runs as it always has |
 | --- | --- |
-| Sales call insights: each call's scan and the daily groupings | The Cortana agent, on any model |
-| The AI Media Buyer's reviews, ad writing and plans, when no Claude plan runs it | The AI Media Buyer's chat |
-| Ad images: every new image and redraw Cortana makes for your ads | The AI Media Buyer, when a Claude plan runs it |
-| | SEO and content |
+| Sales call insights: each call's scan and the daily groupings | The Cortana agent on any other model, and every run in the Cortana desktop app |
+| The Cortana agent set to GPT-6.2 Sol, when it runs in the cloud | The AI Media Buyer and its chat, when a Claude plan runs it |
+| The AI Media Buyer's reviews, ad writing, plans and chat, when no Claude plan runs it | SEO and content |
+| Ad images: every new image and redraw Cortana makes for your ads | |
 | | Changes you ask for on an image you already have |
 | | Ad-ready quotes, video and call transcription |
 
@@ -68,13 +68,13 @@ The code ends after 15 minutes, and the box counts it down. If it runs out, clic
 
 Your ChatGPT plan runs your sales call insights on GPT-6.2 Sol, the same GPT model they use without it. Your plan only changes who pays for it.
 
-**The Cortana agent.** Your Cortana agents run as they always have, whatever model they are set to, GPT-6.2 Sol included: an agent on a Claude model on your Claude plan if you connected one, any other on your own API key where you saved one, otherwise on Cortana's AI.
+**The Cortana agent.** An agent set to **GPT-6.2 Sol** runs on your ChatGPT plan when it runs in the cloud: each step it takes, its tool steps included, asks your plan first, at no charge. A step your plan can't take runs on your own OpenAI API key where you saved one, otherwise on Cortana's AI, billed to your wallet for that part only; if your plan reaches its limit mid-run, the rest of that run goes the same way. Runs in the Cortana desktop app, and agents on any other model, run as they always have: an agent on a Claude model on your Claude plan if you connected one, any other on your own API key where you saved one, otherwise on Cortana's AI. To put an agent on your plan, edit the agent and set its model to **GPT-6.2 Sol**. An agent that was set to GPT-5 now runs on GPT-6.2 Sol, so it runs on your plan too.
 
-**The AI Media Buyer.** If no Claude plan runs it (neither yours nor your agency's), your AI Media Buyer runs on your ChatGPT plan on GPT-6.2 Sol: its reviews, its ad writing, its launch and scaling plans, its journal and its setup. Its chat runs as it always has. Its overnight review then runs at its hour on your plan, at no charge, instead of in Cortana's overnight batch. A call your plan can't take runs as it always has, on Claude: on your own Claude API key where you saved one, otherwise Cortana's AI. Connect a Claude plan and the AI Media Buyer moves to it.
+**The AI Media Buyer.** If no Claude plan runs it (neither yours nor your agency's), your AI Media Buyer runs on your ChatGPT plan on GPT-6.2 Sol: its reviews, its ad writing, its launch and scaling plans, its journal, its setup and its chat. Its overnight review then runs at its hour on your plan, at no charge, instead of in Cortana's overnight batch. A call your plan can't take runs as it always has, on Claude: on your own Claude API key where you saved one, otherwise Cortana's AI. Connect a Claude plan and the AI Media Buyer moves to it.
 
 **Ad images.** Every ad image Cortana makes for your business, in a batch, as a redraw or from the AI Media Buyer chat, is drawn on your ChatGPT plan first, with the same instructions and the same logo and brand pictures as before. Your plan picks its own image size, so Cortana fits the finished image to the size of its placement: it trims a few percent off the edges at most, or adds a border in the image's own colour, and never stretches it. An image your plan can't draw is drawn as it always has, on your own OpenAI API key where you saved one, otherwise on Cortana's AI. Changes you ask for on an image you already have run as they always have. Your plan draws your ad images whether or not a Claude plan runs your AI Media Buyer.
 
-**Both plans connected?** Your call insights ask your ChatGPT plan first, then your Claude plan, then your own OpenAI API key, then Cortana's AI, billed to your wallet. An agent on a Claude model runs on your Claude plan. Your ad images are drawn on your ChatGPT plan. Everything else, the AI Media Buyer included, runs on your Claude plan, as [Run Cortana's AI on your Claude plan](/platform/business/claude-plan) explains.
+**Both plans connected?** Your call insights ask your ChatGPT plan first, then your Claude plan, then your own OpenAI API key, then Cortana's AI, billed to your wallet. An agent on a Claude model runs on your Claude plan, and an agent set to GPT-6.2 Sol on your ChatGPT plan. Your ad images are drawn on your ChatGPT plan. Everything else, the AI Media Buyer included, runs on your Claude plan, as [Run Cortana's AI on your Claude plan](/platform/business/claude-plan) explains.
 
 Everything that runs on your plan goes through your own ChatGPT account, under that account's data settings. That includes your sales call transcripts, your ad images with the logo and brand pictures they're drawn from and, when it runs there, the AI Media Buyer's work.
 
@@ -121,7 +121,8 @@ Your ChatGPT plan is connected, but you see a charge for sales call insights, an
 - **The login ended.** The box says **Reconnect needed**. Until you click **Reconnect**, your call insights, ad images and AI Media Buyer run as if your plan weren't connected.
 - **Your plan couldn't take the call right away.** Cortana never makes your calls wait on your plan: that call ran as if your plan weren't connected.
 - **Ad-ready quotes.** The daily grouping's ad-ready quotes are never written by your plan. Each quote it refreshes is charged as before.
-- **The charge isn't for something your plan runs.** The Cortana agent, the AI Media Buyer's chat, the AI Media Buyer when a Claude plan runs it, and everything else, run as they always have. See the table in [What runs on your plan](#2-what-runs-on-your-plan).
+- **Part of an agent run went to your key.** A step your plan couldn't take, or the rest of a run after your plan reached its limit, is charged as it was before you connected. Only that part is charged.
+- **The charge isn't for something your plan runs.** The Cortana agent on a model other than GPT-6.2 Sol, runs in the Cortana desktop app, the AI Media Buyer when a Claude plan runs it, and everything else, run as they always have. See the table in [What runs on your plan](#2-what-runs-on-your-plan).
 
 **How to check.** Click **Usage** in the **Your ChatGPT plan** box. Under **Jobs, last 30 days**, find the day of the charge. A job's line says when your plan reached a limit, when a job would have used your ChatGPT credits, when ChatGPT ended the login, or when a job **Stopped before it finished on your plan**. **Back on your plan.** marks the first job back on your plan.
 
@@ -147,7 +148,7 @@ Click **Yes, disconnect** to confirm, or **Keep it** to stay connected.
 
 ## 6. Agencies: one ChatGPT plan for all your businesses
 
-An agency can connect one ChatGPT login that runs sales call insights, ad images and, for a business with no Claude plan (its own or yours), the AI Media Buyer's reviews, ad writing and plans, for every business that follows it.
+An agency can connect one ChatGPT login that runs sales call insights, ad images, agents set to GPT-6.2 Sol in the cloud and, for a business with no Claude plan (its own or yours), the AI Media Buyer's reviews, ad writing, plans and chat, for every business that follows it.
 
 <Steps>
   <Step title="Open the AI Media Buyer">
@@ -255,11 +256,11 @@ Only the agency's admins can connect a ChatGPT plan for all its businesses.
 
   **Does my Cortana agent run on my ChatGPT plan?**
 
-  No. Your Cortana agents run as they always have, whatever model they are set to, GPT-6.2 Sol included. An agent on a Claude model, SEO and content run on your Claude plan if you connected one.
+  Yes, when it is set to GPT-6.2 Sol and runs in the cloud, tool steps included. Agents on any other model, and runs in the Cortana desktop app, run as they always have. An agent on a Claude model, SEO and content run on your Claude plan if you connected one.
 
   **Does my AI Media Buyer run on my ChatGPT plan?**
 
-  Its reviews, ad writing and plans do, on GPT-6.2 Sol, when no Claude plan runs it, neither yours nor your agency's. Its chat runs as it always has. With a Claude plan, it stays on Claude.
+  Its reviews, ad writing, plans and chat do, on GPT-6.2 Sol, when no Claude plan runs it, neither yours nor your agency's. With a Claude plan, it stays on Claude.
 
   **Are my ad images drawn on my ChatGPT plan?**
 
