@@ -248,3 +248,103 @@ Everything the merge moved goes back: sessions, conversions, bookings, deals, no
 
 **Does the explanation use AI?**
 No. The sentence is written from facts recorded at the moment of the merge, so it is the same every time you open it.
+
+## 5. Paid to date
+
+{/* last-verified: 2026-12-08, against the app code before release · contact window left column, Inbox contact Overview tab, CRM deal card badge · sources: src/components/contact-modal/paid-to-date-line.tsx, src/components/crm-pipelines/deal-card/payments-view.ts, src/lib/crm/pipeline-crm/contact-panes.service.ts */}
+
+Every contact shows what they have paid.
+
+It is one line at the top of the contact.
+
+It reads **Paid to date**, the amount, and the number of payments.
+
+For example: **Paid to date $1,250.00 · 3 payments**.
+
+Refunds are already taken off.
+
+A contact with no payments shows **No payments yet**.
+
+**See it**
+
+1. Open a contact.
+2. Look at the top of the left column.
+
+In **Inbox**, it sits at the top of the contact's **Overview** tab.
+
+<Frame caption="Paid to date sits at the top of the contact.">
+  <img className="block dark:hidden" src="/images/contacts/paid-to-date/01-paid-to-date.png" alt="The contact window. At the top of the left column, above the name and email, the line reads Paid to date $45,000.00 · 3 payments. The line is highlighted and numbered 1. The name, email and phone are blurred." />
+  <img className="hidden dark:block" src="/images/contacts/paid-to-date/01-paid-to-date-dark.png" alt="The contact window. At the top of the left column, above the name and email, the line reads Paid to date $45,000.00 · 3 payments. The line is highlighted and numbered 1. The name, email and phone are blurred." />
+</Frame>
+
+**LTV or New revenue**
+
+Some contacts have money in both kinds of payments.
+
+Then a switch shows under the line, on the right.
+
+Click **LTV** or **New revenue** to see that total.
+
+<Frame caption="Both kinds have money. Pick LTV or New revenue.">
+  <img className="block dark:hidden" src="/images/contacts/paid-to-date/02-ltv-switch.png" alt="The contact window. The line at the top reads Paid to date $132.00 · 5 payments. Below it on the right, the LTV and New revenue switch is highlighted and numbered 1. LTV is picked. The name, email and phone are blurred." />
+  <img className="hidden dark:block" src="/images/contacts/paid-to-date/02-ltv-switch-dark.png" alt="The contact window. The line at the top reads Paid to date $132.00 · 5 payments. Below it on the right, the LTV and New revenue switch is highlighted and numbered 1. LTV is picked. The name, email and phone are blurred." />
+</Frame>
+
+<AccordionGroup>
+  <Accordion title="How Paid to date is counted">
+    Each conversion has a **Revenue Category** in its setup. It is **LTV** or **New Revenue**.
+
+    - Cortana adds up this contact's conversions in one category.
+    - Every source counts: Stripe, Whop, GoHighLevel, a webhook and more.
+    - Refunds come off the total.
+    - A refund does not count as a payment.
+    - A booking or form with no money is not a payment.
+    - LTV and New revenue are never added together. One payment can sit in both.
+    - Money in other currencies is converted first, then added.
+    - The total is rounded to the cent.
+  </Accordion>
+
+  <Accordion title="Which total you see first">
+    - The line opens on **LTV** when LTV has money.
+    - It opens on **New revenue** when only that has money.
+    - The switch shows only when both have money.
+    - Has money means one payment or more, or a total that is not zero.
+    - Your pick resets when you open another contact.
+  </Accordion>
+
+  <Accordion title="Which currency it shows">
+    It uses the **Currency** in **Display settings** on your Attribution Table. Each business has its own.
+
+    With none picked, it shows USD.
+
+    Your pick is saved in your browser. A teammate can see another currency.
+  </Accordion>
+
+  <Accordion title="Where else you see the total">
+    - **Inbox**: the top of the contact's **Overview** tab.
+    - A CRM deal: the payments number at the top of the open deal.
+
+    The deal's number opens on the kind that has money, like the line. It uses your currency for the business, not always USD.
+
+    To switch, click **Contact LTV** or **New revenue** above the number. Then pick **LTV payments** or **New revenue**.
+
+    The deal's **Contact** tab has no second **Paid to date** line. The number at the top is the same.
+  </Accordion>
+
+  <Accordion title="When the total changes">
+    Add, edit or delete a conversion on the contact. The line loads again with the new total.
+
+    If it reads **Paid to date unavailable right now**, it did not load. Refresh the page to try again.
+  </Accordion>
+</AccordionGroup>
+
+**FAQ**
+
+**Why does Paid to date show $0.00 with 1 payment?**
+The payment was refunded. Refunds come off the total. They do not change the payment count.
+
+**Why are the LTV and New revenue totals different?**
+Each one counts conversions in its own **Revenue Category**. One payment can be in both. So Cortana shows them apart and never adds them.
+
+**Why does a contact say No payments yet?**
+No conversion with money is on this contact. Their journey lists the conversions they do have.
