@@ -300,8 +300,89 @@ Click the **Gear Icon** next to your metrics bar to manage structural data behav
 ### General Settings
 
 - **Ad Accounts:** Toggle single or multiple ad accounts simultaneously to combine data feeds or isolate platform reports.
-- **Currency:** Unify your metrics. If you spend your budget in CAD or AUD but your revenue processing accounts receive USD, the platform handles currency conversion automatically to output a clean, standardized ROAS metric.
+- **Currency:** Unify your metrics. If you spend your budget in CAD or AUD but your revenue processing accounts receive USD, the platform handles currency conversion automatically to output a clean, standardized ROAS metric. It is set for the whole business. See below.
 - **Timezone:** Shift your report display timestamp grid to coordinate perfectly with your localized business operations timezone (e.g., GMT-5 Eastern Time).
+
+#### Change the currency for the whole business
+
+{/* last-verified: 2026-12-08 against src/components/control-center/business-currency-change.tsx, display-settings-popover.tsx, src/lib/business/display-currency.ts, src/server/lib/business-display-currency.ts, src/lib/mcp/answer-currency.ts (built, not yet shipped). The default from the ad accounts is built but off (AD_ACCOUNT_CURRENCY_DEFAULT): a business nobody set shows each person their own last pick on that device, or USD. */}
+
+The currency is the same for everyone on the business.
+
+1. Click the **Gear Icon** to open **Display settings**.
+2. Pick a currency under **Currency**.
+3. A box asks you to check. Click **Change currency**.
+
+Now everyone on the business sees that currency. Not just you.
+
+Spend and revenue are converted from each account's own currency. Nothing stored changes.
+
+Nobody picked one yet? Then each person sees the currency they last chose on that device. If they never chose one, it is USD.
+
+You need the same permission as **Timezone**.
+
+Without it, the picker is locked. It says **Your admin sets the currency for this business.**
+
+AI answers about this business use this currency too.
+
+{/* TODO: screenshot 01-business-currency (light + dark pair), images/ad-tracking/display-settings/01-business-currency.png + 01-business-currency-dark.png: the Change the currency box over the table. Box the from and to currencies in the text (badge 3) and the Change currency button. */}
+
+<AccordionGroup>
+  <Accordion title="Business currency: where it shows">
+    - Ad Tracking.
+    - Dashboards.
+    - The Unified Attribution Table in the Control Center.
+    - The **Currency** picker on the Meta CAPI **Monitoring** tab.
+    - Answers from Cortana's AI connector.
+
+    A pick in any of these changes it in all of them.
+
+    The AI uses it when you do not name a currency. Name one, and it answers in that one.
+  </Accordion>
+  <Accordion title="Business currency: how it is chosen">
+    1. The currency someone picked for the business.
+    2. If nobody picked one: the currency you last chose on this device.
+    3. If you never chose one: USD.
+
+    Once someone picks a currency for the business, it wins for everyone.
+  </Accordion>
+  <Accordion title="Business currency: permission and messages">
+    Changing it needs the **Manage general settings** permission. **Timezone** needs the same one.
+
+    Without it, the picker is locked. You see *"Your admin sets the currency for this business."*
+
+    In **Display settings**, that line sits under the picker. On the Meta CAPI **Monitoring** tab, point at the picker to see it.
+
+    The box says the change applies *"for everyone on the business, not just your view."*
+
+    After you click **Change currency**, you see *"Currency updated"*.
+
+    Under it: *"Everyone on this business now sees amounts in CAD."*
+
+    Point at the **i** beside **Currency** to read how it works. It says *"Picking a currency sets it for every user of this business. Until someone does, each person sees the one they last chose on this device, or USD."*
+  </Accordion>
+  <Accordion title="Business currency: common questions">
+    **I changed the currency and my teammate sees it too. Why?**
+
+    The currency is set for the whole business.
+
+    **Why is everything in USD? My ad accounts spend in CAD.**
+
+    Nobody picked a currency for this business yet. Ask someone who can manage its settings to pick CAD.
+
+    **Why can't I change the currency?**
+
+    Only people who can manage the business's settings can change it. Your picker is locked and says *"Your admin sets the currency for this business."*
+
+    **Does changing the currency change my revenue?**
+
+    No. Amounts are only converted for display. Nothing stored changes.
+
+    **What currency does the AI answer in?**
+
+    The business's currency, unless you ask for another one.
+  </Accordion>
+</AccordionGroup>
 
 ### Breakdowns
 
