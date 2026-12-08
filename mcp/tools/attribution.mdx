@@ -32,7 +32,7 @@ The full attribution table, grouped by source, campaign, medium or ad.
 | `sourceScope` | string | No | A source allow-list for the whole table. Omit to use the view's. |
 | `adAccounts` | string | No | Only data tied to these ad accounts |
 | `include` | string | No | `creative` with `groupBy=ad` adds each ad's image or video, text, headline, button and link. Narrow to a few ads first. |
-| `currency` | string | No | Currency code. Default: `USD` |
+| `currency` | string | No | Currency code. Default: the business's currency, the one its Ad Tracking shows. The answer's `currency` says which. |
 | `timezone` | string | No | IANA timezone. Default: the business's timezone |
 
 **Returns:** page views, leads, conversions per event (count and revenue), total revenue, total LTV, ROAS, ROI, cost per conversion and ad spend for each row.
@@ -142,7 +142,7 @@ What one or a few metrics add up to over some days: the same numbers as the metr
 | `sources` / `campaigns` | array | No | Only these sources or campaigns, up to 50 each |
 | `attributionModel` | enum | No | `last_click`, `first_click`, `paid_priority` or `scientific` |
 | `dateBucketMode` | string | No | `purchase` (default), `click` (the table's Date of Click) or `conversion:<configName>` |
-| `currency` | string | No | The display currency, such as `CAD`. Default: `USD` |
+| `currency` | string | No | The display currency, such as `CAD`. Default: the business's currency, the one its Ad Tracking shows. The answer's `currency` says which. |
 | `timezone` | string | No | Default: the business's own |
 
 Days are whole calendar days, as the table's date picker counts them, up to 731 days a call ("this year vs last year" fits).

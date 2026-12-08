@@ -96,6 +96,8 @@ Nineteen tools can be imported. How far back you can go depends on how much hist
 
 **Cortana Calendars** and **Cortana Forms** import from Cortana's own records, which are never deleted, so 90 days really is 90 days. They follow the source's calendars or forms, its stage, and its lead filter.
 
+A Cortana Calendars source that counts **Booking confirmed** has nothing to import. Cortana counts each Yes as it comes. An import says *"Booking confirmed has no history to import: Cortana starts reading bookers' answers to the calendar invite when they book, and counts each Yes as it comes"*.
+
 **Instagram / Facebook comments** imports the comments Cortana already recorded. Meta never sends old comments, so nothing from before **Record comments** was switched on can be imported. See [Instagram & Facebook comments](/14-instagram-facebook-comments).
 
 **Google Local Services Ads** imports leads older than 30 days. Your last 30 days are counted on their own within minutes of saving the source, so the import only has to bring in the older ones.
@@ -126,7 +128,9 @@ On those two, Cortana asks for as much as the tool allows and imports that. You 
 <Note>
   **Other sources cannot be imported, and show no clock icon.**
 
-  Tracking pixels, CSV uploads, URL parameter sources and sources you made by hand have no tool for Cortana to ask, so there is nothing to fetch. Salesforce, Fathom, CallRail, Kajabi, PayPal and Fanbasis sources have no clock icon either.
+  Tracking pixels, CSV uploads, URL parameter sources and sources you made by hand have no tool for Cortana to ask, so there is nothing to fetch. Salesforce, Fathom, Fireflies, CallRail, Kajabi, PayPal and Fanbasis sources have no clock icon either.
+
+  Past Fireflies calls come in from Fireflies' own **Manage** window instead. See [Connecting Fireflies](/1-connect-integrations#connecting-fireflies).
 
   A CSV upload is still how you bring in history from a tool Cortana does not connect to. See [Conversion tracking](/4-conversion-tracking).
 </Note>
@@ -528,7 +532,7 @@ Every source that can be imported and holds a lead filter imports through it: Me
 
     If your source is one of them, open **Edit Conversion**, find the row, and click the clock icon. That takes you through exactly the same steps.
 
-    If there is no clock icon, that kind of source cannot be imported. Pixels, CSV uploads, URL parameter sources and sources made by hand have no tool for Cortana to ask. Salesforce, Fathom, CallRail, Kajabi, PayPal and Fanbasis sources have no import either.
+    If there is no clock icon, that kind of source cannot be imported. Pixels, CSV uploads, URL parameter sources and sources made by hand have no tool for Cortana to ask. Salesforce, Fathom, Fireflies, CallRail, Kajabi, PayPal and Fanbasis sources have no import either.
 
     A source whose lead filter could not be saved is not offered the import either, so its history never comes in unfiltered. Save the filter again, then use the clock icon.
   </Accordion>
@@ -536,7 +540,7 @@ Every source that can be imported and holds a lead filter imports through it: Me
   <Accordion title="The clock icon is missing from the row">
     Two reasons, most likely first.
 
-    1. **That kind of source cannot be imported.** See the table near the top of this page. Salesforce, Fathom, CallRail, Kajabi, PayPal and Fanbasis sources, pixels, CSV uploads and sources made by hand have no clock icon.
+    1. **That kind of source cannot be imported.** See the table near the top of this page. Salesforce, Fathom, Fireflies, CallRail, Kajabi, PayPal and Fanbasis sources, pixels, CSV uploads and sources made by hand have no clock icon.
     2. **You do not have permission to manage tracking for this business.** The icon is hidden rather than greyed out, so ask whoever runs your account.
 
     The icon follows the kind of source, not what it watches. A source of a tool that can be imported always shows it, even when it watches an event that cannot be imported, such as a Shopify source on anything other than orders/paid or orders/create, or a HubSpot **Deal Stage Changed** source. Clicking it then stops at the preview with the reason: see **The preview says zero, or will not run** below.
