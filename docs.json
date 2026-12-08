@@ -96,6 +96,7 @@
                   "platform/business/ai-media-buyer",
                   "platform/business/settings",
                   "platform/business/claude-plan",
+                  "platform/business/chatgpt-plan",
                   {
                     "group": "iMessage line",
                     "icon": "comment",

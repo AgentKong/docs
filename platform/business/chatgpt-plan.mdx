@@ -1,0 +1,274 @@
+---
+title: "Run Cortana's AI on your ChatGPT plan"
+description: "Connect the ChatGPT plan you already pay for, and your sales call insights run on it with no charge to your Cortana wallet."
+---
+
+{/* last-verified: 2026-12-07 · routes: /business/[businessId]/settings?tab=integrations (ChatGPT / OpenAI card → "Your ChatGPT plan"), /control-center/media-buyer?tab=overview ("ChatGPT plan" card under the "Claude plan" card, agency admins) */}
+
+{/* Pictures: none yet. The card needs a live ChatGPT login to show its connected states; add light-mode captures of the sign-in code, the card, the Usage window and the agency card once one can be shot without customer data. */}
+
+## Overview
+
+You already pay for ChatGPT. Sign in once, and your sales call insights run on that plan.
+
+What runs on your plan costs nothing from your Cortana wallet. When your plan can't take a call, Cortana carries on as it did before you connected, so nothing stops.
+
+At the end of this page, the ChatGPT card on your **Integrations** tab reads **Running on your ChatGPT plan**.
+
+<Note>
+  **Before you start.** You need a ChatGPT plan you pay for, and its login. In Cortana, your role needs **Manage integrations**.
+</Note>
+
+---
+
+## 1. Sign in with ChatGPT
+
+<Steps>
+  <Step title="Open Settings">
+    In your business, click **Settings** in the menu on the left.
+  </Step>
+  <Step title="Open the Integrations tab">
+    Click the **Integrations** tab. It is the first tab.
+  </Step>
+  <Step title="Find the ChatGPT card">
+    Type `ChatGPT` in the **Search integrations...** box. The **ChatGPT / OpenAI** card appears.
+  </Step>
+  <Step title="Click Connect">
+    Click **Connect** on the card. A box called **Your ChatGPT plan** opens.
+  </Step>
+  <Step title="Click Sign in with ChatGPT">
+    Click **Sign in with ChatGPT**. The box shows a code.
+  </Step>
+  <Step title="Turn on device code login in ChatGPT">
+    The first time only: click **Open ChatGPT's security settings**. In ChatGPT, open Settings, then Security, and turn on device code login.
+  </Step>
+  <Step title="Enter the code on ChatGPT">
+    Click **Copy** beside the code, then click **Open ChatGPT**. Sign in to ChatGPT if it asks, paste the code and approve.
+  </Step>
+</Steps>
+
+Done when the box says **Connected**. You don't need to click anything in Cortana: while it says **Waiting for you to approve…**, the box connects by itself. You approve once: Cortana keeps the login fresh after that.
+
+The code ends after 15 minutes, and the box counts it down. If it runs out, click **Sign in with ChatGPT** again. You can close the box while you approve: open it again and it picks up where you left off.
+
+---
+
+## 2. What runs on your plan
+
+| Runs on your ChatGPT plan, at no charge | Runs as it always has |
+| --- | --- |
+| Sales call insights: each call's scan and the daily groupings | The Cortana agent and the AI Media Buyer chat |
+| | AI Media Buyer, SEO and content |
+| | Ad-ready quotes, images, video and call transcription |
+
+"Runs as it always has" means: on your own API key where you saved one, otherwise on Cortana's AI, priced as it is today. If you connected a Claude plan, the Cortana agent, the AI Media Buyer, SEO and content run on that plan instead. Your SMS and call agents also run as they do today.
+
+Your sales call insights keep the same GPT model they use today. Your plan only changes who pays for it.
+
+**Both plans connected?** Your call insights ask your ChatGPT plan first, then your Claude plan, then your own OpenAI API key, then Cortana's AI, billed to your wallet. Everything else runs on your Claude plan, as [Run Cortana's AI on your Claude plan](/platform/business/claude-plan) explains.
+
+Everything that runs on your plan goes through your own ChatGPT account, under that account's data settings. That includes your sales call transcripts.
+
+---
+
+## 3. When your plan reaches its limit
+
+ChatGPT plans have a weekly limit, and some have a 5-hour limit too. Your own use of the plan counts toward them.
+
+When your plan reaches a limit, nothing stops. Until your plan resets, your call insights run, and are priced, as if your plan weren't connected. At the reset, they go back to your plan by themselves.
+
+The box then says **At its limit**, with a line like this:
+
+> Your ChatGPT plan reached its weekly limit at 2:14 PM. Until your plan resets Tuesday at 4:00 AM, Cortana's AI runs, and is priced, as if your plan weren't connected.
+
+If you have the AI Media Buyer, it posts the same line once in its feed and its Slack channel, titled **Your ChatGPT plan reached its limit**.
+
+**Near the weekly limit.** When ChatGPT reports that 80% of your week is used, the box turns amber and says **Near its weekly limit**. The AI Media Buyer posts it once that week, titled **Your ChatGPT plan is near its weekly limit**.
+
+**ChatGPT credits.** Cortana never spends ChatGPT credits you bought. A call that would need them stops, and your call insights run as if your plan weren't connected until the limit resets.
+
+---
+
+## 4. See what ran: the Usage window
+
+Click **Usage** in the **Your ChatGPT plan** box. A window called **ChatGPT plan usage** opens.
+
+- **Your plan's limits:** how much of the 5-hour and weekly limits is used, and when each resets. A plan without a 5-hour limit, such as ChatGPT Pro, reads **No 5-hour limit on your plan**. A limit ChatGPT hasn't reported yet reads **Not known yet**.
+- **This week:** Cortana's share of the week next to **Your own ChatGPT use**. It is an estimate.
+- **Weekly totals:** the jobs and tokens of this week and the weeks before.
+- **Jobs, last 30 days:** each job, when it ran, what it was for, how long it ran, and its share of the week.
+
+A line under the limits says when the figures were read, such as *Read from ChatGPT at 3:46 PM.*
+
+A job's line also says when your plan reached a limit, when a job would have used your ChatGPT credits, when a job **Stopped before it finished on your plan**, and when it was **Back on your plan.** Click **Show older jobs** to see more.
+
+---
+
+## Why was I still charged?
+
+Your ChatGPT plan is connected, but you see a charge for sales call insights. One of these is why:
+
+- **Your plan reached its limit.** It hit its weekly or 5-hour limit, or a call would have needed your ChatGPT credits. Your own use of the plan counts toward those limits too. Until your plan reset, your call insights ran, and were priced, as if your plan weren't connected. While it lasts, the box says **At its limit** and when your plan resets.
+- **The login ended.** The box says **Reconnect needed**. Until you click **Reconnect**, your call insights run as if your plan weren't connected.
+- **Your plan couldn't take the call right away.** Cortana never makes your calls wait on your plan: that call ran as if your plan weren't connected.
+- **Ad-ready quotes.** The daily grouping's ad-ready quotes are never written by your plan. Each quote it refreshes is charged as before.
+- **The charge isn't for sales call insights.** Everything else runs as it always has. See the table in [What runs on your plan](#2-what-runs-on-your-plan).
+
+**How to check.** Click **Usage** in the **Your ChatGPT plan** box. Under **Jobs, last 30 days**, find the day of the charge. A job's line says when your plan reached a limit, when a job would have used your ChatGPT credits, when ChatGPT ended the login, or when a job **Stopped before it finished on your plan**. **Back on your plan.** marks the first job back on your plan.
+
+**Your agency runs your ads?** If your agency connected its own ChatGPT plan for your business, your card won't show it. Ask your agency about those charges.
+
+---
+
+## 5. Reconnect or disconnect
+
+**Reconnect.** If ChatGPT ends the login, the box says **Reconnect needed**, and the ChatGPT card on Integrations reads **ChatGPT plan needs Reconnect**. Click **Reconnect** and follow the same steps as Sign in with ChatGPT. Until then, your call insights run as if your plan weren't connected.
+
+**Disconnect.** Click **Disconnect**. Cortana asks:
+
+> Disconnect ChatGPT? Cortana's AI stops running on your plan, and runs and is priced as if it had never been connected.
+
+Under it, the box says:
+
+> This doesn't sign you out of ChatGPT. To end the sign-in there too, use Log out of all devices in ChatGPT's security settings (it signs you out everywhere).
+
+Click **Yes, disconnect** to confirm, or **Keep it** to stay connected.
+
+---
+
+## 6. Agencies: one ChatGPT plan for all your businesses
+
+An agency can connect one ChatGPT login that runs sales call insights for every business that follows it.
+
+<Steps>
+  <Step title="Open the AI Media Buyer">
+    In the Control Center, click **Media Buyer** in the menu on the left. Stay on the **Overview** tab.
+  </Step>
+  <Step title="Find the ChatGPT plan card">
+    It sits under the **Claude plan** card, and says **Run Cortana's AI on your ChatGPT plan, for all your businesses**.
+  </Step>
+  <Step title="Sign in with ChatGPT">
+    Click **Sign in with ChatGPT**, then enter the code on ChatGPT and approve, as above. The card connects by itself.
+  </Step>
+  <Step title="Pick the businesses">
+    Under **Businesses on your plan**, each business has a switch. All are on to start. Turn one off to keep it off your plan.
+  </Step>
+</Steps>
+
+Only the agency's admins can connect a ChatGPT plan for all its businesses.
+
+**A business's own ChatGPT or Claude plan always comes first.** If a business connects its own, it runs on that one.
+
+**Separate from your Claude plan.** The ChatGPT card has its own switches. A business can be on your Claude plan, your ChatGPT plan, both or neither.
+
+**What you see.** The card shows the login, its plan, when it was last used, its limit, this week's jobs and tokens, and when ChatGPT's week resets. Each business shows its own jobs this week. **Usage** opens the same window as above, with each business named on its jobs. With 8 or more businesses, a **Find a business** box appears.
+
+**What your businesses see: nothing.** Their cards, feeds and bills never show your plan.
+
+**Your agency's own business.** If your agency has a single business and it is your own, sign in on that business's own ChatGPT card instead. Its card, feed and prices then show your plan.
+
+---
+
+<AccordionGroup>
+  <Accordion title="What each state on the box means">
+    | The box says | What it means |
+    | --- | --- |
+    | **Connected** | Your call insights run on your plan. |
+    | **Near its weekly limit** | ChatGPT reports 80% or more of your week used. Still on your plan. |
+    | **At its limit** | Your plan reached its 5-hour or weekly limit, or a call would have needed your ChatGPT credits. Your call insights run as if your plan weren't connected until it resets. |
+    | **Reconnect needed** | ChatGPT ended the login. Click **Reconnect**. |
+
+    The rows under it:
+
+    - **Connected as:** the ChatGPT account's email. **Not known yet** when ChatGPT didn't say.
+    - **Plan:** your ChatGPT plan, such as ChatGPT Plus or ChatGPT Pro. **Not known yet** when ChatGPT didn't say.
+    - **Signed in with:** ChatGPT.
+    - **Last used:** when Cortana last ran a job on it. **Not used yet** before the first one.
+    - **Limit:** **Within its limit**, with the share of the 5 hours and of the week used when ChatGPT reports it, such as *Within its limit · 18% of the 5 hours, 42% of the week used*.
+  </Accordion>
+
+  <Accordion title="Where the charges show">
+    - **The Sales Call Insights card** says *$0 while your ChatGPT plan runs it*, and *charged to your wallet only when your ChatGPT plan can't run it*.
+    - **The Sales Call Insights settings row** says *charged to your wallet per call your ChatGPT plan can't run.*
+    - **Before you turn Sales Call Insights on**, the price lines say: *While your ChatGPT plan runs them, calls are analyzed and grouped at $0. What it can't run (at its limit, or once it is disconnected) is charged as below.*
+    - **With both plans connected**, the same lines name both: *$0 while your ChatGPT or Claude plan runs it*, and *charged to your wallet per call neither of your plans can run.*
+
+    Every charge appears in your wallet history.
+  </Accordion>
+
+  <Accordion title="What happens if your plan can't run a call">
+    The call goes on to the next way to run it: your Claude plan if you connected one, then your own OpenAI API key where you saved one, otherwise Cortana's AI, priced as it always is. The box never names a single payer.
+
+    You don't need to do anything. Your plan takes the next call as soon as it can.
+  </Accordion>
+
+  <Accordion title="Messages you may see while signing in">
+    | Message | What to do |
+    | --- | --- |
+    | That code ended after 15 minutes. Click Sign in with ChatGPT to start again. | Click **Sign in with ChatGPT**. |
+    | This sign-in has ended. Click Sign in with ChatGPT to start again. | Click **Sign in with ChatGPT**. |
+    | Someone else on your team started this sign-in. Click Sign in with ChatGPT to start your own. | Click **Sign in with ChatGPT**. |
+    | ChatGPT didn't accept this sign-in. Click Sign in with ChatGPT to start again. | Click **Sign in with ChatGPT**, and approve the code on ChatGPT. |
+    | ChatGPT didn't accept the approval. Click Sign in with ChatGPT to start again. | Click **Sign in with ChatGPT**. |
+    | A sign-in was just started. Wait a few seconds, then click Sign in with ChatGPT again. | Wait a few seconds, then try again. |
+    | You don't have permission to manage integrations. | Ask your account's owner for **Manage integrations**. |
+    | Only the agency's admins can connect a ChatGPT plan for all its businesses. | Ask an admin of your agency. |
+
+    A message that says to wait a minute means ChatGPT or Cortana didn't answer in time. Wait a minute, then try again.
+
+    The code won't go through on ChatGPT? Turn on device code login first: click **Open ChatGPT's security settings** in the box.
+  </Accordion>
+
+  <Accordion title="Your own OpenAI API key">
+    The **ChatGPT / OpenAI** card also keeps your own OpenAI API key. In the **Your ChatGPT plan** box, under **Other ways to connect**, click **Use an OpenAI API key instead**. Make a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys). It starts with `sk-`. Paste it and click **Update API Key**. A saved key shows **Saved**; **Remove key** takes it off.
+
+    Your key runs your call insights when your plans can't, and runs agents set to a GPT model.
+  </Accordion>
+
+  <Accordion title="Agencies: sharing one plan">
+    - Your businesses take turns on the plan, so one big job can't hold it for the others. A job that can't get a turn soon runs as if your plan weren't connected.
+    - At a limit, the card says your businesses run, and are priced, as if your plan weren't connected until it resets. The agency gets no feed post: the card shows it.
+    - Disconnect asks: *Disconnect ChatGPT? Your businesses stop running on your plan, and run and are priced as if it had never been connected.* It does not sign the login out of ChatGPT.
+    - A switch saves at once. Off, that business runs as if your plan weren't connected.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+<Accordion title="FAQ">
+  **I connected my ChatGPT plan. Why was I still charged?**
+
+  Your plan reached a limit, the login needs **Reconnect**, the charge was for an ad-ready quote, or the charge is for something other than sales call insights. See [Why was I still charged?](#why-was-i-still-charged).
+
+  **Does my Cortana agent run on my ChatGPT plan?**
+
+  No. On a ChatGPT plan, Cortana runs your sales call insights. Your agents, the AI Media Buyer, SEO and content run as they always have, or on your Claude plan if you connected one.
+
+  **Will Cortana spend my ChatGPT credits?**
+
+  No. Cortana never spends ChatGPT credits you bought. At a limit, your call insights run as if your plan weren't connected until it resets.
+
+  **Will Cortana use up my ChatGPT so I can't use it myself?**
+
+  Cortana's jobs and your own use share your plan's limits. **Usage** shows Cortana's share of the week next to yours.
+
+  **The Usage window says No 5-hour limit on your plan. Is something wrong?**
+
+  No. Some ChatGPT plans, such as ChatGPT Pro, have only a weekly limit.
+
+  **I disconnected. Am I still signed in to ChatGPT?**
+
+  Yes. Disconnect only stops Cortana using your plan. To end the sign-in there too, use **Log out of all devices** in ChatGPT's security settings. It signs you out everywhere.
+
+  **Can my clients see my agency's ChatGPT plan?**
+
+  No. Their cards, feeds and bills never show it.
+
+  **Where does my data go when it runs on my plan?**
+
+  Through your own ChatGPT account, under that account's data settings. That includes your sales call transcripts.
+</Accordion>
+
+---
+
+Next: read [Run Cortana's AI on your Claude plan](/platform/business/claude-plan) to run the rest of Cortana's AI on your Claude plan.
