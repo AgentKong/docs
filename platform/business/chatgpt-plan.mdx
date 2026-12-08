@@ -1,15 +1,15 @@
 ---
 title: "Run Cortana's AI on your ChatGPT plan"
-description: "Connect the ChatGPT plan you already pay for, and your sales call insights run on it with no charge to your Cortana wallet."
+description: "Connect the ChatGPT plan you already pay for, and your sales call insights, and agents set to GPT-6.2 Sol, run on it with no charge to your Cortana wallet."
 ---
 
-{/* last-verified: 2026-12-07 · routes: /business/[businessId]/settings?tab=integrations (ChatGPT / OpenAI card → "Your ChatGPT plan"), /control-center/media-buyer?tab=overview ("ChatGPT plan" card under the "Claude plan" card, agency admins) */}
+{/* last-verified: 2026-12-07 (CO6: GPT-6.2 Sol) · routes: /business/[businessId]/settings?tab=integrations (ChatGPT / OpenAI card → "Your ChatGPT plan"), /control-center/media-buyer?tab=overview ("ChatGPT plan" card under the "Claude plan" card, agency admins) */}
 
 {/* Pictures: none yet. The card needs a live ChatGPT login to show its connected states; add light-mode captures of the sign-in code, the card, the Usage window and the agency card once one can be shot without customer data. */}
 
 ## Overview
 
-You already pay for ChatGPT. Sign in once, and your sales call insights run on that plan.
+You already pay for ChatGPT. Sign in once, and your sales call insights, and any Cortana agent set to GPT-6.2 Sol, run on that plan.
 
 What runs on your plan costs nothing from your Cortana wallet. When your plan can't take a call, Cortana carries on as it did before you connected, so nothing stops.
 
@@ -57,17 +57,19 @@ The code ends after 15 minutes, and the box counts it down. If it runs out, clic
 
 | Runs on your ChatGPT plan, at no charge | Runs as it always has |
 | --- | --- |
-| Sales call insights: each call's scan and the daily groupings | The Cortana agent and the AI Media Buyer chat |
-| | AI Media Buyer, SEO and content |
+| Sales call insights: each call's scan and the daily groupings | The Cortana agent on any other model, and the AI Media Buyer chat |
+| The Cortana agent, when it is set to GPT-6.2 Sol | AI Media Buyer, SEO and content |
 | | Ad-ready quotes, images, video and call transcription |
 
-"Runs as it always has" means: on your own API key where you saved one, otherwise on Cortana's AI, priced as it is today. If you connected a Claude plan, the Cortana agent, the AI Media Buyer, SEO and content run on that plan instead. Your SMS and call agents also run as they do today.
+"Runs as it always has" means: on your own API key where you saved one, otherwise on Cortana's AI, priced as it is today. If you connected a Claude plan, the Cortana agent on a Claude model, the AI Media Buyer, SEO and content run on that plan instead. Your SMS and call agents also run as they do today.
 
-Your sales call insights keep the same GPT model they use today. Your plan only changes who pays for it.
+Your ChatGPT plan runs your sales call insights on GPT-6.2 Sol, the same GPT model they use without it. Your plan only changes who pays for it.
 
-**Both plans connected?** Your call insights ask your ChatGPT plan first, then your Claude plan, then your own OpenAI API key, then Cortana's AI, billed to your wallet. Everything else runs on your Claude plan, as [Run Cortana's AI on your Claude plan](/platform/business/claude-plan) explains.
+**Run an agent on your plan.** Open the agent and, under **Model**, pick **GPT-6.2 Sol**. Its label says *runs on your ChatGPT plan when connected*. An agent on GPT-5.4, GPT-5 or GPT-4.1 mini runs as it always has: ChatGPT plans don't run those models. Runs you start from the Cortana desktop app or the Chrome extension also run as they always have, on your own OpenAI API key or Cortana's AI.
 
-Everything that runs on your plan goes through your own ChatGPT account, under that account's data settings. That includes your sales call transcripts.
+**Both plans connected?** Your call insights ask your ChatGPT plan first, then your Claude plan, then your own OpenAI API key, then Cortana's AI, billed to your wallet. An agent set to GPT-6.2 Sol runs on your ChatGPT plan, and an agent on a Claude model on your Claude plan. Everything else runs on your Claude plan, as [Run Cortana's AI on your Claude plan](/platform/business/claude-plan) explains.
+
+Everything that runs on your plan goes through your own ChatGPT account, under that account's data settings. That includes your sales call transcripts and the turns of agents set to GPT-6.2 Sol.
 
 ---
 
@@ -75,7 +77,7 @@ Everything that runs on your plan goes through your own ChatGPT account, under t
 
 ChatGPT plans have a weekly limit, and some have a 5-hour limit too. Your own use of the plan counts toward them.
 
-When your plan reaches a limit, nothing stops. Until your plan resets, your call insights run, and are priced, as if your plan weren't connected. At the reset, they go back to your plan by themselves.
+When your plan reaches a limit, nothing stops. Until your plan resets, your call insights and GPT-6.2 Sol agents run, and are priced, as if your plan weren't connected. At the reset, they go back to your plan by themselves.
 
 The box then says **At its limit**, with a line like this:
 
@@ -85,7 +87,7 @@ If you have the AI Media Buyer, it posts the same line once in its feed and its 
 
 **Near the weekly limit.** When ChatGPT reports that 80% of your week is used, the box turns amber and says **Near its weekly limit**. The AI Media Buyer posts it once that week, titled **Your ChatGPT plan is near its weekly limit**.
 
-**ChatGPT credits.** Cortana never spends ChatGPT credits you bought. A call that would need them stops, and your call insights run as if your plan weren't connected until the limit resets.
+**ChatGPT credits.** Cortana never spends ChatGPT credits you bought. A job that would need them stops, and your call insights and GPT-6.2 Sol agents run as if your plan weren't connected until the limit resets.
 
 ---
 
@@ -106,13 +108,13 @@ A job's line also says when your plan reached a limit, when a job would have use
 
 ## Why was I still charged?
 
-Your ChatGPT plan is connected, but you see a charge for sales call insights. One of these is why:
+Your ChatGPT plan is connected, but you see a charge for sales call insights or for an agent set to GPT-6.2 Sol. One of these is why:
 
-- **Your plan reached its limit.** It hit its weekly or 5-hour limit, or a call would have needed your ChatGPT credits. Your own use of the plan counts toward those limits too. Until your plan reset, your call insights ran, and were priced, as if your plan weren't connected. While it lasts, the box says **At its limit** and when your plan resets.
-- **The login ended.** The box says **Reconnect needed**. Until you click **Reconnect**, your call insights run as if your plan weren't connected.
+- **Your plan reached its limit.** It hit its weekly or 5-hour limit, or a call would have needed your ChatGPT credits. Your own use of the plan counts toward those limits too. Until your plan reset, your call insights and GPT-6.2 Sol agents ran, and were priced, as if your plan weren't connected. While it lasts, the box says **At its limit** and when your plan resets.
+- **The login ended.** The box says **Reconnect needed**. Until you click **Reconnect**, your call insights and GPT-6.2 Sol agents run as if your plan weren't connected.
 - **Your plan couldn't take the call right away.** Cortana never makes your calls wait on your plan: that call ran as if your plan weren't connected.
 - **Ad-ready quotes.** The daily grouping's ad-ready quotes are never written by your plan. Each quote it refreshes is charged as before.
-- **The charge isn't for sales call insights.** Everything else runs as it always has. See the table in [What runs on your plan](#2-what-runs-on-your-plan).
+- **The charge isn't for sales call insights or a GPT-6.2 Sol agent.** An agent on any other model, and everything else, runs as it always has. See the table in [What runs on your plan](#2-what-runs-on-your-plan).
 
 **How to check.** Click **Usage** in the **Your ChatGPT plan** box. Under **Jobs, last 30 days**, find the day of the charge. A job's line says when your plan reached a limit, when a job would have used your ChatGPT credits, when ChatGPT ended the login, or when a job **Stopped before it finished on your plan**. **Back on your plan.** marks the first job back on your plan.
 
@@ -122,7 +124,7 @@ Your ChatGPT plan is connected, but you see a charge for sales call insights. On
 
 ## 5. Reconnect or disconnect
 
-**Reconnect.** If ChatGPT ends the login, the box says **Reconnect needed**, and the ChatGPT card on Integrations reads **ChatGPT plan needs Reconnect**. Click **Reconnect** and follow the same steps as Sign in with ChatGPT. Until then, your call insights run as if your plan weren't connected.
+**Reconnect.** If ChatGPT ends the login, the box says **Reconnect needed**, and the ChatGPT card on Integrations reads **ChatGPT plan needs Reconnect**. Click **Reconnect** and follow the same steps as Sign in with ChatGPT. Until then, your call insights and GPT-6.2 Sol agents run as if your plan weren't connected.
 
 **Disconnect.** Click **Disconnect**. Cortana asks:
 
@@ -138,7 +140,7 @@ Click **Yes, disconnect** to confirm, or **Keep it** to stay connected.
 
 ## 6. Agencies: one ChatGPT plan for all your businesses
 
-An agency can connect one ChatGPT login that runs sales call insights for every business that follows it.
+An agency can connect one ChatGPT login that runs sales call insights, and agents set to GPT-6.2 Sol, for every business that follows it.
 
 <Steps>
   <Step title="Open the AI Media Buyer">
@@ -157,7 +159,7 @@ An agency can connect one ChatGPT login that runs sales call insights for every 
 
 Only the agency's admins can connect a ChatGPT plan for all its businesses.
 
-**A business's own ChatGPT or Claude plan always comes first.** If a business connects its own, it runs on that one.
+**A business's own ChatGPT plan always comes first, and for sales call insights its own Claude plan too.** If a business connects its own, it runs on that one.
 
 **Separate from your Claude plan.** The ChatGPT card has its own switches. A business can be on your Claude plan, your ChatGPT plan, both or neither.
 
@@ -173,9 +175,9 @@ Only the agency's admins can connect a ChatGPT plan for all its businesses.
   <Accordion title="What each state on the box means">
     | The box says | What it means |
     | --- | --- |
-    | **Connected** | Your call insights run on your plan. |
+    | **Connected** | Your call insights, and agents set to GPT-6.2 Sol, run on your plan. |
     | **Near its weekly limit** | ChatGPT reports 80% or more of your week used. Still on your plan. |
-    | **At its limit** | Your plan reached its 5-hour or weekly limit, or a call would have needed your ChatGPT credits. Your call insights run as if your plan weren't connected until it resets. |
+    | **At its limit** | Your plan reached its 5-hour or weekly limit, or a call would have needed your ChatGPT credits. Your call insights and GPT-6.2 Sol agents run as if your plan weren't connected until it resets. |
     | **Reconnect needed** | ChatGPT ended the login. Click **Reconnect**. |
 
     The rows under it:
@@ -198,6 +200,8 @@ Only the agency's admins can connect a ChatGPT plan for all its businesses.
 
   <Accordion title="What happens if your plan can't run a call">
     The call goes on to the next way to run it: your Claude plan if you connected one, then your own OpenAI API key where you saved one, otherwise Cortana's AI, priced as it always is. The box never names a single payer.
+
+    An agent set to GPT-6.2 Sol goes on to your own OpenAI API key where you saved one, otherwise Cortana's AI. It stays on GPT-6.2 Sol: Cortana never switches an agent to another model.
 
     You don't need to do anything. Your plan takes the next call as soon as it can.
   </Accordion>
@@ -222,7 +226,7 @@ Only the agency's admins can connect a ChatGPT plan for all its businesses.
   <Accordion title="Your own OpenAI API key">
     The **ChatGPT / OpenAI** card also keeps your own OpenAI API key. In the **Your ChatGPT plan** box, under **Other ways to connect**, click **Use an OpenAI API key instead**. Make a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys). It starts with `sk-`. Paste it and click **Update API Key**. A saved key shows **Saved**; **Remove key** takes it off.
 
-    Your key runs your call insights when your plans can't, and runs agents set to a GPT model.
+    Your key runs your call insights when your plans can't, and runs agents set to a GPT model (a GPT-6.2 Sol agent when your plan can't).
   </Accordion>
 
   <Accordion title="Agencies: sharing one plan">
@@ -238,15 +242,15 @@ Only the agency's admins can connect a ChatGPT plan for all its businesses.
 <Accordion title="FAQ">
   **I connected my ChatGPT plan. Why was I still charged?**
 
-  Your plan reached a limit, the login needs **Reconnect**, the charge was for an ad-ready quote, or the charge is for something other than sales call insights. See [Why was I still charged?](#why-was-i-still-charged).
+  Your plan reached a limit, the login needs **Reconnect**, the charge was for an ad-ready quote, or the charge is for something other than sales call insights or a GPT-6.2 Sol agent. See [Why was I still charged?](#why-was-i-still-charged).
 
   **Does my Cortana agent run on my ChatGPT plan?**
 
-  No. On a ChatGPT plan, Cortana runs your sales call insights. Your agents, the AI Media Buyer, SEO and content run as they always have, or on your Claude plan if you connected one.
+  Yes, when the agent is set to GPT-6.2 Sol: open the agent and pick it under **Model**. Runs you start from the Cortana desktop app or the Chrome extension run on your own OpenAI API key or Cortana's AI. An agent on any other model, the AI Media Buyer, SEO and content run as they always have, or on your Claude plan if you connected one.
 
   **Will Cortana spend my ChatGPT credits?**
 
-  No. Cortana never spends ChatGPT credits you bought. At a limit, your call insights run as if your plan weren't connected until it resets.
+  No. Cortana never spends ChatGPT credits you bought. At a limit, your call insights and GPT-6.2 Sol agents run as if your plan weren't connected until it resets.
 
   **Will Cortana use up my ChatGPT so I can't use it myself?**
 
@@ -266,7 +270,7 @@ Only the agency's admins can connect a ChatGPT plan for all its businesses.
 
   **Where does my data go when it runs on my plan?**
 
-  Through your own ChatGPT account, under that account's data settings. That includes your sales call transcripts.
+  Through your own ChatGPT account, under that account's data settings. That includes your sales call transcripts and the turns of agents set to GPT-6.2 Sol.
 </Accordion>
 
 ---
