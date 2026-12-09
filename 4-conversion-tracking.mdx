@@ -3088,6 +3088,9 @@ These settings appear on more than one source. Where a source uses one, its acco
     3. **GoHighLevel stage re-entries.** Turn on **Only one entry per stage, per contact**.
     4. **The same event arriving through two routes**, for example a Shopify order counted by both the Shopify source and a webhook you built yourself. Keep one route.
     5. **A CSV import re-run.** Use the **Remove duplicates** option in the Clean step.
+    6. **Your CRM workflow or Zap fires twice for the same person.** Each run reaches Cortana as a real event. Check the automation's run history for a repeat, keep one trigger, then send one test lead and confirm it makes one entry.
+    7. **A calendar synced into a calendar a source counts.** A Google or Outlook calendar syncing into a CRM calendar your booking source counts writes events nobody booked. Sync it as busy time only, or into a calendar no source counts.
+    8. **HubSpot meeting copies.** When HubSpot also syncs the calendar Calendly books into, each Calendly booking makes two HubSpot meetings: the scheduler's and the calendar sync's. On a **Meeting Updated** source, fill **Meeting name contains** with your real meeting type names.
   </Accordion>
 
   <Accordion title="Revenue is missing or wrong">
@@ -3101,6 +3104,12 @@ These settings appear on more than one source. Where a source uses one, its acco
 
   <Accordion title="The Add Source button is not there">
     The button only renders for users with permission to manage tracking. If you can see the conversion but not the **Add Source** button, ask an account admin to grant you tracking permissions.
+  </Accordion>
+
+  <Accordion title="My bookings outnumber my leads, or far more of them are untracked">
+    Some people reach your calendar without passing your lead form: a booking link sent to them directly, a phone call, a walk-in. Your Lead conversion never sees them, so a later step can outnumber leads, and those people have no tracked visit.
+
+    **Fix:** pick a few of those bookings and find how each person first came in. Then add that path as a source on your Lead conversion, for example the calendar's booking event, or add a call tracking source such as CallRail if they phone.
   </Accordion>
 </AccordionGroup>
 

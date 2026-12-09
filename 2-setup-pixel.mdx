@@ -46,3 +46,25 @@ Now that your domain is verified, it’s time to get that code onto your site.
 </Tip>
 
 Once that's saved, your pixel is live and you're ready to start tracking with total accuracy.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My tracking domain stays on Pending DNS setup">
+    Check the CNAME record at your DNS host:
+
+    - Its name matches the subdomain you added in Cortana exactly.
+    - It points to the **Value** Cortana shows you for it.
+    - On Cloudflare, its **Proxy status** is **DNS only** (the grey cloud), never **Proxied**.
+
+    Then click **Verify Domain** again.
+  </Accordion>
+
+  <Accordion title="My leads show no page visits or ad, but the pixel is installed">
+    Cortana can only credit a visit it saw. The usual reasons it saw none:
+
+    - **A cookie consent banner holds the pixel back.** When your banner, or a tag manager waiting for consent, loads the Cortana pixel only after a visitor accepts, every visitor who doesn't accept goes untracked. Check how your consent setup loads the pixel, then submit a test lead and confirm it shows its visit.
+    - **The lead came before the pixel went live.** People who signed up before you installed the pixel have no visit to credit.
+    - **The lead never passed a tracked page.** A phone call or a calendar link sent directly skips the pixel.
+  </Accordion>
+</AccordionGroup>

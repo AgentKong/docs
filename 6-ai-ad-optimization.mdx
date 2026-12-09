@@ -402,6 +402,27 @@ A bar shows how many went out.
   </Accordion>
 </AccordionGroup>
 
+## Meta troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My Meta ad set stopped spending, but the pixel fires">
+    Check which event the ad set optimizes for in Meta Ads Manager. If nothing sends that event to this pixel any more, not Cortana and not your own pixel code, Meta has nothing to optimize on.
+
+    **Fix:** click **Manage** on the Meta CAPI card to see the events Cortana sends. Switch the ad set to a standard event Cortana sends, such as Lead or Schedule. If none fits, build a custom conversion in Meta Events Manager on one of Cortana's events and optimize for that.
+  </Accordion>
+
+  <Accordion title="Meta gets no events from my site, but Cortana records the visits">
+    A site-speed or caching plugin can delay Meta's pixel script (`fbevents.js`) while the code that starts the pixel runs at once. The browser console then shows `fbq is not defined`, and Meta receives nothing.
+
+    **Fix:** keep Meta's pixel code out of the delay.
+
+    - **A plugin that delays only the scripts on its list:** remove every entry that matches Meta's pixel, such as `fbevents` or `connect.facebook.net`.
+    - **A plugin that delays every script**, such as WP Rocket's **Delay JavaScript execution**: add `fbevents.js` to its exclusions (in WP Rocket, **Excluded JavaScript Files**), and add `nowprocket` to the `<script>` tag that holds your Meta pixel code.
+
+    Clear the cache and reload the page: Meta's PageView should now fire as the page loads.
+  </Accordion>
+</AccordionGroup>
+
 ## Meta CAPI FAQ
 
 ### Do I need a Conversions API access token for Meta?
