@@ -574,6 +574,29 @@ Use the merge fields to drop in real details. They fill in the person's name, th
   Emails go out from your own web address once you set one up. Do that under **Settings → Sending Email**.
 </Note>
 
+### Send a copy to someone else
+
+{/* last-verified: 2026-12-09 against src/components/calendar/notification-cc-field.tsx, src/lib/notifications/notification-cc.ts, src/lib/notifications/notification-recipients.ts, src/lib/notifications/schedule-notifications.ts, src/lib/notifications/booking-email-layout.ts, src/lib/platform-actions/calendars/notifications.ts and copy.ts, src/lib/booking/book-event-type/provider-passthrough.ts (app branch cor-4972-booking-email-cc, COR-4972; checked on its preview 2026-12-09). Publish only once that branch is live. */}
+
+Your team can get the booking emails too.
+
+So can a manager, or a shared inbox.
+
+1. Open the **Notifications** tab.
+2. In an email, click **Also send a copy to someone**. Type an email address. Press **Enter**.
+3. Click **Save**.
+
+Each person gets their own copy.
+
+Add up to 10 people to each email.
+
+Each calendar has its own list. So does each email in it.
+
+<Frame caption="Two people get a copy of the Booking Confirmed email.">
+  <img className="block dark:hidden" src="/images/appointments/calendars/32-also-send-to.png" alt="The Notifications tab of a calendar. A Booking Confirmed email card shows an Also send to box holding sales@yourcompany.com and manager@yourcompany.com, with the hint Each person gets their own copy of this email. Badge 1 marks the Notifications tab, badge 2 the Also send to box, badge 3 the Save button." />
+  <img className="hidden dark:block" src="/images/appointments/calendars/32-also-send-to-dark.png" alt="The Notifications tab of a calendar. A Booking Confirmed email card shows an Also send to box holding sales@yourcompany.com and manager@yourcompany.com, with the hint Each person gets their own copy of this email. Badge 1 marks the Notifications tab, badge 2 the Also send to box, badge 3 the Save button." />
+</Frame>
+
 ### When Google or Outlook is connected
 
 {/* last-verified: 2026-12-08 against src/lib/booking/invite/ (host-calendar.ts, invite-state.ts, rsvp-poll.ts, rsvp-apply.ts, event-time-drift.ts), src/lib/google-calendar/api-client.ts (a refused invitation), re-read after the review,, src/lib/notifications/booking-email-layout.ts, src/utils/appointment-email.utils.ts, src/components/calendar/notification-audience.tsx, src/lib/notifications/reminder-audience.ts, src/components/tracking/booking-calendar-event-picker.tsx (built, not yet shipped). */}
@@ -702,6 +725,43 @@ Each booking counts once, when Cortana finds the **Yes**.
     **Can I stop reminders for people who confirmed?**
 
     Yes. Set the reminder's **Audience** to **Only people who haven’t confirmed**.
+  </Accordion>
+  <Accordion title="Also send to: every rule">
+    It works on every email. **Booking Confirmed**, **Reminder**, **Follow Up**, **Booking Cancelled** and **Booking Rescheduled**.
+
+    It never goes by text. The box shows only when **Provider** is **Email**.
+
+    It goes out whoever the **Recipient** is: **Invitee**, **Host** or **Both**.
+
+    Their copy has no reschedule or cancel links. It has no calendar file either. Those are for the booker only.
+
+    Someone already getting the email gets it once, not twice.
+
+    A reminder can skip bookers who said Yes. Then it skips their copy too.
+
+    The box takes up to 10 addresses. It refuses a name, half an address, or an address pasted twice. The reason shows under the box.
+
+    Add the next one with **Enter**, a comma or a space. Paste a list, and it splits by itself.
+
+    A new list counts for bookings made after you save. Reminders already set for older bookings keep their old list.
+
+    Cancel and reschedule emails always use the newest list.
+
+    Copy a calendar, and its emails keep their lists.
+  </Accordion>
+  <Accordion title="Who gets the Host email">
+    **Host** sends the email to the account owner's email address.
+
+    It does not go to the team member taking the call.
+
+    To reach that person, add them under **Also send to**.
+  </Accordion>
+  <Accordion title="Calendars that book into GoHighLevel, Calendly, HubSpot or iClosed">
+    These calendars send no Cortana emails.
+
+    The booking is made in that system. That system sends its own emails.
+
+    So **Also send to** does nothing there either. Set it up in that system instead.
   </Accordion>
 </AccordionGroup>
 
@@ -889,6 +949,8 @@ Always book your own calendar once before you send it to anyone.
     Then go to **Settings → Sending Email**. Until your web address is verified, emails go out from a shared sender. Those land in spam more often.
 
     Also ask the person to look in their spam folder.
+
+    Does the calendar book into GoHighLevel, Calendly, HubSpot or iClosed? Then Cortana sends no emails. That system sends its own.
   </Accordion>
 
   <Accordion title="Bookings go to the wrong person">
@@ -929,6 +991,22 @@ Always book your own calendar once before you send it to anyone.
 ## FAQ
 
 <AccordionGroup>
+  <Accordion title="My team member doesn't get the booking email, only the owner does">
+    **Host** means the account owner's email.
+
+    Open **Notifications**. In the email, click **Also send a copy to someone**. Add your team member's email. Click **Save**.
+
+    See [Send a copy to someone else](#send-a-copy-to-someone-else).
+  </Accordion>
+  <Accordion title="I added someone to Also send to but they got nothing">
+    Check three things.
+
+    The email's **Provider** is **Email**, not SMS.
+
+    You clicked **Save** before the booking came in.
+
+    The calendar does not book into GoHighLevel, Calendly, HubSpot or iClosed. Those send their own emails, not Cortana's.
+  </Accordion>
   <Accordion title="Do I need to connect Google Calendar to take bookings?">
     No. Your calendar works on its own.
 
