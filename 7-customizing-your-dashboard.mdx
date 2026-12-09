@@ -50,6 +50,7 @@ description: "Start your attribution table from a funnel template, drag columns 
   04:42 Uh, last click is self-explanatory. It's going to be the last click that took, took inside of their journey. Scientific is an interesting one.\
   04:52 It's basically a rolling 30 day window. Uh, so it's going to be the first click within 30 days before they converting, before they converted.\
   04:59 If there's no click in that window, it'll fall back to the most recent paid ad. And then if there's no paid ad, then it will fall back to the first click.\
+  Correction: with no click in the window, Scientific shows what Paid Priority shows, the most recent paid ad, else the last click.\
   05:06 So that way there's always an answer, right? So this is basically a rolling 30 day window. Um, I would just recommend most of the time doing paid priority.\
   05:13 Unless you're specifically looking for this. And on top of that, we have first click. So it's going to give the credit to the very first click that the customer took within your business.\
   05:23 So these are our different attribution models. Again, for most of the time, I would recommend paid priority. Because it's going to find the last paid touch source.\
@@ -276,7 +277,7 @@ You can change how data credit is shared among touchpoints by using the **Attrib
 
 - **Paid Priority** _(Default System setting)_ Gives 100% of the conversion credit to the most recent **paid ad** the customer clicked before converting. If the user’s journey didn’t include a paid ad click, the platform safely falls back to a standard **Last Click** model so your data remains complete.
 - **Last Click** Gives total credit to the final touchpoint in the customer's journey before conversion, regardless of organic or paid origin.
-- **Scientific** Utilizes a rolling 30-day window. Credit goes to the _first click_ that occurred within 30 days of the conversion. If no touchpoints exist inside that window, it looks for the most recent paid ad; if none are found, it records the absolute first click of the journey.
+- **Scientific** Utilizes a rolling 30-day window. Credit goes to the _first click_ that occurred within 30 days of the conversion, and a person's next conversion within 30 days of their last one keeps the same ad. With no click in the window, it shows what Paid Priority shows: the most recent paid ad, else the last click.
 - **First Click** Gives 100% of the conversion credit to the very first documented interaction the customer had with your brand, even if it took place months prior.
 
 ---
