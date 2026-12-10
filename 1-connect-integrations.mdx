@@ -63,7 +63,7 @@ Data sources bring in your leads, bookings and sales. Find your tool in the grou
 - **CRMs:** GoHighLevel, HubSpot, Salesforce, Close.io.
 - **Payments and stores:** Stripe, PayPal, Shopify, WooCommerce, Whop, Kajabi, Commas (Fanbasis), Shopier, NMI.
 - **Forms and funnels:** Typeform, Tally Forms, ClickFunnels, iClosed.
-- **Calendars, calls and meetings:** Calendly, Cal.com, CallRail, Fathom, Fireflies.
+- **Calendars, calls and meetings:** Calendly, Cal.com, CallRail, Fathom, Fireflies, Granola.
 - **Webinars:** Zoom, WebinarJam.
 - **Affiliates and imports:** FirstPromoter, Hyros Data Import.
 
@@ -708,7 +708,7 @@ New calls arrive within minutes of Fireflies finishing the transcript. The optio
     - the **Recordings** list on a CRM deal,
     - the **Call Recordings** tab of the Sales dashboard.
 
-    Each call shows its transcript and AI summary. Cortana has no player for Fireflies calls. Click **Open in Fireflies** to watch one.
+    Each call shows its transcript and AI summary. In the first two, click **Play recording** to watch the call there. This needs Fireflies' Pro plan or higher. On the Sales dashboard, click **Open in Fireflies**. See [Watch a Fireflies call](/8-customer-journey-views#watch-a-fireflies-call).
 
     The AI summary can arrive a little after the call. Cortana fills it in once Fireflies has it.
   </Accordion>
@@ -790,6 +790,216 @@ New calls arrive within minutes of Fireflies finishing the transcript. The optio
 </AccordionGroup>
 
 **Next:** count Fireflies calls as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Fireflies**.
+
+### Connecting Granola
+
+{/* last-verified: 2026-12-10 against the app source: src/components/integrations/granola/ (connect box, Manage window, card, key help), src/components/integrations/call-recorder/ (the shared connect flow, Manage window and card), src/lib/granola/ (copy.ts, constants.ts, sync-business.ts, sync-meeting.ts, normalize.ts), src/server/api/routers/granola.router.ts, src/components/contact-modal/CallRecordingsPane.tsx. Granola's own menus and plans: docs.granola.ai, read 2026-12-10. Screen: Settings → Integrations → Granola card. */}
+
+Granola brings your call summaries and transcripts onto your contacts.
+
+**How it connects:** paste your Granola API key. Cortana checks it with Granola first.
+
+<Steps>
+  <Step title="Make an API key in Granola">
+    Open the Granola desktop app. Go to **Settings**, then **Connectors**, then **API keys**.
+
+    Create a new key with **Personal notes** ticked. Copy the key.
+
+    API keys need Granola's Business or Enterprise plan. The free plan has none. On Enterprise, your Granola admin must allow it first.
+  </Step>
+  <Step title="Paste the key and check it">
+    Click **Connect** on the **Granola** card. The **Connect Granola** box opens. It shows three steps: **API key**, **History**, **Call types**.
+
+    1. Paste the key into **Granola API key**. Click **Check key**.
+    2. Under the field, **What the key needs** lists Granola's rules. They are explained below.
+    3. You see **Granola accepted this key.** Click **Next**.
+
+    <Frame caption="Paste the key and click Check key. Then click Next.">
+      <img className="block dark:hidden" src="/images/integrations/granola/01-check-key.png" alt="Connect Granola box on the API key step. A hidden key is in the Granola API key field, boxed 1. The What the key needs box is boxed 2. Below it, the green line Granola accepted this key. Next is boxed 3." />
+      <img className="hidden dark:block" src="/images/integrations/granola/01-check-key-dark.png" alt="Connect Granola box on the API key step. A hidden key is in the Granola API key field, boxed 1. The What the key needs box is boxed 2. Below it, the green line Granola accepted this key. Next is boxed 3." />
+    </Frame>
+  </Step>
+  <Step title="Pick how far back to go">
+    Cortana asks **How far back should we pull your Granola calls?**
+
+    1. Pick **7 days**, **14 days**, **30 days** or **90 days**. **30 days** is picked to start. It is marked **Recommended**.
+    2. Click **Connect Granola**.
+
+    <Frame caption="Pick how far back to go. 30 days is picked to start.">
+      <img className="block dark:hidden" src="/images/integrations/granola/02-history.png" alt="History step asking How far back should we pull your Granola calls. The four choices, 7, 14, 30 and 90 days, are boxed 1, with 30 days selected. Connect Granola is boxed 2." />
+      <img className="hidden dark:block" src="/images/integrations/granola/02-history-dark.png" alt="History step asking How far back should we pull your Granola calls. The four choices, 7, 14, 30 and 90 days, are boxed 1, with 30 days selected. Connect Granola is boxed 2." />
+    </Frame>
+  </Step>
+  <Step title="Sort your calls by type">
+    You see **Categorize your calls**. Cortana sorts each call by phrases in its title.
+
+    **Sales Calls** is already there. You can change its phrases. **Suggested phrases** reads your recent Granola titles. Tap one to add it.
+
+    1. To add your own type, click **Add custom call type**.
+    2. Click **Finish setup**.
+
+    <Frame caption="Sales Calls is already there. The preview shows which calls match.">
+      <img className="block dark:hidden" src="/images/integrations/granola/03-call-types.png" alt="Call types step titled Categorize your calls. The Sales Calls card shows its match phrases. Beside it are Suggested phrases and the Live match preview. Add custom call type is boxed 1 and Finish setup is boxed 2." />
+      <img className="hidden dark:block" src="/images/integrations/granola/03-call-types-dark.png" alt="Call types step titled Categorize your calls. The Sales Calls card shows its match phrases. Beside it are Suggested phrases and the Live match preview. Add custom call type is boxed 1 and Finish setup is boxed 2." />
+    </Frame>
+  </Step>
+  <Step title="Sales Call Insights, first time only">
+    You may see **Turn your sales calls into insights**. It charges your wallet.
+
+    Turn it on, or click **Not now**.
+  </Step>
+  <Step title="Done">
+    You see **Granola is connected**. Your past calls come in now, a few at a time.
+
+    Click **Done**. The card now shows **Manage**, and **Connected by** with your name.
+  </Step>
+</Steps>
+
+**When calls come in:** about 5 minutes after Granola writes the summary. Cortana checks Granola every 5 minutes.
+
+A call shared with you later usually comes in within the hour. Cortana looks back 7 days each hour.
+
+**No video:** Granola keeps no recording of your calls. So a Granola call shows its summary and transcript. Click **Open in Granola** to see the note there.
+
+<AccordionGroup>
+  <Accordion title="What the key needs">
+    The box under the key field lists four things:
+
+    | Line | What it means |
+    | --- | --- |
+    | **Personal notes ticked** | A must. Your own calls come in. So do calls a teammate shares with you. |
+    | **A Business or Enterprise plan** | A must. Granola's free plan has no API keys. |
+    | **Public notes, only if you want them** | Your choice. It adds calls everyone in your workspace can see. It adds calls in the Team space too. Some of those are not sales calls. |
+    | **On Enterprise, your Granola admin allows it** | Your admin allows **Personal notes** for API keys. They also keep **Read transcripts** on. Without transcripts, calls come in with their summary only. |
+  </Accordion>
+
+  <Accordion title="Which calls come in, and who becomes a contact">
+    Cortana brings in every call your key can read. One Granola key connects per business.
+
+    Cortana finds the people on a call by email. It reads the note's attendees and its calendar invite. Someone with no email there cannot become a lead.
+
+    Your own team is left out. That is:
+
+    - the person who recorded the call,
+    - the person who connected Granola in Cortana,
+    - anyone on the same company email domain as those two.
+
+    A free address like Gmail does not count as a company domain.
+
+    A prospect may share their own Granola note with you. Your teammates still count as team on it. Cortana knows them as people with two or more recent notes.
+
+    No granola.ai address is ever a lead or a contact.
+
+    Everyone else on the call is a lead. Cortana matches each lead to a contact by email. It checks a contact's other emails too. With no match, Cortana makes a new contact.
+
+    A call with only your team on it is skipped. Nothing is stored for it.
+
+    If GoHighLevel is connected, a new contact goes there too.
+
+    The hourly look back can find a call late. If the call ended over 6 hours before, it still counts. But it does not go to GoHighLevel. It starts no AI agent either.
+  </Accordion>
+
+  <Accordion title="Where your Granola calls show">
+    You find them in three places:
+
+    - a contact's **Recordings** tab,
+    - the **Recordings** list on a CRM deal,
+    - the **Call Recordings** tab of the Sales dashboard.
+
+    Each call shows its AI summary. On a contact, click **Read Transcript** to read the transcript.
+
+    Granola keeps no audio or video. So there is no player for a Granola call. Click **Open in Granola** to see the note in Granola.
+  </Accordion>
+
+  <Accordion title="Which calls count as conversions">
+    New calls count on a conversion with a Granola source. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Granola**.
+
+    Past calls from the setup's history never count. They are stored on contacts only. They are not sent to GoHighLevel either.
+  </Accordion>
+
+  <Accordion title="Bring in past calls: Sync last N days">
+    1. Click **Manage** on the **Granola** card.
+    2. Under **Sync Meetings**, pick **Last 7 days**, **Last 14 days**, **Last 30 days** or **Last 90 days**.
+    3. Click **Sync**.
+
+    You see **Sync started. It runs in the background.** The bar reads **Bringing in older calls, done up to** a date.
+
+    You can close the window. The sync keeps going. Older calls come in a few at a time. New calls keep coming in meanwhile.
+
+    A call already in Cortana is skipped. A call new to Cortana works like a new call. So it can count as a conversion.
+
+    Clicking **Sync** again while one runs shows **A sync is already running. Watch the progress bar.**
+  </Accordion>
+
+  <Accordion title="It says: Granola didn't accept this key">
+    The key is wrong, or it was deleted in Granola.
+
+    Copy the key again from Granola: **Settings**, then **Connectors**, then **API keys**. Paste it. Click **Check key**.
+
+    Other messages you may see:
+
+    | Message | What to do |
+    | --- | --- |
+    | **That does not look like a Granola API key. Copy it again from Granola.** | The paste has a space in it or is cut short. Copy it again. |
+    | **This key cannot read notes. Make a new key with Personal notes ticked, on a Business or Enterprise plan. On Enterprise, your Granola admin has to allow Personal notes for API keys first.** | Make a new key with **Personal notes** ticked. On Enterprise, ask your Granola admin first. |
+    | **This key cannot list notes, so no calls would come in. Make a personal key with Personal notes ticked.** | Make a personal key with **Personal notes** ticked. |
+    | **Your Granola workspace only takes API requests from its allowed networks, and Cortana's is not one. Ask your Granola admin about the workspace's IP allowlist, then check the key again.** | Ask your Granola admin about the IP allowlist. Then click **Check key** again. |
+    | **Granola has suspended the account that made this key. Make a key from an active Granola account.** | Make a key from an active account. |
+    | **Your Granola workspace's subscription is not active. Granola's API needs an active Business or Enterprise plan.** | Your Granola plan has ended. Renew it, then check the key again. |
+    | **Granola is busy right now. Try again in a minute.** | Wait a minute, then click **Check key** again. |
+    | **We couldn't reach Granola. Try again in a minute.** | Wait a minute and try again. |
+    | **You do not have permission to manage integrations.** | Ask someone who manages this business's integrations. |
+  </Accordion>
+
+  <Accordion title="It says: It can read no notes yet">
+    You see it under **Granola accepted this key.** The key works. It just found no calls yet.
+
+    That is normal for a new Granola account. Granola lists a call only once its summary is written.
+
+    Do you already have calls in Granola? Then this key cannot list them. Make a personal key with **Personal notes** ticked.
+  </Accordion>
+
+  <Accordion title="The card says Needs reconnect">
+    Granola stopped accepting the saved key. New calls stop until you paste a new one.
+
+    It happens when the key is deleted or the plan ends. An admin who limits API keys can cause it too.
+
+    1. Click **Reconnect** on the **Granola** card.
+    2. You see **Granola stopped accepting this key**.
+    3. Paste a new key into **Granola API key**. Click **Check key**.
+    4. Click **Connect Granola**.
+
+    You see **Granola reconnected. Your calls are coming in again.**
+
+    Your settings stay. Calls from the break come in again. They go back as far as your setup's history.
+
+    {/* TODO: verify whether calls brought back after a reconnect count as conversions. The reconnect reads them back like the setup's history (stored, no conversion), and the conversion import it also queues is not in the runner's scope yet (src/lib/integration-backfill/strategies/granola.ts). */}
+  </Accordion>
+
+  <Accordion title="It says: Paused by Granola's rate limit">
+    Granola limits how fast a key can ask for calls. When the limit is hit, Cortana waits.
+
+    **Manage** may show **Paused by Granola's rate limit, resuming automatically**.
+
+    Cortana starts again by itself. You do not need to do anything. Calls from the pause come in at the next hourly look back.
+  </Accordion>
+
+  <Accordion title="Using Granola with Fathom or Fireflies">
+    You can connect more than one call recorder. They share one list of call types.
+
+    Edit that list in any **Manage** window, on the **Call Groups** tab.
+  </Accordion>
+
+  <Accordion title="Disconnecting Granola">
+    Click **Manage**, then **Disconnect**.
+
+    Cortana asks **Disconnect Granola? New calls stop coming in. Calls already in Cortana stay.** Click **Disconnect**.
+
+    Cortana deletes its copy of your key.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** count Granola calls as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Granola**.
 
 ## Webinars
 

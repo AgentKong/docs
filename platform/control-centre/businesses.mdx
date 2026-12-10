@@ -20,7 +20,16 @@ This page provides a clear, at-a-glance table of all your business accounts.
 ### Key Features & Columns:
 
 - **Search businesses:** Quickly find a specific account by typing its name in the search bar.
-- **Business List:** A sortable list of all your accounts. The columns include:
+- **Business List:** A sortable list of all your accounts. The columns are:
+  - **Business**: the name. Click it to open that business. A **Shared** tag marks a business another account shared with you.
+  - **AI Generated Revenue**: shows *(Coming Soon)* when there is no figure.
+  - **Industry**: what the business does.
+  - **Created**: the day it was added.
+  - **Billing**: how a SaaS Mode client pays you. See [The Billing column](#the-billing-column).
+  - **SaaS Mode**: turn it on to bill this client yourself.
+  - **Actions**: the pencil edits the business. The bin deletes it.
+
+  Click **Business**, **AI Generated Revenue**, **Industry** or **Created** to sort by it. Shared businesses have no **SaaS Mode** switch and no bin.
 - **Bulk Actions:** By using the checkboxes next to each business name (or the main checkbox at the top), you can select multiple businesses at once to perform a **bulk delete**.
 
 ## Adding a New Business
@@ -38,3 +47,66 @@ You can create a new business account from two locations on this page:
 4. Click **"Update Business"** to save your changes.
 
 **Important Note on Plans:** Cortana does not limit the number of *businesses* you can create. However, your subscription plan may have limits on the total number of *AI agents* you can create across all your businesses.
+
+## The Billing column
+
+{/* last-verified: 2026-12-10 against the app code (built, not yet shipped). Sources: src/components/tables/business-table/BusiessTable.tsx; src/components/billing/white-label-billing-badge.tsx; src/lib/billing/white-label-billing-state.ts; src/server/lib/white-label-billing-rows.ts; src/server/api/routers/user.router.ts (getUserBusinesses); src/server/api/routers/business-subscription.router.ts (getBusinessSubscription); src/components/forms/manage-business-form.tsx (SaaSBillingSummary); src/components/modal/business-modal.tsx; src/components/ui/badge.tsx. App route: Control Centre, Businesses. */}
+
+Do you bill clients yourself with **SaaS Mode**?
+
+The **Billing** column shows how each one pays.
+
+1. Go to **Control Centre** > **Businesses**. Find the **Billing** column.
+2. Read the client's badge. Under it is a date. For example, **Active** with *Renews Dec 30, 2026*.
+3. No badge? Check that row's **SaaS Mode** switch. The badge shows only when it is on.
+
+<Frame caption="The Billing column. Each SaaS Mode client gets a badge and a date.">
+  <img className="block dark:hidden" src="/images/control-centre/businesses/01-billing-column.png" alt="The Businesses list with made-up business names. Box 1 marks the Billing column header. Box 2 marks an Active badge with its renewal date under it. Box 3 marks a SaaS Mode switch." />
+  <img className="hidden dark:block" src="/images/control-centre/businesses/01-billing-column-dark.png" alt="The Businesses list with made-up business names. Box 1 marks the Billing column header. Box 2 marks an Active badge with its renewal date under it. Box 3 marks a SaaS Mode switch." />
+</Frame>
+
+The **Edit Business** pop-up shows the badge too.
+
+Click the pencil in **Actions**. Look in the **Billing (SaaS Mode)** box.
+
+Its **Plan:** line names their plan. Below it is the link your client subscribes with. Click **Copy** to copy it.
+
+<AccordionGroup>
+  <Accordion title="What each badge means">
+    - **Active** (green). *Renews* and a date: their next charge. *Trial ends* and a date: they are on a trial.
+    - **Cancelling** (yellow). *Ends* and a date. The plan is set to cancel. It runs until that day.
+    - **Payment failed** (red). *Since* and a date: the day it failed. Stripe is retrying the card. *Retries ended* and a date: Stripe stopped trying. It no longer bills them.
+    - **Awaiting payment** (yellow). *Since* and a date. They started checkout. Their first payment has not gone through yet.
+    - **Paused** (grey). *Since* and a date: the day it was paused.
+    - **Cancelled** (grey). *Ended* and a date: the day the plan ended.
+    - **Never subscribed** (outline only). No date: they never started a plan. *Signup expired* and a date: their first payment never went through.
+  </Accordion>
+
+  <Accordion title="A client with more than one subscription">
+    The badge shows the one that needs you first.
+
+    The order is **Payment failed**, **Active**, **Cancelling**, **Awaiting payment**, **Paused**, **Cancelled**, then **Never subscribed**.
+
+    So a failed payment always shows. It wins even beside an active plan.
+  </Accordion>
+
+  <Accordion title="Where the badge comes from">
+    Stripe tells Cortana about each change to a client's plan. Cortana saves it.
+
+    The badge reads what Cortana saved. It does not ask Stripe when the page loads.
+
+    SaaS Mode on, but no plan yet? The badge reads **Never subscribed**.
+  </Accordion>
+
+  <Accordion title="Why is the Billing cell empty for a client?">
+    SaaS Mode is off for that business. You do not bill that client through Cortana.
+
+    To bill them, turn on their **SaaS Mode** switch. Then confirm in the **Enable SaaS Mode** pop-up.
+  </Accordion>
+
+  <Accordion title="Why did my client cancel?">
+    The badge cannot say. Cortana does not keep the reason a client cancels.
+
+    It shows only that they cancelled, and the date.
+  </Accordion>
+</AccordionGroup>

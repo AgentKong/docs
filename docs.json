@@ -73,6 +73,7 @@
                 "pages": [
                   "platform/control-centre/unified-attribution",
                   "platform/control-centre/businesses",
+                  "platform/control-centre/templates",
                   "platform/control-centre/users",
                   "platform/control-centre/business-sharing",
                   "platform/control-centre/settings",

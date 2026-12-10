@@ -231,6 +231,97 @@ A tiered setup is two conversions on the same leads. **Lead** counts every lead.
   </Accordion>
 </AccordionGroup>
 
+## Search conversions by name, email or phone
+
+{/* last-verified: 2026-12-10 against the app code (built, not yet shipped). Sources: src/components/tracking/conversion-setup-tab.tsx, conversion-dashboard.tsx, conversions-search-ui.tsx, use-conversions-search.ts; src/hooks/use-conversions-dashboard-url-state.ts; src/lib/tracking/conversions-search-rules.ts, conversions-contact-search.ts; src/lib/analytics/drilldown-contact-search.ts; src/app/api/tracking/conversions/route.ts and export/route.ts; src/server/lib/widgets/people-access.ts; src/lib/permissions/constants.ts. App route: Ad Tracking, Conversion Setup, Conversions Dashboard. */}
+
+The **Conversions Dashboard** lists every conversion.
+
+You can narrow it to one person.
+
+1. Go to **Ad Tracking** > **Conversion Setup**. Click **Conversions Dashboard**.
+2. Type their name, email or phone in the search box. It sits on the **Recent Conversions** card.
+3. To download their conversions, click **Export**.
+
+<Frame caption="Type a name. Only that person's conversions show.">
+  <img className="block dark:hidden" src="/images/ad-tracking/conversion-setup/01-search-conversions.png" alt="The Conversions Dashboard. Box 1 marks the Conversions Dashboard sub-tab. Box 2 marks the search box, with a name typed in it. The list shows two matching conversions. Names and emails are blurred. Box 3 marks Export, above the list." />
+  <img className="hidden dark:block" src="/images/ad-tracking/conversion-setup/01-search-conversions-dark.png" alt="The Conversions Dashboard. Box 1 marks the Conversions Dashboard sub-tab. Box 2 marks the search box, with a name typed in it. The list shows two matching conversions. Names and emails are blurred. Box 3 marks Export, above the list." />
+</Frame>
+
+Type at least 2 characters.
+
+The list updates when you stop typing.
+
+The total reads, for example, *2 conversions match*.
+
+Your date range and filters stay on. The search looks only inside them.
+
+To clear it, click the x in the box. Or press Esc.
+
+<AccordionGroup>
+  <Accordion title="What the search matches">
+    - The box reads **Search name, email or phone**.
+    - It finds contacts whose name, email or phone holds your text.
+    - Type 2 to 100 characters. Under 2, you see the full list.
+    - It searches all your contacts. Then it shows their conversions.
+    - An email finds nobody? It tries the part before the @. So *lena@gmail.com* can find *lena@icloud.com*.
+    - A phone with spaces, dashes or brackets finds nobody? It tries the digits alone.
+  </Accordion>
+
+  <Accordion title="No match: Search All Time">
+    The card reads *No conversions match "ann"*.
+
+    Under it: *Searched Last 14 Days. Check the spelling, or try another of their details.*
+
+    With an event or source filter on, it adds *with your event and source filters*.
+
+    Click **Search All Time** to search every date. The date range changes to **All Time**.
+
+    The button is gone when the range is already **All Time**.
+
+    Click **Clear search** to see the full list.
+  </Accordion>
+
+  <Accordion title="The 500 people limit">
+    A search finds at most 500 people. They count whether they converted or not.
+
+    At the limit, the total reads, for example, *12 conversions of the first 500 people who match*.
+
+    Under it: *Type more of the name, email or phone to narrow it.*
+
+    None of the 500 converted? The card reads *None of the first 500 people who match converted in Last 14 Days. Type more of the name, email or phone.*
+
+    **Export** holds the same 500 people's conversions.
+  </Accordion>
+
+  <Accordion title="Pages, filters and Export during a search">
+    - Your date range and both filters stay on.
+    - The matches come in pages, like the full list. A new search starts on page 1.
+    - Your rows per page stay the same.
+    - **Export** downloads every match, on every page. It uses the same dates, filters and search.
+    - The file name does not include the search.
+    - Go to **Conversion Events** and back. Your search is still there.
+    - Reload the page and the search clears. Your dates and filters stay.
+  </Accordion>
+
+  <Accordion title="Who does not see the search box">
+    - People without the **View contacts** permission. An admin sets it in **Control Centre** > **Users** > the person > **Manage Permissions**.
+    - Anyone who opens Ad Tracking from a share link.
+
+    They still see the list. They just cannot search it by person.
+
+    **Export** needs the **Export data** permission. A share link never shows it.
+  </Accordion>
+
+  <Accordion title="The search didn't finish">
+    A search stops after 10 seconds.
+
+    The card then reads **The search didn't finish**. Under it: *The search took too long to finish. Please try again.*
+
+    Click **Try again**. Or click **Clear search**.
+  </Accordion>
+</AccordionGroup>
+
 ## FAQ
 
 <AccordionGroup>
@@ -252,5 +343,17 @@ A tiered setup is two conversions on the same leads. **Lead** counts every lead.
 
   <Accordion title="Why does my new qualified conversion show zero past leads?">
     A filter counts leads from the moment it is saved. To bring in the past leads that pass it, run a history import on the copy's source from the clock icon on its row. See [Import the history of a filtered conversion](/4-backfill-history#import-the-history-of-a-filtered-conversion).
+  </Accordion>
+
+  <Accordion title="How do I see every sale from one customer?">
+    Go to **Conversion Setup** > **Conversions Dashboard**. Type their name, email or phone in the search box. Set the dates to **All Time**. See [Search conversions by name, email or phone](#search-conversions-by-name-email-or-phone).
+  </Accordion>
+
+  <Accordion title="Why is there no search box on my Conversions Dashboard?">
+    You need the **View contacts** permission. Ask your admin to turn it on. A share link never shows the box.
+  </Accordion>
+
+  <Accordion title="I searched an email and it says no conversions match">
+    The search looks only inside your dates and filters. Click **Search All Time**. Still nothing? Try their name or phone.
   </Accordion>
 </AccordionGroup>

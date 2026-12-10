@@ -381,6 +381,74 @@ Every source is added the same way. Follow these six steps, then open your sourc
     </Note>
   </Accordion>
 
+  <Accordion title="Cortana Videos">
+    **What it tracks:** people who watch your Cortana videos past a mark you pick.
+
+    **Prerequisite integration:** none. Your videos already live in Cortana, under **Video Tracking**.
+
+    <Frame caption="Integration 1, How far into the video counts? 2, Which videos count? 3, and Submit 4.">
+      <img className="block dark:hidden" src="/images/ad-tracking/conversion-sources/cortana-videos/01-videos-form.png" alt="Create Conversion Source dialog with Integration set to Cortana Videos, boxed 1. How far into the video counts? shows Watched 50%, boxed 2, above the line Each person counts once per video. Skipping ahead in the video counts as watched. Which videos count? shows All my videos, new ones too, boxed 3. Submit is boxed 4." />
+      <img className="hidden dark:block" src="/images/ad-tracking/conversion-sources/cortana-videos/01-videos-form-dark.png" alt="Create Conversion Source dialog with Integration set to Cortana Videos, boxed 1. How far into the video counts? shows Watched 50%, boxed 2, above the line Each person counts once per video. Skipping ahead in the video counts as watched. Which videos count? shows All my videos, new ones too, boxed 3. Submit is boxed 4." />
+    </Frame>
+
+    <Steps>
+      <Step title="Pick Cortana Videos in the Integration dropdown">
+        Open **Integration**. Pick **Cortana Videos**.
+      </Step>
+
+      <Step title="Pick how far into the video counts">
+        Open **How far into the video counts?** It reads *Choose how much they watch*. Pick one mark:
+
+        | Option | Counts when the viewer reaches |
+        | --- | --- |
+        | **Watched 25%** | A quarter of the video |
+        | **Watched 50%** | Half of the video |
+        | **Watched 75%** | Three quarters of the video |
+        | **Watched 95% (to the end)** | The end. The last seconds are often an end card. |
+      </Step>
+
+      <Step title="Pick which videos count">
+        **Which videos count?** shows once you pick a mark. It starts on **All my videos, new ones too**.
+
+        - **All my videos, new ones too**: every video counts. So do videos you upload later.
+        - **Only the videos I pick**: tick each video that counts. Search by title, or click **Select All**.
+      </Step>
+
+      <Step title="Save">
+        Click **Submit**. The source gets a name like *Video: Watched 50% (All videos)*.
+
+        Cortana then offers to import past watches. See [4.3) Import your history](/4-backfill-history).
+      </Step>
+    </Steps>
+
+    **How it counts:**
+
+    - A person counts once per video. Watching again adds nothing.
+    - That holds on their other devices too, once Cortana knows them.
+    - Skipping ahead counts. Cortana uses the furthest point they reached.
+    - Each conversion is dated when the watch passed the mark.
+    - **Track first only** still applies. Then a person counts once in all.
+    - Bots never count.
+    - Credit and ad platform sends work like any other conversion.
+
+    **Viewers Cortana does not know yet** still count. Credit comes from the visit they watched on. Later they may share their name or email. Then the conversion moves onto their contact. Cortana checks its credit again. Then it goes to your ad platforms.
+
+    **Change which videos count:** click the pencil on the source's row. Its tip reads **Edit which videos count**. Pick again, then click **Save videos**. The mark never changes. For another mark, add another source.
+
+    <Note>
+      The list shows your newest 200 videos. One source can pick up to 200. Need more? Pick **All my videos, new ones too**. A video in the trash stops counting.
+    </Note>
+
+    | You see | What to do |
+    | --- | --- |
+    | *Please choose how far into the video counts* | Pick a mark first. |
+    | *Pick at least one video, or count all your videos* | Tick a video, or pick **All my videos, new ones too**. |
+    | *You have no videos yet. Upload one in Video Tracking, or count all your videos so new ones are included.* | Upload a video. Or count all your videos. |
+    | *Your videos could not be loaded. Close this and try again.* | Close the box. Then open it again. |
+    | *One of those videos is no longer in your library. Pick again.* | A picked video is in the trash now. Pick again. |
+    | *The videos this source counted are all in the trash, so it counts nothing now. Pick other videos, or count all your videos.* | Pick other videos. Or count all of them. |
+  </Accordion>
+
   <Accordion title="Cortana Webinars">
     **What it tracks:** one webinar event, such as **Registered** or **Attended**, for every Zoom webinar and meeting in your business.
 
@@ -850,6 +918,49 @@ Every source is added the same way. Follow these six steps, then open your sourc
         Open a contact who came from Local Services Ads: a **Google LSA** card sits at the top of their journey. It lists each lead with its type, its status, and whether Google charged for it or credited it back. Open a lead to see its calls, with their length and an **Open recording in Google** link (it opens in Google Ads, signed in), and its messages.
       </Accordion>
     </AccordionGroup>
+  </Accordion>
+
+  <Accordion title="Granola">
+    **What it tracks:** Granola calls. Each counts once it has its summary and is saved to its contacts.
+
+    **Prerequisite integration:** Granola. When not connected: `Granola is not connected. Go to Settings → Integrations to connect.` See [Connecting Granola](/1-connect-integrations#connecting-granola).
+
+    <Frame caption="Granola has one event: Meeting Recorded.">
+      <img className="block dark:hidden" src="/images/ad-tracking/conversion-sources/granola/01-granola-form.png" alt="Create Conversion Source dialog. The Integration dropdown is set to Granola, boxed 1. The When to track dropdown is open on its one option, Meeting Recorded, boxed 2. Submit is boxed 3." />
+      <img className="hidden dark:block" src="/images/ad-tracking/conversion-sources/granola/01-granola-form-dark.png" alt="Create Conversion Source dialog. The Integration dropdown is set to Granola, boxed 1. The When to track dropdown is open on its one option, Meeting Recorded, boxed 2. Submit is boxed 3." />
+    </Frame>
+
+    <Steps>
+      <Step title="Pick Granola in the Integration dropdown">
+        Granola has a padlock until it is connected. While the connection is checked you see **"Checking Granola status..."**.
+      </Step>
+
+      <Step title="Set When to track">
+        Placeholder: **"Select when to count a conversion"**. Granola has one event:
+
+        | Option | Fires when |
+        | --- | --- |
+        | **Meeting Recorded** | A Granola call has its summary and is saved to its contacts |
+      </Step>
+
+      <Step title="Save">
+        Click **Submit**. There is nothing else to set.
+      </Step>
+    </Steps>
+
+    **How it counts:**
+
+    - One conversion per lead per call. A call with two leads makes two.
+    - It is dated at the time of the call.
+    - Credit comes from the lead's own earlier visits. A call carries no UTM.
+    - Your own team never counts. No granola.ai address counts either.
+    - A call shared with you later still counts. Cortana looks back 7 days.
+    - Past calls brought in by the Granola setup never count.
+    - The event can sit on one conversion only. A second one is refused with **Each Granola event can only be used by one conversion to prevent duplicate tracking.**
+
+    <Note>
+      The event fires once Granola writes the call's summary. Cortana checks every 5 minutes. So expect a short delay.
+    </Note>
   </Accordion>
 
   <Accordion title="HubSpot">
