@@ -177,7 +177,10 @@
             "group": "Google Ads",
             "icon": "google",
             "pages": [
-              "extension/google-ads"
+              "extension/google-ads-overview",
+              "extension/google-ads-reading-your-data",
+              "extension/google-ads-conversion-drilldown",
+              "extension/google-ads-troubleshooting"
             ]
           },
           {

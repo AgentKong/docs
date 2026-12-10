@@ -1,0 +1,98 @@
+---
+title: "Reading your data in Google Ads"
+description: "Understand the Cortana columns in Google Ads: conversion counts, cost per, the account total row, and how to see more columns."
+---
+
+{/* last-verified: 2026-12-11, extension 4.62 (branch cor-4907-google-ads-overlay), on ads.google.com/aw/campaigns, /aw/adgroups and /aw/ads.
+    TODO: verify: no Loom walkthrough was supplied for this page. */}
+
+## What you are looking at
+
+Cortana's columns sit in Google's table, right after the name column. Each row is one campaign, ad group or ad.
+
+<Note>
+  **Before you start**
+
+  - A **business** and a **preset** chosen in the Cortana bar. See [Google Ads overview](/extension/google-ads-overview).
+</Note>
+
+<Frame caption="The Cortana columns on the Campaigns page. The numbers match the steps below.">
+  <img src="/images/extension/google-ads/03-cortana-columns.png" alt="The Google Ads Campaigns table with a dark block of Cortana columns after the Campaign column. Badge 1 marks the column names. Badge 2 marks a purple conversion count. Badge 3 marks the totals on the Total: Account row. Badge 4 marks the bar under the block that reads Columns 1 to 8 of 23. Campaign names and budgets are blurred." />
+</Frame>
+
+<Steps>
+  <Step title="Read the column names">
+    Each column is one conversion from your preset, or its **Cost Per**.
+  </Step>
+
+  <Step title="Read a row">
+    A **purple number** is a count you can click. See [Conversion drill-down in Google Ads](/extension/google-ads-conversion-drilldown).
+
+    A dash means there is nothing to show for that row.
+  </Step>
+
+  <Step title="Read the total">
+    **Total: Account** shows Cortana's totals for the whole account.
+  </Step>
+
+  <Step title="See more columns">
+    Click the arrows under the block. The label reads **Columns 1–8 of 23**, with your own count.
+  </Step>
+</Steps>
+
+## What each column means
+
+| Column | What it shows |
+|---|---|
+| **A conversion**, for example a lead or a booking | How many Cortana credited to this row |
+| `Cost Per <conversion>` | Google's cost on this row, divided by that count |
+| **CPM** | Cost for 1,000 impressions |
+| **New Revenue** | Revenue Cortana credited to this row |
+| **ROAS** | Revenue divided by cost |
+| **ROI** | Return on the cost, as a percentage |
+
+Your own columns depend on the preset.
+
+## More detail
+
+<AccordionGroup>
+  <Accordion title="Which dates the numbers cover">
+    The columns follow Google's date picker. Change the date range in Google Ads and the columns reload.
+
+    A long date range takes longer. A full year took about 30 seconds in our test.
+  </Accordion>
+
+  <Accordion title="Where the cost comes from">
+    **Cost Per** columns use the **Cost** Google shows on that row. Keep Google's **Cost** column in the table.
+
+    Without it, Cortana uses the spend it has synced for the account.
+  </Accordion>
+
+  <Accordion title="Rows that stay empty">
+    **Drafts in progress** and Google's filtered total row stay empty. Cortana has no numbers for them.
+
+    {/* TODO: verify: an ad that shares its ad group with other ads is matched only when Google's Ad ID column is on. Not confirmed on a live account with two ads in one ad group. */}
+  </Accordion>
+
+  <Accordion title="Fewer columns on a small window">
+    The block takes at most half of Google's table. A small window shows fewer columns at once. Use the arrows to reach the rest.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why do Cortana's conversions not match Google's Conversions column?">
+    They count different things. Google counts what its own tag saw. Cortana counts conversions it matched to a real person, with the model in **Attribution**.
+  </Accordion>
+
+  <Accordion title="Why is the cost in Cortana's dashboard a little different from Google Ads?">
+    Google Ads shows its own live cost. Cortana's dashboard shows the spend it has synced. In Google Ads, the Cost Per columns use Google's cost on the row.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+<Card title="Conversion drill-down" icon="users" href="/extension/google-ads-conversion-drilldown">
+  See the people behind any number.
+</Card>
