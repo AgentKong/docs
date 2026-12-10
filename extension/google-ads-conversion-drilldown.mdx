@@ -1,0 +1,79 @@
+---
+title: "Conversion drill-down in Google Ads"
+description: "Click any Cortana conversion number in Google Ads to see the contacts behind it, preview a contact's customer journey, and open the raw conversion data."
+---
+
+{/* last-verified: 2026-12-11, extension 4.62 (branch cor-4907-google-ads-overlay), on ads.google.com/aw/campaigns, /aw/adgroups and /aw/ads.
+    TODO: verify: no Loom walkthrough was supplied for this page. */}
+
+## What this is for
+
+A count tells you how many. The drill-down tells you **who**.
+
+<Warning>
+  This window shows real customer names, emails and phone numbers. Take care when screen sharing.
+</Warning>
+
+## Open the drill-down
+
+Click any **purple number** in the Cortana columns. The **Conversion Details** window opens.
+
+<Frame caption="The Conversion Details window. The numbers match the steps below.">
+  <img src="/images/extension/google-ads/04-conversion-details.png" alt="The Conversion Details window, titled with the conversion column name, listing the contacts behind one number. Names, emails and phone numbers are blurred. Each row shows Attribution as Google Ads and the date. Badge 1 marks a contact name, badge 2 the Contact Journey icon and badge 3 the View Data button." />
+</Frame>
+
+<Steps>
+  <Step title="Open the contact">
+    Click the contact's **name**. Their contact card opens, with their messages and journey.
+  </Step>
+
+  <Step title="Preview the journey">
+    Click the icon under **Contact Journey**. The **Customer Journey** list opens.
+  </Step>
+
+  <Step title="See the raw data">
+    Click **View Data**. You see the source, campaign, ad and the **Google Click ID** of that conversion.
+  </Step>
+</Steps>
+
+## The Customer Journey list
+
+<Frame caption="The Customer Journey list for one contact.">
+  <img src="/images/extension/google-ads/05-customer-journey.png" alt="The Customer Journey list open over the Conversion Details window, with tabs for Journey, Stripe, Recordings and Merges. It lists the contact's conversions newest first, each with its date and a View Data link. Contact details and calendar names are blurred." />
+</Frame>
+
+The newest event is on top. Each conversion has its own **View Data** and **Attribution Details**.
+
+## More detail
+
+<AccordionGroup>
+  <Accordion title="Which numbers open the window">
+    Conversion counts open it. **Cost Per**, revenue, **ROAS** and **ROI** do not.
+  </Accordion>
+
+  <Accordion title="The dates in the window">
+    The **Date** is in your computer's time zone.
+  </Accordion>
+
+  <Accordion title="Search the list">
+    Type a name or an email in the search box at the top right.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="The window count is the same as the cell, right?">
+    Yes. The footer reads **Total: 8 conversions** for a cell that reads 8.
+  </Accordion>
+
+  <Accordion title="Why does the Meta CAPI column say not_applicable?">
+    These conversions came from Google Ads. Meta CAPI is for Meta.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+<Card title="Contact details and journey" icon="user" href="/extension/contact-details-and-journey">
+  Everything on the contact card.
+</Card>
