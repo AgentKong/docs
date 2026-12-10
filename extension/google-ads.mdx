@@ -1,0 +1,174 @@
+---
+title: "Google Ads"
+description: "See Cortana's leads, bookings, payments and cost per result inside Google Ads, next to each campaign, ad group and ad, with the Cortana Chrome extension."
+---
+
+{/* last-verified: 2026-12-11, extension 4.62 (branch cor-4907-google-ads-overlay), on ads.google.com/aw/campaigns, /aw/adgroups and /aw/ads.
+    TODO: verify: no Loom walkthrough was supplied for this page. When one is recorded, embed it
+    here with a verbatim transcript inside an <Accordion title="Video transcript"> for the KB. */}
+
+## What you get
+
+Open Google Ads with the extension connected and Cortana adds two things.
+
+A **black Cortana bar** under Google's search bar. A **block of Cortana columns** in the table, right after the name column.
+
+Google's own numbers do not change.
+
+<Note>
+  **Before you start**
+
+  - The extension **installed and connected**. See [Install and connect](/extension/install-and-connect).
+  - Your **Google Ads account connected** in Cortana. See [Connecting Google Ads](/1-connect-integrations#connecting-google-ads).
+  - You are on **Campaigns**, **Ad groups** or **Ads** in Google Ads.
+</Note>
+
+## Set it up
+
+<Frame caption="The Cortana bar and the Cortana columns in Google Ads. The numbers match the steps below.">
+  <img src="/images/extension/google-ads/01-cortana-on-google-ads.png" alt="Google Ads on the Campaigns page with the Cortana extension. A black Cortana bar sits under Google's search bar, with numbered badges on Business, Presets, Attribution and the Columns On switch. In the table, a dark block of Cortana columns sits after the Campaign column, with badge 5 on the block and badge 6 on the bar under it that moves through the columns. Campaign names and money values are blurred." />
+</Frame>
+
+<Steps>
+  <Step title="Choose the business">
+    Click **Business** and pick the business that owns this Google Ads account.
+  </Step>
+
+  <Step title="Choose the columns">
+    Click **Presets** and pick a set of columns. See [Columns and presets](/extension/columns-and-presets).
+  </Step>
+
+  <Step title="Choose how conversions are credited">
+    Click **Attribution**. Pick the model and the date a conversion counts on.
+
+    **Paid Priority** and **Date of Conversion** are the defaults.
+  </Step>
+
+  <Step title="Check the columns are on">
+    The switch reads **Columns On**. Click it to hide or show every Cortana column.
+  </Step>
+
+  <Step title="Read the columns">
+    Each campaign, ad group or ad has its Cortana numbers on its own row.
+
+    The dates follow Google's date picker. Change the date range in Google Ads and the columns reload.
+  </Step>
+
+  <Step title="See more columns">
+    Click the arrows under the block. The label reads **Columns 1–8 of 23**, with your own count.
+  </Step>
+</Steps>
+
+## See who converted
+
+<Warning>
+  This window shows real customer names, emails and phone numbers. Take care when screen sharing.
+</Warning>
+
+Click any **purple number** in the block. The **Conversion Details** window opens.
+
+<Frame caption="The Conversion Details window. The numbers match the steps below.">
+  <img src="/images/extension/google-ads/02-conversion-details.png" alt="The Conversion Details window, titled with the conversion column name, listing the contacts behind one number. Names, emails and phone numbers are blurred. Each row shows Attribution as Google Ads and the date. Badge 1 marks a contact name, badge 2 the Contact Journey icon and badge 3 the View Data button." />
+</Frame>
+
+<Steps>
+  <Step title="Open the contact">
+    Click the contact's **name**. Their contact card opens, with their messages and journey.
+  </Step>
+
+  <Step title="Preview the journey">
+    Click the icon under **Contact Journey**. The **Customer Journey** list opens for that person.
+  </Step>
+
+  <Step title="See the raw data">
+    Click **View Data**. You see the source, campaign, ad and the **Google Click ID** of that conversion.
+  </Step>
+</Steps>
+
+More on this window: [Conversion drill-down](/extension/conversion-drilldown).
+
+## More detail
+
+<AccordionGroup>
+  <Accordion title="Which rows get numbers">
+    Every campaign, ad group and ad row gets numbers.
+
+    **Total: Account** shows the totals for the whole account.
+
+    **Drafts in progress** and Google's filtered total row stay empty. Cortana has no numbers for them.
+
+    {/* TODO: verify: an ad that shares its ad group with other ads is matched only when Google's Ad ID column is on. Not confirmed on a live account with two ads in one ad group. */}
+  </Accordion>
+
+  <Accordion title="Where the cost comes from">
+    **Cost Per** columns use the **Cost** Google shows on that row. Keep Google's **Cost** column in the table.
+
+    Without it, Cortana uses the spend it has synced for the account.
+  </Accordion>
+
+  <Accordion title="Why times look different from Cortana's dashboard">
+    The **Date** in the Conversion Details window is in your computer's time zone.
+  </Accordion>
+
+  <Accordion title="The bar on a small window">
+    The bar gets smaller with the window. First the words **Business**, **Presets** and **Attribution** go. Then the logo text and your name go.
+
+    The block shows fewer columns at once on a small window. Use the arrows to reach the rest.
+  </Accordion>
+
+  <Accordion title="What is different from Meta Ads Manager">
+    There is no **URL Params** column on Google Ads.
+
+    Everything else works the same way. See [Meta Ads Manager overview](/extension/ads-manager-overview).
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The Cortana bar is not there">
+    Open **Campaigns**, **Ad groups** or **Ads**. The bar does not show on other Google Ads pages, like **Overview**.
+
+    Still missing? Open the extension popup and check you are connected. See [Install and connect](/extension/install-and-connect).
+  </Accordion>
+
+  <Accordion title="The bar is there but the columns are missing">
+    Check the switch reads **Columns On**. Then check **Business** has a business picked.
+  </Accordion>
+
+  <Accordion title="Every row shows a dash or zero">
+    The business you picked may not own this Google Ads account. Pick the right one in **Business**.
+
+    Also check the account is connected in Cortana. See [Connecting Google Ads](/1-connect-integrations#connecting-google-ads).
+  </Accordion>
+
+  <Accordion title="The numbers are still loading">
+    A long date range takes longer. A full year took about 30 seconds in our test.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Does this change anything in my Google Ads account?">
+    No. Cortana only adds its bar and columns to the page you see.
+  </Accordion>
+
+  <Accordion title="Why do Cortana's conversions not match Google's Conversions column?">
+    They count different things. Google counts what its own tag saw. Cortana counts conversions it matched to a real person, with the model in **Attribution**.
+  </Accordion>
+
+  <Accordion title="Why is the cost in Cortana's dashboard a little different from Google Ads?">
+    Google Ads shows its own live cost. Cortana's dashboard shows the spend it has synced. In Google Ads, the Cost Per columns use Google's cost on the row.
+  </Accordion>
+
+  <Accordion title="Does it work on ad groups and ads too?">
+    Yes. It works on **Campaigns**, **Ad groups** and **Ads**.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+<Card title="Columns and presets" icon="table-columns" href="/extension/columns-and-presets">
+  Choose which conversion columns appear, and save the set you use.
+</Card>

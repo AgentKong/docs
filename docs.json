@@ -174,6 +174,13 @@
             ]
           },
           {
+            "group": "Google Ads",
+            "icon": "google",
+            "pages": [
+              "extension/google-ads"
+            ]
+          },
+          {
             "group": "Contacts",
             "icon": "user",
             "pages": [
