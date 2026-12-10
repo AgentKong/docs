@@ -1,6 +1,6 @@
 ---
 title: "4.3) Import your history"
-description: "Import your last 30, 60 or 90 days of leads, calls, bookings and sales into Cortana from Meta lead forms, LinkedIn lead forms, GoHighLevel, Typeform, Tally, ClickFunnels, WooCommerce, Close, Stripe, Shopify, HubSpot, Calendly, iClosed, Whop, Cal.com, Google Local Services Ads, Cortana Calendars or Cortana Forms, so your old conversions get matched to the ads that created them. A source with a lead filter imports only the past leads that pass it."
+description: "Import your last 30, 60 or 90 days of leads, calls, bookings and sales into Cortana from Meta lead forms, LinkedIn lead forms, GoHighLevel, Typeform, Tally, ClickFunnels, WooCommerce, Close, Stripe, Shopify, HubSpot, Calendly, iClosed, Whop, Cal.com, Google Local Services Ads, Cortana Calendars, Cortana Forms or Cortana Videos, so your old conversions get matched to the ads that created them. A source with a lead filter imports only the past leads that pass it."
 ---
 
 {/* last-verified: 2026-11-25 against origin/main and the release tree claude/lead-filter-release-2 22a9c9c3fc (sprint lead-filter-groups C1, C2, E2, L9, L12; sprints/cs-machine/07-HISTORICAL-IMPORT.md Phase 7.5). The tool list is SELF_SERVE_PROVIDERS and SOURCE_TYPE_TO_PROVIDER; the clock icon is isBackfillableSourceType (by source type only). Every strategy runs applyResolveGate with the job's retainDiscarded on a historical import; no Kajabi or CallRail import exists. Paths: src/lib/integration-backfill/provider-windows.ts, start-source-backfill.ts, strategies/*.ts (cal-com, cortana-booking, cortana-form, whop, hubspot, calendly, iclosed, meta-leads), native-import-row.ts, native-sources.ts, src/components/tracking/backfill/backfill-offer-dialog.tsx, src/components/tracking/conversion-setup-dialog.tsx, src/app/api/integrations/backfill/cancel/route.ts. */}
@@ -60,7 +60,7 @@ You will find it in **Ad Tracking → Conversion Setup**, on the source's own ro
 
 ## Which sources can be imported
 
-Nineteen tools can be imported. How far back you can go depends on how much history each tool will give us. Every one of them imports only what Cortana can explain, unless you switch on **Also import conversions we can't attribute**.
+Twenty tools can be imported. How far back you can go depends on how much history each tool will give us. Every one of them imports only what Cortana can explain, unless you switch on **Also import conversions we can't attribute**.
 
 | Tool | Furthest back you can go |
 | --- | --- |
@@ -82,6 +82,7 @@ Nineteen tools can be imported. How far back you can go depends on how much hist
 | Google Local Services Ads | 90 days |
 | Cortana Calendars | 90 days |
 | Cortana Forms | 90 days |
+| Cortana Videos | Back to November 1, 2026, when the player started keeping how far each viewer got |
 | Instagram / Facebook comments | Back to the day comment recording was switched on |
 
 **HubSpot** imports **Form Submitted** and **Meeting Booked** sources. A form submission is dated when it was sent, a meeting when it was booked (not when the meeting takes place). HubSpot's list of past form submissions can be short, so a form import may find fewer than you expect. Meetings reach back the whole window. **Deal Stage Changed**, **Meeting Updated** and **Custom Field Updated** sources cannot be imported.
@@ -97,6 +98,10 @@ Nineteen tools can be imported. How far back you can go depends on how much hist
 **Cortana Calendars** and **Cortana Forms** import from Cortana's own records, which are never deleted, so 90 days really is 90 days. They follow the source's calendars or forms, its stage, and its lead filter.
 
 A Cortana Calendars source that counts **Booking confirmed** has nothing to import. Cortana counts each Yes as it comes. An import says *"Booking confirmed has no history to import: Cortana starts reading bookers' answers to the calendar invite when they book, and counts each Yes as it comes"*.
+
+**Cortana Videos** imports the watches Cortana's own video player recorded. Its records start on November 1, 2026. So nothing older can be imported. The window says so: *"The import counts the watches Cortana's video player recorded. It reaches back to November 1, 2026, when the player started keeping how far each viewer got."* Until January 30, 2027, **90 days** reaches past that date. You simply get every watch since then. Nothing fails.
+
+The import follows the source's mark and videos. Each person counts once per video, as live. Each watch is dated when it passed the mark. Watches Cortana cannot tie to a contact are left out. Switch on **Also import conversions we can't attribute** to keep them. Nothing goes to Zapier or GoHighLevel. **Send imported conversions to ad platforms (CAPI)** starts off. Even when on, only the last 7 days are sent. And only for viewers Cortana knows.
 
 **Instagram / Facebook comments** imports the comments Cortana already recorded. Meta never sends old comments, so nothing from before **Record comments** was switched on can be imported. See [Instagram & Facebook comments](/14-instagram-facebook-comments).
 
@@ -128,9 +133,9 @@ On those two, Cortana asks for as much as the tool allows and imports that. You 
 <Note>
   **Other sources cannot be imported, and show no clock icon.**
 
-  Tracking pixels, CSV uploads, URL parameter sources and sources you made by hand have no tool for Cortana to ask, so there is nothing to fetch. Salesforce, Fathom, Fireflies, CallRail, Kajabi, PayPal and Fanbasis sources have no clock icon either.
+  Tracking pixels, CSV uploads, URL parameter sources and sources you made by hand have no tool for Cortana to ask, so there is nothing to fetch. Salesforce, Fathom, Fireflies, Granola, CallRail, Kajabi, PayPal and Fanbasis sources have no clock icon either.
 
-  Past Fireflies calls come in from Fireflies' own **Manage** window instead. See [Connecting Fireflies](/1-connect-integrations#connecting-fireflies).
+  Past Fireflies calls come in from Fireflies' own **Manage** window instead. See [Connecting Fireflies](/1-connect-integrations#connecting-fireflies). Past Granola calls come in the same way, from the Granola card's **Manage** window.
 
   A CSV upload is still how you bring in history from a tool Cortana does not connect to. See [Conversion tracking](/4-conversion-tracking).
 </Note>
@@ -500,6 +505,8 @@ Every source that can be imported and holds a lead filter imports through it: Me
     **Cal.com.** The import follows the source's event: **Booking Created** brings in every booking made in the window, including ones that were later cancelled or moved, as live tracking counted them; **Booking Cancelled** and **Booking Rescheduled** bring in those changes, each dated when it happened. Its meeting links and its lead filter apply. Bookings with no email are skipped.
 
     **Cortana Calendars and Cortana Forms.** The import reads Cortana's own records, so the window is never cut short. It follows the source's calendars or forms, its stage and its lead filter, and the preview is a plain count. See [Import the history of a filtered conversion](#import-the-history-of-a-filtered-conversion).
+
+    **Cortana Videos.** The preview counts the watches the import would add. Watches already counted are left out of it. It gives no guess of how many will import. Past 5,000 watches it says **At least**.
 
     <Warning>
       **For payment tools, the revenue Cortana shows is ad-attributable revenue, not your total revenue.**
