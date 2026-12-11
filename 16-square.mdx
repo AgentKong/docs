@@ -63,9 +63,14 @@ Each payment shows the ad that brought the buyer. Refunds come off the sale.
 
 Want payments from before you connected? Cortana can bring them in.
 
-1. Click **Import past payments** (1). Or click it later in **Manage**.
-2. Pick how far back: **30 days**, **60 days** or **90 days**.
-3. Cortana shows a preview first. Then you confirm.
+1. Click **Import past payments**. Or click it later in **Manage**.
+2. Pick how far back (1): **30 days**, **60 days** or **90 days**.
+3. Click **Preview my last 90 days** (2). Cortana shows what it found first. Then you confirm.
+
+<Frame caption="Pick how far back, then preview.">
+  <img className="block dark:hidden" src="/images/ad-tracking/square/06-import.png" alt="The Backfill your history window for Square: Payment completed. 1 marks the 30 days, 60 days and 90 days choices. 2 marks the Preview my last 90 days button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/square/06-import-dark.png" alt="The Backfill your history window for Square: Payment completed. 1 marks the 30 days, 60 days and 90 days choices. 2 marks the Preview my last 90 days button." />
+</Frame>
 
 Payments older than 7 days are never sent to Meta, Google or TikTok.
 
@@ -78,10 +83,17 @@ All Payments (LTV) already counts every Square payment. Want Square on another c
     Go to **Ad Tracking**. Open **Conversion Setup**, then **Conversion Events**. Click the gear on a conversion. Click **Add Source**.
   </Step>
   <Step title="Pick Square">
-    In **Integration**, pick **Square** (1). The event is **Payment completed**. Its value is what the buyer paid, tips and tax included.
+    Open **Integration**. Pick **Square** (1).
+
+    <Frame caption="Pick Square in the Integration list.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/10-pick-square.png" alt="The Create Conversion Source window with the Integration list open. 1 marks Square." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/10-pick-square-dark.png" alt="The Create Conversion Source window with the Integration list open. 1 marks Square." />
+    </Frame>
+
+    The event is **Payment completed**. Its value is what the buyer paid, tips and tax included.
   </Step>
   <Step title="Choose what counts">
-    Count only some places? Turn on **Only count some places** (2). Then turn off the places that should not count.
+    **Integration** now shows **Square** (1). Count only some places? Turn on **Only count some places** (2). Then turn off the places that should not count.
 
     Count only some items? Type part of an item name in **Item name contains** (3). For example, `Croissant`.
 
@@ -122,13 +134,18 @@ Click **Manage** on the Square card.
 4. **Disconnect**.
 
 <Frame caption="Manage Square.">
-  <img className="block dark:hidden" src="/images/ad-tracking/square/05-manage.png" alt="The Square window for Bloom Bakery. 1 marks Last 7 days: Sales 4, Tied to a person 3, No customer on the sale 1. 2 marks the location switches. 3 marks Import past payments. 4 marks the Disconnect button." />
-  <img className="hidden dark:block" src="/images/ad-tracking/square/05-manage-dark.png" alt="The Square window for Bloom Bakery. 1 marks Last 7 days: Sales 4, Tied to a person 3, No customer on the sale 1. 2 marks the location switches. 3 marks Import past payments. 4 marks the Disconnect button." />
+  <img className="block dark:hidden" src="/images/ad-tracking/square/05-manage.png" alt="The Square window for Bloom Bakery. 1 marks Last 7 days: Sales 48, Tied to a person 41, No customer on the sale 7. 2 marks the location switches. 3 marks Import past payments. 4 marks the Disconnect button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/square/05-manage-dark.png" alt="The Square window for Bloom Bakery. 1 marks Last 7 days: Sales 48, Tied to a person 41, No customer on the sale 7. 2 marks the location switches. 3 marks Import past payments. 4 marks the Disconnect button." />
 </Frame>
 
 ## Disconnect Square
 
-Click **Disconnect** in **Manage**. Cortana asks you to confirm. Click **Disconnect** again.
+Click **Disconnect** in **Manage**. Cortana asks you to confirm. Click **Disconnect** (1) again.
+
+<Frame caption="Confirm the disconnect.">
+  <img className="block dark:hidden" src="/images/ad-tracking/square/07-disconnect.png" alt="The Disconnect Square window. It says Cortana stops receiving new Square payments from Bloom Bakery, and that the 48 Square sales tracked in the last 7 days, every conversion already made and your Square sources stay. 1 marks the Disconnect button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/square/07-disconnect-dark.png" alt="The Disconnect Square window. It says Cortana stops receiving new Square payments from Bloom Bakery, and that the 48 Square sales tracked in the last 7 days, every conversion already made and your Square sources stay. 1 marks the Disconnect button." />
+</Frame>
 
 New Square payments stop coming in. Cortana gives up its access in Square. Everything already tracked stays. Your Square sources stay too.
 
@@ -194,7 +211,20 @@ Want it back? Click **Connect Square** on the card.
     No. A refund only takes money off. Your conversion count stays the same.
   </Accordion>
   <Accordion title="The Square card says Reconnect">
-    Square stopped sharing payments with Cortana. This happens when access is removed in Square. Click **Reconnect** and sign in.
+    Square stopped sharing payments with Cortana. This happens when access is removed in Square. Click **Reconnect** (1) and sign in.
+
+    <Frame caption="Square stopped sharing. Click Reconnect.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/08-reconnect.png" alt="The Square card with a red Reconnect button, marked 1." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/08-reconnect-dark.png" alt="The Square card with a red Reconnect button, marked 1." />
+    </Frame>
+  </Accordion>
+  <Accordion title="It says Square was not connected">
+    You left Square's page without approving, or Square said no. Nothing was changed. Click **Try again** (1).
+
+    <Frame caption="Square was not connected.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/09-not-connected.png" alt="The Square was not connected window. It says Square sign-in was cancelled, so nothing was connected. 1 marks the Try again button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/09-not-connected-dark.png" alt="The Square was not connected window. It says Square sign-in was cancelled, so nothing was connected. 1 marks the Try again button." />
+    </Frame>
   </Accordion>
   <Accordion title="It says this Square account is connected to another business">
     One Square account connects to one Cortana business. Disconnect it on the other business first.
