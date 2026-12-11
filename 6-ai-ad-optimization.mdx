@@ -125,6 +125,70 @@ If you want to take your optimization to the next level, try these advanced feat
 - **Multiple Event Mappings:** You can send a single event back to Meta as two different event types. For example, if someone buys a VIP upgrade, you can send it back as a "Purchase" _and_ a custom "VIP Upsell" event to train the pixel on both.
 - **Fixed Event Values:** If you don't have a dynamic value, you can set a manual **Event Value**. For example, you can tell Meta every lead is worth \$50 and every appointment is worth \$100. This helps the algorithm prioritize the right traffic based on your internal valuations.
 
+
+### WhatsApp ad chats to Meta
+
+{/* last-verified: 2026-12-11 · route: /business/[businessId]/tracking (AI Ad Optimization tab) · source: src/components/tracking/whatsapp-capi-channel-card.tsx, whatsapp-capi-manage-dialog.tsx, src/lib/whatsapp/capi/process-conversion.ts, sweep.ts */}
+
+When a chat from a WhatsApp ad becomes a conversion, Cortana tells Meta. Meta then learns which ads bring good chats. It runs by itself, every 5 minutes.
+
+You need three things:
+
+1. A connected WhatsApp number. See [**Connecting WhatsApp**](/1-connect-integrations#connecting-whatsapp).
+2. The number ticked on the conversion's **Meta / Instagram / WhatsApp DM** source. See [**4.2) Conversion Sources**](/4-conversion-tracking).
+3. This pixel on, with a mapping for that conversion (Step 3 above).
+
+The WhatsApp card sits under **Meta Conversions API for WhatsApp**, below your pixel. Each number shows the last 7 days:
+
+| Word | What it means |
+| --- | --- |
+| **Sent** | Meta got it. |
+| **Not sent** | Cortana did not send it. The reason is under it. |
+| **Failed** | It did not reach Meta. Cortana tries again every 30 minutes, 5 times in all. |
+
+<Frame caption="Facebook on top, WhatsApp below.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/16-capi-sections.png" alt="AI Ad Optimization. Under Meta Conversions API for Facebook, the pixel card is Active. Under Meta Conversions API for WhatsApp, the WhatsApp card shows +1 555-0101 with 1 Sent, 1 Not sent and 0 Failed, and +1 555-0102 with nothing yet. Remove and Manage buttons are at the bottom." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/16-capi-sections-dark.png" alt="AI Ad Optimization. Under Meta Conversions API for Facebook, the pixel card is Active. Under Meta Conversions API for WhatsApp, the WhatsApp card shows +1 555-0101 with 1 Sent, 1 Not sent and 0 Failed, and +1 555-0102 with nothing yet. Remove and Manage buttons are at the bottom." />
+</Frame>
+
+A common reason under **Not sent**: *No Meta CAPI mapping sends this conversion.* Add a mapping on your pixel to fix it.
+
+- **Turn a number on or off.** Click **Manage** on the WhatsApp card. Flip the number's switch: green sends, grey does not. Click **Done**.
+- **Stop it for every number.** Click the red **Remove**, then **Stop sending**. What was already sent stays in Meta.
+- **Turn it back on.** With every number off, the card says **Connect WhatsApp CAPI**. Click it. Every number sends again.
+
+<Note>
+  **You need the Ad Tracking manage permission.** Without it, you see the card but not the buttons.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="What goes to Meta from WhatsApp">
+    Only the chat itself: the conversion your WhatsApp source made. A website sale goes to Meta through your pixel. It never goes twice.
+  </Accordion>
+  <Accordion title="When a WhatsApp chat is sent">
+    - The chat started from a click-to-WhatsApp ad.
+    - The conversion is within 28 days of the ad click.
+    - Your pixel is on and has a mapping for the conversion.
+    - The number is turned on in **Manage**.
+
+    Each conversion goes once. Meta does not remove copies on WhatsApp, so Cortana is careful.
+  </Accordion>
+  <Accordion title="Which event Meta gets for a WhatsApp chat">
+    The event comes from your pixel's mapping for that conversion. Meta's WhatsApp side takes a fixed list. **Lead** goes as **LeadSubmitted**. **Purchase**, **AddToCart**, **InitiateCheckout** and **ViewContent** go as they are.
+
+    A mapping Meta's WhatsApp side does not take is not sent. The card says why.
+  </Accordion>
+  <Accordion title="What is never sent from WhatsApp">
+    - Test contacts.
+    - Refunds.
+    - Chats from an ad on WhatsApp Status. Meta gives no click for those.
+    - Chats while the number is turned off. Turning it back on sends only new ones.
+  </Accordion>
+  <Accordion title="Why does the WhatsApp card say Nothing yet?">
+    No chat from a WhatsApp ad has become a conversion in the last 7 days.
+  </Accordion>
+</AccordionGroup>
+
 </Accordion>
 
 <Accordion title="Google Ads CAPI" icon="google">

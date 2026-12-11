@@ -1580,7 +1580,296 @@ Click **Get Number**. Cortana opens **Settings → Phone** on the iMessage part.
 
 ### Connecting WhatsApp
 
-WhatsApp is not ready yet. Its card says **Coming Soon**. The card also says it **Can connect through Go High Level**.
+{/* last-verified: 2026-12-11 · route: /business/[businessId]/settings?tab=integrations (the WhatsApp card), /connect/whatsapp/[token], /business/[businessId]/conversations · source: src/components/integrations/whatsapp/WhatsAppConnectDialog.tsx, WhatsAppDialogSteps.tsx, WhatsAppProfilePanel.tsx, WhatsAppTemplatesPanel.tsx, WhatsAppTemplateBuilder.tsx, src/app/connect/whatsapp/[token]/page.tsx, src/components/conversation/message/whatsapp-template-picker.tsx */}
+
+This lets you see which ad started each WhatsApp chat. You can also reply to WhatsApp chats from Cortana.
+
+**How it connects:** Meta opens its own window. You pick your business and your number.
+
+<Note>
+  **Before you start**
+
+  - The number must be on **WhatsApp Business**. A personal WhatsApp number cannot connect.
+  - You need permission to manage integrations for this business.
+</Note>
+
+<Steps>
+  <Step title="Open the WhatsApp card">
+    Go to **Settings**, then **Integrations**. Find the **WhatsApp** card.
+
+    Its button says **Connect** before you connect. It says **Manage** after. It says **Reconnect** if a number stopped working.
+  </Step>
+  <Step title="Click Connect WhatsApp">
+    Meta opens a small window. Cortana shows **Finish in Meta's window**.
+  </Step>
+  <Step title="Pick your business">
+    Choose your Meta business in Meta's window.
+  </Step>
+  <Step title="Pick your WhatsApp number">
+    Choose the number you want in Cortana. Cortana shows it with **Connected.**
+  </Step>
+</Steps>
+
+<Frame caption="The WhatsApp card on Integrations.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/01-whatsapp-card.png" alt="The WhatsApp card. It reads: See which ad started each WhatsApp chat, and reply to WhatsApp chats from Cortana. A Manage button is at the bottom." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/01-whatsapp-card-dark.png" alt="The WhatsApp card. It reads: See which ad started each WhatsApp chat, and reply to WhatsApp chats from Cortana. A Manage button is at the bottom." />
+</Frame>
+
+<Frame caption="The WhatsApp window with two numbers connected.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/02-whatsapp-window.png" alt="The WhatsApp window. It shows 2 connected numbers, +1 555-0101 and +1 555-0102, each Connected with a red Disconnect button. Below are Message templates, Connect another number and Send your client a connect link." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/02-whatsapp-window-dark.png" alt="The WhatsApp window. It shows 2 connected numbers, +1 555-0101 and +1 555-0102, each Connected with a red Disconnect button. Below are Message templates, Connect another number and Send your client a connect link." />
+</Frame>
+
+<Tip>
+  **Use the WhatsApp Business app on your phone?** Meta shows a QR code. Scan it with the app. Your phone keeps working.
+</Tip>
+
+More than one number? Click **Connect another number**.
+
+#### Send your client a connect link
+
+Do you run ads for a client? They can connect their own number. They do not need a Cortana login.
+
+<Steps>
+  <Step title="Click Send your client a connect link">
+    It is at the bottom of the WhatsApp window.
+  </Step>
+  <Step title="Click Make a link">
+    Cortana makes the link.
+  </Step>
+  <Step title="Click Copy">
+    Send the link to your client by email or chat.
+  </Step>
+</Steps>
+
+<Frame caption="The link, ready to copy. Your links are listed below it.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/06-connect-link-made.png" alt="The new link with a Copy button. Under it: Shown once. It works until 1 Dec, or until a number is connected through it. Links you made lists one link, Waiting for your client, with Revoke." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/06-connect-link-made-dark.png" alt="The new link with a Copy button. Under it: Shown once. It works until 1 Dec, or until a number is connected through it. Links you made lists one link, Waiting for your client, with Revoke." />
+</Frame>
+
+- **Copy it now.** Cortana shows the link only once.
+- **It works for 7 days.** It connects one number, then it stops.
+- **Changed your mind?** Click **Revoke**.
+
+Your client opens the link and clicks **Connect WhatsApp**. Meta's window opens, and they pick their number.
+
+#### Set up your WhatsApp profile
+
+Your profile is what customers see when they open your chat: your picture, your name and your details.
+
+<Steps>
+  <Step title="Click WhatsApp profile">
+    It is in the WhatsApp window, under your numbers. Two numbers? Pick one at the top. Each has its own profile.
+  </Step>
+  <Step title="Change what you want">
+    Click **Change picture** for a square JPG or PNG, up to 5 MB. Then write your about line, up to 139 characters, and describe your business, up to 512 characters. Pick your kind of business. Add your address, email and up to two websites.
+  </Step>
+  <Step title="Click Save changes">
+    Cortana sends only what you changed. You see **Saved to WhatsApp**.
+  </Step>
+</Steps>
+
+<Frame caption="Your profile, as customers see it.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/51-profile.png" alt="WhatsApp profile for Bloom Bakery. The picture, the name Bloom Bakery, the number +1 555-0101 and Approved by Meta. Below are the questions: What do customers read under your name? Fresh bread every morning. How would you describe your business?" />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/51-profile-dark.png" alt="WhatsApp profile for Bloom Bakery. The picture, the name Bloom Bakery, the number +1 555-0101 and Approved by Meta. Below are the questions: What do customers read under your name? Fresh bread every morning. How would you describe your business?" />
+</Frame>
+
+Is your number on the WhatsApp Business app? Then its profile lives in the app. Open WhatsApp Business on your phone, then **Settings**, **Business tools**, **Business profile**.
+
+#### Make message templates
+
+A template is a message Meta approves first. After 24 hours, WhatsApp lets you send only a template. So make them before you need them.
+
+<Steps>
+  <Step title="Click Message templates">
+    It is in the WhatsApp window. You see every template, each with Meta's answer.
+  </Step>
+  <Step title="Click New template">
+    Answer each question. The phone on the right shows your message as you type.
+  </Step>
+  <Step title="What is it for?">
+    Pick **Utility** for updates the customer expects, like an order or a booking. Pick **Marketing** for offers and news.
+  </Step>
+  <Step title="Write the message">
+    Pick the language. Type your message. Click **Add a blank** to add a field, like **First name**. Cortana fills it from the contact when you send.
+  </Step>
+  <Step title="Give an example for each blank">
+    Meta reads these when it checks.
+  </Step>
+  <Step title="Name it and click Send to Meta for review">
+    Only your team sees the name. Meta checks it in minutes, at most 24 hours.
+  </Step>
+</Steps>
+
+<Frame caption="The phone shows what your customer will see.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/41-template-new.png" alt="New template. What is it for? Utility is picked. Which language? English (US). What does it say? Hi first_name, your order from business_name is ready. An iPhone on the right shows the message in a WhatsApp chat." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/41-template-new-dark.png" alt="New template. What is it for? Utility is picked. Which language? English (US). What does it say? Hi first_name, your order from business_name is ready. An iPhone on the right shows the message in a WhatsApp chat." />
+</Frame>
+
+<Tip>
+  **Marketing and the US.** Meta does not deliver marketing templates to US numbers right now. Use **Utility** for US customers.
+</Tip>
+
+| What it says | What it means |
+| --- | --- |
+| **Approved** | Ready to send. |
+| **In review** | Meta is checking it. |
+| **Rejected** | Meta said no. The reason shows under it. |
+| **Paused** | Meta stopped it for now. |
+
+<Frame caption="Your templates, with Meta's answer on each.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/40-templates-list.png" alt="Message templates. Three templates: order_ready is Approved, weekend_offer is In review, old_reminder is Rejected. A New template button is at the bottom." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/40-templates-list-dark.png" alt="Message templates. Three templates: order_ready is Approved, weekend_offer is In review, old_reminder is Rejected. A New template button is at the bottom." />
+</Frame>
+
+#### Chat on WhatsApp
+
+Every chat lands in your **Inbox**, with a small green WhatsApp mark. Click it, type and send. Your reply goes out on the number the customer wrote to.
+
+Under your message, you see **Delivered**, then **Read**. Keep the inbox open: new messages show up by themselves.
+
+<Frame caption="A WhatsApp chat in your Inbox.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/08-inbox-chat.png" alt="The Inbox with a WhatsApp chat open. The customer asked: Hi, what are your prices? and Are you open on Sunday? The business replied: Yes, open 9 to 5 on Sunday." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/08-inbox-chat-dark.png" alt="The Inbox with a WhatsApp chat open. The customer asked: Hi, what are your prices? and Are you open on Sunday? The business replied: Yes, open 9 to 5 on Sunday." />
+</Frame>
+
+**After 24 hours, send a template.** Did the customer write more than 24 hours ago? The message box shows **Send a template**.
+
+<Frame caption="After 24 hours, the box shows Send a template.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/09-inbox-24-hours.png" alt="A chat where the customer wrote yesterday. The message box shows the 24-hour line and a Send a template button." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/09-inbox-24-hours-dark.png" alt="A chat where the customer wrote yesterday. The message box shows the 24-hour line and a Send a template button." />
+</Frame>
+
+<Steps>
+  <Step title="Click Send a template">
+    You see only templates Meta approved.
+  </Step>
+  <Step title="Pick a template and fill in the blanks">
+    Cortana fills what it knows from the contact, like the first name. Type the rest. The **Preview** shows what the customer gets.
+  </Step>
+  <Step title="Click Send template">
+    It goes out from your number.
+  </Step>
+</Steps>
+
+<Frame caption="Fill in the blanks and check the preview.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/11-template-fill.png" alt="The order_ready template. Fill in the blanks has Ana and 6 pm. The preview reads: Hi Ana, your order is ready. Pick it up before 6 pm. A Send template button is below, with a line that Meta charges for each template it delivers." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/11-template-fill-dark.png" alt="The order_ready template. Fill in the blanks has Ana and 6 pm. The preview reads: Hi Ana, your order is ready. Pick it up before 6 pm. A Send template button is below, with a line that Meta charges for each template it delivers." />
+</Frame>
+
+<Warning>
+  **Meta charges for templates.** Meta charges your business for each template it delivers. The price depends on the customer's country.
+</Warning>
+
+When the customer writes back, the 24 hours start again.
+
+#### Disconnect a number
+
+Click the red **Disconnect** next to the number. Then click **Disconnect** again to confirm, or **Keep it** to stop. Cortana stops hearing new chats on that number. Old chats stay.
+
+<AccordionGroup>
+  <Accordion title="What Cortana does with a WhatsApp chat">
+    When a customer writes to your number:
+
+    - **A contact is made**, or found by phone number.
+    - **A thread opens** in your **Inbox**, next to your SMS and email.
+    - **The ad is recorded**, if the chat started from a click-to-WhatsApp ad. Your reports show the campaign, ad set and ad.
+    - **The journey gets an entry:** **WhatsApp Chat Started**.
+
+    A chat with no ad shows as **WhatsApp DM (Organic)**.
+  </Accordion>
+  <Accordion title="The WhatsApp Business app on your phone">
+    If your number is on the WhatsApp Business app, it keeps working there.
+
+    - Replies you send from your phone show in Cortana too.
+    - You can share your last 180 days of chats once, when you connect. They show up in Cortana over a few minutes.
+    - Old chats never count as new conversions.
+  </Accordion>
+  <Accordion title="When a number stops working">
+    Meta can disconnect a number. It happens if the WhatsApp Business app is not opened for about 14 days. A new phone can do it too.
+
+    Then the WhatsApp window says why, the card's button says **Reconnect**, and Cortana emails you. Connect the number again to fix it.
+  </Accordion>
+  <Accordion title="Connect link rules">
+    - It works for 7 days.
+    - It connects one number, then it stops.
+    - Cortana shows it once. Only a scrambled copy is kept.
+    - Up to 10 links can wait at once. Your links show under **Links you made**.
+    - A wrong, old or revoked link says **This link does not work**.
+  </Accordion>
+  <Accordion title="Your business name on WhatsApp">
+    Your name shows at the top of **WhatsApp profile**, with Meta's answer.
+
+    | What it says | What it means |
+    | --- | --- |
+    | **Approved by Meta** | Customers see this name. |
+    | **Ready to use** | Customers see this name. |
+    | **In review at Meta** | Meta is checking it. |
+    | **Declined by Meta** | Meta said no. Try another name. |
+
+    To change your name, click **WhatsApp Manager**. Meta checks every new name.
+  </Accordion>
+  <Accordion title="Template headers, footers and buttons">
+    Each one has a switch in the template. Turn it on to add it.
+
+    **Header.** Above the message. Bold text, a picture, a video or a document. For a file, add a sample. Meta looks at it.
+
+    | Kind | Files | Up to |
+    | --- | --- | --- |
+    | Image | JPG or PNG | 5 MB |
+    | Video | MP4 | 16 MB |
+    | Document | PDF | 100 MB |
+
+    **Footer.** A small grey line under the message.
+
+    **Buttons.** Up to 10: **Quick reply**, **Visit website**, **Call a phone number**, and **Copy offer code** (Marketing only). A website button can end with a blank, like an order number. You type it when you send.
+  </Accordion>
+  <Accordion title="Edit, clone or delete a template">
+    Each template has a menu: **Edit**, **Clone** and **Delete**.
+
+    - **Edit** changes the words. It goes back to Meta for review. Meta lets you edit an approved template once a day, and 10 times in 30 days.
+    - Meta keeps the name, language and kind. To change those, **Clone** it.
+    - **Delete** removes it from Meta. Cortana asks first.
+
+    Templates from WhatsApp Manager or GoHighLevel show here too. Some use numbered blanks like `{{1}}`. Cortana cannot edit those. Change them in WhatsApp Manager. With two WhatsApp accounts, pick one at the top first.
+  </Accordion>
+  <Accordion title="Sending a template with a file, a website or a code">
+    Some templates have a picture, video or document on top. Cortana sends the template's own file. To send a different one, click **Send another**.
+
+    A website button can end with a blank. Type it before you send. An offer code button shows the template's code. You can change it before you send.
+  </Accordion>
+  <Accordion title="Which number a reply goes from">
+    A reply goes from the number the customer last wrote to. With two numbers, Cortana picks the right one.
+
+    Some customers only wrote to you through GoHighLevel's WhatsApp. Those replies still go through GoHighLevel.
+  </Accordion>
+  <Accordion title="Photos, files and voice notes">
+    A normal reply is text only for now. A template can carry a picture, a video or a document. A customer's photo or voice note shows in the chat as a short note.
+  </Accordion>
+  <Accordion title="A message that may or may not have gone">
+    Sometimes WhatsApp does not answer in time. Then Cortana says to check the chat before you send again. It never sends twice by itself.
+  </Accordion>
+  <Accordion title="Why can't I see Connect in the WhatsApp window?">
+    You need permission to manage integrations. Ask the business owner. On your agency's own web address, send a connect link instead.
+  </Accordion>
+  <Accordion title="Meta's window did not open">
+    An ad blocker can stop it. Allow facebook.com, then close and open the WhatsApp window again.
+  </Accordion>
+  <Accordion title="I lost the client link">
+    Cortana shows it once. Revoke the old one and make a new link.
+  </Accordion>
+  <Accordion title="Why can't I type a reply on WhatsApp?">
+    The customer wrote more than 24 hours ago. WhatsApp allows only an approved template. Click **Send a template**. Only approved templates show in the list. If Meta is still checking yours, wait a few minutes.
+  </Accordion>
+  <Accordion title="Why can't I clear my about line?">
+    WhatsApp needs an about line. You can change it, but not leave it empty.
+  </Accordion>
+  <Accordion title="Do I pay for WhatsApp messages?">
+    Meta charges for each template it delivers. Normal replies inside 24 hours are not templates. Making a template is free.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** count WhatsApp chats as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Meta / Instagram / WhatsApp DM**. Then send ad chats to Meta in [**AI Ad Optimization**](/6-ai-ad-optimization#whatsapp-ad-chats-to-meta).
 
 ### Connecting Twilio
 
