@@ -1,0 +1,207 @@
+---
+title: "Square payments"
+description: "Connect Square to Cortana with one sign-in. Every completed Square payment, in person or online, is recorded, matched to the ad that brought the buyer, and counted as a conversion, with refunds taken off."
+---
+
+{/* last-verified: 2026-12-11 against the app source (feature-gates/square, COR-3358 + COR-2239) and a local run of the screens. App routes: Settings → Integrations → Square card (Connect Square, Manage, Reconnect) · Ad Tracking → Conversion Setup → Conversion Events → a conversion → Add Source → Square. Screenshots: made-up seller "Bloom Bakery", private test data, nothing from a real account. */}
+
+# Square payments
+
+Square takes payments in a shop and online. Connect it to Cortana. Then Cortana sees every Square payment.
+
+Each payment shows the ad that brought the buyer. Refunds come off the sale.
+
+<Note>
+  **What you need**
+
+  - A Square account you can sign in to.
+  - The Cortana pixel on your site. It links online buyers to ads. See [2) Setup Pixel](/2-setup-pixel).
+  - For sales in your shop: add the customer at checkout in Square. A sale with no customer cannot be tied to a person.
+</Note>
+
+## Step 1: Connect Square
+
+<Steps>
+  <Step title="Click Connect Square">
+    Open **Settings**. Pick the **Integrations** tab. Find the **Square** card. Click **Connect Square** (1).
+
+    <Frame caption="The Square card. Click Connect Square.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/01-card.png" alt="The Square card on the Integrations tab. It says Track every Square payment as a conversion, in person and online, with refunds taken off automatically. The Connect Square button is marked 1." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/01-card-dark.png" alt="The Square card on the Integrations tab. It says Track every Square payment as a conversion, in person and online, with refunds taken off automatically. The Connect Square button is marked 1." />
+    </Frame>
+  </Step>
+  <Step title="Sign in to Square">
+    Square's own page opens. Sign in. Square lists what Cortana may see. Approve it.
+
+    Cortana only reads. It reads your payments, orders, customers and business name. It never charges a card.
+  </Step>
+  <Step title="Pick your locations">
+    Have more than one Square location? Cortana asks **Which Square locations sell for this business?**
+
+    Every location starts on (1). Turn off a location that sells for another business. Click **Save locations** (2).
+
+    <Frame caption="Pick the locations that sell for this business.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/02-locations.png" alt="The Square window, step 2 of 3, Locations. 1 marks the two location switches, Main Street and Farmers Market, both on. 2 marks the Save locations button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/02-locations-dark.png" alt="The Square window, step 2 of 3, Locations. 1 marks the two location switches, Main Street and Farmers Market, both on. 2 marks the Save locations button." />
+    </Frame>
+
+    Only one location? Cortana skips this step.
+  </Step>
+  <Step title="You are connected">
+    You see **Square is connected**. It says how many locations Cortana tracks.
+
+    Cortana adds **Square: Payment completed** to **All Payments (LTV)** for you.
+
+    <Frame caption="Square is connected.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/03-done.png" alt="The Square is connected window. It says Connected to Bloom Bakery, Tracking payments at 1 of 2 locations, and Square: Payment completed is on All Payments (LTV). 1 marks the Import past payments button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/03-done-dark.png" alt="The Square is connected window. It says Connected to Bloom Bakery, Tracking payments at 1 of 2 locations, and Square: Payment completed is on All Payments (LTV). 1 marks the Import past payments button." />
+    </Frame>
+  </Step>
+</Steps>
+
+## Step 2: Bring in past payments
+
+Want payments from before you connected? Cortana can bring them in.
+
+1. Click **Import past payments** (1). Or click it later in **Manage**.
+2. Pick how far back: **30 days**, **60 days** or **90 days**.
+3. Cortana shows a preview first. Then you confirm.
+
+Payments older than 7 days are never sent to Meta, Google or TikTok.
+
+## Count Square payments as a conversion
+
+All Payments (LTV) already counts every Square payment. Want Square on another conversion too, like **Purchase**? Add it there.
+
+<Steps>
+  <Step title="Open a conversion">
+    Go to **Ad Tracking**. Open **Conversion Setup**, then **Conversion Events**. Click the gear on a conversion. Click **Add Source**.
+  </Step>
+  <Step title="Pick Square">
+    In **Integration**, pick **Square** (1). The event is **Payment completed**. Its value is what the buyer paid, tips and tax included.
+  </Step>
+  <Step title="Choose what counts">
+    Count only some places? Turn on **Only count some places** (2). Then turn off the places that should not count.
+
+    Count only some items? Type part of an item name in **Item name contains** (3). For example, `Croissant`.
+
+    Both are optional. Leave them empty to count every payment.
+  </Step>
+  <Step title="Submit">
+    Click **Submit** (4). Cortana then offers to bring in past payments.
+
+    <Frame caption="A Square source that counts some places and one item.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/04-source.png" alt="The Create Conversion Source window with Square picked, marked 1. 2 marks the Only count some places switch, turned on, with six places below it and Invoices and Virtual terminal turned off. 3 marks Item name contains, filled with Croissant. 4 marks the Submit button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/04-source-dark.png" alt="The Create Conversion Source window with Square picked, marked 1. 2 marks the Only count some places switch, turned on, with six places below it and Invoices and Virtual terminal turned off. 3 marks Item name contains, filled with Croissant. 4 marks the Submit button." />
+    </Frame>
+  </Step>
+</Steps>
+
+<Warning>
+  One conversion holds one Square source. This stops a payment from counting twice. To change it, edit the Square source that is there.
+</Warning>
+
+### The places
+
+| Place | What it covers |
+| --- | --- |
+| **In person** | Square Point of Sale, Retail, Restaurants and Terminal. |
+| **Online store** | Square Online. |
+| **Payment links and checkout** | Square payment links, checkout and other online payments. |
+| **Invoices** | Square Invoices. |
+| **Virtual terminal** | Cards typed in on Square Virtual Terminal. |
+| **Other** | Appointments, and anything Square does not name. |
+
+## Manage Square
+
+Click **Manage** on the Square card.
+
+1. **Last 7 days**: your sales, the ones tied to a person, and the ones with no customer.
+2. Your locations. Turn one off or on here any time.
+3. **Import past payments**.
+4. **Disconnect**.
+
+<Frame caption="Manage Square.">
+  <img className="block dark:hidden" src="/images/ad-tracking/square/05-manage.png" alt="The Square window for Bloom Bakery. 1 marks Last 7 days: Sales 4, Tied to a person 3, No customer on the sale 1. 2 marks the location switches. 3 marks Import past payments. 4 marks the Disconnect button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/square/05-manage-dark.png" alt="The Square window for Bloom Bakery. 1 marks Last 7 days: Sales 4, Tied to a person 3, No customer on the sale 1. 2 marks the location switches. 3 marks Import past payments. 4 marks the Disconnect button." />
+</Frame>
+
+## Disconnect Square
+
+Click **Disconnect** in **Manage**. Cortana asks you to confirm. Click **Disconnect** again.
+
+New Square payments stop coming in. Cortana gives up its access in Square. Everything already tracked stays. Your Square sources stay too.
+
+Want it back? Click **Connect Square** on the card.
+
+## How Cortana counts Square payments
+
+<AccordionGroup>
+  <Accordion title="All Payments (LTV)">
+    Cortana adds **Square: Payment completed** to **All Payments (LTV)** when you connect. Every completed payment counts there once. It shows what each buyer paid you over time.
+  </Accordion>
+  <Accordion title="How a payment finds its person and its ad">
+    Cortana looks for the buyer's email on the payment. No email? It asks Square for the customer's email, then the phone.
+
+    Then Cortana finds that person. It looks at their visits before the payment. The visit from an ad gets the credit. A payment with no matching visit shows as **Direct/Organic**.
+  </Accordion>
+  <Accordion title="No customer on the sale">
+    A shop sale with no customer has no email or phone. Cortana cannot tie it to a person.
+
+    So it records the sale, but makes no conversion. **Manage** counts it as **No customer on the sale**.
+
+    Fix it at checkout. In Square Point of Sale, tap **Add customer** before you charge.
+  </Accordion>
+  <Accordion title="Refunds">
+    A refund comes off its sale. Part refunds work too. A refund is never a new conversion.
+
+    Cortana only counts a refund once Square finishes it.
+  </Accordion>
+  <Accordion title="Locations">
+    Payments at a location you turned off are not tracked. A new location you open later counts if all your locations are on.
+  </Accordion>
+  <Accordion title="Missed updates">
+    Square tells Cortana about each payment right away. If one is missed, Cortana checks Square once a day. It fills in the last 2 days.
+  </Accordion>
+  <Accordion title="The same payment sent twice">
+    Square may send one payment more than once. Cortana keeps it once.
+  </Accordion>
+  <Accordion title="One Square account, one business">
+    A Square account connects to one Cortana business. Connecting it to a second business shows: `This Square account is already connected to another Cortana business. Disconnect it there first, then try again.`
+  </Accordion>
+  <Accordion title="Access">
+    Cortana only reads your Square data. It renews its access by itself.
+
+    Removed Cortana's access in Square? The card then shows **Reconnect**. Click it and sign in again.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I connected Square but no payments show up">
+    Open **Manage** on the Square card. Check your locations. A payment at a location that is off is not tracked.
+
+    Payments made before you connected need **Import past payments**.
+  </Accordion>
+  <Accordion title="Why does a sale say No customer on the sale?">
+    The sale had no email or phone. Tap **Add customer** in Square Point of Sale before you charge.
+  </Accordion>
+  <Accordion title="Why does a payment show Direct/Organic?">
+    Cortana did not see that buyer visit first. Make sure the pixel is on your site, checkout and forms.
+  </Accordion>
+  <Accordion title="Do refunds count as conversions?">
+    No. A refund only takes money off. Your conversion count stays the same.
+  </Accordion>
+  <Accordion title="The Square card says Reconnect">
+    Square stopped sharing payments with Cortana. This happens when access is removed in Square. Click **Reconnect** and sign in.
+  </Accordion>
+  <Accordion title="It says this Square account is connected to another business">
+    One Square account connects to one Cortana business. Disconnect it on the other business first.
+  </Accordion>
+  <Accordion title="Can I bring in old Square payments?">
+    Yes, up to 90 days back. Click **Import past payments** in **Manage**.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** see all your conversion sources in [4.2) Conversion Sources](/4-conversion-tracking).
