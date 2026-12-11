@@ -59,6 +59,12 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
   <Accordion title="Fathom">
     Syncs meeting recordings, transcripts, and AI summaries onto the right contacts automatically.
   </Accordion>
+  <Accordion title="Fireflies">
+    Syncs call recordings, transcripts, and AI summaries onto the right contacts. Connect it with a Fireflies API key. New calls can count as conversions. See [Connecting Fireflies](/1-connect-integrations#connecting-fireflies).
+  </Accordion>
+  <Accordion title="Granola">
+    Brings call summaries and transcripts onto the right contacts. Granola keeps no recording, so each call opens in Granola. Connect it with a Granola API key. It needs Granola's Business or Enterprise plan. New calls can count as conversions. See [Connecting Granola](/1-connect-integrations#connecting-granola).
+  </Accordion>
   <Accordion title="Zoom">
     Runs your Zoom webinars and meetings through Cortana. People sign up with your form, get a personal join link, and Cortana tracks who joined and how long they stayed. Connect it with your own Zoom app. See [Cortana Webinars](/webinars-overview).
   </Accordion>
@@ -107,6 +113,9 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
   </Accordion>
   <Accordion title="Shopier">
     Paid orders tracked as attributed conversions. Cortana polls your orders automatically. Just paste an API key, no webhooks needed.
+  </Accordion>
+  <Accordion title="NMI">
+    Payments, subscriptions, refunds and voids as attributed conversions. Paste a Security Key, then add one webhook in NMI. All Payments (LTV) is set up for you, and up to 90 days of past payments can be imported. [Read more](/15-nmi).
   </Accordion>
 </AccordionGroup>
 
@@ -187,11 +196,11 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
 ## AI & Agent Infrastructure
 
 <AccordionGroup>
-  <Accordion title="OpenAI (Primary AI)">
-    Powers advanced AI capabilities for your agents.
+  <Accordion title="ChatGPT / OpenAI (your ChatGPT plan or API key)">
+    Run your sales call insights, your ad images and, when no Claude plan runs it, your AI Media Buyer's reviews, ad writing and plans on the ChatGPT plan you already pay for; or run insights, and agents set to a GPT model, on your own OpenAI API key. See [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan).
   </Accordion>
-  <Accordion title="Claude / Anthropic (Fallback AI)">
-    Backup AI provider in case of OpenAI downtime.
+  <Accordion title="Claude / Anthropic (your Claude plan or API key)">
+    Run Cortana's AI on the Claude plan you already pay for, or on your own Claude API key. See [Run Cortana's AI on your Claude plan](/platform/business/claude-plan).
   </Accordion>
   <Accordion title="mem0 (Agent Memory)">
     Long-term semantic memory for your business's Cortana agents across runs.
@@ -202,9 +211,13 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
 
 | Date | Integration | What changed |
 | --- | --- | --- |
+| 2026-12-07 | ChatGPT / OpenAI | **Your ChatGPT plan**: sign in with the ChatGPT plan you already pay for, and your sales call insights, your ad images and, without a Claude plan, your AI Media Buyer's reviews, ad writing and plans run on it with no charge to your wallet. At a limit, they run as if your plan weren't connected until the plan resets, and ChatGPT credits you bought are never spent. Agencies can connect one plan for all their businesses. See [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan). |
+| 2026-12-07 | Claude / Anthropic | **Your Claude plan**: connect the Claude plan you already pay for, and Cortana's AI runs on it with no charge to your wallet. At a limit, it runs as if your plan weren't connected until the plan resets. Agencies can connect one plan for all their businesses. See [Run Cortana's AI on your Claude plan](/platform/business/claude-plan). |
+| 2026-11-27 | NMI | **New integration**: connect an NMI account with a Security Key and one webhook. Every payment is recorded and matched to the ad that brought the buyer. Six events (Payment Succeeded, First NMI Purchase, Subscription Started, Subscription Payment, Subscription Canceled, Payment Refunded), refunds and voids taken off their sale, test payments never sent to ad platforms, and up to 90 days of history. [Read more](/15-nmi). |
+| 2026-11-26 | Cortana Calendar, GoHighLevel, iClosed | **Booking page update**: Standard and Application + Cal are one card in your colours, with a month calendar beside the times on a computer and a week of days on a phone; tap a time, then tap again to go on. Application + Cal never shows the title or description, and no booking page shows the business name. **Routing on Standard**: a rule that books one rep or a pool keeps the lead with them on Cortana, GoHighLevel and iClosed calendars; a rep who is not free at the picked time means the lead picks one of that rep's times, answers kept. **Countdown**: at zero it says *Try booking your slot to confirm it's still available.* on every calendar type. **Embeds**: Standard and Application + Cal keep one steady height with rounded corners. [Read more](/cal-calendars#the-three-calendar-types). |
 | 2026-11-19 | HubSpot | **HubSpot calendars**: each meeting link becomes a Cortana calendar with its questions and after-booking page; the Cortana page shows HubSpot's open times and books into HubSpot with the answers; meetings booked on HubSpot's own page appear in Appointments; route to one rep with **Book a different event** to that rep's own link. [Read more](/cal-calendar-sync#9-hubspot-calendars). |
 | 2026-11-19 | iClosed | **iClosed routing**: **Book with a team member** and **Book with a team pool** work on iClosed calendars once reps are matched in **Manage reps**. **Your iClosed rules**: imported iClosed calendars follow your iClosed disqualify and routing rules (the lead becomes an iClosed contact, as on iClosed's own page). **Answers on the call**: answers from a Cortana page land on the iClosed call. [Read more](/cal-calendar-sync#8-iclosed-who-gets-the-call). |
 | 2026-11-19 | GoHighLevel, Calendly, iClosed | **Questions come with the calendar**: imported calendars bring their questions (wording, choices, order, required) and their after-booking page, and follow the other tool until you edit them in Cortana. **Import questions from** the tool on calendars that already took bookings. **Answers go back**: on the Calendly booking, the iClosed call, and the GoHighLevel appointment's description. [Read more](/cal-calendar-sync#3-what-comes-over-with-each-calendar). |
-| 2026-11-19 | Cortana Calendar | **Standard calendar type**: times first, then the questions. New calendars and calendars from GoHighLevel, Calendly and HubSpot start on it; iClosed calendars start on Application + Cal. On Standard, rep and pool rules are prioritized, not promised. [Read more](/cal-calendars#the-three-calendar-types). |
+| 2026-11-19 | Cortana Calendar | **Standard calendar type**: times first, then the questions. New calendars and calendars from GoHighLevel, Calendly and HubSpot start on it; iClosed calendars start on Application + Cal. On Standard, rep and pool rules were prioritized, not promised, until the 2026-11-26 update, which keeps them. [Read more](/cal-calendars#the-three-calendar-types). |
 | 2026-10-07 | Google Local Services Ads | **New source**: Local Services Ads leads (calls, messages, bookings) counted as conversions through the Google Ads connection, with charged / every lead / booked rules, credits taken off like refunds, the leads' calls and messages on the contact, and a history import. LSA leads sit inside Google Ads as the "Local Services Ads" campaign. |
 | 2026-08-28 | HubSpot | **Household associations**: HubSpot contact-to-contact associations now merge the two contacts in Cortana automatically: journeys and attribution unify (a parent's booking inherits the student's ad attribution, retroactively). Includes a per-business toggle on the HubSpot card (on by default), a "Household merged" entry in the customer journey, and a one-time backfill for households that existed before the feature. |

@@ -1,9 +1,10 @@
 ---
 title: "Read the Sales Capacity tab"
-description: "Sales Capacity shows how booked your sales reps are and how much room is left: every sales call on a calendar, each day's appointments and booked hours out of available hours, and your capacity for the next 2, 3 and 4 days."
+description: "Sales Capacity shows how booked your sales reps are and how much room is left: every sales call on a calendar, each day's appointments and booked hours out of available hours, and your capacity for the next 2, 3 and 4 days. You can also use these numbers in your own custom metric formulas."
 ---
 
 {/* last-verified: 2026-11-18 · Sales Dashboard → Sales Capacity (/business/<id>/sales-dashboard?tab=sales-capacity) */}
+{/* last-verified: 2026-12-02 · Capacity inputs in custom metric formulas (COR-4244): src/lib/custom-metrics/capacity-inputs.ts, src/lib/sales-capacity/formula-numbers.ts */}
 
 Sales Capacity answers one question: how full are my reps, and how much room is left to book? It reads each rep's working hours from their calendar, puts every sales call on a calendar, and tells you what is used and what is still open. Capacity belongs to the person: a rep on two calendars still has one person's hours.
 
@@ -86,6 +87,47 @@ To give them hours:
 
 **Set hours** appears only for a rep who has a Cortana login. These are the rep's weekly hours in Cortana. Sales Capacity uses them only on days their calendar gives no hours, and any Cortana booking calendar they are on books them in these hours.
 
+## Use capacity in your own formulas
+
+You can put Sales Capacity numbers in a custom metric. It then shows as a column in your Attribution Table. For example, see your open hours next to your ad spend.
+
+First, start a new custom metric. See [Creating Custom Metrics](/7-customizing-your-dashboard#creating-custom-metrics). Then:
+
+1. Click **Select metric** and type **Capacity**. Pick a number from the list.
+
+<Frame caption="Type Capacity in Select metric to see the Sales Capacity numbers.">
+  <img className="block dark:hidden" src="/images/sales-dashboard/sales-capacity/06-capacity-inputs.png" alt="The Create Custom Metric window. The Select metric list is open with Capacity typed in its search, highlighted and numbered 1. It lists Capacity: Total Possible Hours, Booked Hours, Open Hours, Used %, Calls That Fit and Open Hours Next 48h." />
+  <img className="hidden dark:block" src="/images/sales-dashboard/sales-capacity/06-capacity-inputs-dark.png" alt="The Create Custom Metric window. The Select metric list is open with Capacity typed in its search, highlighted and numbered 1. It lists Capacity: Total Possible Hours, Booked Hours, Open Hours, Used %, Calls That Fit and Open Hours Next 48h." />
+</Frame>
+
+Then finish it:
+
+1. Your pick shows in the formula box. You can add more to it, like **/** and another metric.
+2. Pick a format. Use **Percent** for **Capacity: Used %**.
+3. Click **Create Metric**.
+
+<Frame caption="A finished formula: Capacity: Open Hours Next 72h, format Numeric.">
+  <img className="block dark:hidden" src="/images/sales-dashboard/sales-capacity/07-capacity-formula.png" alt="The Create Custom Metric window named Open hours next 3 days. The formula box holds Capacity: Open Hours Next 72h, numbered 1. The format Numeric (123) is numbered 2. Formula is valid shows below. Create Metric is numbered 3." />
+  <img className="hidden dark:block" src="/images/sales-dashboard/sales-capacity/07-capacity-formula-dark.png" alt="The Create Custom Metric window named Open hours next 3 days. The formula box holds Capacity: Open Hours Next 72h, numbered 1. The format Numeric (123) is numbered 2. Formula is valid shows below. Create Metric is numbered 3." />
+</Frame>
+
+The eight numbers:
+
+| Number | What it shows | Which days |
+| :-- | :-- | :-- |
+| **Capacity: Total Possible Hours** | Working hours minus blocked time. The tab calls this available hours. | Your date range |
+| **Capacity: Booked Hours** | Hours of sales calls booked. | Your date range |
+| **Capacity: Open Hours** | Free time a sales call still fits in. | Your date range |
+| **Capacity: Used %** | Booked hours divided by total possible hours. | Your date range |
+| **Capacity: Calls That Fit** | How many more sales calls fit. | Your date range |
+| **Capacity: Open Hours Next 48h** | The same as the **Next 2 days** card. | From right now |
+| **Capacity: Open Hours Next 72h** | The same as the **Next 3 days** card. | From right now |
+| **Capacity: Open Hours Next 96h** | The same as the **Next 4 days** card. | From right now |
+
+- The numbers are for the whole sales team. So every row and the TOTAL show the same number.
+- The three **Next** numbers count from right now. They are blank unless your date range includes today.
+- You see these numbers only when a calendar is ticked as a sales call.
+
 <AccordionGroup>
   <Accordion title="Where the working hours come from">
     Sales Capacity reads each rep's working hours from the calendar their sales calls are booked on: GoHighLevel user schedules, Calendly availability schedules, and iClosed user availability. For a Cortana booking calendar, it uses the rep's weekly hours in Cortana. Busy time that is not a sales call (a personal block, another meeting, a busy slot on a connected Google or Outlook calendar) is taken out of the available hours. Hours are refreshed every hour for today and the next 13 days.
@@ -104,6 +146,19 @@ To give them hours:
   </Accordion>
   <Accordion title="Who can see whom">
     A teammate allowed to see every rep's numbers sees the whole team. Anyone else sees only their own capacity.
+  </Accordion>
+  <Accordion title="Capacity numbers in a formula: how they are counted">
+    They use this tab's own math. So a week on this tab and the same week in a formula give the same numbers. A capacity number belongs to the whole team, not to one ad or source. That is why every row shows the same value. The three **Next** numbers come from the **Next 2, 3 and 4 days** cards. They never compare now with an earlier period, so the comparison is blank.
+  </Accordion>
+  <Accordion title="Capacity numbers in a formula: when they are blank">
+    A capacity number is blank, never a guess, when:
+
+    - The person looking can't see every rep. They need the **View all reps** permission.
+    - It is on a shared link, the Chrome extension or the API.
+    - No calendar is ticked as a sales call, or no rep has hours.
+    - A day in the range is marked **est.**
+    - The range is longer than a year.
+    - It is a **Next** number and the range does not include today.
   </Accordion>
 </AccordionGroup>
 
@@ -130,6 +185,18 @@ To give them hours:
   </Accordion>
   <Accordion title="Why don't the calendars add up to the team?">
     A rep on two calendars sits under both, with their whole day each time. Pick **Whole team** for the true total.
+  </Accordion>
+  <Accordion title="Why is my capacity column the same on every row?">
+    Capacity belongs to your whole sales team, not to one ad. So every row shows the team's number.
+  </Accordion>
+  <Accordion title="Why is Open Hours Next 72h blank?">
+    It counts from right now. It shows only when your date range includes today. Pick a range that includes today, like **Today** or **This week**.
+  </Accordion>
+  <Accordion title="I can't find the Capacity numbers in Select metric.">
+    They show only when a calendar is ticked as a sales call. Tick it in [Funnel setup](/sales/2-funnel-setup), then open the formula again.
+  </Accordion>
+  <Accordion title="Why does my teammate see a blank capacity column?">
+    They need the **View all reps** permission. Shared links, the Chrome extension and the API also show it blank.
   </Accordion>
 </AccordionGroup>
 

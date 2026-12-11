@@ -107,7 +107,7 @@ Three Cortana sources sit in that list, and it is worth knowing which is which.
 | Integration | What it counts |
 | --- | --- |
 | **Cortana Forms** | A form was started or sent. Any form: one at its own address, or the form a booking calendar shows. |
-| **Cortana Calendars** | Someone booked a time on a booking calendar. |
+| **Cortana Calendars** | Someone booked a time on a booking calendar. Or the booker confirmed it through the calendar invite. |
 | **Cortana CRM** | A deal moved in your pipeline. |
 
 ### Pick the event
@@ -143,7 +143,7 @@ Your new source is named after what you picked, such as `Form: Form submission (
 <Note>
   **Booking calendar forms are counted here, not under Cortana Calendars.**
 
-  **Cortana Calendars** counts one thing only: **Appointment booked**, *someone books a time on a calendar*. Its own panel says *To count a calendar's form being started or sent, create a Cortana Forms source instead.*
+  **Cortana Calendars** counts two events of the calendar itself. **Appointment booked** is *someone books a time on a calendar*. **Booking confirmed** is *the booker says Yes to the calendar invite*. See [Count a confirmed booking as a conversion](/cal-calendars#count-a-confirmed-booking-as-a-conversion). With **Appointment booked** picked, its panel says *To count a calendar's form being started or sent, create a Cortana Forms source instead.*
 
   Pick **Partial submission** with a booking calendar ticked and two extra controls appear: a checklist of the fields that must be filled for a partial to count, and a **Lead quality** filter read from that calendar's own questions.
 </Note>

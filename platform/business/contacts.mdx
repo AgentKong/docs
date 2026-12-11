@@ -4,6 +4,7 @@ description: "Manage your contact database, custom fields, and tags."
 ---
 
 {/* last-verified: 2026-09-12. Route: /business/[businessId]/contacts?contactModal=[contactId], right column, Merges tab. Source: src/components/contact-modal/MergeLogPane.tsx */}
+{/* last-verified: 2026-12-02 · Last Call Booked With (COR-4245): /business/<id>/contacts?tab=custom-fields and the contact popup's Custom Fields. Source: src/components/contacts/sales-rep-rule-dialog.tsx, src/lib/contacts/sales-rep-field.ts */}
 
 <iframe src="https://www.loom.com/embed/d26e02aeafdd40e39746dea7b5b8e166" frameBorder="0" allowFullScreen style={{ width: "100%", height: "400px" }} />
 
@@ -55,6 +56,128 @@ Custom fields allow you to store additional, specific information about your con
   - Click **Create Field**.
 - **Viewing Contacts with Custom Fields:** In the Contacts column, you can click the number to see a list of all contacts who have that specific custom field filled out.
 
+### Last Call Booked With
+
+Cortana fills this field by itself. It shows the rep of each contact's latest call. Its source says **System**.
+
+By default, every call counts. So an onboarding call can replace the sales rep. To stop that, choose which calls count.
+
+**Open the Edit window**
+
+1. Open a contact.
+2. Next to **Last Call Booked With**, click **Edit**.
+
+<Frame caption="A contact's Last Call Booked With field, with Edit beside it.">
+  <img className="block dark:hidden" src="/images/contacts/last-call-booked-with/01-contact-edit.png" alt="The Last Call Booked With field in a contact's Custom Fields. The Edit button on the right of the label is highlighted and numbered 1. The rep's name in the dropdown is blurred." />
+  <img className="hidden dark:block" src="/images/contacts/last-call-booked-with/01-contact-edit-dark.png" alt="The Last Call Booked With field in a contact's Custom Fields. The Edit button on the right of the label is highlighted and numbered 1. The rep's name in the dropdown is blurred." />
+</Frame>
+
+You can also open it from the list of fields:
+
+1. Click the **Contact Custom Fields** tab.
+2. Find **Last Call Booked With**.
+3. Click the three dots on its row.
+4. Click **Edit Field**.
+
+<Frame caption="Contact Custom Fields: the System field has one action, Edit Field.">
+  <img className="block dark:hidden" src="/images/contacts/last-call-booked-with/02-system-field.png" alt="The Contact Custom Fields tab searched for Last Call. One row: Last Call Booked With, type Dropdown, source System. Its three dot menu is open with one item, Edit Field, highlighted and numbered 1." />
+  <img className="hidden dark:block" src="/images/contacts/last-call-booked-with/02-system-field-dark.png" alt="The Contact Custom Fields tab searched for Last Call. One row: Last Call Booked With, type Dropdown, source System. Its three dot menu is open with one item, Edit Field, highlighted and numbered 1." />
+</Frame>
+
+**Choose which calls count**
+
+Under **Which calls set the rep?** you have three choices. Pick the one that fits your team.
+
+<Tabs>
+  <Tab title="Every call">
+    The newest call on any calendar sets the rep. Onboarding calls count too. This is how the field starts.
+
+    Use it when all your calendars book sales calls.
+
+    To go back to it:
+
+    1. Click **Every call**.
+    2. Click **Save and update**.
+
+    <Frame caption="Every call: the newest call on any calendar sets the rep.">
+      <img className="block dark:hidden" src="/images/contacts/last-call-booked-with/04-edit-every-call.png" alt="The Last Call Booked With window with Every call picked, numbered 1. The hint reads: The newest call on any calendar sets the rep, onboarding calls included. Save and update is numbered 2." />
+      <img className="hidden dark:block" src="/images/contacts/last-call-booked-with/04-edit-every-call-dark.png" alt="The Last Call Booked With window with Every call picked, numbered 1. The hint reads: The newest call on any calendar sets the rep, onboarding calls included. Save and update is numbered 2." />
+    </Frame>
+
+    **Save and update** stays grey until you change something.
+  </Tab>
+  <Tab title="Calendars">
+    Only calls on the calendars you tick set the rep.
+
+    Use it when sales calls and onboarding calls are on different calendars.
+
+    1. Click **Calendars**.
+    2. Tick your sales calendars. Leave the onboarding ones unticked.
+    3. Click **Save and update**.
+
+    <Frame caption="Calendars: tick the calendars whose calls set the rep.">
+      <img className="block dark:hidden" src="/images/contacts/last-call-booked-with/03-edit-calendars.png" alt="The Last Call Booked With window. Calendars is picked under Which calls set the rep, numbered 1. Discovery Call, Product Demo and Strategy Session are ticked, numbered 2. Onboarding Call is not ticked. Save and update is numbered 3." />
+      <img className="hidden dark:block" src="/images/contacts/last-call-booked-with/03-edit-calendars-dark.png" alt="The Last Call Booked With window. Calendars is picked under Which calls set the rep, numbered 1. Discovery Call, Product Demo and Strategy Session are ticked, numbered 2. Onboarding Call is not ticked. Save and update is numbered 3." />
+    </Frame>
+
+    A call with no calendar never counts here. A long list has a **Search** box.
+  </Tab>
+  <Tab title="Reps">
+    Only calls with the reps you tick set the rep.
+
+    Use it when one calendar books both sales reps and onboarding people.
+
+    1. Click **Reps**.
+    2. Tick your sales reps.
+    3. Click **Save and update**.
+
+    <Frame caption="Reps: tick the reps whose calls set the rep.">
+      <img className="block dark:hidden" src="/images/contacts/last-call-booked-with/05-edit-reps.png" alt="The Last Call Booked With window. Reps is picked under Which calls set the rep, numbered 1. Three reps are ticked, numbered 2, and their names are blurred. Save and update is numbered 3." />
+      <img className="hidden dark:block" src="/images/contacts/last-call-booked-with/05-edit-reps-dark.png" alt="The Last Call Booked With window. Reps is picked under Which calls set the rep, numbered 1. Three reps are ticked, numbered 2, and their names are blurred. Save and update is numbered 3." />
+    </Frame>
+
+    Capital letters and extra spaces in a name don't matter. A long list has a **Search** box.
+  </Tab>
+</Tabs>
+
+After you save, **Saved** shows. Cortana updates every contact who booked a call. It takes a minute or two.
+
+With **Calendars** or **Reps**, a contact with no call that counts shows no rep.
+
+To see your numbers split by rep, use **By last rep**. See [Breakdowns](/7-customizing-your-dashboard#breakdowns).
+
+<AccordionGroup>
+  <Accordion title="Which call wins">
+    Cortana looks at the calls that count. It takes the one with the latest call time. A call that is not cancelled wins over a cancelled one. If every call was cancelled, the newest cancelled call sets the rep. A call with no rep name is skipped.
+  </Accordion>
+  <Accordion title="Changing the rep by hand">
+    You can pick another rep from the dropdown on a contact. A webhook mapped to this field can also write a rep. That rep stays until the contact's bookings change again. A new, moved or cancelled booking sets it again.
+  </Accordion>
+  <Accordion title="What you can and can't change on this field">
+    It is a System field, so you can't delete it. You can't switch it off or tie it to a CRM field either. It stays in Cortana: it is never sent to GoHighLevel, HubSpot or any other CRM.
+  </Accordion>
+  <Accordion title="Who sees the Edit button">
+    Teammates who can **Edit custom fields** see **Edit**. Others see the field but no button.
+  </Accordion>
+</AccordionGroup>
+
+**FAQ**
+
+**Why did my sales rep change to our onboarding person?**
+Every call counts by default. The onboarding call was newer, so it set the rep. Open **Edit**, pick **Calendars**, and tick only your sales calendars.
+
+**Why does a contact show no rep after I saved?**
+None of their calls are on the calendars or with the reps you ticked. Tick more, or pick **Every call**.
+
+**Can I delete Last Call Booked With?**
+No. It is a System field that Cortana fills. You can only choose which calls count.
+
+**Does this field go to GoHighLevel or HubSpot?**
+No. It stays in Cortana.
+
+**How do I see leads, calls and sales per rep?**
+On the Attribution Table, use the **By last rep** breakdown. See [Breakdowns](/7-customizing-your-dashboard#breakdowns).
+
 ## 3. Contact Tags
 
 Tags are simple labels you can apply to contacts to segment and organize them.
@@ -78,7 +201,8 @@ Every merge is written down, and the contact tells you why.
 4. Below the sentence you see when it happened and what came across, for example **Brought over 6 deals, 3 notes, 13 appointments**.
 
 <Frame caption="The Merges tab: one sentence per merge, the shared identifier in bold, and Undo where it is available.">
-  <img src="/images/contacts/merge-log/01-merge-log.png" alt="The Merges tab in the contact window listing absorbed contacts, each with a sentence explaining the shared phone or email, the date, what was brought over, and an Undo button or a Can't undo label" />
+  <img className="block dark:hidden" src="/images/contacts/merge-log/01-merge-log.png" alt="The Merges tab in the contact window with two merged contacts. Each entry shows the absorbed contact, its email, a sentence saying why the two were merged, the date, and an Undo button. The second entry also says what was brought over. Names and emails are blurred." />
+  <img className="hidden dark:block" src="/images/contacts/merge-log/01-merge-log-dark.png" alt="The Merges tab in the contact window with two merged contacts. Each entry shows the absorbed contact, its email, a sentence saying why the two were merged, the date, and an Undo button. The second entry also says what was brought over. Names and emails are blurred." />
 </Frame>
 
 ### Undoing a merge
@@ -124,3 +248,103 @@ Everything the merge moved goes back: sessions, conversions, bookings, deals, no
 
 **Does the explanation use AI?**
 No. The sentence is written from facts recorded at the moment of the merge, so it is the same every time you open it.
+
+## 5. Paid to date
+
+{/* last-verified: 2026-12-08, against the app code before release · contact window left column, Inbox contact Overview tab, CRM deal card badge · sources: src/components/contact-modal/paid-to-date-line.tsx, src/components/crm-pipelines/deal-card/payments-view.ts, src/lib/crm/pipeline-crm/contact-panes.service.ts */}
+
+Every contact shows what they have paid.
+
+It is one line at the top of the contact.
+
+It reads **Paid to date**, the amount, and the number of payments.
+
+For example: **Paid to date $1,250.00 · 3 payments**.
+
+Refunds are already taken off.
+
+A contact with no payments shows **No payments yet**.
+
+**See it**
+
+1. Open a contact.
+2. Look at the top of the left column.
+
+In **Inbox**, it sits at the top of the contact's **Overview** tab.
+
+<Frame caption="Paid to date sits at the top of the contact.">
+  <img className="block dark:hidden" src="/images/contacts/paid-to-date/01-paid-to-date.png" alt="The contact window. At the top of the left column, above the name and email, the line reads Paid to date $45,000.00 · 3 payments. The line is highlighted and numbered 1. The name, email and phone are blurred." />
+  <img className="hidden dark:block" src="/images/contacts/paid-to-date/01-paid-to-date-dark.png" alt="The contact window. At the top of the left column, above the name and email, the line reads Paid to date $45,000.00 · 3 payments. The line is highlighted and numbered 1. The name, email and phone are blurred." />
+</Frame>
+
+**LTV or New revenue**
+
+Some contacts have money in both kinds of payments.
+
+Then a switch shows under the line, on the right.
+
+Click **LTV** or **New revenue** to see that total.
+
+<Frame caption="Both kinds have money. Pick LTV or New revenue.">
+  <img className="block dark:hidden" src="/images/contacts/paid-to-date/02-ltv-switch.png" alt="The contact window. The line at the top reads Paid to date $132.00 · 5 payments. Below it on the right, the LTV and New revenue switch is highlighted and numbered 1. LTV is picked. The name, email and phone are blurred." />
+  <img className="hidden dark:block" src="/images/contacts/paid-to-date/02-ltv-switch-dark.png" alt="The contact window. The line at the top reads Paid to date $132.00 · 5 payments. Below it on the right, the LTV and New revenue switch is highlighted and numbered 1. LTV is picked. The name, email and phone are blurred." />
+</Frame>
+
+<AccordionGroup>
+  <Accordion title="How Paid to date is counted">
+    Each conversion has a **Revenue Category** in its setup. It is **LTV** or **New Revenue**.
+
+    - Cortana adds up this contact's conversions in one category.
+    - Every source counts: Stripe, Whop, GoHighLevel, a webhook and more.
+    - Refunds come off the total.
+    - A refund does not count as a payment.
+    - A booking or form with no money is not a payment.
+    - LTV and New revenue are never added together. One payment can sit in both.
+    - Money in other currencies is converted first, then added.
+    - The total is rounded to the cent.
+  </Accordion>
+
+  <Accordion title="Which total you see first">
+    - The line opens on **LTV** when LTV has money.
+    - It opens on **New revenue** when only that has money.
+    - The switch shows only when both have money.
+    - Has money means one payment or more, or a total that is not zero.
+    - Your pick resets when you open another contact.
+  </Accordion>
+
+  <Accordion title="Which currency it shows">
+    It uses the **Currency** in **Display settings** on your Attribution Table. Each business has its own.
+
+    With none picked, it shows USD.
+
+    Your pick is saved in your browser. A teammate can see another currency.
+  </Accordion>
+
+  <Accordion title="Where else you see the total">
+    - **Inbox**: the top of the contact's **Overview** tab.
+    - A CRM deal: the payments number at the top of the open deal.
+
+    The deal's number opens on the kind that has money, like the line. It uses your currency for the business, not always USD.
+
+    To switch, click **Contact LTV** or **New revenue** above the number. Then pick **LTV payments** or **New revenue**.
+
+    The deal's **Contact** tab has no second **Paid to date** line. The number at the top is the same.
+  </Accordion>
+
+  <Accordion title="When the total changes">
+    Add, edit or delete a conversion on the contact. The line loads again with the new total.
+
+    If it reads **Paid to date unavailable right now**, it did not load. Refresh the page to try again.
+  </Accordion>
+</AccordionGroup>
+
+**FAQ**
+
+**Why does Paid to date show $0.00 with 1 payment?**
+The payment was refunded. Refunds come off the total. They do not change the payment count.
+
+**Why are the LTV and New revenue totals different?**
+Each one counts conversions in its own **Revenue Category**. One payment can be in both. So Cortana shows them apart and never adds them.
+
+**Why does a contact say No payments yet?**
+No conversion with money is on this contact. Their journey lists the conversions they do have.

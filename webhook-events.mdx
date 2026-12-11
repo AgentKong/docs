@@ -9,12 +9,16 @@ Each message says what changed, who changed it and from where, each field before
 
 ## The seven events
 
+{/* TODO: this heading still says seven, and the table now lists nine (appointment.confirmed and appointment.declined were added). Renaming a heading breaks the support AI's deep links, so get an OK before changing it. */}
+
 | Event | Sent when |
 | --- | --- |
 | `appointment.booked` | A new appointment is booked |
 | `appointment.rescheduled` | An appointment moves to a new time |
 | `appointment.cancelled` | An appointment is cancelled (a cancel that also moved its time is this one event) |
 | `appointment.status_changed` | An appointment is marked shown, not shown or completed, or set back to booked |
+| `appointment.confirmed` | The booker said Yes to the Google or Outlook calendar invite |
+| `appointment.declined` | The booker said No to the Google or Outlook calendar invite |
 | `deal.created` | A new deal is added |
 | `deal.moved` | A deal moves to another stage |
 | `deal.status_changed` | A deal is marked won, lost or abandoned, or reopened. A move to another stage at the same moment comes in this one event, with `changes.stage`. |
@@ -29,6 +33,7 @@ One message per change: a deal moved five times sends five messages, each with i
 - A deal your CRM made more than 24 hours before Cortana copied it, or one your CRM sends without the time it was made. A deal your CRM makes live sends `deal.created`.
 - A GoHighLevel, Calendly or iClosed booking copied after the fact: Cortana sends `appointment.booked` for one only while it is live, before the meeting starts and within 24 hours of when it was booked there. The older bookings copied when you first connect a calendar, or when a sync catches up, send nothing. A GoHighLevel booking Cortana first hears about through a later update to it sends nothing either.
 - [Cortana's own test bookings](/cortana-test-bookings).
+- A booker who answers **Maybe** to the calendar invite. Only Yes and No send an event.
 
 ## Subscribe
 
@@ -229,6 +234,38 @@ The `data.change`, `data.actor` and `data.changes` of each event. The record and
       }
     }
     ```
+  </Accordion>
+
+  <Accordion title="appointment.confirmed: the booker says Yes to the calendar invite">
+    {/* last-verified: 2026-12-08 against src/lib/outbound-webhooks/platform-events.ts, change-payload.ts (inviteResponse in changes, after the review), src/lib/booking/invite/rsvp-apply.ts, src/lib/platform-actions/history-words-invite.ts, src/lib/calendar-invites/rsvp-read.ts (built, not yet shipped). */}
+
+    ```json
+    {
+      "change": {
+        "action": "appointment.confirmed",
+        "what": "Confirmed: the booker said Yes to the calendar invite",
+        "line": "Confirmed: the booker said Yes to the calendar invite · Google Calendar"
+      },
+      "actor": { "kind": "crm_sync", "name": "Google Calendar", "forPerson": null, "where": null },
+      "changes": {
+        "inviteResponse": { "before": null, "after": "accepted" }
+      }
+    }
+    ```
+
+    `appointment.declined` looks the same. Its `what` is *"The booker said No to the calendar invite"*. Its `inviteResponse` ends in `declined`.
+
+    From Outlook, the name is `Outlook Calendar`.
+
+    `changes.inviteResponse` holds the answer before and after.
+
+    The words are Google's: `accepted`, `tentative`, `declined` or `needsAction`. Outlook's answers use the same words.
+
+    With no earlier answer, `before` is `null` or `needsAction`.
+
+    Cortana reads answers once an hour. So the message can come up to an hour after the booker answers.
+
+    It needs the rep's or the business's Google or Outlook calendar connected. See [When Google or Outlook is connected](/cal-calendars#when-google-or-outlook-is-connected).
   </Accordion>
 
   <Accordion title="deal.created: your app adds a deal through the API">

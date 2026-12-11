@@ -1,0 +1,522 @@
+---
+title: "Videos"
+description: "Add videos from a link or a file, set every player setting, organise your library, read plays and retention, and look after Trash and video billing."
+---
+
+These tools let your AI work your video library the way your team does on the Video Tracking page. It reads your videos, folders, plays, retention and usage, adds videos from a link or a file, sets every player setting the editor shows, changes a thumbnail, and organises the library: titles, folders, the contact timeline and the CRM field a watch fills in. It also reads and chooses how the business pays for its videos.
+
+Every change to a video or a folder goes through the same step as the app, and its history names who made it and from where. Ask [`get_history`](/mcp/tools/history) about a video or a folder to read it.
+
+<Note>
+  On every connection, with nothing extra to tick on the consent screen. Each call needs your own access to the business in Cortana and your **View ad tracking** permission, the Video Tracking page's own rule. On a read-only account your AI reads your videos and changes nothing. Every tool takes an optional `businessId` when your connection reaches more than one business.
+</Note>
+
+Nothing is deleted from here. A video goes to Trash, where the account owner can restore it for 30 days, and deleting a folder moves what it held up a level. Each asks you first, and happens only on your yes. Trash and every billing choice belong to the owning account: the account the business belongs to and its teammates, never an account the business is only shared with. Your AI never turns paid usage on or touches a card: it gives you the rates and the place in the app where the owner turns it on.
+
+## Your library
+
+### `list_videos`
+
+Your tracked videos, newest first, as the **Library** tab of Video Tracking shows them: each with its title, status, length, folder, contact-timeline setting, and whether it plays now (with the reason when it does not). Videos in Trash are never listed.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `folderId` | string | No | `root` for the top level ("All videos"), or a folder from `list_video_folders`. Leave out for every video in every folder. |
+| `search` | string | No | Words in the title, up to 100 characters |
+| `cursor` | string | No | The `nextCursor` of the previous page |
+| `limit` | number | No | Videos per page, 1 to 200 (default 200) |
+
+For the top level or a folder, the answer also lists the folders directly inside it, with how many videos each holds, and the path to it. A folder that is not this business's is refused: "Folder not found."
+
+**Returns:** the place it listed, its folders and path, and each video's `id`, `title`, `status` (`UPLOADING`, `PROCESSING`, `READY` or `FAILED`), length in seconds, folder, contact-timeline setting, `playable` and `notPlayableReason`. `nextCursor` is set when there are more.
+
+**Ask it:** "What videos are in our Launch folder?" · "Find our pricing video." · "Which of our videos aren't playing?"
+
+### `list_video_folders`
+
+Every folder of your video library, flat: its id, name and parent, its level (the top level is 1; folders go five levels deep at most), its path from the top ("Launch › Ads"), and how many videos sit directly in it.
+
+No parameters.
+
+**Returns:** each folder. Pass its id to `list_videos` as `folderId` for its videos.
+
+**Ask it:** "How is our video library organised?" · "Which folders are empty?"
+
+### `get_video`
+
+One video in full, as its editor in the app shows it: title, status, length, file size, shape, thumbnail, folder, contact-timeline setting, every player setting the editor shows, whether it plays now and why not, its embed code and its watch page.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+
+A video still uploading or processing is re-checked with the video service when a check is due, so your AI can call this again after an upload until its status is `READY`. A video in Trash is not found.
+
+**Returns:** the video, with its player settings under `settings` (by the names `update_video_settings` takes) and their `settingsVersion`, which a change sends back.
+
+**Ask it:** "How is the launch video set up?" · "Is the new upload ready yet?" · "Does the pricing video have a Book a call button?"
+
+### `get_video_embed`
+
+One video's embed code, to paste on any page (any website builder or custom code): the same code the video's **Share** tab copies. It is our player, with its tracking, sized to the video's shape. It also gives the video's watch page.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+
+**Returns:** `embedCode`, `watchUrl`, whether the video plays now, and a `note`: "Paste embedCode where the video should appear: our player loads with its tracking." While it does not play yet, the note says why; the code stays the same once it plays.
+
+**Ask it:** "Give me the embed code for the launch video." · "What's the watch link for the FAQ video?"
+
+
+## Numbers and usage
+
+### `get_video_analytics`
+
+Your video numbers, as the **Analytics** tab of Video Tracking shows them: for each video (or the one you name) over the last days, its impressions, plays, engaged plays, unique viewers, play rate (plays over impressions, 0 to 1), average percent watched (0 to 100), opt-ins (in-video form submissions, each a contact) and conversions, most plays first. Also the same numbers for the period just before (`previous`), for "vs prior", and day by day (`daily`).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `days` | number | No | How many days back, 1 to 365 (default 30) |
+| `videoId` | string | No | One video, from `list_videos`. Leave out for every video. |
+
+Without `videoId`, `daily` is your business's totals, every video added up, one row a day, oldest first. With `videoId`, it is that video's own days. The numbers come from a daily rollup at 00:00 UTC, so today's plays show tomorrow. A video in Trash still counts while its numbers last.
+
+**Returns:** both periods' dates, each video's numbers for the period and the one before, and the daily rows.
+
+**Ask it:** "How did our videos do this month compared to last?" · "Which video gets the most opt-ins?" · "Plays per day on the launch video over the last 90 days."
+
+### `get_video_retention`
+
+One video's retention curve, as the **Analytics** tab draws it: for each percent of the video's length, how many viewers reached it over the last days.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+| `days` | number | No | How many days back, 1 to 365 (default 30) |
+
+Bucket 0 is the start and 99 the end. Divide a bucket's viewers by bucket 0's for the share still watching. From the daily rollup, so today's views show tomorrow.
+
+**Returns:** 100 buckets, each with its viewers.
+
+**Ask it:** "Where do people drop off in the launch video?" · "What share of viewers reach the pricing section?"
+
+### `get_video_usage`
+
+This month's watch hours and your video storage: the same numbers as the usage meter in Video Tracking, live.
+
+No parameters.
+
+Watch time is taken in 90-second blocks as a video plays, each counted the moment it starts and never refunded, muted autoplay included: a viewer who leaves after 10 seconds still uses 90 seconds. The allowance resets at 00:00 UTC on the 1st of each calendar month. With paid usage off, videos stop playing for viewers once the free hours run out, until the reset or until paid usage is turned on in the app (Video Tracking → Usage & limits). Storage counts every stored video, Trash included, as last measured. With paid usage off, storage over the free size is deleted after the date the answer gives.
+
+**Returns:** the hours used, free hours left and hours beyond the allowance, when it resets, whether paid usage is on (`paidUsage`: `on`, `off` or `not_chosen`), whether videos are stopped right now, this month's charges, and the storage used, held for uploads still arriving and included. Charges or storage that cannot be read come back empty with the reason; the hours are still current.
+
+**Ask it:** "How many video hours have we used this month?" · "When do our free watch hours run out?" · "Are our videos still playing?" · "How much video storage do we have left?"
+
+
+## Adding videos
+
+### `add_video_from_url`
+
+Add a video to your library from a link to the video file. The video service downloads the file itself, up to 8 GB, so it never passes through the chat. The storage is reserved first, as the app's upload does.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `url` | string | Yes | A direct link to the file (an .mp4, .mov or .webm a browser downloads), or a Google Drive or Dropbox share link shared as "Anyone with the link" |
+| `operationId` | string | Yes | A UUID your AI makes and keeps. The same one again answers the same import, never a second one, and is how it checks on it. |
+| `title` | string | No | Its name in the library, up to 255 characters. Default: the file's own name. |
+| `folderId` | string | No | A folder from `list_video_folders`. Leave out for the top level ("All videos"). |
+| `sizeBytes` | number | No | The file's size in bytes, used only when the link does not say it |
+
+Google Drive and Dropbox share links are turned into their download links. YouTube, Vimeo and Loom pages are refused: "YouTube links can't be imported: a YouTube page is its player, not your video file. Download the original file and upload it, or give a direct link to the file." A link that opens a web page, a private address, a file over 8 GB, or a link that does not answer within 10 seconds is refused too, in words that say what to fix. If your business has not chosen its video billing yet, the refusal says who must choose and where. A new video starts with the app's defaults for an upload: the Performance player style, and watches shown in the contact timeline only when they tap play.
+
+Sending the same link with the same `operationId` again checks on the import; another link, title or folder under it is refused. When the video service has too many imports queued, the answer says to try again in a minute and nothing is imported.
+
+**Returns:** the `videoId`, the host the video comes from, and `status`: `importing` once the video is in the library, or `starting` while the video service starts on it (it appears within a minute or two). Your AI follows it with `get_video` until its status is `READY`.
+
+**Ask it:** "Add this Google Drive video to our library: …" · "Import the webinar recording from this Dropbox link into the Webinars folder."
+
+### `start_video_upload`
+
+Upload a video file an agent holds, on the app's own upload: it reserves the storage and answers the app's signed, resumable upload. That is the upload address, its headers (good for six hours) and the three steps that send the bytes. It follows the open tus resumable-upload protocol, so any tus client runs it. Up to 8 GB.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `title` | string | Yes | Its name in the library, such as the file name without its extension |
+| `sizeBytes` | number | Yes | The file's exact size in bytes, up to 8 GB |
+| `operationId` | string | Yes | A UUID your AI makes and keeps. Calling again with it answers the same video with fresh headers, never a second video. |
+| `folderId` | string | No | A folder from `list_video_folders`. Leave out for the top level ("All videos"). |
+
+The steps say where the next calls go: `refresh_video_upload` when the headers lapse, `retry_video_processing` once every byte is in so processing starts at once, then `get_video` until the video is `READY`. A file at a public link is simpler with `add_video_from_url`. Storage and billing refusals are the same as for a link import.
+
+**Returns:** the `videoId`, the upload address and headers with when they lapse, and the three steps (create, send up to 50 MB a request, resume and finish), each request spelled out.
+
+**Ask it:** "Upload the file I just made to our video library." · "Upload final-cut.mp4 into the Launch folder."
+
+### `refresh_video_upload`
+
+Fresh headers for an upload started with `start_video_upload` whose six hours lapsed (the upload answers 401, 403 or 410), to continue it from where it stopped.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `operationId` | string | Yes | The `operationId` the upload started with |
+
+A link import has no headers to refresh, because the video service downloads that video itself: "This video is being added from a link, which the video service downloads itself, so it has no upload to refresh. Read the video to follow it until it is ready." A cancelled upload is refused too.
+
+**Returns:** fresh headers and the same three steps, or `alreadyUploaded: true` when every byte has arrived and the video is ready.
+
+**Ask it:** "The upload stopped overnight: pick it up again."
+
+### `cancel_video_upload`
+
+Cancel an upload started with `start_video_upload` or `add_video_from_url`, as the upload card's X in the app does.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `operationId` | string | Yes | The `operationId` the upload or import started with |
+
+Before the video service has started on it, its reserved storage is released. After, the video moves to Trash for 30 days and can be restored from there. A link import the video service was already asked for goes to Trash the moment it arrives, or its storage is released within a day if it never does. An upload whose video is already processing or ready has finished and is not cancelled: your AI moves the video to Trash with `trash_video` instead. Cancelling twice answers the same.
+
+**Returns:** the `videoId`, what happened (`released`, `moved_to_trash` or `trash_on_arrival`) and a line that says so.
+
+**Ask it:** "Stop that upload, it's the wrong file."
+
+### `retry_video_processing`
+
+Ask the video service again for a video's processing status and take what it says, as the library's **Retry processing** does on a failed video. Your AI also calls it once every byte of an upload is in, so processing starts at once.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+
+A failed video can heal; a ready one stays ready. If the video changed at the same moment, it says "Video changed. Refresh to see its current status."
+
+**Returns:** the video's status: `UPLOADING`, `PROCESSING`, `READY` or `FAILED`.
+
+**Ask it:** "The webinar video failed: try processing it again."
+
+
+## The player
+
+### `update_video_settings`
+
+Change a video's player settings, as the video editor's **Playback**, **Branding** and **Conversions** tabs and its **Save** do. Your AI sends only what changes, by the names `get_video` shows under `settings`, and each section is merged onto what is saved. Changes are live on every embed at once.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+| `settingsVersion` | string | No | The `settingsVersion` `get_video` returned: a change made since is refused instead of overwritten |
+| `autoplay` | object | No | `enabled` (Smart autoplay), `thumbnailHold` (show the thumbnail for 3 seconds, then start), `alwaysMuted`, `overlayText` (the sound prompt, up to 120 characters), `overlayStyle` (`front_center` or `corner`) |
+| `resume` | object | No | `enabled`, `mode` (`prompt` or `silent`) |
+| `seekbarMode` | enum | No | The progress bar: `standard`, `rapid_engage` (Rapid Progress) or `hidden` |
+| `rapidEngage` | object | No | Rapid Progress speeds: `desktopSpeed` and `mobileSpeed`, 0 to 2 (1 is the default) |
+| `smartPause` | boolean | No | Pause when the viewer switches tabs |
+| `floatOnScroll` | object | No | Picture-in-picture on scroll: `enabled`, `position` (`bottom_right` or `bottom_left`) |
+| `controls` | object | No | `play`, `seekbar`, `volume`, `time`, `fullscreen`, `skipBack`, `skipForward` |
+| `lockdown` | object | No | `disableSeek` (prevent skipping ahead), `disablePause` (prevent pausing) |
+| `chapters` | array | No | Every chapter you keep, each with a `title` (up to 80 characters) and `atSeconds`, and its `id` from `get_video` to keep it. Up to 50. |
+| `chaptersText` | string | No | A pasted chapter list, one per line, its start first: "0:00 Intro". It replaces every chapter. Not with `chapters`. |
+| `style` | object | No | `look` (`sleek` or `performance`), `primaryColor` and `backgroundColor` (`#RRGGBB`), `radius` (0 to 48), `glow`, `logoPosition` (`top_left`, `top_right`, `bottom_left`, `bottom_right`), `logoX` and `logoY` (the logo's centre, 0 to 100 percent; null for the corner), `logoSize` (5 to 40, percent of the width), `logoOpacity` (10 to 100) |
+| `cues` | array | No | The in-video forms: every one you keep, each with its `id` from `get_video`. A new one needs `formId` (from `list_forms`) and `when`: `start` (before they watch) or `time` (at `atSeconds`). `gate` is `hard` (required) or `skippable` (optional); `after` is `play` (keep watching) or `redirect` with `afterUrl`. An empty list turns the forms off. |
+| `bookCall` | object | No | The Book a call button: `enabled`, `calendarId` (from `list_calendars`; null clears it), `label` (up to 60 characters), `show` (`after_form`, or `time` with `atSeconds`), `countdownSeconds` (0 to 3600 seconds of watching before it unlocks), `theme` (`solid`, `shine`, `glow`, `rainbow`, `edge`, `glass`), `color` (`#RRGGBB`, or null for the player's), `spaceAbove` and `spaceBelow` (0 to 120 px), `padding` (6 to 32 px) |
+
+The editor's rules hold for every change: chapters start before the video ends, one per second, each with a title; one form at most before they watch; moments inside the video; forms and calendars of this business. The Performance style hides the volume and the time: choosing it turns both off, and turning either on under it is refused. A new form starts required, with keep watching, at 10 seconds (or the video's end if sooner) unless your AI gives a moment. A new logo corner sent alone moves the logo to that corner. The logo itself is `set_video_logo`. A call that names no setting changes nothing: "Send at least one setting to change. Nothing was changed." A change made since `get_video` read the settings is refused: "This changed since you read it. Call get_video for its settings as they are now and their settingsVersion, then resend your change with it."
+
+**Returns:** the settings as saved, the new `settingsVersion`, which settings changed (none when the video already played that way), and warnings for what the player will skip: a form not published, a calendar turned off, a "Go to a page" address that is not yet a full https:// one (viewers keep watching), chapters hidden while viewers cannot skip ahead. After a pasted chapter list, the warnings also say what it left out: titles shortened to 80 characters, chapters past 50, and lines with no start and title.
+
+**Ask it:** "Turn off autoplay on the launch video." · "Add chapters: 0:00 Intro, 1:35 Pricing, 3:10 Next steps." · "Ask the lead form before they watch the webinar replay." · "Add a Book a call button that opens our Intro Call calendar after 2 minutes."
+
+### `set_video_logo`
+
+Set or remove the logo (watermark) on a video's player, as the video editor's **Branding → Logo** does. Cortana copies a new picture to its own storage, so viewers' browsers never load it from another site. Live on every embed at once.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+| `imageUrl` | string | No | A public http or https link to the picture |
+| `imageBase64` | string | No | The picture's bytes as base64, or a `data:` link (line breaks allowed) |
+| `remove` | `true` | No | Takes the logo off the player. Only `true` is taken. |
+| `settingsVersion` | string | No | The `settingsVersion` `get_video` returned: a change made since is refused instead of overwritten |
+
+Exactly one of `imageUrl`, `imageBase64` or `remove: true`: "Send exactly one of imageUrl, imageBase64 or remove: true. Nothing was changed." PNG, JPG or WebP, up to 2 MB, judged by the picture's own bytes: "The logo must be a PNG, JPG or WebP picture." A link to a private address, or one that takes longer than 10 seconds, is refused. The logo's corner, centre, size and opacity are `update_video_settings` (`style`).
+
+**Returns:** the same as `update_video_settings`: the settings as saved, the new `settingsVersion`, what changed and the warnings.
+
+**Ask it:** "Put our logo on the launch video: here's the link." · "Take the logo off the FAQ video."
+
+
+## A video's thumbnail
+
+### `set_video_thumbnail`
+
+Set the picture a video shows before it plays, as the video editor's **Thumbnail** does: a picture from a link, a picture your AI holds, or back to the video's automatic frame. Embeds show the new thumbnail on their next load, and its history names who changed it ("Claude, for Sarah Lee"): [`get_history`](/mcp/tools/history) reads it, and **Settings → Activity** lists the change.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+| `imageUrl` | string | No | A public http or https link to the picture, up to 2,048 characters. Cortana copies the picture, so viewers never load it from your link. |
+| `imageBase64` | string | No | The picture itself, as base64 or a `data:` link |
+| `auto` | `true` | No | Back to the video's automatic frame. Only `true` is taken. |
+
+Send exactly one of `imageUrl`, `imageBase64` or `auto`; anything else is refused "Send exactly one of imageUrl, imageBase64 or auto: true. Nothing was changed." The picture is a JPG, PNG, WebP or GIF, judged by its own first bytes ("Use a JPG, PNG, WebP or GIF image."), up to 4 MB ("Thumbnails can be up to 4 MB."); 1280×720 (16:9) works best. `imageBase64` suits a picture up to about 3 MB: base64 makes it a third larger, and a request over 4.5 MB is refused before it reaches Cortana. Send a larger picture by `imageUrl`. Data that is not base64 is refused "That image data is not base64. Send the picture's bytes as base64, or a data: link."
+
+A link is fetched from public addresses only, through three redirects at most, within 10 seconds, and must answer with the picture itself. A link Cortana will not fetch is refused in words ("That picture link points to a private or internal address, so Cortana will not fetch it."). The video must be ready: one still processing is refused "The video is not ready yet. Try again once it finishes processing." Each video takes up to 20 thumbnail changes a minute, counted together with the editor's and your API keys' ("Too many thumbnail changes. Wait a minute and try again.").
+
+**Returns:** "Thumbnail updated. It is live now." (or "Back to the automatic thumbnail. It is live now."), with `thumbnail` (`custom` or `auto`) and `previewUrl`, a link that shows the new picture for 15 minutes.
+
+**Ask it:** "Use this image as the thumbnail of my demo video." · "Put the automatic thumbnail back on the webinar replay."
+
+
+## Organising the library
+
+### `rename_video`
+
+Rename a video, as the video card's **Rename** does. The title shows in the library, Analytics and the contact timeline; the embed code and the watch link stay the same.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+| `title` | string | Yes | The new title, up to 255 characters |
+
+**Returns:** the video's title and folder, and "Renamed to “Spring launch: full walkthrough”." (or "Nothing changed: it already has that title.").
+
+**Ask it:** "Rename the launch video to Spring launch: full walkthrough."
+
+### `move_video`
+
+Move a video into a folder of the library, or to the top level ("All videos"), as the video card's **Move to folder** (or a drag) does. Nothing about how it plays changes.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+| `folderId` | string | Yes | A folder from `list_video_folders`, or `root` for the top level ("All videos") |
+
+A folder that is not this business's is refused: "Destination folder not found".
+
+**Returns:** the video's title and new folder, and "Moved to “Ads”." (or "Nothing changed: it is already in …").
+
+**Ask it:** "Move the FAQ videos into the Support folder." · "Take the launch video out of its folder."
+
+### `create_video_folder`
+
+Make a folder in your video library, as **New folder** does: at the top level, or inside another folder.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | Yes | The folder's name, up to 255 characters |
+| `parentId` | string | No | The folder to make it inside, from `list_video_folders`. Leave out for the top level. |
+
+Folders go five levels deep at most: "Folders can only go 5 levels deep." Your AI puts videos in it with `move_video`.
+
+**Returns:** the folder, with its level and its path from the top.
+
+**Ask it:** "Make a Webinars folder." · "Add an Ads folder inside Launch."
+
+### `rename_video_folder`
+
+Rename a folder of your video library, as the folder card's **Rename** does. Its videos and folders stay in it.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `folderId` | string | Yes | The folder, from `list_video_folders` |
+| `name` | string | Yes | The new name, up to 255 characters |
+
+**Returns:** the folder, with its path and what changed.
+
+**Ask it:** "Rename the Ads folder to Paid ads."
+
+### `move_video_folder`
+
+Move a folder, with everything in it, into another folder or to the top level, as dragging a folder card does.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `folderId` | string | Yes | The folder to move, from `list_video_folders` |
+| `parentId` | string | Yes | The folder to move it into, from `list_video_folders`, or `root` for the top level ("All videos") |
+
+Never into itself or one of its own folders ("A folder can't be moved into itself."), and five levels deep at most, counting the folders inside it ("That move would exceed the 5-level folder limit.").
+
+**Returns:** the folder, with its new level and path and what changed.
+
+**Ask it:** "Move the Ads folder into Launch." · "Put the Webinars folder back at the top."
+
+### `delete_video_folder`
+
+Delete a folder, as the folder card's **Delete** does: its videos and folders move up to its parent folder (or the top level), and nothing else is deleted. Videos of it in Trash move up too, so a restore finds their folder.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `folderId` | string | Yes | The folder, from `list_video_folders` |
+| `confirm` | boolean | No | `true` deletes the folder, after the first answer was shown and you said yes |
+
+The first call changes nothing and says what moves where, such as "Deleting “Launch”: its 4 videos (1 in Trash) and 2 folders move up to the top level (All videos); nothing in it is deleted, only the folder goes." It deletes the folder only when the call carries `confirm: true`, after you said yes.
+
+**Returns:** the first time, what would move and where; with `confirm: true`, the folder deleted and how many videos and folders moved up.
+
+**Ask it:** "Delete the Old drafts folder but keep its videos."
+
+
+## Contacts and your CRM
+
+### `set_video_timeline_visibility`
+
+Set whether videos' watches show in each contact's timeline, as the video editor's **Show watches in the contact timeline** does, for one video or up to 200 at once (every video on one page, say).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoIds` | array | Yes | Videos from `list_videos`, up to 200 |
+| `visibility` | enum | Yes | `ALL` ("Show all activity"), `TAPPED_ONLY` ("Only when they tap play") or `NONE` ("Don't show") |
+
+The timeline reads it when it is shown, so it also cleans or restores the watches already there. A video that is not this business's, or is in Trash, refuses the whole change and nothing is changed.
+
+**Returns:** a line such as "“Only when they tap play”: 11 changed, 1 already set that way."
+
+**Ask it:** "Only show watches in the timeline when people tap play, for every video on the FAQ page." · "Hide the intro video's watches from contact timelines."
+
+### `set_video_watch_field`
+
+A video's CRM "Video Watched" field, the video editor's **Create custom field and sync to CRM**. On, it makes a contact field named "Video Watched: " and the video's title, ticked at 0% (started), 25, 50, 75 and 95% as each viewer with a contact watches, and creates it in every connected CRM (GoHighLevel, HubSpot, Close) at once. Off, it stops filling in and keeps what it has.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+| `enabled` | boolean | No | `true` turns it on, `false` off. Leave out to read it first. |
+
+Left without `enabled`, it changes nothing: it says whether the field is on, its name, and which CRMs it reaches. With no CRM connected, the field fills in on Cortana contacts and syncs out once one is connected. A switch already in the state asked for sends nothing to a CRM again. If another field already has the name, it is refused: "Another contact field already uses this name. Rename the video, then try again." On a read-only account even the read is refused, because the tool can change things.
+
+**Returns:** whether it is on, the field's name, the CRMs it reaches, and a line that says what was created and where.
+
+**Ask it:** "Sync who watched the launch video to HubSpot." · "Is the Video Watched field on for the webinar replay?"
+
+
+## Trash
+
+A video moved to Trash (`trash_video`) stays there for 30 days and can be restored until then; after that it is deleted for good. Videos in Trash still use storage. Only the owning account sees and restores Trash: the account the business belongs to and its teammates, never an account the business is only shared with. Anyone else is told "Your account owner can view and restore videos in Trash."
+
+### `trash_video`
+
+Move a video to Trash, as the video card's **Move to Trash** does. It stops playing at once everywhere it is embedded and on its watch link. The account owner can restore it from Trash for 30 days (`list_video_trash`, `restore_video`); after that it is deleted for good.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_videos` |
+| `confirm` | boolean | No | `true` moves it to Trash, after the first answer was shown and you said yes |
+
+The first call changes nothing and says what happens, in the card dialog's words: "The video stops playing anywhere it's embedded. You can restore it from Trash for 30 days. After that, it is permanently deleted." It moves the video only when the call carries `confirm: true`, after you said yes. Cortana checks the file with the video service first: if it cannot be reached, nothing moves and your AI can try again in a moment. If it has no file for the video, the move is refused "The video service has no file for this video; nothing was moved.", and trying again does not help. A video already in Trash says so.
+
+**Returns:** the first time, what will happen; with `confirm: true`, the date until which the owner can restore it.
+
+**Ask it:** "Move the old launch video to Trash." · "Get rid of the test upload."
+
+### `list_video_trash`
+
+The business's videos in Trash, as the library's **Trash** dialog lists them: the soonest to be deleted first, 50 a page.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cursor` | string | No | The `nextCursor` of the previous page, for the next 50 |
+
+A cursor this tool did not give is refused "That cursor is not one list_video_trash gave. Start again without it."
+
+**Returns:** each video's `videoId`, `title`, `trashedAt`, `restoreBy` (the time it can be restored until), `canRestore` and `version`, and `nextCursor` when there are more. An empty Trash answers "Trash is empty."
+
+**Ask it:** "What's in my video trash?" · "When will the old pricing video be deleted for good?"
+
+### `restore_video`
+
+Bring a video back from Trash, as the **Trash** dialog's **Restore** does. It goes back into its folder (when that folder was deleted meanwhile, the folder its videos moved up to), and the pages it is embedded on load it again. Its history names who restored it: [`get_history`](/mcp/tools/history) reads it, and **Settings → Activity** lists the change.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `videoId` | string | Yes | The video, from `list_video_trash` |
+| `version` | number | No | The `version` `list_video_trash` showed. If the video moved since, the restore is refused "Video storage changed. Refresh and try again." |
+
+The video service is asked first whether the video's file is still there. The business's storage must have room: while no video billing choice is made, or while the business is on free limits with stored videos and pending uploads over its free storage, the restore is refused "Resolve your storage limit before restoring this video." Make the choice, free up storage, or have the owner turn paid usage on in the app, then restore. It also refuses, in these words:
+
+- "This video’s 30 days in Trash are over, so it can no longer be restored."
+- "This video was deleted for good, so it can no longer be restored."
+- "That video is not in Trash."
+- "Storage is being measured. Try uploading again after it finishes." while the business's storage is still being measured.
+- "Video storage provider is unavailable. Try again in a moment." when the video service cannot be reached; nothing changes.
+
+**Returns:** "Restored October webinar replay into the folder Webinars. The pages it is embedded on load it again; get_video_embed says whether it plays now." (or "to the top of the library"), with `videoId`, `folderId` and the new `version`.
+
+**Ask it:** "Bring back the webinar replay I deleted." · "Restore that video from the trash."
+
+
+## How you pay for videos
+
+A business either uses free limits (no overage charges; videos pause when the month's free watch hours run out and resume when they reset) or has paid usage on (extra watch time and storage are billed to its wallet). Until the owning account makes that first choice, no video can be uploaded.
+
+Anyone who may see the business's videos reads its billing. Only the owning account changes it: anyone else gets "Ask your account owner to choose free limits or wallet billing before the first upload." from `choose_video_free_limits`, and "Ask your account owner to manage video billing." from `set_video_paid_usage`. `get_video_billing` hands you the words that fit now in `ask`. Your AI never turns paid usage on: that needs a card or wallet credit, which only the owner adds, in the app.
+
+### `get_video_billing`
+
+How the business pays for its videos, as the **Usage & limits** dialog shows it.
+
+No parameters.
+
+**Returns:**
+- `paidUsage`: `on`, `off` (free limits) or `not_chosen`.
+- `included`: the free watch hours a month and the free storage in GB.
+- `rates`: what extra watch time and storage cost, with the dialog's own lines. The owning account only; `null` with `ratesNote` when the estimate is unavailable.
+- `pendingSwitchOff`: a switch-off of paid usage still waiting for storage to fit, with how much is stored. The owning account only.
+- `youCan`: what you may change now (`chooseFreeLimits`, `turnPaidUsageOff`, `keepPaidUsageOn`, `turnPaidUsageOnInTheApp`), and `ask`, the words to pass on when you are not the owning account.
+- `choice`: the four values `choose_video_free_limits` and `set_video_paid_usage` send back unchanged.
+- `turnOnIn`: where the owner turns paid usage on: "Video Tracking → Usage & limits → Allow paid usage", with a link to the business's Video Tracking page.
+
+For example (shortened), the owner of a business on free limits reads:
+
+```json
+{
+  "paidUsage": "off",
+  "included": { "watchHoursPerMonth": 100, "storageGb": 100 },
+  "rates": { "perWatchHour": "$0.03", "perWatchHourPastThreshold": "$0.015", "thresholdHoursPerMonth": 10000, "storagePerGbMonth": "$0.15" },
+  "youCan": { "chooseFreeLimits": false, "turnPaidUsageOff": false, "keepPaidUsageOn": false, "turnPaidUsageOnInTheApp": true }
+}
+```
+
+**Ask it:** "Are we paying for video?" · "What does extra video watch time cost?" · "Can we switch our videos to free?"
+
+### `choose_video_free_limits`
+
+Choose free limits for the business's videos, as the first-choice screen does before the first upload. It records the owner's consent with the current terms and the numbers they were shown.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `version` | number | Yes | From `get_video_billing`'s `choice`, unchanged |
+| `termsVersion` | string | Yes | From `get_video_billing`'s `choice`, unchanged |
+| `includedWatchHours` | number | Yes | From `get_video_billing`'s `choice`, unchanged |
+| `includedStorageGb` | number | Yes | From `get_video_billing`'s `choice`, unchanged |
+
+Only while no choice has been made (`youCan.chooseFreeLimits`); with paid usage on, use `set_video_paid_usage`. If any of the four values moved since your AI read them, or a choice was already made, it is refused "Video billing changed. Refresh and review your choice." and nothing is saved. The same choice sent again answers the saved one. Only the owning account can choose.
+
+**Returns:** "Free limits chosen. Videos pause when the 100 free watch hours a month run out and resume when they reset; uploads fit within 100 GB. No overage charges.", with `paidUsage` `off` and the new `version`.
+
+**Ask it:** "Set up video hosting on the free plan." · "Choose free limits so I can upload videos."
+
+### `set_video_paid_usage`
+
+The **Allow paid usage** switch of **Usage & limits**. It turns paid usage off, or keeps it on; turning it on stays the owner's click in the app.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `on` | boolean | Yes | `false`: turn paid usage off. `true`: keep it on, or learn how the owner turns it on. |
+| `version` | number | No | With `on: false`: from `get_video_billing`'s `choice`, unchanged |
+| `termsVersion` | string | No | With `on: false`: from `get_video_billing`'s `choice`, unchanged |
+| `includedWatchHours` | number | No | With `on: false`: from `get_video_billing`'s `choice`, unchanged |
+| `includedStorageGb` | number | No | With `on: false`: from `get_video_billing`'s `choice`, unchanged |
+
+- **`on: false`** turns paid usage off. The videos move to the free limits once stored videos and pending uploads fit within the free storage: at once when they already do. Until then paid usage stays on, the answer says how much is stored, and the switch completes by itself once storage fits. On free limits already, or before any choice, it says so and changes nothing. Without the four `choice` values it is refused "To turn paid usage off, send version, termsVersion, includedWatchHours and includedStorageGb from get_video_billing's choice. Nothing was changed."; with values that moved since, "Video billing changed. Refresh and review your choice."
+- **`on: true`** while a switch-off is waiting cancels it, so paid usage stays on (the dialog's **Keep paid usage on**). With paid usage on and nothing waiting, it answers "Paid usage is already on."
+- **`on: true`** on free limits, or before any choice, changes nothing. The answer gives the rates and `turnOnIn`: the owner opens Video Tracking → Usage & limits → Allow paid usage, and adds a card or the one-time $1 wallet credit there if it needs one.
+
+Only the owning account can change it.
+
+**Returns:** what happened, in words: "Paid usage is off. Your videos use the free limits now; existing charges still need to be paid.", "Paid usage is turning off. Free up storage to finish switching. Paid usage stays on until stored videos and pending uploads fit within 100 GB." (with `pendingSwitchOff`), "Paid usage stays on. The switch-off was cancelled.", or "Paid usage is turned on by you, in the app: open Video Tracking → Usage & limits → Allow paid usage. … Nothing was changed." (with `rates` and `turnOnIn`; when it cannot be turned on now, "Paid usage can’t be turned on right now. Refresh settings in Video Tracking → Usage & limits → Allow paid usage to try again. Nothing was changed."), and `paidUsage` as it now stands.
+
+**Ask it:** "Stop paying for extra video watch time." · "Keep paid video usage on." · "Turn on paid usage for our videos."
+
+<Card title="Do the same from your own app" icon="code" href="/api-reference/endpoint/list-videos">
+  Every one of these is also in the REST API, under Videos, with the `videos:read` and `videos:write` scopes.
+</Card>

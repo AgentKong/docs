@@ -4,7 +4,7 @@ sidebarTitle: "Overview"
 description: "Build a form, put it on its own web page or your own site, and see which ad brought each person in."
 ---
 
-{/* last-verified: 2026-11-16 · route: /business/[businessId]/forms */}
+{/* last-verified: 2026-11-16 · 2026-12-01: the list's Show archived and the "Can my AI build my forms?" answer, against the app's code · route: /business/[businessId]/forms */}
 
 Forms is where you build the forms people fill in. A form asks questions, someone answers them and presses a button.
 
@@ -20,7 +20,7 @@ Forms has two screens. Everything else opens on top of them.
 
 | Screen | What it's for |
 | --- | --- |
-| **The list** | Every form in the business, one card each. Turn a form on or off. Add one, copy one, share one, or put one away. |
+| **The list** | Every form in the business, one card each. Turn a form on or off. Add one, copy one, share one, or put one away. **Show archived** brings back one that was archived. |
 | **The builder** | Where you write the questions, pick the look, and set what people see after they press the button. It saves by itself. |
 
 ## What a form can do
@@ -61,6 +61,11 @@ Each page below is one job, in the order you do it.
   </Accordion>
   <Accordion title="Where do the answers end up?">
     On each person's contact record, under **Custom Fields**. Each form's card in the list also says how many submissions it has: click it to see each one, with the path the person took. [Where your answers go](/forms-answers) shows you how to read them.
+  </Accordion>
+  <Accordion title="Can my AI build my forms?">
+    Yes. With Cortana connected to Claude or ChatGPT, or from your own app with an API key, your AI can build and change a form the way you do in the builder, put it live, share it and read its answers. It runs the same steps the app runs.
+
+    It never deletes a form. Asked to delete one, it archives it, and you find it under **Show archived** on the list. It asks you before it puts a form live. If your builder is open while your AI changes the same part of the form, the builder tells you instead of saving over it: see [Build your form](/forms-build). [What your AI can do with forms](/mcp/tools/forms) lists every step.
   </Accordion>
 </AccordionGroup>
 

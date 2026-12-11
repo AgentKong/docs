@@ -116,6 +116,28 @@ The same panel lets you hand the booking to a different team member. You can als
 
 Use this when the round-robin sent a call to the wrong person.
 
+### See if they confirmed
+
+{/* last-verified: 2026-12-08 against src/components/calendar/invite-answer-badge.tsx, appointment-details-popover.tsx, src/lib/booking/invite/rsvp-apply.ts, src/lib/platform-actions/history-words-invite.ts (built, not yet shipped). */}
+
+A booking can show a second badge beside its status.
+
+- **Confirmed**: the booker said Yes to the calendar invite.
+- **Maybe**: they said Maybe.
+- **Declined**: they said No.
+
+No badge? No invite went out, or they have not answered yet.
+
+Cortana checks the answer every hour.
+
+This needs the rep's or the business's Google or Outlook calendar connected. See [When Google or Outlook is connected](/cal-calendars#when-google-or-outlook-is-connected).
+
+**Declined** does not change the status. The booking stays as it is.
+
+Each new answer also adds a line to the booking's history.
+
+{/* TODO: screenshot 05-invite-answer (light + dark pair), images/appointments/business-cal/05-invite-answer.png + 05-invite-answer-dark.png: an open booking with the Booked status and the Confirmed badge beside it. Box the Confirmed badge. Fake names only. */}
+
 ---
 
 ## 4. Add a Booking by Hand

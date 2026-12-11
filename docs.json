@@ -67,13 +67,13 @@
               "platform/overview",
               "platform/onboarding-survey",
               "platform/cortana-vip",
-              "platform/weekly-attribution-report",
               {
                 "group": "Control Centre",
                 "icon": "gauge",
                 "pages": [
                   "platform/control-centre/unified-attribution",
                   "platform/control-centre/businesses",
+                  "platform/control-centre/templates",
                   "platform/control-centre/users",
                   "platform/control-centre/business-sharing",
                   "platform/control-centre/settings",
@@ -94,7 +94,10 @@
                   "platform/business/follow-ups",
                   "platform/business/appointments",
                   "platform/business/ad-tracking",
+                  "platform/business/ai-media-buyer",
                   "platform/business/settings",
+                  "platform/business/claude-plan",
+                  "platform/business/chatgpt-plan",
                   {
                     "group": "iMessage line",
                     "icon": "comment",
@@ -103,17 +106,6 @@
                       "platform/business/imessage-get-a-line",
                       "platform/business/imessage-in-the-inbox",
                       "platform/business/imessage-ghl-workflows"
-                    ]
-                  },
-                  {
-                    "group": "WhatsApp",
-                    "icon": "whatsapp",
-                    "pages": [
-                      "platform/business/whatsapp-connect",
-                      "platform/business/whatsapp-inbox",
-                      "platform/business/whatsapp-conversions",
-                      "platform/business/whatsapp-meta-capi",
-                      "platform/business/whatsapp-ai-agent"
                     ]
                   }
                 ]
@@ -142,10 +134,7 @@
               "7-customizing-your-dashboard",
               "8-customer-journey-views",
               "10-chrome-extension",
-              "11-instagram-messenger-dms",
-              "12-tracking-links",
-              "13-google-local-services-ads",
-              "14-instagram-facebook-comments"
+              "12-tracking-links"
             ],
             "expanded": true
           },
@@ -182,6 +171,16 @@
               "extension/reading-your-data",
               "extension/conversion-drilldown",
               "extension/ads-manager-troubleshooting"
+            ]
+          },
+          {
+            "group": "Google Ads",
+            "icon": "google",
+            "pages": [
+              "extension/google-ads-overview",
+              "extension/google-ads-reading-your-data",
+              "extension/google-ads-conversion-drilldown",
+              "extension/google-ads-troubleshooting"
             ]
           },
           {
@@ -310,7 +309,8 @@
             "pages": [
               "cal-schedule",
               "cal-calendar-sync",
-              "cal-sending-email"
+              "cal-sending-email",
+              "cal-email-design"
             ]
           },
           {
@@ -455,6 +455,7 @@
                   "mcp/tools/pipelines",
                   "mcp/tools/audiences",
                   "mcp/tools/forms",
+                  "mcp/tools/videos",
                   "mcp/tools/ai-media-buyer",
                   "mcp/tools/meta-ads",
                   "mcp/tools/tracking",
@@ -537,7 +538,64 @@
                   "api-reference/endpoint/update-calendar",
                   "api-reference/endpoint/get-calendar-slots",
                   "api-reference/endpoint/set-calendar-hours",
-                  "api-reference/endpoint/set-calendar-team"
+                  "api-reference/endpoint/set-calendar-team",
+                  "api-reference/endpoint/copy-calendar",
+                  "api-reference/endpoint/list-calendar-people",
+                  "api-reference/endpoint/list-booking-targets",
+                  "api-reference/endpoint/set-calendar-booking-target",
+                  "api-reference/endpoint/get-calendar-notifications",
+                  "api-reference/endpoint/set-calendar-notifications",
+                  "api-reference/endpoint/create-calendar-form",
+                  "api-reference/endpoint/link-calendar-form",
+                  "api-reference/endpoint/import-calendar-questions",
+                  "api-reference/endpoint/get-calendar-stats",
+                  "api-reference/endpoint/open-booking-lead-contact",
+                  "api-reference/endpoint/get-booking-journey",
+                  {
+                    "group": "Booking pages",
+                    "pages": [
+                      "api-reference/endpoint/get-calendar-look",
+                      "api-reference/endpoint/update-calendar-look",
+                      "api-reference/endpoint/get-calendar-share-codes",
+                      "api-reference/endpoint/create-calendar-short-link",
+                      "api-reference/endpoint/get-booking-handle",
+                      "api-reference/endpoint/set-booking-handle",
+                      "api-reference/endpoint/get-calendar-routing",
+                      "api-reference/endpoint/set-calendar-routing"
+                    ]
+                  },
+                  {
+                    "group": "Booking settings & sync",
+                    "pages": [
+                      "api-reference/endpoint/get-booking-defaults",
+                      "api-reference/endpoint/update-booking-defaults",
+                      "api-reference/endpoint/list-booking-reps",
+                      "api-reference/endpoint/get-booking-rep-hours",
+                      "api-reference/endpoint/set-booking-rep-hours",
+                      "api-reference/endpoint/get-calendar-sync",
+                      "api-reference/endpoint/sync-calendar-sync-people",
+                      "api-reference/endpoint/map-calendar-sync-person",
+                      "api-reference/endpoint/update-calendar-sync-settings",
+                      "api-reference/endpoint/invite-calendar-sync-person",
+                      "api-reference/endpoint/pull-calendar-sync-calendars",
+                      "api-reference/endpoint/unsync-mirrored-calendar",
+                      "api-reference/endpoint/get-calendar-connections",
+                      "api-reference/endpoint/create-calendar-connect-link",
+                      "api-reference/endpoint/set-calendar-connection-role",
+                      "api-reference/endpoint/disconnect-calendar-connection",
+                      "api-reference/endpoint/set-calendar-zoom-link",
+                      "api-reference/endpoint/set-calendly-primary-account",
+                      "api-reference/endpoint/rename-calendly-account",
+                      "api-reference/endpoint/disconnect-calendly-account",
+                      "api-reference/endpoint/set-ghl-primary-subaccount",
+                      "api-reference/endpoint/rename-ghl-subaccount",
+                      "api-reference/endpoint/connect-iclosed",
+                      "api-reference/endpoint/list-sending-domains",
+                      "api-reference/endpoint/add-sending-domain",
+                      "api-reference/endpoint/set-default-sending-domain",
+                      "api-reference/endpoint/verify-sending-domain"
+                    ]
+                  }
                 ]
               },
               {
@@ -603,7 +661,55 @@
                 ]
               },
               {
-                "group": "Form Submissions",
+                "group": "Forms",
+                "pages": [
+                  "api-reference/endpoint/list-forms",
+                  "api-reference/endpoint/create-form",
+                  "api-reference/endpoint/get-form",
+                  "api-reference/endpoint/update-form",
+                  "api-reference/endpoint/duplicate-form",
+                  "api-reference/endpoint/set-form-status",
+                  "api-reference/endpoint/get-form-design-options",
+                  "api-reference/endpoint/update-form-design",
+                  "api-reference/endpoint/save-form-endings",
+                  "api-reference/endpoint/set-form-hidden-fields",
+                  "api-reference/endpoint/get-form-share-codes",
+                  "api-reference/endpoint/create-form-link",
+                  {
+                    "group": "Form questions & paths",
+                    "pages": [
+                      "api-reference/endpoint/get-form-field-types",
+                      "api-reference/endpoint/add-form-question",
+                      "api-reference/endpoint/update-form-question",
+                      "api-reference/endpoint/remove-form-question",
+                      "api-reference/endpoint/save-form-pages",
+                      "api-reference/endpoint/save-form-paths",
+                      "api-reference/endpoint/set-form-question-points",
+                      "api-reference/endpoint/update-form-question-field",
+                      "api-reference/endpoint/set-form-calendar-block",
+                      "api-reference/endpoint/set-form-payment-step",
+                      "api-reference/endpoint/set-form-media"
+                    ]
+                  },
+                  {
+                    "group": "Form tests, imports & responses",
+                    "pages": [
+                      "api-reference/endpoint/start-form-test",
+                      "api-reference/endpoint/get-running-form-test",
+                      "api-reference/endpoint/get-form-test",
+                      "api-reference/endpoint/set-form-test-split",
+                      "api-reference/endpoint/finish-form-test",
+                      "api-reference/endpoint/import-form",
+                      "api-reference/endpoint/list-form-responses",
+                      "api-reference/endpoint/get-form-response",
+                      "api-reference/endpoint/list-contact-form-responses",
+                      "api-reference/endpoint/get-form-stats"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Booking Page Submissions",
                 "pages": [
                   "api-reference/endpoint/list-form-submissions",
                   "api-reference/endpoint/get-form-submission"
@@ -627,6 +733,12 @@
                 "group": "Meeting Recordings",
                 "pages": [
                   "api-reference/endpoint/meetings"
+                ]
+              },
+              {
+                "group": "Meta Ads",
+                "pages": [
+                  "api-reference/endpoint/pause-meta-entity"
                 ]
               },
               {
@@ -697,6 +809,39 @@
                 ]
               },
               {
+                "group": "Videos",
+                "pages": [
+                  "api-reference/endpoint/list-videos",
+                  "api-reference/endpoint/list-video-folders",
+                  "api-reference/endpoint/get-video",
+                  "api-reference/endpoint/get-video-embed",
+                  "api-reference/endpoint/get-video-analytics",
+                  "api-reference/endpoint/get-video-retention",
+                  "api-reference/endpoint/get-video-usage",
+                  "api-reference/endpoint/import-video-from-link",
+                  "api-reference/endpoint/start-video-upload",
+                  "api-reference/endpoint/refresh-video-upload",
+                  "api-reference/endpoint/cancel-video-upload",
+                  "api-reference/endpoint/retry-video-processing",
+                  "api-reference/endpoint/update-video-settings",
+                  "api-reference/endpoint/set-video-logo",
+                  "api-reference/endpoint/update-video",
+                  "api-reference/endpoint/create-video-folder",
+                  "api-reference/endpoint/update-video-folder",
+                  "api-reference/endpoint/delete-video-folder",
+                  "api-reference/endpoint/set-video-timeline-visibility",
+                  "api-reference/endpoint/get-video-watch-field",
+                  "api-reference/endpoint/set-video-watch-field",
+                  "api-reference/endpoint/move-video-to-trash",
+                  "api-reference/endpoint/set-video-thumbnail",
+                  "api-reference/endpoint/list-video-trash",
+                  "api-reference/endpoint/restore-video",
+                  "api-reference/endpoint/get-video-billing",
+                  "api-reference/endpoint/choose-video-free-limits",
+                  "api-reference/endpoint/set-video-paid-usage"
+                ]
+              },
+              {
                 "group": "Voice Calls",
                 "pages": [
                   "api-reference/endpoint/list-calls",
@@ -731,6 +876,14 @@
   },
   "openapi": "api-reference/openapi.json",
   "redirects": [
+    {
+      "source": "/11-instagram-messenger-dms",
+      "destination": "/1-connect-integrations#connecting-instagram--messenger-dms"
+    },
+    {
+      "source": "/platform/weekly-attribution-report",
+      "destination": "/platform/cortana-vip"
+    },
     {
       "source": "/3",
       "destination": "/3-contact-tracking"

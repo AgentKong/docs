@@ -1,0 +1,284 @@
+---
+title: "Run Cortana's AI on your Claude plan"
+description: "Connect the Claude plan you already pay for, and Cortana's AI runs on it with no charge to your Cortana wallet."
+---
+
+{/* last-verified: 2026-12-07 · routes: /business/[businessId]/settings?tab=integrations (Claude / Anthropic card → "Your Claude plan"), /control-center/media-buyer?tab=overview ("Claude plan" card, agency admins) */}
+
+{/* Pictures: none yet. The card needs a live Claude login to show its connected states; add light-mode captures of the card, the Usage window and the agency card once one can be shot without customer data. */}
+
+## Overview
+
+You already pay for Claude. Connect that plan once, and Cortana's AI runs on it.
+
+What runs on your plan costs nothing from your Cortana wallet. When your plan can't take a job, Cortana carries on as it did before you connected, so nothing stops.
+
+At the end of this page, the Claude card on your **Integrations** tab reads **Running on your Claude plan**.
+
+Have a ChatGPT plan too? Your sales call insights can run on it first: see [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan).
+
+<Note>
+  **Before you start.** You need a Claude plan you pay for, and its login. In Cortana, your role needs **Manage integrations**.
+</Note>
+
+---
+
+## 1. Connect Claude
+
+<Steps>
+  <Step title="Open Settings">
+    In your business, click **Settings** in the menu on the left.
+  </Step>
+  <Step title="Open the Integrations tab">
+    Click the **Integrations** tab. It is the first tab.
+  </Step>
+  <Step title="Find the Claude card">
+    Type `Claude` in the **Search integrations...** box. The **Claude / Anthropic** card appears.
+  </Step>
+  <Step title="Click Connect">
+    Click **Connect** on the card. A box called **Your Claude plan** opens.
+  </Step>
+  <Step title="Click Connect Claude">
+    Click **Connect Claude**. claude.com opens in a new tab.
+  </Step>
+  <Step title="Approve Cortana on claude.com">
+    Sign in to Claude if it asks. Approve Cortana, with every permission it asks for. Claude then shows you a code.
+  </Step>
+  <Step title="Paste the code">
+    Copy the whole code. Back in Cortana, paste it in the **Paste the code here** box and click **Finish**.
+  </Step>
+</Steps>
+
+Done when the box says **Connected**. You approve once: Cortana keeps the login fresh after that.
+
+A sign-in waits 10 minutes for its code. If it runs out, click **Connect Claude** again. Closed the claude.com tab? Click **Open claude.com again**.
+
+---
+
+## Connect with a Claude Code token instead
+
+Use this only if Connect Claude doesn't work for you.
+
+<Steps>
+  <Step title="Open the token form">
+    In the **Your Claude plan** box, under **Other ways to connect**, click **Use a Claude Code token instead**.
+  </Step>
+  <Step title="Make a token">
+    On a computer with Claude Code, run `claude setup-token` in a terminal.
+  </Step>
+  <Step title="Save it">
+    Paste the token it prints and click **Save token**. Cortana checks it with Claude before saving it.
+  </Step>
+</Steps>
+
+A token never renews itself. When it ends, the box says **Reconnect needed**. Claude may also not report every limit for a token, so Connect Claude is the better way.
+
+---
+
+## 2. What runs on your plan
+
+| Runs on your Claude plan, at no charge | Runs as it always has |
+| --- | --- |
+| AI Media Buyer: reviews, ad orders, launch and scaling plans, setup steps and the overnight work | Images and video |
+| Sales call insights: each call's scan and the daily groupings | Call transcription |
+| SEO and content: articles, video scripts, refreshes, the SEO plan, carousel words, weekly ideas and slide checks | Web search checks |
+| The Cortana agent and the AI Media Buyer chat | A few quick background calls |
+
+"Runs as it always has" means: on your own API key where you saved one, otherwise on Cortana's AI, priced as it is today. Your SMS and call agents also run as they do today.
+
+Everything that runs on your plan goes through your own Claude account, under that account's data settings. That includes your sales call transcripts, the Cortana agent's turns and the AI Media Buyer chat.
+
+---
+
+## 3. When your plan reaches its limit
+
+Claude plans have a 5-hour limit and a weekly limit. Your own use of Claude counts toward them too.
+
+When your plan reaches a limit, nothing stops. Until your plan resets, Cortana's AI runs, and is priced, as if your plan weren't connected. At the reset, it goes back to your plan by itself.
+
+The box then says **At its limit**, with a line like this:
+
+> Your Claude plan reached its weekly limit at 2:14 PM. Until your plan resets Tuesday at 4:00 AM, Cortana's AI runs, and is priced, as if your plan weren't connected.
+
+If you have the AI Media Buyer, it posts the same line once in its feed and its Slack channel, titled **Your Claude plan reached its limit**.
+
+**Near the weekly limit.** When Claude reports that 80% of your week is used, the box turns amber and says **Near its weekly limit**. The AI Media Buyer posts it once that week, titled **Your Claude plan is near its weekly limit**.
+
+**Extra usage.** Cortana never spends your Claude extra usage. A job that would need it stops, and Cortana's AI runs as if your plan weren't connected until the limit resets.
+
+---
+
+## 4. See what ran: the Usage window
+
+Click **Usage** in the **Your Claude plan** box. A window called **Claude plan usage** opens.
+
+- **Your plan's limits:** how much of the 5-hour and weekly limits is used, and when each resets. It reads **Not known yet** until Claude reports it with the jobs it runs.
+- **This week:** Cortana's share of the week next to **Your own Claude use**. It is an estimate.
+- **Weekly totals:** the jobs and tokens of this week and the weeks before.
+- **Jobs, last 30 days:** each job, when it ran, what it was for, how long it ran, and its share of the week.
+
+A job's line also says when your plan reached a limit, when a job **Stopped before it finished on your plan**, and when it was **Back on your plan.** Click **Show older jobs** to see more.
+
+---
+
+## Why was I still charged?
+
+Your Claude plan is connected, but you see a charge. One of these is why:
+
+- **Your plan reached its limit.** It hit its 5-hour or weekly limit, or a job would have needed your Claude extra usage. Your own use of Claude counts toward those limits too. Until your plan reset, Cortana's AI ran, and was priced, as if your plan weren't connected. While it lasts, the box says **At its limit** and when your plan resets. **Usage** shows when it happened and when your plan came back.
+- **The work is something a Claude plan can't run.** Images, video, call transcription, web search checks and a few quick background calls run as they always have, and so do your SMS and call agents.
+- **The login ended.** The box says **Reconnect needed**. Until you click **Reconnect**, Cortana's AI runs as if your plan weren't connected.
+- **A large AI Media Buyer order.** It runs more jobs at once than your plan takes, so the jobs your plan can't take are billed as usage. The order's quote says so.
+
+**How to check.** Click **Usage** in the **Your Claude plan** box. Under **Jobs, last 30 days**, find the day of the charge. A job's line says when your plan reached a limit, when Claude ended the login, or when a job **Stopped before it finished on your plan**. **Back on your plan.** marks the first job back on your plan. No such line that day means the work was something a plan can't run, or more than five jobs needed your plan at once.
+
+**Your agency runs your ads?** If your agency connected its own Claude plan for your business, your card won't show it. Ask your agency about those charges.
+
+---
+
+## 5. Reconnect or disconnect
+
+**Reconnect.** If Claude ends the login, the box says **Reconnect needed**, and the Claude card on Integrations reads **Claude plan needs Reconnect**. Click **Reconnect** and follow the same steps as Connect Claude. Until then, Cortana's AI runs as if your plan weren't connected.
+
+**Disconnect.** Click **Disconnect**. Cortana asks:
+
+> Disconnect Claude? Cortana's AI stops running on your plan, and runs and is priced as if it had never been connected.
+
+Click **Yes, disconnect** to confirm, or **Keep it** to stay connected.
+
+---
+
+## 6. Agencies: one Claude plan for all your businesses
+
+An agency can connect one Claude login that runs Cortana's AI for every business that follows it.
+
+<Steps>
+  <Step title="Open the AI Media Buyer">
+    In the Control Center, click **Media Buyer** in the menu on the left. Stay on the **Overview** tab.
+  </Step>
+  <Step title="Find the Claude plan card">
+    It sits beside who renders your images, and says **Run Cortana's AI on your Claude plan, for all your businesses**.
+  </Step>
+  <Step title="Connect Claude">
+    Click **Connect Claude**, approve Cortana on claude.com, then paste the code and click **Finish**. **Use a Claude Code token instead** is the backup, as above.
+  </Step>
+  <Step title="Pick the businesses">
+    Under **Businesses on your plan**, each business has a switch. All are on to start. Turn one off to keep it off your plan.
+  </Step>
+</Steps>
+
+Only the agency's admins can connect a Claude plan for all its businesses.
+
+**A business's own Claude plan always comes first.** If a business connects its own, it runs on that one.
+
+**What you see.** The card shows the login, its plan, when it was last used, its limit, this week's jobs and tokens, and when Claude's week resets. Each business shows its own jobs this week. **Usage** opens the same window as above, with each business named on its jobs. With 8 or more businesses, a **Find a business** box appears.
+
+**What your businesses see: nothing.** Their cards, feeds, quotes and bills never show your plan.
+
+**Your agency's own business.** If your agency has a single business and it is your own, connect Claude on that business's own Claude card instead. Its card, feed and prices then show your plan.
+
+---
+
+<AccordionGroup>
+  <Accordion title="What each state on the box means">
+    | The box says | What it means |
+    | --- | --- |
+    | **Connected** | Cortana's AI runs on your plan. |
+    | **Near its weekly limit** | Claude reports 80% or more of your week used. Still on your plan. |
+    | **At its limit** | Your plan reached its 5-hour or weekly limit. Cortana's AI runs as if your plan weren't connected until it resets. |
+    | **Reconnect needed** | Claude ended the login. Click **Reconnect**. |
+
+    The rows under it:
+
+    - **Connected as:** the Claude account's email. **Not known yet** for a Claude Code token.
+    - **Plan:** your Claude plan, such as Claude Max or Claude Pro. **Not known yet** when Claude didn't say.
+    - **Signed in with:** claude.com, or a Claude Code token.
+    - **Last used:** when Cortana last ran a job on it.
+    - **Limit:** **Within its limit**, with the share of the week used when Claude reports it.
+  </Accordion>
+
+  <Accordion title="Where the charges show, and why one can still appear">
+    A charge can still appear while your plan is connected. It happens when:
+
+    - your plan reached a limit, or would have needed extra usage;
+    - the login ended and needs **Reconnect**;
+    - the job is one a Claude plan can't run, such as images, video, transcription or web search checks;
+    - more than five jobs need your plan at once: the plan takes five, and the rest run as if your plan weren't connected.
+
+    Where you see it:
+
+    - **AI Media Buyer charges** add a note such as *(2 more ran at no charge, not billed)* for the calls your own Claude paid for.
+    - **Ad order quotes** say: *the concept and brief writing runs on your Claude plan first, at no charge; what your plan can't take (more than five jobs at once, or past its limit) is billed as usage.*
+    - **Sales call insights** say *$0 while your Claude plan runs it*, and *charged to your wallet only when your Claude plan can't run it*.
+  </Accordion>
+
+  <Accordion title="What happens if your plan can't run a job">
+    Each feature goes back to what it did before you connected Claude: your own API key where you saved one, otherwise Cortana's AI, priced as it always is. The box never names a single payer, because it differs by feature.
+
+    You don't need to do anything. Your plan takes the next job as soon as it can.
+  </Accordion>
+
+  <Accordion title="Messages you may see while connecting">
+    | Message | What to do |
+    | --- | --- |
+    | Paste the whole code Claude showed you after you approved. It has a # in the middle. | Copy the whole code again and paste it. |
+    | That sign-in ended after 10 minutes. Click Connect Claude to start again. | Click **Connect Claude**. |
+    | That code is from a different sign-in. Click Connect Claude to start again. | Click **Connect Claude** and use the new code. |
+    | Someone else on your team started this sign-in. Click Connect Claude to start your own. | Click **Connect Claude**. |
+    | Claude didn't accept that code. Click Connect Claude to start again. | Click **Connect Claude**. |
+    | Claude didn't let Cortana run on your plan. Click Connect Claude and approve every permission. | Connect again and approve every permission. |
+    | That isn't a Claude Code token. | Run `claude setup-token` and paste the token it prints. |
+    | That's a Claude API key. Save it with the API key form instead. | Use **Use a Claude API key instead**. |
+    | Claude didn't accept that token. | Run `claude setup-token` again and paste the new token. |
+    | You don't have permission to manage integrations. | Ask your account's owner for **Manage integrations**. |
+
+    A message that says to wait a minute means Claude didn't answer in time. Wait a minute, then try again.
+  </Accordion>
+
+  <Accordion title="Your own Claude API key">
+    You can still save a Claude API key under **Other ways to connect**, **Use a Claude API key instead**. Cortana uses your plan first, then your API key, then Cortana's AI.
+  </Accordion>
+
+  <Accordion title="Agencies: sharing one plan">
+    - Your businesses take turns on the plan, so one big job can't hold it for the others. A job that can't get a turn soon runs as if your plan weren't connected.
+    - At a limit, the card says your businesses run, and are priced, as if your plan weren't connected until it resets. The agency gets no feed post: the card shows it.
+    - Disconnect asks: *Disconnect Claude? Your businesses stop running on your plan, and run and are priced as if it had never been connected.*
+    - A switch saves at once. Off, that business runs as if your plan weren't connected.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+<Accordion title="FAQ">
+  **I connected my Claude plan. Why was I still charged?**
+
+  Your plan reached a limit, the login needs **Reconnect**, more than five jobs ran at once, or the job was one a Claude plan can't run (images, video, transcription, web search checks). Open **Usage** to see when your plan reached its limit and when it came back. See [Why was I still charged?](#why-was-i-still-charged).
+
+  **Will Cortana use up my Claude so I can't use it myself?**
+
+  Cortana's jobs and your own use share your plan's limits. **Usage** shows Cortana's share of the week next to yours. Cortana never spends your extra usage.
+
+  **The box says Plan: Not known yet. Is something wrong?**
+
+  No. Claude didn't name your plan when you signed in. Everything still runs on your plan.
+
+  **Does Cortana stop working when my plan hits its limit?**
+
+  No. It keeps running, as if your plan weren't connected, until your plan resets.
+
+  **Can my clients see my agency's Claude plan?**
+
+  No. Their cards, feeds, quotes and bills never show it.
+
+  **Do I need Claude Code?**
+
+  No. Connect Claude only needs your Claude login. Claude Code is only for the token backup.
+
+  **Where does my data go when it runs on my plan?**
+
+  Through your own Claude account, under that account's data settings. That includes your sales call transcripts.
+</Accordion>
+
+---
+
+Next: read [Settings](/platform/business/settings) for the rest of your Integrations tab.

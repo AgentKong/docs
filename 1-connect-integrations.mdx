@@ -61,9 +61,9 @@ When a tool is connected, its button changes. It often says **Manage**. With sev
 Data sources bring in your leads, bookings and sales. Find your tool in the groups below:
 
 - **CRMs:** GoHighLevel, HubSpot, Salesforce, Close.io.
-- **Payments and stores:** Stripe, PayPal, Shopify, WooCommerce, Whop, Kajabi, Commas (Fanbasis), Shopier.
+- **Payments and stores:** Stripe, PayPal, Shopify, WooCommerce, Whop, Kajabi, Commas (Fanbasis), Shopier, NMI.
 - **Forms and funnels:** Typeform, Tally Forms, ClickFunnels, iClosed.
-- **Calendars, calls and meetings:** Calendly, Cal.com, CallRail, Fathom.
+- **Calendars, calls and meetings:** Calendly, Cal.com, CallRail, Fathom, Fireflies, Granola.
 - **Webinars:** Zoom, WebinarJam.
 - **Affiliates and imports:** FirstPromoter, Hyros Data Import.
 
@@ -389,6 +389,31 @@ Cortana checks for new paid orders every few minutes. Only paid orders count.
 
 **Next:** count Shopier orders as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Shopier**.
 
+### Connecting NMI
+
+NMI brings in payments, subscriptions, refunds and voids.
+
+**How it connects:** paste a Security Key. Then add one webhook in NMI.
+
+<Steps>
+  <Step title="Click Connect">
+    Click **Connect** on the **NMI** card. The **Connect NMI** box opens.
+  </Step>
+  <Step title="Make a key">
+    In NMI, open **Settings › Security Keys**. Add a **private** key with the **API** permission. Copy it.
+  </Step>
+  <Step title="Paste it and connect">
+    Paste it into **Security Key**. Click **Connect**.
+  </Step>
+  <Step title="Add the webhook">
+    Click **Copy**. In NMI, open **Settings › Webhooks** and choose **Create**. Paste the URL. Turn on the 7 events Cortana lists. Save. Paste NMI's signing key into Cortana. Click **Finish setup**.
+  </Step>
+</Steps>
+
+You see **NMI is connected**. The full guide, with pictures, is [NMI payments](/15-nmi).
+
+**Next:** count NMI payments as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **NMI**.
+
 ## Forms and funnels
 
 ### Connecting Typeform
@@ -568,6 +593,413 @@ Fathom brings your call recordings, transcripts and summaries onto your contacts
 </Steps>
 
 **Next:** count Fathom recordings as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Fathom**.
+
+### Connecting Fireflies
+
+{/* last-verified: 2026-12-08 against the app source: src/components/integrations/fireflies/ (connect box, Manage window, card), src/lib/fireflies/ (copy.ts, sync, webhook), src/app/api/webhook/fireflies/route.ts, src/server/api/routers/fireflies.router.ts. Screen: Settings → Integrations → Fireflies card. */}
+
+Fireflies brings your call recordings, transcripts and summaries onto your contacts.
+
+**How it connects:** paste your Fireflies API key. Cortana checks it with Fireflies first.
+
+<Steps>
+  <Step title="Copy your API key in Fireflies">
+    In Fireflies, open **Settings**, then **Developer settings**. Copy your API key.
+
+    Use the key of a Fireflies admin on your team. Then your teammates' calls come in too. A member's key brings in only that person's calls.
+  </Step>
+  <Step title="Paste the key and check it">
+    Click **Connect** on the **Fireflies** card. The **Connect Fireflies** box opens. It shows three steps: **API key**, **History**, **Call types**.
+
+    Paste the key into **Fireflies API key**. Click **Check key**.
+
+    You see **This key belongs to** and the key owner's email. Click **Next**.
+
+    <Frame caption="Paste the key and click Check key. Then click Next.">
+      <img className="block dark:hidden" src="/images/integrations/fireflies/01-check-key.png" alt="Connect Fireflies box on the API key step. A hidden key is in the Fireflies API key field, boxed 1. The green line This key belongs to shows the owner's email, blurred. Next is boxed 2." />
+      <img className="hidden dark:block" src="/images/integrations/fireflies/01-check-key-dark.png" alt="Connect Fireflies box on the API key step. A hidden key is in the Fireflies API key field, boxed 1. The green line This key belongs to shows the owner's email, blurred. Next is boxed 2." />
+    </Frame>
+  </Step>
+  <Step title="Pick how far back to go">
+    Cortana asks **How far back should we pull your Fireflies calls?**
+
+    Pick **7 days**, **14 days**, **30 days** or **90 days**. **30 days** is picked to start. It is marked **Recommended**.
+
+    Click **Connect Fireflies**.
+
+    <Frame caption="Pick how far back to go. 30 days is picked to start.">
+      <img className="block dark:hidden" src="/images/integrations/fireflies/02-history.png" alt="History step asking How far back should we pull your Fireflies calls. The four choices, 7, 14, 30 and 90 days, are boxed 1, with 30 days selected. Connect Fireflies is boxed 2." />
+      <img className="hidden dark:block" src="/images/integrations/fireflies/02-history-dark.png" alt="History step asking How far back should we pull your Fireflies calls. The four choices, 7, 14, 30 and 90 days, are boxed 1, with 30 days selected. Connect Fireflies is boxed 2." />
+    </Frame>
+  </Step>
+  <Step title="Sort your calls by type">
+    You see **Categorize your calls**. Cortana sorts each call by phrases in its title.
+
+    **Sales Calls** is already there. Add your own phrases, or click **Add custom call type**.
+
+    Click **Finish setup**.
+
+    <Frame caption="Sales Calls is already there. The preview shows which calls match.">
+      <img className="block dark:hidden" src="/images/integrations/fireflies/03-call-types.png" alt="Call types step titled Categorize your calls. The Sales Calls card shows its match phrases. Beside it, the live match preview lists sample meeting titles. Add custom call type is boxed 1 and Finish setup is boxed 2." />
+      <img className="hidden dark:block" src="/images/integrations/fireflies/03-call-types-dark.png" alt="Call types step titled Categorize your calls. The Sales Calls card shows its match phrases. Beside it, the live match preview lists sample meeting titles. Add custom call type is boxed 1 and Finish setup is boxed 2." />
+    </Frame>
+  </Step>
+  <Step title="Sales Call Insights, first time only">
+    You may see **Turn your sales calls into insights**. It charges your wallet.
+
+    Turn it on, or click **Not now**.
+  </Step>
+  <Step title="Done">
+    You see **Fireflies is connected**. Your past calls come in now, a few at a time.
+
+    Click **Done**. The card now shows **Manage**, and **API key of** with the key owner's email.
+  </Step>
+</Steps>
+
+New calls arrive within minutes of Fireflies finishing the transcript. The optional webhook below makes them faster.
+
+<AccordionGroup>
+  <Accordion title="Faster calls with the webhook (optional)">
+    You do not need it. Without it, new calls still arrive within minutes. With it, the key owner's own calls arrive sooner.
+
+    1. Click **Manage** on the **Fireflies** card.
+    2. Under **Faster calls (optional)**, click **Copy** next to **Webhook URL**.
+    3. In Fireflies, open the **Webhooks V2** page.
+    4. Paste the URL there. Choose the event **Transcription complete**.
+    5. Set a signing secret in Fireflies. Copy it.
+    6. Back in Cortana, paste it into **Signing secret**. Click **Save secret**.
+
+    You see **A signing secret is saved.**
+
+    <Frame caption="Copy the webhook URL. Paste the secret, then save it.">
+      <img className="block dark:hidden" src="/images/integrations/fireflies/04-webhook.png" alt="Fireflies Manage window on the Overview tab, scrolled to Faster calls (optional). Copy next to Webhook URL is boxed 2. Save secret next to Signing secret is boxed 6." />
+      <img className="hidden dark:block" src="/images/integrations/fireflies/04-webhook-dark.png" alt="Fireflies Manage window on the Overview tab, scrolled to Faster calls (optional). Copy next to Webhook URL is boxed 2. Save secret next to Signing secret is boxed 6." />
+    </Frame>
+
+    {/* TODO: verify where Fireflies keeps its Webhooks V2 page in its own menus. The app only says "the Webhooks V2 page". */}
+
+    Fireflies sends the webhook for the key owner's own calls only. Your teammates' calls still arrive on their own, within minutes.
+
+    The secret needs at least 8 characters. Cortana refuses any webhook call without the right secret.
+
+    **Remove secret** stops Cortana taking webhook calls. Remove the URL in Fireflies too.
+  </Accordion>
+
+  <Accordion title="Which calls come in, and who becomes a contact">
+    Cortana brings in every call your key can see. With an admin's key, that is your whole team's calls.
+
+    Your own team is left out. That is the people in your Fireflies workspace, the person who recorded, and the key owner.
+
+    Anyone on the same company email domain as the recorder or the key owner counts as team too. A free address like Gmail does not.
+
+    Fireflies' own notetaker is never a lead or a contact. That is any address on fireflies.ai.
+
+    Everyone else on the call is a lead. Cortana matches each lead to a contact by email. It checks a contact's other emails too. With no match, Cortana makes a new contact.
+
+    A call with only your team on it is skipped. Nothing is stored for it.
+
+    A new contact from a new call can also go to GoHighLevel, if it is connected.
+  </Accordion>
+
+  <Accordion title="Where your Fireflies calls show">
+    You find them in three places:
+
+    - a contact's **Recordings** tab,
+    - the **Recordings** list on a CRM deal,
+    - the **Call Recordings** tab of the Sales dashboard.
+
+    Each call shows its transcript and AI summary. In the first two, click **Play recording** to watch the call there. This needs Fireflies' Pro plan or higher. On the Sales dashboard, click **Open in Fireflies**. See [Watch a Fireflies call](/8-customer-journey-views#watch-a-fireflies-call).
+
+    The AI summary can arrive a little after the call. Cortana fills it in once Fireflies has it.
+  </Accordion>
+
+  <Accordion title="Which calls count as conversions">
+    New calls count on a conversion with a Fireflies source. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Fireflies**.
+
+    Past calls from the setup's history never count. They are stored on contacts only. They are not sent to GoHighLevel either.
+  </Accordion>
+
+  <Accordion title="Bring in past calls: Sync last N days">
+    1. Click **Manage** on the **Fireflies** card.
+    2. Under **Sync Meetings**, pick **Last 7 days**, **Last 14 days**, **Last 30 days** or **Last 90 days**.
+    3. Click **Sync**.
+
+    You see **Sync started. It runs in the background.** The bar reads **Bringing in older calls, done up to** a date.
+
+    You can close the window. The sync keeps going.
+
+    Fireflies answers a few requests a minute. So a long range takes a while. New calls keep coming in meanwhile.
+
+    A call already in Cortana is skipped. A call that Sync brings in for the first time works like a new call. So it can count as a conversion.
+
+    Clicking **Sync** again while one runs shows **A sync is already running. Watch the progress bar.**
+  </Accordion>
+
+  <Accordion title="It says: Fireflies didn't accept this key">
+    The key is wrong, was revoked, or the Fireflies account was cancelled.
+
+    Copy the key again from Fireflies: **Settings**, then **Developer settings**. Paste it. Click **Check key**.
+
+    Other messages you may see:
+
+    | Message | What to do |
+    | --- | --- |
+    | **That does not look like a Fireflies API key. Copy it again from Fireflies.** | The paste has a space in it or is cut short. Copy it again. |
+    | **This key is not an admin key, so only this person's calls will come in.** | You can still connect. For the whole team's calls, use an admin's key. |
+    | **Fireflies is busy right now. Try again in a minute.** | Fireflies' request limit was hit. Wait a minute, then click **Check key** again. |
+    | **We couldn't reach Fireflies. Try again in a minute.** | Wait a minute and try again. |
+    | **You do not have permission to manage integrations.** | Ask someone who manages this business's integrations. |
+  </Accordion>
+
+  <Accordion title="The card says Needs reconnect">
+    Fireflies stopped accepting the saved key. New calls stop until you paste a new one.
+
+    1. Click **Reconnect** on the **Fireflies** card.
+    2. You see **Fireflies stopped accepting this key**.
+    3. Paste a new key into **Fireflies API key**. Click **Check key**.
+    4. Click **Connect Fireflies**.
+
+    You see **Fireflies reconnected. Your calls are coming in again.**
+
+    Your settings stay. Calls from the break come in again, back as far as the history you picked at setup.
+
+    {/* TODO: verify whether calls brought back after a reconnect count as conversions. The reconnect reads them back like the setup's history (stored, no conversion), and the conversion import it also queues is not run yet. */}
+  </Accordion>
+
+  <Accordion title="It says: Paused by Fireflies' rate limit">
+    Fireflies limits how many requests a key can make each minute and each day. The limit depends on your Fireflies plan.
+
+    When the daily limit is hit, Cortana pauses. **Manage** shows **Paused by Fireflies' rate limit, resuming automatically**.
+
+    Cortana starts again by itself once Fireflies resets the limit. You do not need to do anything.
+
+    After a long pause, run **Sync** for the last few days. It picks up any call the pause missed. Calls already in Cortana are skipped.
+  </Accordion>
+
+  <Accordion title="Using Fathom and Fireflies together">
+    You can connect both. They share one list of call types.
+
+    Edit that list in either **Manage** window, on the **Call Groups** tab.
+  </Accordion>
+
+  <Accordion title="Disconnecting Fireflies">
+    Click **Manage**, then **Disconnect**.
+
+    Cortana asks **Disconnect Fireflies? New calls stop coming in. Calls already in Cortana stay.** Click **Disconnect**.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** count Fireflies calls as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Fireflies**.
+
+### Connecting Granola
+
+{/* last-verified: 2026-12-10 against the app source: src/components/integrations/granola/ (connect box, Manage window, card, key help), src/components/integrations/call-recorder/ (the shared connect flow, Manage window and card), src/lib/granola/ (copy.ts, constants.ts, sync-business.ts, sync-meeting.ts, normalize.ts), src/server/api/routers/granola.router.ts, src/components/contact-modal/CallRecordingsPane.tsx. Granola's own menus and plans: docs.granola.ai, read 2026-12-10. Screen: Settings → Integrations → Granola card. */}
+
+Granola brings your call summaries and transcripts onto your contacts.
+
+**How it connects:** paste your Granola API key. Cortana checks it with Granola first.
+
+<Steps>
+  <Step title="Make an API key in Granola">
+    Open the Granola desktop app. Go to **Settings**, then **Connectors**, then **API keys**.
+
+    Create a new key with **Personal notes** ticked. Copy the key.
+
+    API keys need Granola's Business or Enterprise plan. The free plan has none. On Enterprise, your Granola admin must allow it first.
+  </Step>
+  <Step title="Paste the key and check it">
+    Click **Connect** on the **Granola** card. The **Connect Granola** box opens. It shows three steps: **API key**, **History**, **Call types**.
+
+    1. Paste the key into **Granola API key**. Click **Check key**.
+    2. Under the field, **What the key needs** lists Granola's rules. They are explained below.
+    3. You see **Granola accepted this key.** Click **Next**.
+
+    <Frame caption="Paste the key and click Check key. Then click Next.">
+      <img className="block dark:hidden" src="/images/integrations/granola/01-check-key.png" alt="Connect Granola box on the API key step. A hidden key is in the Granola API key field, boxed 1. The What the key needs box is boxed 2. Below it, the green line Granola accepted this key. Next is boxed 3." />
+      <img className="hidden dark:block" src="/images/integrations/granola/01-check-key-dark.png" alt="Connect Granola box on the API key step. A hidden key is in the Granola API key field, boxed 1. The What the key needs box is boxed 2. Below it, the green line Granola accepted this key. Next is boxed 3." />
+    </Frame>
+  </Step>
+  <Step title="Pick how far back to go">
+    Cortana asks **How far back should we pull your Granola calls?**
+
+    1. Pick **7 days**, **14 days**, **30 days** or **90 days**. **30 days** is picked to start. It is marked **Recommended**.
+    2. Click **Connect Granola**.
+
+    <Frame caption="Pick how far back to go. 30 days is picked to start.">
+      <img className="block dark:hidden" src="/images/integrations/granola/02-history.png" alt="History step asking How far back should we pull your Granola calls. The four choices, 7, 14, 30 and 90 days, are boxed 1, with 30 days selected. Connect Granola is boxed 2." />
+      <img className="hidden dark:block" src="/images/integrations/granola/02-history-dark.png" alt="History step asking How far back should we pull your Granola calls. The four choices, 7, 14, 30 and 90 days, are boxed 1, with 30 days selected. Connect Granola is boxed 2." />
+    </Frame>
+  </Step>
+  <Step title="Sort your calls by type">
+    You see **Categorize your calls**. Cortana sorts each call by phrases in its title.
+
+    **Sales Calls** is already there. You can change its phrases. **Suggested phrases** reads your recent Granola titles. Tap one to add it.
+
+    1. To add your own type, click **Add custom call type**.
+    2. Click **Finish setup**.
+
+    <Frame caption="Sales Calls is already there. The preview shows which calls match.">
+      <img className="block dark:hidden" src="/images/integrations/granola/03-call-types.png" alt="Call types step titled Categorize your calls. The Sales Calls card shows its match phrases. Beside it are Suggested phrases and the Live match preview. Add custom call type is boxed 1 and Finish setup is boxed 2." />
+      <img className="hidden dark:block" src="/images/integrations/granola/03-call-types-dark.png" alt="Call types step titled Categorize your calls. The Sales Calls card shows its match phrases. Beside it are Suggested phrases and the Live match preview. Add custom call type is boxed 1 and Finish setup is boxed 2." />
+    </Frame>
+  </Step>
+  <Step title="Sales Call Insights, first time only">
+    You may see **Turn your sales calls into insights**. It charges your wallet.
+
+    Turn it on, or click **Not now**.
+  </Step>
+  <Step title="Done">
+    You see **Granola is connected**. Your past calls come in now, a few at a time.
+
+    Click **Done**. The card now shows **Manage**, and **Connected by** with your name.
+  </Step>
+</Steps>
+
+**When calls come in:** about 5 minutes after Granola writes the summary. Cortana checks Granola every 5 minutes.
+
+A call shared with you later usually comes in within the hour. Cortana looks back 7 days each hour.
+
+**No video:** Granola keeps no recording of your calls. So a Granola call shows its summary and transcript. Click **Open in Granola** to see the note there.
+
+<AccordionGroup>
+  <Accordion title="What the key needs">
+    The box under the key field lists four things:
+
+    | Line | What it means |
+    | --- | --- |
+    | **Personal notes ticked** | A must. Your own calls come in. So do calls a teammate shares with you. |
+    | **A Business or Enterprise plan** | A must. Granola's free plan has no API keys. |
+    | **Public notes, only if you want them** | Your choice. It adds calls everyone in your workspace can see. It adds calls in the Team space too. Some of those are not sales calls. |
+    | **On Enterprise, your Granola admin allows it** | Your admin allows **Personal notes** for API keys. They also keep **Read transcripts** on. Without transcripts, calls come in with their summary only. |
+  </Accordion>
+
+  <Accordion title="Which calls come in, and who becomes a contact">
+    Cortana brings in every call your key can read. One Granola key connects per business.
+
+    Cortana finds the people on a call by email. It reads the note's attendees and its calendar invite. Someone with no email there cannot become a lead.
+
+    Your own team is left out. That is:
+
+    - the person who recorded the call,
+    - the person who connected Granola in Cortana,
+    - anyone on the same company email domain as those two.
+
+    A free address like Gmail does not count as a company domain.
+
+    A prospect may share their own Granola note with you. Your teammates still count as team on it. Cortana knows them as people with two or more recent notes.
+
+    No granola.ai address is ever a lead or a contact.
+
+    Everyone else on the call is a lead. Cortana matches each lead to a contact by email. It checks a contact's other emails too. With no match, Cortana makes a new contact.
+
+    A call with only your team on it is skipped. Nothing is stored for it.
+
+    If GoHighLevel is connected, a new contact goes there too.
+
+    The hourly look back can find a call late. If the call ended over 6 hours before, it still counts. But it does not go to GoHighLevel. It starts no AI agent either.
+  </Accordion>
+
+  <Accordion title="Where your Granola calls show">
+    You find them in three places:
+
+    - a contact's **Recordings** tab,
+    - the **Recordings** list on a CRM deal,
+    - the **Call Recordings** tab of the Sales dashboard.
+
+    Each call shows its AI summary. On a contact, click **Read Transcript** to read the transcript.
+
+    Granola keeps no audio or video. So there is no player for a Granola call. Click **Open in Granola** to see the note in Granola.
+  </Accordion>
+
+  <Accordion title="Which calls count as conversions">
+    New calls count on a conversion with a Granola source. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Granola**.
+
+    Past calls from the setup's history never count. They are stored on contacts only. They are not sent to GoHighLevel either.
+  </Accordion>
+
+  <Accordion title="Bring in past calls: Sync last N days">
+    1. Click **Manage** on the **Granola** card.
+    2. Under **Sync Meetings**, pick **Last 7 days**, **Last 14 days**, **Last 30 days** or **Last 90 days**.
+    3. Click **Sync**.
+
+    You see **Sync started. It runs in the background.** The bar reads **Bringing in older calls, done up to** a date.
+
+    You can close the window. The sync keeps going. Older calls come in a few at a time. New calls keep coming in meanwhile.
+
+    A call already in Cortana is skipped. A call new to Cortana works like a new call. So it can count as a conversion.
+
+    Clicking **Sync** again while one runs shows **A sync is already running. Watch the progress bar.**
+  </Accordion>
+
+  <Accordion title="It says: Granola didn't accept this key">
+    The key is wrong, or it was deleted in Granola.
+
+    Copy the key again from Granola: **Settings**, then **Connectors**, then **API keys**. Paste it. Click **Check key**.
+
+    Other messages you may see:
+
+    | Message | What to do |
+    | --- | --- |
+    | **That does not look like a Granola API key. Copy it again from Granola.** | The paste has a space in it or is cut short. Copy it again. |
+    | **This key cannot read notes. Make a new key with Personal notes ticked, on a Business or Enterprise plan. On Enterprise, your Granola admin has to allow Personal notes for API keys first.** | Make a new key with **Personal notes** ticked. On Enterprise, ask your Granola admin first. |
+    | **This key cannot list notes, so no calls would come in. Make a personal key with Personal notes ticked.** | Make a personal key with **Personal notes** ticked. |
+    | **Your Granola workspace only takes API requests from its allowed networks, and Cortana's is not one. Ask your Granola admin about the workspace's IP allowlist, then check the key again.** | Ask your Granola admin about the IP allowlist. Then click **Check key** again. |
+    | **Granola has suspended the account that made this key. Make a key from an active Granola account.** | Make a key from an active account. |
+    | **Your Granola workspace's subscription is not active. Granola's API needs an active Business or Enterprise plan.** | Your Granola plan has ended. Renew it, then check the key again. |
+    | **Granola is busy right now. Try again in a minute.** | Wait a minute, then click **Check key** again. |
+    | **We couldn't reach Granola. Try again in a minute.** | Wait a minute and try again. |
+    | **You do not have permission to manage integrations.** | Ask someone who manages this business's integrations. |
+  </Accordion>
+
+  <Accordion title="It says: It can read no notes yet">
+    You see it under **Granola accepted this key.** The key works. It just found no calls yet.
+
+    That is normal for a new Granola account. Granola lists a call only once its summary is written.
+
+    Do you already have calls in Granola? Then this key cannot list them. Make a personal key with **Personal notes** ticked.
+  </Accordion>
+
+  <Accordion title="The card says Needs reconnect">
+    Granola stopped accepting the saved key. New calls stop until you paste a new one.
+
+    It happens when the key is deleted or the plan ends. An admin who limits API keys can cause it too.
+
+    1. Click **Reconnect** on the **Granola** card.
+    2. You see **Granola stopped accepting this key**.
+    3. Paste a new key into **Granola API key**. Click **Check key**.
+    4. Click **Connect Granola**.
+
+    You see **Granola reconnected. Your calls are coming in again.**
+
+    Your settings stay. Calls from the break come in again. They go back as far as your setup's history.
+
+    {/* TODO: verify whether calls brought back after a reconnect count as conversions. The reconnect reads them back like the setup's history (stored, no conversion), and the conversion import it also queues is not in the runner's scope yet (src/lib/integration-backfill/strategies/granola.ts). */}
+  </Accordion>
+
+  <Accordion title="It says: Paused by Granola's rate limit">
+    Granola limits how fast a key can ask for calls. When the limit is hit, Cortana waits.
+
+    **Manage** may show **Paused by Granola's rate limit, resuming automatically**.
+
+    Cortana starts again by itself. You do not need to do anything. Calls from the pause come in at the next hourly look back.
+  </Accordion>
+
+  <Accordion title="Using Granola with Fathom or Fireflies">
+    You can connect more than one call recorder. They share one list of call types.
+
+    Edit that list in any **Manage** window, on the **Call Groups** tab.
+  </Accordion>
+
+  <Accordion title="Disconnecting Granola">
+    Click **Manage**, then **Disconnect**.
+
+    Cortana asks **Disconnect Granola? New calls stop coming in. Calls already in Cortana stay.** Click **Disconnect**.
+
+    Cortana deletes its copy of your key.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** count Granola calls as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Granola**.
 
 ## Webinars
 
@@ -958,19 +1390,185 @@ This lets you see which ads start DM chats. You can also reply to Instagram and 
 
 **How it connects:** it uses your Meta connection. You add one more permission for messages.
 
+<Note>
+  **Before you start**
+
+  - Your Instagram account must be a **Professional** account: Business or Creator. It must be linked to your Facebook Page. A personal account does not show up.
+  - You need **admin** access to the Page and the Instagram account. Use the same Meta login you connected Cortana with.
+</Note>
+
+<Warning>
+  **There is no backfill.** Meta does not send old messages. Cortana only sees DMs that arrive after you subscribe a Page. Older DMs never show up, and they can never be credited to an ad. Connect before a campaign starts.
+</Warning>
+
 <Steps>
   <Step title="Connect Meta Ads first">
     The card says **Connect**? Then connect the **Meta Ads** card first.
   </Step>
   <Step title="Grant messaging permission">
     The card now says **Grant access**. Click it. Facebook opens. Approve every permission it asks for. You come back to Cortana.
+
+    Connecting Meta Ads does not cover messages. Meta asks for them separately. Do not untick anything on Facebook's screen. If you do, the card goes back to **Grant access** and no DMs arrive.
   </Step>
-  <Step title="Subscribe your accounts">
-    The card now says **Manage**. Click it. Subscribe your Instagram accounts on the **Instagram** tab. Subscribe your Facebook Pages on the **Messenger** tab.
+  <Step title="Subscribe your Instagram accounts">
+    The card now says **Manage**. Click it. The **Instagram & Messenger DMs** box opens on the **Instagram** tab. Nothing is subscribed yet.
+
+    Tick the accounts you want. Click **Subscribe**. A row that says **Not linked** has no Instagram account on that Page. Link one in Meta, then click **Refresh**.
+  </Step>
+  <Step title="Subscribe your Facebook Pages">
+    Open the **Messenger** tab. Tick your Pages. Click **Subscribe**. Every Page can be ticked here, with or without a linked Instagram account.
+
+    The two tabs are separate. Subscribing a Page for Messenger does not subscribe its Instagram account. Do both tabs if you want both.
+  </Step>
+  <Step title="Check the status">
+    Each row now says **Subscribed**. Cortana reads new DMs from now on.
+
+    A Page is missing? Click **Refresh**. Still missing? Click **Add Page** and give Cortana access to it in Meta.
   </Step>
 </Steps>
 
-The full guide is in [10) Instagram & Messenger DMs](/11-instagram-messenger-dms).
+<Tip>
+  Subscribe only the Pages you run ads to or check. Everyone who DMs a subscribed Page becomes a contact, organic DMs included.
+</Tip>
+
+<AccordionGroup>
+  <Accordion title="What Cortana does with a DM">
+    When someone DMs a subscribed Page or account:
+
+    - **A contact is made.** Every DM makes one, organic DMs too. It shows an Instagram or Messenger badge.
+    - **A thread opens** in **Conversations**, next to your SMS and email.
+    - **The ad is recorded**, if the DM started from a click-to-message ad.
+    - **The journey gets an entry:** **Instagram DM Started** or **Messenger DM Started**.
+    - **The name is filled in** from the Meta profile.
+    - **Email and phone are saved** only if the person types them in the chat.
+
+    Meta never gives Cortana an email or phone number for a DM. It sends only a name, a handle and an ID. That is why [tracking links](/12-tracking-links) exist.
+  </Accordion>
+  <Accordion title="How ad attribution shows up">
+    Only a DM that started from a **click-to-message ad** carries an ad. Meta attaches the ad's ID to the first message. Cortana never guesses an ad from a name or from timing.
+
+    The ad shows in three places: the contact panel in the conversation, the customer journey, and the Attribution Table.
+
+    Cortana sorts every DM into one of three groups:
+
+    | Group | Where the DM came from |
+    | --- | --- |
+    | Ad | A click-to-message ad. Meta sent an ad ID. |
+    | Link | An `ig.me` or `m.me` link with a reference tag. |
+    | Organic | Someone found your profile and messaged you. |
+
+    Link and organic DMs show in their own organic rows. That is correct: they did not come from an ad.
+
+    Even on real ad DMs, expect about **85 to 95 percent** to carry the ad. Meta does not attach it every time. This is normal.
+  </Accordion>
+  <Accordion title="Replying, and the 24-hour rule">
+    You reply in **Conversations**. Meta lets you reply only within 24 hours of the person's last message. Each new message from them opens a fresh 24 hours. This is Meta's rule, so you cannot turn it off.
+
+    Outside that window, Cortana greys out the message box before you type. It says:
+
+    > Outside the 24-hour reply window for Instagram/Messenger — Meta blocks new messages until the customer replies again.
+
+    If the person has never messaged you on that channel, it says:
+
+    > The reply window has not opened yet — the customer has not sent a message on this channel.
+
+    The channel picker next to the box still works. If you have their phone or email, switch channel and reach them there.
+  </Accordion>
+  <Accordion title="Knowing when someone read your message">
+    Cortana shows **Read** and the time under your message, for example **Read 3:41 PM**, or **Read Oct 12** for an earlier day. It shows once per channel, under the newest message they read. Your AI agent's messages get it too. A message that was not delivered never shows **Read**.
+
+    Meta tells Cortana when the person reads, so nothing is guessed. No **Read** yet? They have not opened the chat since your message, or the mark is on its way. It shows within about a minute.
+  </Accordion>
+  <Accordion title="Automatic email and phone capture">
+    Cortana reads every DM for emails and phone numbers. It saves them on the contact. Meta never sends them, so this is the only way they reach a DM contact from the chat.
+
+    **Everything shared is kept.** Cortana takes up to five emails and five phone numbers from each message. It reads every message in the thread.
+
+    | Value | Where it goes |
+    | --- | --- |
+    | The first one, when the field is blank | **Email** or **Phone number** on the contact |
+    | Every one after that | The contact's secondary emails and phones |
+    | Any value, when the field is already filled | Secondaries. A DM never overwrites an email or phone. |
+
+    Secondaries show in the contact modal with a **from an Instagram/Facebook DM** tooltip.
+
+    **A value you already hold merges the records.** If the email or phone is already on another contact, the DM contact merges into it. The ad click, the DM and the CRM record become one person.
+
+    **What is not captured.** A wrong number is worse than none, so Cortana is strict:
+
+    - Postcodes, dates, times, prices and short order numbers are never captured.
+    - A bare ten-digit number is read in context. `Order 2025550123`, or a number after `total:` or `$`, is ignored. `my number: 2025550123` is captured. So is any number with a country code.
+    - Local numbers with no country code, like `0541 546 35 17`, are not captured. Cortana will not guess the country.
+
+    Instagram has no button that asks for an email in a DM. The person types it, or you send a [tracking link](/12-tracking-links).
+  </Accordion>
+  <Accordion title="Automatic first and last name">
+    Cortana splits the Meta profile name. The first word becomes **First name**. The rest becomes **Last name**.
+
+    An older contact with no name gets fixed the next time that person messages, but only when both name fields are empty. Once a rep edits either field, Cortana leaves them alone.
+  </Accordion>
+  <Accordion title="What you cannot send">
+    Replies are text only. There is no attachment button. To send an image, video, voice note or file, use the Instagram or Facebook app.
+
+    Links are fine, including [tracking links](/12-tracking-links).
+  </Accordion>
+  <Accordion title="Your AI agent can answer DMs">
+    Set your agent's Instagram or Messenger channel to Cortana. Add an **Instagram DM**, **Messenger DM**, **Instagram comment** or **Facebook comment** trigger. The agent answers DMs, and opens comments with a private reply. It uses this same connection and the same 24-hour rule. See [Run your AI agent on Instagram and Messenger](/training/ai-agents/instagram-messenger-agents).
+  </Accordion>
+  <Accordion title="Running alongside GoHighLevel">
+    Cortana reads DMs at the same time as GoHighLevel. They do not clash.
+
+    You may briefly see two contacts for one person: one from the DM, one from GoHighLevel. They merge by themselves once the same email or phone is on both.
+
+    A contact from GoHighLevel is only made in Cortana once it has an email or phone. A name-only GoHighLevel lead waits until it gets one. A DM that Cortana reads itself always makes a contact.
+  </Accordion>
+  <Accordion title="Add or remove Pages later">
+    Click **Manage** on the card.
+
+    To add a Page, click **Add Page** and give Cortana access in Meta. Then click **Refresh** and subscribe it.
+
+    To stop a Page, tick it and click **Unsubscribe**. New DMs stop. Contacts, threads and attribution already saved stay.
+  </Accordion>
+  <Accordion title="Disconnect messaging">
+    **Disconnect** on the card removes the messaging permission and unsubscribes every Page. New DMs stop at once.
+
+    It keeps your DM contacts, threads, messages and attribution. It does not disconnect **Meta Ads**.
+
+    To reconnect, click **Grant access** again and re-subscribe your Pages. DMs sent while you were disconnected are lost for good.
+  </Accordion>
+  <Accordion title="The card still says Grant access">
+    Messages need their own permission. Click **Grant access** and approve everything.
+
+    Facebook returned you without listing permissions? That happens when you are already logged in. Click **Grant access** again. Still stuck? Log out of Facebook in that browser, or use a private window, and retry.
+  </Accordion>
+  <Accordion title="An Instagram account is missing from the list">
+    Check these in order:
+
+    1. It is a **Professional** account: Business or Creator.
+    2. It is linked to the Facebook Page in Meta. An unlinked one shows **Not linked**.
+    3. You are admin on both, on the same Meta login.
+
+    Then click **Refresh**. Still missing? Click **Add Page**.
+  </Accordion>
+  <Accordion title="A DM lead has no ad">
+    Three causes, most likely first:
+
+    1. **It was organic.** They found your profile. It shows in an organic row.
+    2. **It came before you subscribed the Page.** There is no backfill.
+    3. **Meta did not attach the ad.** This happens on a few real ad clicks. It cannot be recovered.
+  </Accordion>
+  <Accordion title="DMs stopped arriving">
+    Check these in order:
+
+    1. Open **Manage**. Does the Page still say **Subscribed**?
+    2. Does the card say **Grant access**? A Facebook password change, or removing the app in Meta's Business Integrations settings, removes the permission.
+    3. Is the Page still on your Meta account, with you as admin?
+
+    Re-grant access and re-subscribe to fix all three. DMs sent while it was broken are lost.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** count DMs as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Meta / Instagram DM**.
 
 ### Connecting iMessage
 
@@ -982,7 +1580,296 @@ Click **Get Number**. Cortana opens **Settings → Phone** on the iMessage part.
 
 ### Connecting WhatsApp
 
-WhatsApp is not ready yet. Its card says **Coming Soon**. The card also says it **Can connect through Go High Level**.
+{/* last-verified: 2026-12-11 · route: /business/[businessId]/settings?tab=integrations (the WhatsApp card), /connect/whatsapp/[token], /business/[businessId]/conversations · source: src/components/integrations/whatsapp/WhatsAppConnectDialog.tsx, WhatsAppDialogSteps.tsx, WhatsAppProfilePanel.tsx, WhatsAppTemplatesPanel.tsx, WhatsAppTemplateBuilder.tsx, src/app/connect/whatsapp/[token]/page.tsx, src/components/conversation/message/whatsapp-template-picker.tsx */}
+
+This lets you see which ad started each WhatsApp chat. You can also reply to WhatsApp chats from Cortana.
+
+**How it connects:** Meta opens its own window. You pick your business and your number.
+
+<Note>
+  **Before you start**
+
+  - The number must be on **WhatsApp Business**. A personal WhatsApp number cannot connect.
+  - You need permission to manage integrations for this business.
+</Note>
+
+<Steps>
+  <Step title="Open the WhatsApp card">
+    Go to **Settings**, then **Integrations**. Find the **WhatsApp** card.
+
+    Its button says **Connect** before you connect. It says **Manage** after. It says **Reconnect** if a number stopped working.
+  </Step>
+  <Step title="Click Connect WhatsApp">
+    Meta opens a small window. Cortana shows **Finish in Meta's window**.
+  </Step>
+  <Step title="Pick your business">
+    Choose your Meta business in Meta's window.
+  </Step>
+  <Step title="Pick your WhatsApp number">
+    Choose the number you want in Cortana. Cortana shows it with **Connected.**
+  </Step>
+</Steps>
+
+<Frame caption="The WhatsApp card on Integrations.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/01-whatsapp-card.png" alt="The WhatsApp card. It reads: See which ad started each WhatsApp chat, and reply to WhatsApp chats from Cortana. A Manage button is at the bottom." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/01-whatsapp-card-dark.png" alt="The WhatsApp card. It reads: See which ad started each WhatsApp chat, and reply to WhatsApp chats from Cortana. A Manage button is at the bottom." />
+</Frame>
+
+<Frame caption="The WhatsApp window with two numbers connected.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/02-whatsapp-window.png" alt="The WhatsApp window. It shows 2 connected numbers, +1 555-0101 and +1 555-0102, each Connected with a red Disconnect button. Below are Message templates, Connect another number and Send your client a connect link." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/02-whatsapp-window-dark.png" alt="The WhatsApp window. It shows 2 connected numbers, +1 555-0101 and +1 555-0102, each Connected with a red Disconnect button. Below are Message templates, Connect another number and Send your client a connect link." />
+</Frame>
+
+<Tip>
+  **Use the WhatsApp Business app on your phone?** Meta shows a QR code. Scan it with the app. Your phone keeps working.
+</Tip>
+
+More than one number? Click **Connect another number**.
+
+#### Send your client a connect link
+
+Do you run ads for a client? They can connect their own number. They do not need a Cortana login.
+
+<Steps>
+  <Step title="Click Send your client a connect link">
+    It is at the bottom of the WhatsApp window.
+  </Step>
+  <Step title="Click Make a link">
+    Cortana makes the link.
+  </Step>
+  <Step title="Click Copy">
+    Send the link to your client by email or chat.
+  </Step>
+</Steps>
+
+<Frame caption="The link, ready to copy. Your links are listed below it.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/06-connect-link-made.png" alt="The new link with a Copy button. Under it: Shown once. It works until 1 Dec, or until a number is connected through it. Links you made lists one link, Waiting for your client, with Revoke." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/06-connect-link-made-dark.png" alt="The new link with a Copy button. Under it: Shown once. It works until 1 Dec, or until a number is connected through it. Links you made lists one link, Waiting for your client, with Revoke." />
+</Frame>
+
+- **Copy it now.** Cortana shows the link only once.
+- **It works for 7 days.** It connects one number, then it stops.
+- **Changed your mind?** Click **Revoke**.
+
+Your client opens the link and clicks **Connect WhatsApp**. Meta's window opens, and they pick their number.
+
+#### Set up your WhatsApp profile
+
+Your profile is what customers see when they open your chat: your picture, your name and your details.
+
+<Steps>
+  <Step title="Click WhatsApp profile">
+    It is in the WhatsApp window, under your numbers. Two numbers? Pick one at the top. Each has its own profile.
+  </Step>
+  <Step title="Change what you want">
+    Click **Change picture** for a square JPG or PNG, up to 5 MB. Then write your about line, up to 139 characters, and describe your business, up to 512 characters. Pick your kind of business. Add your address, email and up to two websites.
+  </Step>
+  <Step title="Click Save changes">
+    Cortana sends only what you changed. You see **Saved to WhatsApp**.
+  </Step>
+</Steps>
+
+<Frame caption="Your profile, as customers see it.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/51-profile.png" alt="WhatsApp profile for Bloom Bakery. The picture, the name Bloom Bakery, the number +1 555-0101 and Approved by Meta. Below are the questions: What do customers read under your name? Fresh bread every morning. How would you describe your business?" />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/51-profile-dark.png" alt="WhatsApp profile for Bloom Bakery. The picture, the name Bloom Bakery, the number +1 555-0101 and Approved by Meta. Below are the questions: What do customers read under your name? Fresh bread every morning. How would you describe your business?" />
+</Frame>
+
+Is your number on the WhatsApp Business app? Then its profile lives in the app. Open WhatsApp Business on your phone, then **Settings**, **Business tools**, **Business profile**.
+
+#### Make message templates
+
+A template is a message Meta approves first. After 24 hours, WhatsApp lets you send only a template. So make them before you need them.
+
+<Steps>
+  <Step title="Click Message templates">
+    It is in the WhatsApp window. You see every template, each with Meta's answer.
+  </Step>
+  <Step title="Click New template">
+    Answer each question. The phone on the right shows your message as you type.
+  </Step>
+  <Step title="What is it for?">
+    Pick **Utility** for updates the customer expects, like an order or a booking. Pick **Marketing** for offers and news.
+  </Step>
+  <Step title="Write the message">
+    Pick the language. Type your message. Click **Add a blank** to add a field, like **First name**. Cortana fills it from the contact when you send.
+  </Step>
+  <Step title="Give an example for each blank">
+    Meta reads these when it checks.
+  </Step>
+  <Step title="Name it and click Send to Meta for review">
+    Only your team sees the name. Meta checks it in minutes, at most 24 hours.
+  </Step>
+</Steps>
+
+<Frame caption="The phone shows what your customer will see.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/41-template-new.png" alt="New template. What is it for? Utility is picked. Which language? English (US). What does it say? Hi first_name, your order from business_name is ready. An iPhone on the right shows the message in a WhatsApp chat." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/41-template-new-dark.png" alt="New template. What is it for? Utility is picked. Which language? English (US). What does it say? Hi first_name, your order from business_name is ready. An iPhone on the right shows the message in a WhatsApp chat." />
+</Frame>
+
+<Tip>
+  **Marketing and the US.** Meta does not deliver marketing templates to US numbers right now. Use **Utility** for US customers.
+</Tip>
+
+| What it says | What it means |
+| --- | --- |
+| **Approved** | Ready to send. |
+| **In review** | Meta is checking it. |
+| **Rejected** | Meta said no. The reason shows under it. |
+| **Paused** | Meta stopped it for now. |
+
+<Frame caption="Your templates, with Meta's answer on each.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/40-templates-list.png" alt="Message templates. Three templates: order_ready is Approved, weekend_offer is In review, old_reminder is Rejected. A New template button is at the bottom." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/40-templates-list-dark.png" alt="Message templates. Three templates: order_ready is Approved, weekend_offer is In review, old_reminder is Rejected. A New template button is at the bottom." />
+</Frame>
+
+#### Chat on WhatsApp
+
+Every chat lands in your **Inbox**, with a small green WhatsApp mark. Click it, type and send. Your reply goes out on the number the customer wrote to.
+
+Under your message, you see **Delivered**, then **Read**. Keep the inbox open: new messages show up by themselves.
+
+<Frame caption="A WhatsApp chat in your Inbox.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/08-inbox-chat.png" alt="The Inbox with a WhatsApp chat open. The customer asked: Hi, what are your prices? and Are you open on Sunday? The business replied: Yes, open 9 to 5 on Sunday." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/08-inbox-chat-dark.png" alt="The Inbox with a WhatsApp chat open. The customer asked: Hi, what are your prices? and Are you open on Sunday? The business replied: Yes, open 9 to 5 on Sunday." />
+</Frame>
+
+**After 24 hours, send a template.** Did the customer write more than 24 hours ago? The message box shows **Send a template**.
+
+<Frame caption="After 24 hours, the box shows Send a template.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/09-inbox-24-hours.png" alt="A chat where the customer wrote yesterday. The message box shows the 24-hour line and a Send a template button." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/09-inbox-24-hours-dark.png" alt="A chat where the customer wrote yesterday. The message box shows the 24-hour line and a Send a template button." />
+</Frame>
+
+<Steps>
+  <Step title="Click Send a template">
+    You see only templates Meta approved.
+  </Step>
+  <Step title="Pick a template and fill in the blanks">
+    Cortana fills what it knows from the contact, like the first name. Type the rest. The **Preview** shows what the customer gets.
+  </Step>
+  <Step title="Click Send template">
+    It goes out from your number.
+  </Step>
+</Steps>
+
+<Frame caption="Fill in the blanks and check the preview.">
+  <img className="block dark:hidden" src="/images/integrations/whatsapp/11-template-fill.png" alt="The order_ready template. Fill in the blanks has Ana and 6 pm. The preview reads: Hi Ana, your order is ready. Pick it up before 6 pm. A Send template button is below, with a line that Meta charges for each template it delivers." />
+  <img className="hidden dark:block" src="/images/integrations/whatsapp/11-template-fill-dark.png" alt="The order_ready template. Fill in the blanks has Ana and 6 pm. The preview reads: Hi Ana, your order is ready. Pick it up before 6 pm. A Send template button is below, with a line that Meta charges for each template it delivers." />
+</Frame>
+
+<Warning>
+  **Meta charges for templates.** Meta charges your business for each template it delivers. The price depends on the customer's country.
+</Warning>
+
+When the customer writes back, the 24 hours start again.
+
+#### Disconnect a number
+
+Click the red **Disconnect** next to the number. Then click **Disconnect** again to confirm, or **Keep it** to stop. Cortana stops hearing new chats on that number. Old chats stay.
+
+<AccordionGroup>
+  <Accordion title="What Cortana does with a WhatsApp chat">
+    When a customer writes to your number:
+
+    - **A contact is made**, or found by phone number.
+    - **A thread opens** in your **Inbox**, next to your SMS and email.
+    - **The ad is recorded**, if the chat started from a click-to-WhatsApp ad. Your reports show the campaign, ad set and ad.
+    - **The journey gets an entry:** **WhatsApp Chat Started**.
+
+    A chat with no ad shows as **WhatsApp DM (Organic)**.
+  </Accordion>
+  <Accordion title="The WhatsApp Business app on your phone">
+    If your number is on the WhatsApp Business app, it keeps working there.
+
+    - Replies you send from your phone show in Cortana too.
+    - You can share your last 180 days of chats once, when you connect. They show up in Cortana over a few minutes.
+    - Old chats never count as new conversions.
+  </Accordion>
+  <Accordion title="When a number stops working">
+    Meta can disconnect a number. It happens if the WhatsApp Business app is not opened for about 14 days. A new phone can do it too.
+
+    Then the WhatsApp window says why, the card's button says **Reconnect**, and Cortana emails you. Connect the number again to fix it.
+  </Accordion>
+  <Accordion title="Connect link rules">
+    - It works for 7 days.
+    - It connects one number, then it stops.
+    - Cortana shows it once. Only a scrambled copy is kept.
+    - Up to 10 links can wait at once. Your links show under **Links you made**.
+    - A wrong, old or revoked link says **This link does not work**.
+  </Accordion>
+  <Accordion title="Your business name on WhatsApp">
+    Your name shows at the top of **WhatsApp profile**, with Meta's answer.
+
+    | What it says | What it means |
+    | --- | --- |
+    | **Approved by Meta** | Customers see this name. |
+    | **Ready to use** | Customers see this name. |
+    | **In review at Meta** | Meta is checking it. |
+    | **Declined by Meta** | Meta said no. Try another name. |
+
+    To change your name, click **WhatsApp Manager**. Meta checks every new name.
+  </Accordion>
+  <Accordion title="Template headers, footers and buttons">
+    Each one has a switch in the template. Turn it on to add it.
+
+    **Header.** Above the message. Bold text, a picture, a video or a document. For a file, add a sample. Meta looks at it.
+
+    | Kind | Files | Up to |
+    | --- | --- | --- |
+    | Image | JPG or PNG | 5 MB |
+    | Video | MP4 | 16 MB |
+    | Document | PDF | 100 MB |
+
+    **Footer.** A small grey line under the message.
+
+    **Buttons.** Up to 10: **Quick reply**, **Visit website**, **Call a phone number**, and **Copy offer code** (Marketing only). A website button can end with a blank, like an order number. You type it when you send.
+  </Accordion>
+  <Accordion title="Edit, clone or delete a template">
+    Each template has a menu: **Edit**, **Clone** and **Delete**.
+
+    - **Edit** changes the words. It goes back to Meta for review. Meta lets you edit an approved template once a day, and 10 times in 30 days.
+    - Meta keeps the name, language and kind. To change those, **Clone** it.
+    - **Delete** removes it from Meta. Cortana asks first.
+
+    Templates from WhatsApp Manager or GoHighLevel show here too. Some use numbered blanks like `{{1}}`. Cortana cannot edit those. Change them in WhatsApp Manager. With two WhatsApp accounts, pick one at the top first.
+  </Accordion>
+  <Accordion title="Sending a template with a file, a website or a code">
+    Some templates have a picture, video or document on top. Cortana sends the template's own file. To send a different one, click **Send another**.
+
+    A website button can end with a blank. Type it before you send. An offer code button shows the template's code. You can change it before you send.
+  </Accordion>
+  <Accordion title="Which number a reply goes from">
+    A reply goes from the number the customer last wrote to. With two numbers, Cortana picks the right one.
+
+    Some customers only wrote to you through GoHighLevel's WhatsApp. Those replies still go through GoHighLevel.
+  </Accordion>
+  <Accordion title="Photos, files and voice notes">
+    A normal reply is text only for now. A template can carry a picture, a video or a document. A customer's photo or voice note shows in the chat as a short note.
+  </Accordion>
+  <Accordion title="A message that may or may not have gone">
+    Sometimes WhatsApp does not answer in time. Then Cortana says to check the chat before you send again. It never sends twice by itself.
+  </Accordion>
+  <Accordion title="Why can't I see Connect in the WhatsApp window?">
+    You need permission to manage integrations. Ask the business owner. On your agency's own web address, send a connect link instead.
+  </Accordion>
+  <Accordion title="Meta's window did not open">
+    An ad blocker can stop it. Allow facebook.com, then close and open the WhatsApp window again.
+  </Accordion>
+  <Accordion title="I lost the client link">
+    Cortana shows it once. Revoke the old one and make a new link.
+  </Accordion>
+  <Accordion title="Why can't I type a reply on WhatsApp?">
+    The customer wrote more than 24 hours ago. WhatsApp allows only an approved template. Click **Send a template**. Only approved templates show in the list. If Meta is still checking yours, wait a few minutes.
+  </Accordion>
+  <Accordion title="Why can't I clear my about line?">
+    WhatsApp needs an about line. You can change it, but not leave it empty.
+  </Accordion>
+  <Accordion title="Do I pay for WhatsApp messages?">
+    Meta charges for each template it delivers. Normal replies inside 24 hours are not templates. Making a template is free.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** count WhatsApp chats as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **Meta / Instagram / WhatsApp DM**. Then send ad chats to Meta in [**AI Ad Optimization**](/6-ai-ad-optimization#whatsapp-ad-chats-to-meta).
 
 ### Connecting Twilio
 
@@ -1041,39 +1928,47 @@ The full guide is in [Using Claw from Slack](/claw/slack).
 
 ### Connecting OpenAI
 
-This card is optional. Add your own OpenAI key for this business. It is then used instead of the default key.
+This card is optional. Sign in with the ChatGPT plan you already pay for, and your sales call insights, your ad images and, without a Claude plan, your AI Media Buyer's reviews, ad writing and plans run on it with no charge to your wallet. Or save your own OpenAI API key.
 
-**How it connects:** paste one API key.
+**How it connects:** sign in with ChatGPT and approve the code it shows. An API key is the other way.
 
 <Steps>
   <Step title="Click Connect">
-    Click **Connect** on the **OpenAI (Primary AI)** card. The **Configure OpenAI API Key** box opens.
+    Click **Connect** on the **ChatGPT / OpenAI** card. The **Your ChatGPT plan** box opens.
   </Step>
-  <Step title="Paste your key">
-    Make a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys). It starts with `sk-`. Paste it.
+  <Step title="Click Sign in with ChatGPT">
+    Click **Sign in with ChatGPT**. The box shows a code. The first time, click **Open ChatGPT's security settings** and turn on device code login.
   </Step>
-  <Step title="Save">
-    Click **Update API Key**. The card button now says **Remove**.
+  <Step title="Approve the code">
+    Click **Copy**, then **Open ChatGPT**. Paste the code and approve. The box connects by itself, and the card now says **Running on your ChatGPT plan**.
   </Step>
 </Steps>
+
+**Your own API key instead:** under **Other ways to connect**, click **Use an OpenAI API key instead**. Make a key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys). It starts with `sk-`. Paste it and click **Update API Key**.
+
+The full guide, with what runs on your plan, its limits and the agency plan, is in [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan).
 
 ### Connecting Claude
 
-This card is optional. Add your own Claude key for this business. Claude is the backup AI.
+This card is optional. Connect the Claude plan you already pay for, and Cortana's AI runs on it with no charge to your wallet. Or save your own Claude API key.
 
-**How it connects:** paste one API key.
+**How it connects:** sign in to Claude and paste the code it shows. A Claude Code token or an API key are the other ways.
 
 <Steps>
   <Step title="Click Connect">
-    Click **Connect** on the **Claude / Anthropic (Fallback AI)** card. The **Configure Claude API Key** box opens.
+    Click **Connect** on the **Claude / Anthropic** card. The **Your Claude plan** box opens.
   </Step>
-  <Step title="Paste your key">
-    Make a key at [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys). It starts with `sk-ant-`. Paste it.
+  <Step title="Click Connect Claude">
+    Click **Connect Claude**. Approve Cortana on claude.com, with every permission it asks for.
   </Step>
-  <Step title="Save">
-    Click **Update API Key**. The card button now says **Remove**.
+  <Step title="Paste the code">
+    Paste the code Claude shows you and click **Finish**. The card now says **Running on your Claude plan**.
   </Step>
 </Steps>
+
+**Your own API key instead:** under **Other ways to connect**, click **Use a Claude API key instead**. Make a key at [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys). It starts with `sk-ant-`. Paste it and click **Update API Key**.
+
+The full guide, with what runs on your plan, its limits and the agency plan, is in [Run Cortana's AI on your Claude plan](/platform/business/claude-plan).
 
 ### Connecting mem0
 
