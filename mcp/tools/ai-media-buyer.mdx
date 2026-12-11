@@ -507,6 +507,58 @@ Queue cards for the next posting slot. Changes your account.
 
 **Ask it:** "Queue the approved ones for posting."
 
+### `move_cards`
+Move cards to another stage on your Ad Pipeline. The rules are the same as dragging a card on the board. Changes your account.
+
+To mark a card **Published**, use `mark_cards_published`. A published card can't move.
+
+A card with variations reaches **Ready to Publish** only through its review. If it hasn't been reviewed, your AI gives you the review link.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cardIds` | string[] | Yes | The cards to move (up to 50), from `list_board`. |
+| `to` | enum | Yes | The stage: `SWIPE_FILES`, `IDEA`, `SCRIPT_REVIEW`, `RECORDING` (In production), `TO_EDIT`, `EDITING`, `REVIEW`, `READY_TO_PUBLISH` or `FAILED` (Rejected). |
+
+**Returns:** moved, unchanged or skipped, per card, with the reason.
+
+**Ask it:** "Move those two cards back to Review."
+
+### `mark_cards_published`
+Tell Cortana your ads are already live on Meta. Use it for ads made outside Cortana: by hand with the Meta tools, or in Ads Manager. Changes your account.
+
+Each card moves from **Ready to Publish** to **Published**. Each variation is linked to the ad that runs it. After that, no posting slot launches the card again. The AI Media Buyer reads those ads as the card's ads.
+
+Nothing changes on Meta, and nothing is spent.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cards` | object[] | Yes | Up to 50 cards. Each has a `cardId` from `list_board` and its `ads`. |
+| `cards[].ads` | object[] | Yes | 1 to 30 ads a card, 200 at most a call. Each has a `wrapKey`, the variation as `list_board` names it (e.g. `A`), and a `metaAdId`, the live Meta ad id. |
+
+You don't pass the ad set. Cortana takes it from the ads.
+
+**Returns:** one answer per card:
+
+- **Published:** moved from Ready to Publish now.
+- **Linked:** it was already Published. Cortana added what was missing.
+- **Unchanged:** everything was already in place.
+- **Skipped:** with the reason. Nothing on that card changed.
+
+A card is skipped when:
+
+- Cortana hasn't read the ad from Meta yet. Ads your AI makes with the ad tools are read at once. Ads made in Ads Manager arrive with the hourly sync, so ask again after it.
+- The ad is already linked to another card.
+- The card isn't in Ready to Publish yet. Queue it first with `arm_cards`.
+- Cortana's own draft of that ad is waiting for **Go live**. Discard the draft first. Don't press Go live: that puts a second set of ads live.
+
+Nothing is marked while a posting slot is running. Ask again in a few minutes.
+
+If Cortana's own launch of the card had stopped, it is closed, so **Retry** can't launch it on top of your ads. Your AI tells you when this happens. Check Ads Manager for anything that launch left behind.
+
+Published is final. The card can't move back.
+
+**Ask it:** "I launched these ads by hand. Mark the cards as posted."
+
 ### `queue_roster_ads`
 Put your best ads from your agency's Ad Library into a client's pipeline, ranked by how they did across your other accounts. Ads the client already has, ads whose file is missing, and ads a client in the same market runs are skipped with the reason. Changes your account.
 
