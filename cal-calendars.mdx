@@ -3,7 +3,7 @@ title: "1) Creating Your Booking Calendar"
 description: "Make a booking page, choose the questions you ask, send people down their own path, set the hours you are free, and share a link people can book on."
 ---
 
-{/* last-verified: 2026-11-28 (booking page v2: the Calendar panel, the three calendar types, the countdown, routing on Standard, the questions spaced and centred, the embed holding one height while it loads (Calendar Combo too), the test booking) · 2026-12-01: the "This changed since you opened it" notice and its Reload, against the app's code · route: /business/[businessId]/appointments, Calendars tab */}
+{/* last-verified: 2026-11-28 (booking page v2: the Calendar panel, the three calendar types, the countdown, routing on Standard, the questions spaced and centred, the embed holding one height while it loads (Calendar Combo too), the test booking) · 2026-12-01: the "This changed since you opened it" notice and its Reload, against the app's code · 2026-12-12: Move No-Shows When They Rebook (COR-5108), against the app's code and a test booking · route: /business/[businessId]/appointments, Calendars tab */}
 
 {/* TODO: verify. No Loom walkthrough was supplied for this page. Add the embed + a
     verbatim transcript inside an <Accordion title="Video transcript"> here once recorded,
@@ -148,6 +148,72 @@ It has four tabs. **Details**, **Questions**, **Availability** and **Notificatio
     </Frame>
   </Step>
 </Steps>
+
+### Move a missed booking when they book again
+
+Someone missed their call. You marked it **Not shown**.
+
+Then they book again. That makes a second booking.
+
+This switch moves their old booking instead.
+
+1. On the **Details** tab, under **Scheduling Rules**, turn on **Move No-Shows When They Rebook**.
+2. Click **Save**.
+
+<Frame caption="Move No-Shows When They Rebook, switched on.">
+  <img className="block dark:hidden" src="/images/appointments/calendars/33-move-no-shows.png" alt="The switches under Scheduling Rules. Allow Reschedule and Allow Cancellation are on. One Upcoming Booking Per Person is off. Move No-Shows When They Rebook is on, with the line The booking counts once and is no longer a No-show. Its history keeps the missed call. Badge 1 marks Move No-Shows When They Rebook." />
+  <img className="hidden dark:block" src="/images/appointments/calendars/33-move-no-shows-dark.png" alt="The switches under Scheduling Rules. Allow Reschedule and Allow Cancellation are on. One Upcoming Booking Per Person is off. Move No-Shows When They Rebook is on, with the line The booking counts once and is no longer a No-show. Its history keeps the missed call. Badge 1 marks Move No-Shows When They Rebook." />
+</Frame>
+
+Now they book again with the same email.
+
+Their old booking moves to the new time.
+
+They see **Appointment Rescheduled!** and get the rescheduled email.
+
+You still have one booking. It now reads **Rescheduled**.
+
+Its history still shows the missed call.
+
+The **Reschedule** link in their email works on it too.
+
+The switch is off on every calendar until you turn it on.
+
+<AccordionGroup>
+  <Accordion title="Move No-Shows When They Rebook: the rules">
+    It is only on Cortana's own calendars.
+
+    A calendar that books into GoHighLevel, Calendly, HubSpot or iClosed does not show it.
+
+    It needs **Allow Reschedule** on. With that off, booking again makes a new booking.
+
+    The same person means the same email.
+
+    Only their latest **Not shown** booking on this calendar moves.
+
+    The missed call must be in the last 30 days. Older ones get a new booking.
+
+    The email's **Reschedule** link has no time limit.
+
+    They already have a later booking on this calendar? Then booking again works as usual.
+
+    The same team member must still be on the calendar. They must be free at the new time.
+
+    If not, Cortana makes a new booking, as usual. Nobody loses a booking.
+
+    A routing rule or a team member's own link picks someone else? That is a new booking too.
+
+    A booking they pay for is always a new booking.
+
+    Their new answers update the old ones on the booking.
+
+    Their reminders move to the new time.
+
+    A connected Google or Outlook event moves too.
+
+    The call is not counted a second time. It was counted when they first booked.
+  </Accordion>
+</AccordionGroup>
 
 ---
 
@@ -879,6 +945,7 @@ Always book your own calendar once before you send it to anyone.
 | **Max Bookings / Slot** | Sets how many people can take the same time. | 1 | Leave it at 1. Only raise it if you run group sessions. |
 | **Allow Reschedule** | Lets people move their own booking without asking you. | On | Leave it on. It means fewer people simply not turning up. |
 | **Allow Cancellation** | Lets people cancel their own booking without asking you. | On | Leave it on. A cancelled slot you can resell beats an empty one. |
+| **Move No-Shows When They Rebook** | Someone marked **Not shown** books again with the same email. Their old booking moves to the new time. No second booking. | Off | Turn it on if people often book again after missing a call. It needs **Allow Reschedule** on. |
 
 ### Distribution
 
@@ -1049,6 +1116,20 @@ Always book your own calendar once before you send it to anyone.
     Yes, as long as **Allow Reschedule** and **Allow Cancellation** are switched on.
 
     Both links come in their confirmation email. On **Calendar Combo** they also show as buttons on the confirmation screen.
+
+    A booking marked **Not shown** can't be moved from the link. Turn on **Move No-Shows When They Rebook** to allow it. See [Move a missed booking when they book again](#move-a-missed-booking-when-they-book-again).
+  </Accordion>
+
+  <Accordion title="Someone no-showed and booked again, now I have two bookings">
+    That is what happens when the switch is off.
+
+    Turn on **Move No-Shows When They Rebook** on the calendar's **Details** tab. Click **Save**.
+
+    From then on, their old booking moves to the new time. You keep one booking.
+
+    It does not merge two bookings made before you turned it on.
+
+    See [Move a missed booking when they book again](#move-a-missed-booking-when-they-book-again).
   </Accordion>
 
   <Accordion title="Does rescheduling change the person's name, email or phone?">
