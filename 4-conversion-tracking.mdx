@@ -1,6 +1,6 @@
 ---
 title: "4.2) Conversion Sources"
-description: "Add conversion sources to track sales and leads in Cortana, gross or after processor fees. Connect Stripe, PayPal, Shopify, Kajabi, NMI, GoHighLevel, Meta Ads, LinkedIn Ads, Meta and Instagram DMs, Calendly, CallRail, webhooks, pixels, CSV and 14 other source types to any conversion."
+description: "Add conversion sources to track sales and leads in Cortana, gross or after processor fees. Connect Stripe, PayPal, Shopify, Kajabi, NMI, GoHighLevel, Meta Ads, LinkedIn Ads, Meta, Instagram and WhatsApp DMs, Calendly, CallRail, webhooks, pixels, CSV and 14 other source types to any conversion."
 ---
 
 ## <u>Conversion Sources</u>
@@ -381,6 +381,74 @@ Every source is added the same way. Follow these six steps, then open your sourc
     </Note>
   </Accordion>
 
+  <Accordion title="Cortana Videos">
+    **What it tracks:** people who watch your Cortana videos past a mark you pick.
+
+    **Prerequisite integration:** none. Your videos already live in Cortana, under **Video Tracking**.
+
+    <Frame caption="Integration 1, How far into the video counts? 2, Which videos count? 3, and Submit 4.">
+      <img className="block dark:hidden" src="/images/ad-tracking/conversion-sources/cortana-videos/01-videos-form.png" alt="Create Conversion Source dialog with Integration set to Cortana Videos, boxed 1. How far into the video counts? shows Watched 50%, boxed 2, above the line Each person counts once per video. Skipping ahead in the video counts as watched. Which videos count? shows All my videos, new ones too, boxed 3. Submit is boxed 4." />
+      <img className="hidden dark:block" src="/images/ad-tracking/conversion-sources/cortana-videos/01-videos-form-dark.png" alt="Create Conversion Source dialog with Integration set to Cortana Videos, boxed 1. How far into the video counts? shows Watched 50%, boxed 2, above the line Each person counts once per video. Skipping ahead in the video counts as watched. Which videos count? shows All my videos, new ones too, boxed 3. Submit is boxed 4." />
+    </Frame>
+
+    <Steps>
+      <Step title="Pick Cortana Videos in the Integration dropdown">
+        Open **Integration**. Pick **Cortana Videos**.
+      </Step>
+
+      <Step title="Pick how far into the video counts">
+        Open **How far into the video counts?** It reads *Choose how much they watch*. Pick one mark:
+
+        | Option | Counts when the viewer reaches |
+        | --- | --- |
+        | **Watched 25%** | A quarter of the video |
+        | **Watched 50%** | Half of the video |
+        | **Watched 75%** | Three quarters of the video |
+        | **Watched 95% (to the end)** | The end. The last seconds are often an end card. |
+      </Step>
+
+      <Step title="Pick which videos count">
+        **Which videos count?** shows once you pick a mark. It starts on **All my videos, new ones too**.
+
+        - **All my videos, new ones too**: every video counts. So do videos you upload later.
+        - **Only the videos I pick**: tick each video that counts. Search by title, or click **Select All**.
+      </Step>
+
+      <Step title="Save">
+        Click **Submit**. The source gets a name like *Video: Watched 50% (All videos)*.
+
+        Cortana then offers to import past watches. See [4.3) Import your history](/4-backfill-history).
+      </Step>
+    </Steps>
+
+    **How it counts:**
+
+    - A person counts once per video. Watching again adds nothing.
+    - That holds on their other devices too, once Cortana knows them.
+    - Skipping ahead counts. Cortana uses the furthest point they reached.
+    - Each conversion is dated when the watch passed the mark.
+    - **Track first only** still applies. Then a person counts once in all.
+    - Bots never count.
+    - Credit and ad platform sends work like any other conversion.
+
+    **Viewers Cortana does not know yet** still count. Credit comes from the visit they watched on. Later they may share their name or email. Then the conversion moves onto their contact. Cortana checks its credit again. Then it goes to your ad platforms.
+
+    **Change which videos count:** click the pencil on the source's row. Its tip reads **Edit which videos count**. Pick again, then click **Save videos**. The mark never changes. For another mark, add another source.
+
+    <Note>
+      The list shows your newest 200 videos. One source can pick up to 200. Need more? Pick **All my videos, new ones too**. A video in the trash stops counting.
+    </Note>
+
+    | You see | What to do |
+    | --- | --- |
+    | *Please choose how far into the video counts* | Pick a mark first. |
+    | *Pick at least one video, or count all your videos* | Tick a video, or pick **All my videos, new ones too**. |
+    | *You have no videos yet. Upload one in Video Tracking, or count all your videos so new ones are included.* | Upload a video. Or count all your videos. |
+    | *Your videos could not be loaded. Close this and try again.* | Close the box. Then open it again. |
+    | *One of those videos is no longer in your library. Pick again.* | A picked video is in the trash now. Pick again. |
+    | *The videos this source counted are all in the trash, so it counts nothing now. Pick other videos, or count all your videos.* | Pick other videos. Or count all of them. |
+  </Accordion>
+
   <Accordion title="Cortana Webinars">
     **What it tracks:** one webinar event, such as **Registered** or **Attended**, for every Zoom webinar and meeting in your business.
 
@@ -688,6 +756,22 @@ Every source is added the same way. Follow these six steps, then open your sourc
     <Tip>
       **Partial Submission** is genuinely useful for diagnosing a leaky form. Put it on its own conversion, then compare its volume against **Form Submission** to see how many people start and abandon.
     </Tip>
+
+    **Bookings made in your other calendar tools.** **Appointment Booked** also counts bookings made inside GoHighLevel, Calendly, iClosed or HubSpot. They count on the calendars this source tracks. Each booking counts once, like one on your own booking page. It is dated when the tool says it was booked. It goes to your ad platforms too.
+
+    - **GoHighLevel:** a booking your team makes inside GoHighLevel.
+    - **Calendly:** a booking on Calendly's own page, or one a host makes.
+    - **iClosed:** a call booked inside iClosed.
+    - **HubSpot:** a meeting booked on HubSpot's own scheduling page. Nothing else.
+
+    A booking is not counted a second time when:
+
+    - your Cortana booking page made it. Cortana already counted it there.
+    - it is a reschedule. It counted when it was first booked.
+    - the tool's own source on this conversion already counts it.
+
+    **Past bookings.** Click the clock icon on this source's row to import your history. It brings these bookings too. If you send them to your ad platforms, only the last 7 days go. See [Import your history](/4-backfill-history).
+    {/* last-verified: 2026-12-12 against the app source (bookings made in a calendar tool count on the calendar's Appointment booked sources). */}
   </Accordion>
 
   <Accordion title="GoHighLevel">
@@ -850,6 +934,49 @@ Every source is added the same way. Follow these six steps, then open your sourc
         Open a contact who came from Local Services Ads: a **Google LSA** card sits at the top of their journey. It lists each lead with its type, its status, and whether Google charged for it or credited it back. Open a lead to see its calls, with their length and an **Open recording in Google** link (it opens in Google Ads, signed in), and its messages.
       </Accordion>
     </AccordionGroup>
+  </Accordion>
+
+  <Accordion title="Granola">
+    **What it tracks:** Granola calls. Each counts once it has its summary and is saved to its contacts.
+
+    **Prerequisite integration:** Granola. When not connected: `Granola is not connected. Go to Settings → Integrations to connect.` See [Connecting Granola](/1-connect-integrations#connecting-granola).
+
+    <Frame caption="Granola has one event: Meeting Recorded.">
+      <img className="block dark:hidden" src="/images/ad-tracking/conversion-sources/granola/01-granola-form.png" alt="Create Conversion Source dialog. The Integration dropdown is set to Granola, boxed 1. The When to track dropdown is open on its one option, Meeting Recorded, boxed 2. Submit is boxed 3." />
+      <img className="hidden dark:block" src="/images/ad-tracking/conversion-sources/granola/01-granola-form-dark.png" alt="Create Conversion Source dialog. The Integration dropdown is set to Granola, boxed 1. The When to track dropdown is open on its one option, Meeting Recorded, boxed 2. Submit is boxed 3." />
+    </Frame>
+
+    <Steps>
+      <Step title="Pick Granola in the Integration dropdown">
+        Granola has a padlock until it is connected. While the connection is checked you see **"Checking Granola status..."**.
+      </Step>
+
+      <Step title="Set When to track">
+        Placeholder: **"Select when to count a conversion"**. Granola has one event:
+
+        | Option | Fires when |
+        | --- | --- |
+        | **Meeting Recorded** | A Granola call has its summary and is saved to its contacts |
+      </Step>
+
+      <Step title="Save">
+        Click **Submit**. There is nothing else to set.
+      </Step>
+    </Steps>
+
+    **How it counts:**
+
+    - One conversion per lead per call. A call with two leads makes two.
+    - It is dated at the time of the call.
+    - Credit comes from the lead's own earlier visits. A call carries no UTM.
+    - Your own team never counts. No granola.ai address counts either.
+    - A call shared with you later still counts. Cortana looks back 7 days.
+    - Past calls brought in by the Granola setup never count.
+    - The event can sit on one conversion only. A second one is refused with **Each Granola event can only be used by one conversion to prevent duplicate tracking.**
+
+    <Note>
+      The event fires once Granola writes the call's summary. Cortana checks every 5 minutes. So expect a short delay.
+    </Note>
   </Accordion>
 
   <Accordion title="HubSpot">
@@ -1184,30 +1311,30 @@ Every source is added the same way. Follow these six steps, then open your sourc
     </Tip>
   </Accordion>
 
-  <Accordion title="Meta / Instagram DM">
-    **What it tracks:** new DM conversations on Instagram and Facebook Messenger. Someone messages your Instagram account or your Facebook Page, and that conversation counts as a conversion.
+  <Accordion title="Meta / Instagram / WhatsApp DM">
+    **What it tracks:** new DM conversations on Instagram, Facebook Messenger and WhatsApp. Someone messages your Instagram account, your Facebook Page or your WhatsApp number, and that conversation counts as a conversion.
 
     **One source, both inboxes.** There used to be two sources, one for Instagram and one for Messenger. Now there is one. Inside it you pick exactly which Instagram accounts and Facebook Pages you want to receive DMs from, the same way the GoHighLevel Forms source lets you pick forms. You can also **subscribe and unsubscribe pages right here**, so you no longer have to go to **Settings → Integrations** first, switch a page on there, and come back.
 
     **No revenue.** A DM is a lead, not a sale, so nothing is attached as money.
 
-    **Prerequisite integration:** Meta, with messaging access granted. When it is missing, the entry is locked and clicking it shows `Connect Meta and grant messaging access first. Go to Settings → Integrations.` Full connection setup is in [**1) Connect Integrations**](/1-connect-integrations#connecting-instagram--messenger-dms).
+    **Prerequisite integration:** Meta with messaging access granted, or a connected WhatsApp number. When both are missing, the entry is locked and clicking it shows `Connect Meta with messaging access, or a WhatsApp number, first. Go to Settings → Integrations.` Full connection setup is in [**1) Connect Integrations**](/1-connect-integrations#connecting-instagram--messenger-dms), and for WhatsApp in [**Connecting WhatsApp**](/1-connect-integrations#connecting-whatsapp).
 
     <Steps>
-      <Step title="Connect Meta and grant messaging access">
-        Do this once, in [**1) Connect Integrations**](/1-connect-integrations#connecting-instagram--messenger-dms). Connect Meta and grant the messaging permission.
+      <Step title="Connect Meta or WhatsApp first">
+        Do this once, in [**1) Connect Integrations**](/1-connect-integrations#connecting-instagram--messenger-dms). Connect Meta and grant the messaging permission. For WhatsApp, connect your number in [**Connecting WhatsApp**](/1-connect-integrations#connecting-whatsapp).
 
-        Until that is done, **Meta / Instagram DM** sits at the bottom of the **Integration** list with a padlock and cannot be picked.
+        Until one is done, **Meta / Instagram / WhatsApp DM** sits at the bottom of the **Integration** list with a padlock and cannot be picked.
       </Step>
 
       <Step title="Add the source">
-        Open your conversion with the gear icon, click **Add Source**, and choose **Meta / Instagram DM** in the **Integration** dropdown.
+        Open your conversion with the gear icon, click **Add Source**, and choose **Meta / Instagram / WhatsApp DM** in the **Integration** dropdown.
 
-        While Cortana checks your connection you see **"Checking Meta messaging status..."**. If messaging access is missing you see **"Connect Meta and grant messaging access in Settings → Integrations before tracking DMs."** instead of the form.
+        While Cortana checks your connection you see **"Checking Meta messaging status..."**. If neither is connected you see **"Connect Meta with messaging access, or a WhatsApp number, in Settings → Integrations before tracking DMs."** instead of the form.
       </Step>
 
-      <Step title="Pick the pages to collect DMs from">
-        This is the first required choice: **Pages to collect DMs from**. It has two tabs, **Instagram** and **Facebook**. Tick the accounts and Pages you want this conversion to receive DMs from, and subscribe or unsubscribe any page from the same list. You can tick different ones on each tab, and the count in each tab label tells you how many you have picked. Nothing is ticked for you.
+      <Step title="Pick the pages and numbers to collect DMs from">
+        This is the first required choice: **Pages and numbers to collect DMs from**. It has three tabs, **Instagram**, **Facebook** and **WhatsApp**. Tick the accounts and Pages you want this conversion to receive DMs from, and subscribe or unsubscribe any page from the same list. You can tick different ones on each tab, and the count in each tab label tells you how many you have picked. Nothing is ticked for you.
 
         <Frame caption="The Instagram tab. Tick the accounts this conversion should count Instagram DMs from.">
           <img className="block dark:hidden" src="/images/ad-tracking/conversion-sources/meta-instagram-dm/01-meta-instagram-dm-instagram.png" alt="Create Conversion Source dialog with Integration set to Meta / Instagram DM. The Instagram tab is open, showing a searchable list of accounts. One is ticked and subscribed with an Unsubscribe link, some are greyed with a Subscribe button, and some are greyed because no Instagram account is linked to the Page. Below the list is the required Which conversations count question, set to All conversations." />
@@ -1224,10 +1351,17 @@ Every source is added the same way. Follow these six steps, then open your sourc
           <img className="block dark:hidden" src="/images/ad-tracking/conversion-sources/meta-instagram-dm/02-meta-instagram-dm-facebook.png" alt="The Facebook tab of the same dialog, listing Facebook Pages, each with a Subscribe button, and one Page ticked and subscribed with an Unsubscribe link." />
           <img className="hidden dark:block" src="/images/ad-tracking/conversion-sources/meta-instagram-dm/02-meta-instagram-dm-facebook-dark.png" alt="The Facebook tab of the same dialog, listing Facebook Pages, each with a Subscribe button, and one Page ticked and subscribed with an Unsubscribe link." />
         </Frame>
+
+        **The WhatsApp tab** lists your connected WhatsApp numbers. Tick each number that should count. A number needs no subscribing: connected is enough. No number yet? It says **No WhatsApp number is connected yet.**
+
+        <Frame caption="The WhatsApp tab. Tick your number, then choose which conversations count.">
+          <img className="block dark:hidden" src="/images/integrations/whatsapp/14-source-whatsapp.png" alt="Create Conversion Source with Meta / Instagram / WhatsApp DM picked. On the WhatsApp tab, +1 555-0102 is ticked. Which conversations count? is still empty, so Submit is grey and a tip reads: Select which conversations to count." />
+          <img className="hidden dark:block" src="/images/integrations/whatsapp/14-source-whatsapp-dark.png" alt="Create Conversion Source with Meta / Instagram / WhatsApp DM picked. On the WhatsApp tab, +1 555-0102 is ticked. Which conversations count? is still empty, so Submit is grey and a tip reads: Select which conversations to count." />
+        </Frame>
       </Step>
 
       <Step title="Choose which conversations count">
-        The second required setting: **Which conversations count?** It starts empty, on the placeholder **"Select which conversations to count"**, and saving without answering it fails with `Please choose which conversations count`.
+        The second required setting: **Which conversations count?** It starts empty, on the placeholder **"Select which conversations to count"**, and **Submit** stays grey until you answer it. Pointing at **Submit** says **Select which conversations to count**.
 
         **First, what is a conversation?** It is one person's thread with you. Not one message. When a new person messages you, that is one conversation, and it counts once.
 
@@ -1251,9 +1385,9 @@ Every source is added the same way. Follow these six steps, then open your sourc
       </Step>
 
       <Step title="Save">
-        Click **Submit**. You will see **"Meta / Instagram DM source created!"**.
+        Click **Submit**. You will see the source's name and **source created!**, for example **"Meta / Instagram DM source created!"**. **Submit** stays grey until both choices are made. Point at it to see what is missing.
 
-        The source appears in the **Sources** table as **Meta / Instagram DM**, or **Meta / Instagram DM (Ad conversations)** if you chose ad conversations only.
+        The source appears in the **Sources** table as **Meta / Instagram DM**, or **Meta / Instagram DM (Ad conversations)** if you chose ad conversations only. With WhatsApp numbers ticked beside Pages it reads **Meta / Instagram / WhatsApp DM**. With only numbers ticked it reads **WhatsApp DM**.
       </Step>
     </Steps>
 
@@ -1266,7 +1400,7 @@ Every source is added the same way. Follow these six steps, then open your sourc
     </Warning>
 
     <Warning>
-      **One source per page and channel, per conversion.** You cannot add a second **Meta / Instagram DM** source to the same conversion if it overlaps on a page and channel another source already covers, because both would count the same conversation and double your number. You will see a message naming the source that already covers it, telling you to edit or delete that one, or pick different pages.
+      **One source per page and channel, per conversion.** You cannot add a second **Meta / Instagram / WhatsApp DM** source to the same conversion if it overlaps on a page and channel, or a WhatsApp number, another source already covers, because both would count the same conversation and double your number. You will see a message naming the source that already covers it, telling you to edit or delete that one, or pick different pages.
 
       Splitting your pages across two conversions is fine. Pointing the same page at two different conversions is also fine, and is how one DM can count as both a lead and something further down your funnel.
     </Warning>
@@ -1278,6 +1412,22 @@ Every source is added the same way. Follow these six steps, then open your sourc
     <Note>
       **Had the old Instagram DMs or Messenger DMs sources?** They keep working exactly as before, counting every page on their one channel. Open **Edit** on one to move it onto the new picker. It opens with every page on that channel already ticked, so saving keeps the same behaviour, and you can then trim the list.
     </Note>
+
+    **WhatsApp chats count the same way, with a few extras.**
+
+    - A chat from a click-to-WhatsApp ad shows under its campaign, ad set and ad. Meta may send the ad a bit late. Cortana still adds it.
+    - A chat with no ad shows as **WhatsApp DM (Organic)**. A post someone tapped is not an ad, so **Ad conversations only** does not count it.
+    - Chats shared from the WhatsApp Business app history never count. The customer's next new message does.
+    - With two numbers, tick each one you want. Each counts on the source that has it.
+
+    On the contact, the **Customer Journey** shows **WhatsApp Chat Started**, with the ad if there was one, and the conversion with the green WhatsApp mark.
+
+    <Frame caption="A chat from an ad, then its conversions.">
+      <img className="block dark:hidden" src="/images/integrations/whatsapp/15-journey.png" alt="A Customer Journey. WhatsApp Chat Started reads From ad: Chat with us ad. Below are two conversions with the WhatsApp mark, WhatsApp chat and WhatsApp ad chat, and a Website sale above them." />
+      <img className="hidden dark:block" src="/images/integrations/whatsapp/15-journey-dark.png" alt="A Customer Journey. WhatsApp Chat Started reads From ad: Chat with us ad. Below are two conversions with the WhatsApp mark, WhatsApp chat and WhatsApp ad chat, and a Website sale above them." />
+    </Frame>
+
+    To send these chats to Meta, see [**WhatsApp ad chats to Meta**](/6-ai-ad-optimization#whatsapp-ad-chats-to-meta).
   </Accordion>
 
   <Accordion title="Instagram / Facebook comments">
@@ -1402,6 +1552,33 @@ Every source is added the same way. Follow these six steps, then open your sourc
     <Warning>
       Do not put **Payment Succeeded** and **First NMI Purchase** on the same conversion. New buyers would count twice.
     </Warning>
+  </Accordion>
+
+  <Accordion title="Square">
+    **What it tracks:** completed payments from a connected Square account, in your shop and online. Payment events carry revenue: what the buyer paid, tips and tax included.
+
+    **Refunds:** tracked automatically. A refund comes off its sale once Square finishes it. Part refunds work too. See [Refunds](#refunds).
+
+    **Prerequisite integration:** Square. If Square is not connected: `Connect Square in Integrations first, then add this source.`
+
+    Pick **Square** in **Integration**. Then pick the **Square event**:
+
+    - **Payment completed** counts each sale.
+    - **Refund issued** takes each refund off this conversion's revenue, and shows it on this source.
+
+    Two optional choices follow:
+
+    - **Products**: turn off **Track All Products**, then tick the products. The list is your Square items.
+    - **Only count some places**: turn it on, then turn off the places that should not count (In person, Online store, Payment links and checkout, Invoices, Virtual terminal, Other).
+
+    A conversion can hold more than one Square source. A payment counts once on it, and a refund comes off once. **All Payments (LTV)** gets its Square source when you connect.
+
+    A shop sale with no customer on it has no email or phone. It is recorded but makes no conversion. The full guide is [Square payments](/16-square).
+
+    <Frame caption="A Square source that counts one product.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/04-source.png" alt="The Create Conversion Source window with Square picked, marked 1. 2 marks the Square event list, set to Payment completed. 3 marks the product list, with Track All Products turned off and Croissant ticked. 4 marks the Only count some places switch. 5 marks the Submit button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/04-source-dark.png" alt="The Create Conversion Source window with Square picked, marked 1. 2 marks the Square event list, set to Payment completed. 3 marks the product list, with Track All Products turned off and Croissant ticked. 4 marks the Only count some places switch. 5 marks the Submit button." />
+    </Frame>
   </Accordion>
 
   <Accordion title="PayPal">
@@ -2647,6 +2824,7 @@ Two things happen, and the difference matters.
     <tr><td>**Shopier**</td><td>Yes</td><td>A refunded order picked up by the sync</td></tr>
     <tr><td>**Fanbasis**</td><td>Yes</td><td>A refund or an opened dispute</td></tr>
     <tr><td>**NMI**</td><td>Yes</td><td>A refund, full or partial, or a void on a sale</td></tr>
+    <tr><td>**Square**</td><td>Yes</td><td>A completed refund on a payment, full or partial</td></tr>
     <tr><td>ClickFunnels</td><td>No</td><td>Record refunds by CSV, see below</td></tr>
     <tr><td>GoHighLevel</td><td>No</td><td>Record refunds by CSV, see below</td></tr>
     <tr><td>Kajabi</td><td>No</td><td>Kajabi sends no refund webhook. Record refunds by CSV, see below</td></tr>
@@ -2654,7 +2832,7 @@ Two things happen, and the difference matters.
   </tbody>
 </table>
 
-For the eight that say yes, you do not need a separate refund source. Cortana matches the refund to the original sale and files it against whatever conversion that sale landed in.
+For the nine that say yes, you do not need a separate refund source. Cortana matches the refund to the original sale and files it against whatever conversion that sale landed in.
 
 ### Sources that do not track refunds automatically
 
@@ -2945,17 +3123,17 @@ These settings appear on more than one source. Where a source uses one, its acco
 - **Recommendation:** leave it on. It is the only setting that picks up new forms without you revisiting this screen.
 - **Caveat:** only one source per platform can hold the catch-all. If another source already has it, the badge reads **Unavailable**, the toggle is locked off, and you must select specific forms. Meta and LinkedIn are counted separately, so one catch-all for each is fine.
 
-### Pages to collect DMs from (Meta / Instagram DM)
+### Pages and numbers to collect DMs from (Meta / Instagram / WhatsApp DM)
 
-- **What it does:** picks which Instagram accounts and Facebook Pages this source counts DMs from. Two tabs, Instagram and Facebook, ticked separately.
-- **Default:** none ticked. You have to pick at least one, and it only lets you tick pages Cortana is subscribed to. A page that is not subscribed shows a **Subscribe** button; subscribing it here starts DM capture for that page across the whole business.
+- **What it does:** picks which Instagram accounts, Facebook Pages and WhatsApp numbers this source counts DMs from. Three tabs, Instagram, Facebook and WhatsApp, ticked separately.
+- **Default:** none ticked. You have to pick at least one, and it only lets you tick pages Cortana is subscribed to. A page that is not subscribed shows a **Subscribe** button; subscribing it here starts DM capture for that page across the whole business. A WhatsApp number only needs to be connected.
 - **Recommendation:** tick the accounts and Pages that actually run the ads or campaigns this conversion measures. Leave the rest off.
 - **Caveat:** editing the list later only affects future conversations. Old **Instagram DMs** and **Messenger DMs** sources still work as before and open on this picker with their whole channel pre-ticked.
 
-### Which conversations count? (Meta / Instagram DM)
+### Which conversations count? (Meta / Instagram / WhatsApp DM)
 
 - **What it does:** decides whether the source counts every new DM, or only DMs that started from a click to message ad. One setting for the whole source, not per page.
-- **Default:** none. You have to choose, and saving without choosing fails with `Please choose which conversations count`.
+- **Default:** none. You have to choose. Until you do, **Submit** stays grey and says **Select which conversations to count**.
 - **Recommendation:** **Ad conversations only** when the conversion is about ad performance. **All conversations** when you want every inbound message counted as a lead.
 - **Caveat:** organic DM volume usually dwarfs ad DM volume, so **All conversations** can bury your real ad numbers in a much bigger total. Changing this later only affects future conversations, never what was already recorded.
 
@@ -3040,7 +3218,7 @@ These settings appear on more than one source. Where a source uses one, its acco
     3. **Check the Requests column** on the source row. For webhook sources this opens the logs showing test, failed, and successful requests, with a reason on each failure. The most common failure is a payload carrying no name, email, or phone, which makes the person unidentifiable.
     4. **Meta Ads specifically**: verify Lead Access. Go to **business.facebook.com/settings → Integrations → Lead Access**, click your page, open **CRMs**, and confirm **Cortana AI** is assigned. Meta blocks lead delivery silently when it is not, and nothing inside Cortana will indicate this.
     5. **LinkedIn Ads specifically**: open **Lead Forms → LinkedIn** and check the form's **On/Off** switch is actually on. A form with no mapped fields cannot be switched on, so click **Map Fields**, save one mapping, then switch it on. Also check the account itself still says **delivery on** in the account dropdown.
-    6. **Meta / Instagram DM specifically**: only conversations that arrive AFTER you saved the source are counted, so send yourself a fresh test message rather than looking at an old thread. If the source is set to **Ad conversations only**, a plain DM will never count. Open **Edit** on the source and check the account or Page is still ticked, and still shows as subscribed. A page that was unsubscribed stops collecting for every conversion.
+    6. **Meta / Instagram / WhatsApp DM specifically**: only conversations that arrive AFTER you saved the source are counted, so send yourself a fresh test message rather than looking at an old thread. If the source is set to **Ad conversations only**, a plain DM will never count. Open **Edit** on the source and check the account or Page is still ticked, and still shows as subscribed. A page that was unsubscribed stops collecting for every conversion.
     7. **WooCommerce specifically**: check your **Count orders with status** selection actually includes the status your gateway uses.
     8. **HubSpot Custom Field Updated specifically**: this needs the property subscribed to Cortana's HubSpot app `contact.propertyChange` events. Contact support to add the subscription.
     9. **Manually-connected Shopify**: the webhook must be created in your Shopify admin using the URL and secret shown in the setup card. Save stays gated until a test event arrives.
