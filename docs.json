@@ -73,6 +73,7 @@
                 "pages": [
                   "platform/control-centre/unified-attribution",
                   "platform/control-centre/businesses",
+                  "platform/control-centre/templates",
                   "platform/control-centre/users",
                   "platform/control-centre/business-sharing",
                   "platform/control-centre/settings",
@@ -170,6 +171,16 @@
               "extension/reading-your-data",
               "extension/conversion-drilldown",
               "extension/ads-manager-troubleshooting"
+            ]
+          },
+          {
+            "group": "Google Ads",
+            "icon": "google",
+            "pages": [
+              "extension/google-ads-overview",
+              "extension/google-ads-reading-your-data",
+              "extension/google-ads-conversion-drilldown",
+              "extension/google-ads-troubleshooting"
             ]
           },
           {
