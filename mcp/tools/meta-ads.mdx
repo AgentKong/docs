@@ -505,6 +505,50 @@ Look up a real Meta interest, behavior, demographic, or location to target.
 
 **Ask it:** "Find the interest for home renovation."
 
+### `suggest_ad_interests`
+
+Find interests Meta relates to the ones you name, with how many people each reaches. Use it to widen an ad set's interests or find new ones to test.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `interests` | array | Yes | 1 to 10 interest names, spelled exactly as Meta spells them, capitals included. `search_ad_targeting` finds the exact name |
+
+**Returns:** up to 25 related interests, each with its id, name, audience size, and where it sits in Meta's categories. An empty list means Meta has nothing related. No audience size means Meta didn't give one, not that it's zero.
+
+**Ask it:** "What else are people who like Home improvement interested in, and how big is each audience?"
+
+### `suggest_ad_targeting`
+
+Get Meta's own suggestions for more people to target in your ad account, based on what an ad set targets now. Use it when an ad set's audience is too narrow or has stopped working.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `targeting` | array | Yes | 1 to 10 things the ad set targets now, each with its `type` and `id`. `list_ad_sets` shows an ad set's targeting, and `search_ad_targeting` finds ids |
+| `limitType` | enum | No | Only suggestions of this type, from the list below |
+| `limit` | number | No | How many suggestions, 1 to 45. Default 30 |
+| `adAccountId` | string | No | The ad account to use. Needed only when the business has more than one selected |
+
+The types are `interests`, `behaviors`, `income`, `life_events`, `family_statuses`, `relationship_statuses`, `industries`, `work_positions`, `work_employers`, `education_schools`, `education_majors`, `education_statuses`, and `college_years`.
+
+**Returns:** each suggestion's id, name, type, and audience size range.
+
+**Ask it:** "My ad set's audience is too narrow. What else does Meta suggest targeting, and how many people is each?"
+
+### `check_ad_interests`
+
+Check whether interests still exist at Meta, and how many people each reaches. Use it before you build on interests from an old ad set, or on ones someone gave you.
+
+Give names or ids, not both. Ids are the safer check, because Meta renames interests.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `interests` | array | One of the two | 1 to 10 interest names, spelled exactly as Meta spells them |
+| `interestIds` | array | One of the two | 1 to 10 interest ids |
+
+**Returns:** for each one, whether Meta can target it, with its id, name, and audience size. An interest that comes back as not valid has a wrong name or was retired by Meta, so it can't be used in an ad set.
+
+**Ask it:** "Do the interests in my old ad set still exist on Meta?"
+
 ### `create_custom_audience`
 
 Create a custom audience from your website visitors (pixel) or page and video engagement. A customer list of your contacts is a Cortana audience: see [Audiences](/mcp/tools/audiences).
