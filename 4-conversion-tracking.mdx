@@ -1538,6 +1538,28 @@ Every source is added the same way. Follow these six steps, then open your sourc
     </Warning>
   </Accordion>
 
+  <Accordion title="Square">
+    **What it tracks:** completed payments from a connected Square account, in your shop and online. Payment events carry revenue: what the buyer paid, tips and tax included.
+
+    **Refunds:** tracked automatically. A refund comes off its sale once Square finishes it. Part refunds work too. See [Refunds](#refunds).
+
+    **Prerequisite integration:** Square. If Square is not connected: `Connect Square in Integrations first, then add this source.`
+
+    Pick **Square** in **Integration**. The event is **Payment completed**. Two optional choices follow:
+
+    - **Only count some places**: turn it on, then turn off the places that should not count (In person, Online store, Payment links and checkout, Invoices, Virtual terminal, Other).
+    - **Item name contains**: counts a payment only when one of its items has this in its name.
+
+    One conversion holds one Square source, so no payment counts twice. **All Payments (LTV)** gets its Square source when you connect.
+
+    A shop sale with no customer on it has no email or phone. It is recorded but makes no conversion. The full guide is [Square payments](/16-square).
+
+    <Frame caption="The Square source: places and an item name.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/04-source.png" alt="Create Conversion Source with Integration set to Square, marked 1. 2 marks Only count some places, turned on. 3 marks Item name contains. 4 marks the Submit button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/04-source-dark.png" alt="Create Conversion Source with Integration set to Square, marked 1. 2 marks Only count some places, turned on. 3 marks Item name contains. 4 marks the Submit button." />
+    </Frame>
+  </Accordion>
+
   <Accordion title="PayPal">
     **What it tracks:** payments, subscription payments, and refunds taken through a connected PayPal business account. Every PayPal event carries revenue.
 
@@ -2781,6 +2803,7 @@ Two things happen, and the difference matters.
     <tr><td>**Shopier**</td><td>Yes</td><td>A refunded order picked up by the sync</td></tr>
     <tr><td>**Fanbasis**</td><td>Yes</td><td>A refund or an opened dispute</td></tr>
     <tr><td>**NMI**</td><td>Yes</td><td>A refund, full or partial, or a void on a sale</td></tr>
+    <tr><td>**Square**</td><td>Yes</td><td>A completed refund on a payment, full or partial</td></tr>
     <tr><td>ClickFunnels</td><td>No</td><td>Record refunds by CSV, see below</td></tr>
     <tr><td>GoHighLevel</td><td>No</td><td>Record refunds by CSV, see below</td></tr>
     <tr><td>Kajabi</td><td>No</td><td>Kajabi sends no refund webhook. Record refunds by CSV, see below</td></tr>
@@ -2788,7 +2811,7 @@ Two things happen, and the difference matters.
   </tbody>
 </table>
 
-For the eight that say yes, you do not need a separate refund source. Cortana matches the refund to the original sale and files it against whatever conversion that sale landed in.
+For the nine that say yes, you do not need a separate refund source. Cortana matches the refund to the original sale and files it against whatever conversion that sale landed in.
 
 ### Sources that do not track refunds automatically
 
