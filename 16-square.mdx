@@ -95,7 +95,7 @@ All Payments (LTV) already counts every Square payment. Want Square on another c
     **Integration** now shows **Square** (1). Open **Square event** (2) and pick one:
 
     - **Payment completed** counts each sale. Its value is what the buyer paid, tips and tax included.
-    - **Refund issued** takes each refund off this conversion's revenue. Use it on a conversion that does not count Square payments.
+    - **Refund issued** takes each refund off this conversion's revenue, and shows it on this source.
 
     <Frame caption="The two Square events.">
       <img className="block dark:hidden" src="/images/ad-tracking/square/11-pick-event.png" alt="The Create Conversion Source window with Square picked in Integration, marked 1. The Square event list is open, marked 2, with Payment completed and Refund issued." />
@@ -120,9 +120,9 @@ All Payments (LTV) already counts every Square payment. Want Square on another c
 </Steps>
 
 <Note>
-  A conversion can hold more than one Square source, for example one per product. A payment still counts once on that conversion.
+  A conversion can hold more than one Square source, for example one per product. A payment counts once on that conversion, and a refund comes off once.
 
-  A conversion holds sources of one event only. A conversion that counts payments needs no **Refund issued** source: its refunds already come off automatically.
+  A conversion that counts Square payments takes their refunds off automatically. Add **Refund issued** to it too if you want those refunds on their own source.
 </Note>
 
 ### The places
@@ -184,7 +184,7 @@ Want it back? Click **Connect Square** on the card.
   <Accordion title="Refunds">
     A refund comes off every conversion that counted its sale. You do not need to set anything up. Part refunds work too. A refund is never a new conversion.
 
-    Want refunds on a conversion that does not count Square payments? Add a **Refund issued** source to it. It works for refunds of Square sales Cortana tracked. Its products, places and amount rules are checked against the sale.
+    Add a **Refund issued** source to see refunds on their own source. On a conversion that counts Square payments, it takes the refunds of the sales that conversion counted. On a conversion that does not, it takes refunds of any Square sale Cortana tracked. Its products, places and amount rules are checked against the sale. A refund still comes off once.
 
     **All Payments (LTV)** needs no **Refund issued** source. Its refunds already come off.
 
@@ -231,10 +231,10 @@ Want it back? Click **Connect Square** on the card.
   <Accordion title="Do refunds count as conversions?">
     No. A refund only takes money off. Your conversion count stays the same.
   </Accordion>
-  <Accordion title="Why is Refund issued greyed out on my conversion?">
-    Your conversion already counts Square payments. Their refunds already come off it automatically, so it needs no **Refund issued** source. You can still add another **Payment completed** source, for example for other products.
+  <Accordion title="Do I need a Refund issued source to take refunds off?">
+    No. A conversion that counts a Square payment takes its refund off automatically.
 
-    On a conversion that takes refunds, **Payment completed** is greyed out instead. Count Square payments on another conversion.
+    Add **Refund issued** when you want the refunds on their own source, or on a conversion that does not count Square payments. A refund still comes off only once.
   </Accordion>
   <Accordion title="The Square card says Reconnect">
     Square stopped sharing payments with Cortana. This happens when access is removed in Square. Click **Reconnect** (1) and sign in.
