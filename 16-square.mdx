@@ -119,9 +119,11 @@ All Payments (LTV) already counts every Square payment. Want Square on another c
   </Step>
 </Steps>
 
-<Warning>
-  One conversion holds one Square source: **Payment completed** or **Refund issued**. This stops a payment or a refund from counting twice. To change it, edit the source that is there.
-</Warning>
+<Note>
+  A conversion can hold more than one Square source, for example one per product. A payment still counts once on that conversion.
+
+  A conversion holds sources of one event only. A conversion that counts payments needs no **Refund issued** source: its refunds already come off automatically.
+</Note>
 
 ### The places
 
@@ -229,8 +231,10 @@ Want it back? Click **Connect Square** on the card.
   <Accordion title="Do refunds count as conversions?">
     No. A refund only takes money off. Your conversion count stays the same.
   </Accordion>
-  <Accordion title="Why can I not add a second Square source to my conversion?">
-    A conversion holds one Square source. A conversion that counts Square payments already has their refunds taken off, so it needs no **Refund issued** source. Edit the source that is there instead.
+  <Accordion title="Why is Refund issued greyed out on my conversion?">
+    Your conversion already counts Square payments. Their refunds already come off it automatically, so it needs no **Refund issued** source. You can still add another **Payment completed** source, for example for other products.
+
+    On a conversion that takes refunds, **Payment completed** is greyed out instead. Count Square payments on another conversion.
   </Accordion>
   <Accordion title="The Square card says Reconnect">
     Square stopped sharing payments with Cortana. This happens when access is removed in Square. Click **Reconnect** (1) and sign in.
