@@ -414,10 +414,7 @@ A bar shows how many went out.
   <Accordion title="Meta gets no events from my site, but Cortana records the visits">
     A site-speed or caching plugin can delay Meta's pixel script (`fbevents.js`) while the code that starts the pixel runs at once. The browser console then shows `fbq is not defined`, and Meta receives nothing.
 
-    **Fix:** keep Meta's pixel code out of the delay.
-
-    - **A plugin that delays only the scripts on its list:** remove every entry that matches Meta's pixel, such as `fbevents` or `connect.facebook.net`.
-    - **A plugin that delays every script**, such as WP Rocket's **Delay JavaScript execution**: add `fbevents.js` to its exclusions (in WP Rocket, **Excluded JavaScript Files**), and add `nowprocket` to the `<script>` tag that holds your Meta pixel code.
+    **Fix:** keep Meta's pixel code out of the delay: in the plugin's list of scripts to delay, remove every entry that matches Meta's pixel, such as `fbevents` or `connect.facebook.net`.
 
     Clear the cache and reload the page: Meta's PageView should now fire as the page loads.
   </Accordion>
