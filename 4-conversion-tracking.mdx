@@ -1522,18 +1522,23 @@ Every source is added the same way. Follow these six steps, then open your sourc
 
     **Prerequisite integration:** Square. If Square is not connected: `Connect Square in Integrations first, then add this source.`
 
-    Pick **Square** in **Integration**. The event is **Payment completed**. Two optional choices follow:
+    Pick **Square** in **Integration**. Then pick the **Square event**:
 
+    - **Payment completed** counts each sale.
+    - **Refund issued** takes each refund off this conversion's revenue, and shows it on this source.
+
+    Two optional choices follow:
+
+    - **Products**: turn off **Track All Products**, then tick the products. The list is your Square items.
     - **Only count some places**: turn it on, then turn off the places that should not count (In person, Online store, Payment links and checkout, Invoices, Virtual terminal, Other).
-    - **Item name contains**: counts a payment only when one of its items has this in its name.
 
-    One conversion holds one Square source, so no payment counts twice. **All Payments (LTV)** gets its Square source when you connect.
+    A conversion can hold more than one Square source. A payment counts once on it, and a refund comes off once. **All Payments (LTV)** gets its Square source when you connect.
 
     A shop sale with no customer on it has no email or phone. It is recorded but makes no conversion. The full guide is [Square payments](/16-square).
 
-    <Frame caption="The Square source: places and an item name.">
-      <img className="block dark:hidden" src="/images/ad-tracking/square/04-source.png" alt="Create Conversion Source with Integration set to Square, marked 1. 2 marks Only count some places, turned on. 3 marks Item name contains. 4 marks the Submit button." />
-      <img className="hidden dark:block" src="/images/ad-tracking/square/04-source-dark.png" alt="Create Conversion Source with Integration set to Square, marked 1. 2 marks Only count some places, turned on. 3 marks Item name contains. 4 marks the Submit button." />
+    <Frame caption="A Square source that counts one product.">
+      <img className="block dark:hidden" src="/images/ad-tracking/square/04-source.png" alt="The Create Conversion Source window with Square picked, marked 1. 2 marks the Square event list, set to Payment completed. 3 marks the product list, with Track All Products turned off and Croissant ticked. 4 marks the Only count some places switch. 5 marks the Submit button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/square/04-source-dark.png" alt="The Create Conversion Source window with Square picked, marked 1. 2 marks the Square event list, set to Payment completed. 3 marks the product list, with Track All Products turned off and Croissant ticked. 4 marks the Only count some places switch. 5 marks the Submit button." />
     </Frame>
   </Accordion>
 
