@@ -1,0 +1,184 @@
+---
+title: "QuickBooks"
+description: "Connect QuickBooks Online to Cortana with one sign-in. Customer payments and sales receipts count as conversions, matched to the ad that brought the buyer, and Cortana reads your monthly profit and loss totals to show your gross margin."
+---
+
+{/* last-verified: 2026-12-13 against the app source (cor-5157-quickbooks-xero, COR-5157) and the branch preview. App routes: Settings → Integrations → QuickBooks card (Connect QuickBooks, Manage, Reconnect) · Ad Tracking → Conversion Setup → Conversion Events → a conversion → Add Source → QuickBooks. Screenshots: made-up company "Bloom Bakery" over Intuit's sandbox company, nothing from a real account. */}
+
+# QuickBooks
+
+QuickBooks keeps your books. Connect it to Cortana.
+
+Then customer payments count as conversions. Each one shows the ad that brought the buyer.
+
+Cortana also reads your profit and loss. It shows your gross margin.
+
+<Note>
+  **What Cortana reads**
+
+  - The payments your customers make.
+  - Your monthly profit and loss totals.
+
+  It never reads your expenses, bills, bank transactions or payroll. It never changes anything in QuickBooks.
+</Note>
+
+## Step 1: Connect QuickBooks
+
+<Steps>
+  <Step title="Click Connect QuickBooks">
+    Open **Settings**. Pick the **Integrations** tab. Find the **QuickBooks** card. Click **Connect QuickBooks** (1).
+
+    <Frame caption="The QuickBooks card.">
+      <img className="block dark:hidden" src="/images/ad-tracking/quickbooks/01-card.png" alt="The QuickBooks card on the Integrations tab. It says Track QuickBooks payments and sales receipts as conversions, and see your gross margin from your profit and loss. 1 marks the Connect QuickBooks button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/quickbooks/01-card-dark.png" alt="The QuickBooks card on the Integrations tab. It says Track QuickBooks payments and sales receipts as conversions, and see your gross margin from your profit and loss. 1 marks the Connect QuickBooks button." />
+    </Frame>
+  </Step>
+  <Step title="Sign in to QuickBooks">
+    Intuit's own page opens. Sign in. Pick your company. Approve it.
+  </Step>
+  <Step title="Count it in All Payments?">
+    Cortana asks **Count QuickBooks payments in All Payments (LTV)?**
+
+    Turn it on (1) to count them there. Click **Continue** (2).
+
+    <Frame caption="Count QuickBooks in All Payments, or not.">
+      <img className="block dark:hidden" src="/images/ad-tracking/quickbooks/03-all-payments.png" alt="The QuickBooks window, step 2, All Payments. 1 marks the Count QuickBooks payments in All Payments (LTV) switch. A warning says your Stripe payments may already be in QuickBooks. 2 marks the Continue button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/quickbooks/03-all-payments-dark.png" alt="The QuickBooks window, step 2, All Payments. 1 marks the Count QuickBooks payments in All Payments (LTV) switch. A warning says your Stripe payments may already be in QuickBooks. 2 marks the Continue button." />
+    </Frame>
+
+    <Warning>
+      Using Stripe or another payment tool too? Those sales may already be in QuickBooks. Counting both counts them twice. Then leave this off.
+    </Warning>
+  </Step>
+  <Step title="You are connected">
+    You see **QuickBooks is connected**. It shows your gross margin.
+
+    Click **Import past payments received** (1) to bring in history.
+
+    <Frame caption="QuickBooks is connected.">
+      <img className="block dark:hidden" src="/images/ad-tracking/quickbooks/04-done.png" alt="The QuickBooks is connected window. It says Connected to Bloom Bakery, QuickBooks payments, sales receipts and refunds now count in All Payments (LTV), and Gross margin, last 12 months: 62%. 1 marks the Import past payments received button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/quickbooks/04-done-dark.png" alt="The QuickBooks is connected window. It says Connected to Bloom Bakery, QuickBooks payments, sales receipts and refunds now count in All Payments (LTV), and Gross margin, last 12 months: 62%. 1 marks the Import past payments received button." />
+    </Frame>
+  </Step>
+</Steps>
+
+## Step 2: Bring in past payments
+
+1. Click **Import past payments received** or **Import past sales receipts**.
+2. Pick how far back: **30 days**, **60 days** or **90 days**.
+3. Click the preview button. Cortana shows what it found. Then you confirm.
+
+Payments older than 7 days are never sent to Meta, Google or TikTok.
+
+## Count QuickBooks on a conversion
+
+<Steps>
+  <Step title="Open a conversion">
+    Go to **Ad Tracking**. Open **Conversion Setup**, then **Conversion Events**. Click the gear on a conversion. Click **Add Source**.
+  </Step>
+  <Step title="Pick QuickBooks and an event">
+    In **Integration**, pick **QuickBooks** (1). Open **QuickBooks event** (2) and pick one:
+
+    - **Payment received**: money paid on an invoice.
+    - **Sales receipt**: paid at the sale.
+    - **Refund issued**: money given back on a refund receipt. It comes off this conversion's revenue.
+
+    <Frame caption="The three QuickBooks events.">
+      <img className="block dark:hidden" src="/images/ad-tracking/quickbooks/06-event.png" alt="The Create Conversion Source window. 1 marks Integration, set to QuickBooks. 2 marks the open QuickBooks event list: Payment received, Sales receipt and Refund issued." />
+      <img className="hidden dark:block" src="/images/ad-tracking/quickbooks/06-event-dark.png" alt="The Create Conversion Source window. 1 marks Integration, set to QuickBooks. 2 marks the open QuickBooks event list: Payment received, Sales receipt and Refund issued." />
+    </Frame>
+  </Step>
+  <Step title="Pick products, then Submit">
+    Count only some products? Turn off **Track All Products** (1). Tick the products (2). The list is your QuickBooks products and services.
+
+    Click **Submit** (3).
+
+    <Frame caption="A QuickBooks source that counts one product.">
+      <img className="block dark:hidden" src="/images/ad-tracking/quickbooks/07-source.png" alt="The Create Conversion Source window with QuickBooks and Payment received picked. 1 marks the Track All Products switch, turned off. 2 marks the product Concrete, ticked. 3 marks the Submit button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/quickbooks/07-source-dark.png" alt="The Create Conversion Source window with QuickBooks and Payment received picked. 1 marks the Track All Products switch, turned off. 2 marks the product Concrete, ticked. 3 marks the Submit button." />
+    </Frame>
+  </Step>
+</Steps>
+
+## Manage QuickBooks
+
+Click **Manage** on the QuickBooks card.
+
+1. **Profit and loss**: your gross margin over the last 12 months.
+2. **Last 7 days**: payments, the ones tied to a person, and the ones with no customer.
+3. The **All Payments** switch. Change it any time.
+4. **Disconnect**.
+
+<Frame caption="Manage QuickBooks.">
+  <img className="block dark:hidden" src="/images/ad-tracking/quickbooks/05-manage.png" alt="The QuickBooks window for Bloom Bakery. 1 marks Profit and loss, Gross margin, last 12 months: 62%. 2 marks Last 7 days: Payments and sales receipts 48, Tied to a person 41, No customer on it 7. 3 marks the All Payments switch. 4 marks the Disconnect button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/quickbooks/05-manage-dark.png" alt="The QuickBooks window for Bloom Bakery. 1 marks Profit and loss, Gross margin, last 12 months: 62%. 2 marks Last 7 days: Payments and sales receipts 48, Tied to a person 41, No customer on it 7. 3 marks the All Payments switch. 4 marks the Disconnect button." />
+</Frame>
+
+**Disconnect** stops new payments. Cortana gives up its access in QuickBooks. Everything already tracked stays.
+
+## How Cortana counts QuickBooks
+
+<AccordionGroup>
+  <Accordion title="All Payments (LTV)">
+    Turn the switch on. Cortana adds **QuickBooks: Payment received**, **QuickBooks: Sales receipt** and **QuickBooks: Refund issued** to **All Payments (LTV)**.
+
+    Another payment source already on All Payments? The switch starts off. Your sales may already be in QuickBooks.
+  </Accordion>
+  <Accordion title="How a payment finds its person">
+    Cortana looks for the email on the receipt. Then the customer's email in QuickBooks. Then their phone.
+
+    It finds that person and their visits before the payment. The visit from an ad gets the credit.
+  </Accordion>
+  <Accordion title="No customer on it">
+    A payment with no customer email or phone cannot be tied to a person. Cortana records it but makes no conversion.
+
+    Fix it in QuickBooks. Pick a customer with an email on each payment or sales receipt.
+  </Accordion>
+  <Accordion title="Refunds">
+    A refund receipt comes off where a **Refund issued** source takes it. With All Payments on, that includes **All Payments (LTV)**.
+
+    A refund is never a new conversion.
+  </Accordion>
+  <Accordion title="Edits, voids and deletes">
+    Changed a payment in QuickBooks? Cortana follows it. A payment made smaller, voided or deleted comes off its conversion too.
+  </Accordion>
+  <Accordion title="Products">
+    The list is your QuickBooks products and services. A payment counts when an invoice it pays has a product you ticked. A sales receipt counts when it has one.
+  </Accordion>
+  <Accordion title="Profit and loss">
+    Cortana reads your profit and loss once a day. It keeps only the monthly totals.
+
+    Gross margin is gross profit divided by revenue.
+  </Accordion>
+  <Accordion title="Missed updates">
+    QuickBooks tells Cortana about each payment right away. Cortana also checks once a day. It catches anything missed.
+  </Accordion>
+  <Accordion title="One company, one business">
+    A QuickBooks company connects to one Cortana business. Connecting it twice shows: `This QuickBooks company is already connected to another Cortana business. Disconnect it there first, then try again.`
+  </Accordion>
+  <Accordion title="Access">
+    Cortana renews its access by itself. Removed it in QuickBooks? The card shows **Reconnect**. Click it and sign in again.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I connected QuickBooks but nothing counts">
+    Payments only count on a conversion. Turn on **All Payments** in **Manage**. Or add a QuickBooks source to a conversion.
+  </Accordion>
+  <Accordion title="Will my Stripe payments count twice?">
+    They can. Stripe sales are often copied into QuickBooks. Leave QuickBooks off **All Payments** then. Use QuickBooks sources only for what Stripe does not see.
+  </Accordion>
+  <Accordion title="Why does a payment say No customer on it?">
+    It had no customer email or phone. Pick a customer with an email in QuickBooks.
+  </Accordion>
+  <Accordion title="Does Cortana change my books?">
+    No. Cortana only reads. It never writes to QuickBooks.
+  </Accordion>
+  <Accordion title="Can I bring in old payments?">
+    Yes, up to 90 days back. Click an import button after you connect.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** see all your conversion sources in [4.2) Conversion Sources](/4-conversion-tracking).
