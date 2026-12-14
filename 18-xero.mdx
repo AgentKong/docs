@@ -1,0 +1,199 @@
+---
+title: "Xero"
+description: "Connect Xero to Cortana with one sign-in. Customer invoice payments count as conversions, matched to the ad that brought the buyer, and Cortana reads your monthly profit and loss totals to show your gross margin."
+---
+
+{/* last-verified: 2026-12-13 against the app source (cor-5157-quickbooks-xero, COR-5157 Xero phase) and the branch preview. App routes: Settings → Integrations → Xero card (Connect Xero, Finish connecting, Manage, Reconnect) · Ad Tracking → Conversion Setup → Conversion Events → a conversion → Add Source → Xero. Screenshots: made-up company "Bloom Bakery" over Xero's Demo Company, nothing from a real account. */}
+
+# Xero
+
+Xero keeps your books. Connect it to Cortana.
+
+Then customer invoice payments count as conversions. Each one shows the ad that brought the buyer.
+
+Cortana also reads your profit and loss. It shows your gross margin.
+
+<Note>
+  **What Cortana reads**
+
+  - The payments your customers make.
+  - Your monthly profit and loss totals.
+
+  It never reads your expenses, bills, bank transactions or payroll. It never changes anything in Xero.
+</Note>
+
+## Step 1: Connect Xero
+
+<Steps>
+  <Step title="Click Connect Xero">
+    Open **Settings**. Pick the **Integrations** tab. Find the **Xero** card. Click **Connect Xero** (1).
+
+    <Frame caption="The Xero card.">
+      <img className="block dark:hidden" src="/images/ad-tracking/xero/01-card.png" alt="The Xero card on the Integrations tab. It says Track Xero invoice payments as conversions, and see your gross margin from your profit and loss. 1 marks the Connect Xero button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/xero/01-card-dark.png" alt="The Xero card on the Integrations tab. It says Track Xero invoice payments as conversions, and see your gross margin from your profit and loss. 1 marks the Connect Xero button." />
+    </Frame>
+  </Step>
+  <Step title="Sign in to Xero">
+    Xero's own page opens. Sign in. Tick your organisation. Click **Allow access**.
+  </Step>
+  <Step title="Pick your organisation">
+    Ticked more than one? Cortana asks **Which Xero organisation sells for this business?**
+
+    Pick one (1). Click **Continue** (2).
+
+    Picked the wrong ones in Xero? Click **Sign in to Xero again** (3).
+
+    <Frame caption="Pick the organisation that sells for this business.">
+      <img className="block dark:hidden" src="/images/ad-tracking/xero/02-pick.png" alt="The Xero window, step 2, Organisation. 1 marks the list: Bloom Bakery, picked, and Bloom Bakery (UK). 2 marks the Continue button. 3 marks the Sign in to Xero again button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/xero/02-pick-dark.png" alt="The Xero window, step 2, Organisation. 1 marks the list: Bloom Bakery, picked, and Bloom Bakery (UK). 2 marks the Continue button. 3 marks the Sign in to Xero again button." />
+    </Frame>
+
+    Only one organisation? Cortana skips this step.
+  </Step>
+  <Step title="Count it in All Payments?">
+    Cortana asks **Count Xero payments in All Payments (LTV)?**
+
+    Turn it on (1) to count them there. Click **Continue** (2).
+
+    <Frame caption="Count Xero in All Payments, or not.">
+      <img className="block dark:hidden" src="/images/ad-tracking/xero/03-all-payments.png" alt="The Xero window, All Payments step. 1 marks the Count Xero payments in All Payments (LTV) switch. A warning says your Stripe payments may already be in Xero. 2 marks the Continue button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/xero/03-all-payments-dark.png" alt="The Xero window, All Payments step. 1 marks the Count Xero payments in All Payments (LTV) switch. A warning says your Stripe payments may already be in Xero. 2 marks the Continue button." />
+    </Frame>
+
+    <Warning>
+      Using Stripe or another payment tool too? Those sales may already be in Xero. Counting both counts them twice. Then leave this off.
+    </Warning>
+  </Step>
+  <Step title="You are connected">
+    You see **Xero is connected**. It shows your gross margin.
+
+    Click **Import past invoice payments** (1) to bring in history.
+
+    <Frame caption="Xero is connected.">
+      <img className="block dark:hidden" src="/images/ad-tracking/xero/04-done.png" alt="The Xero is connected window. It says Connected to Bloom Bakery, Xero invoice payments and refunds now count in All Payments (LTV), and Gross margin, last 12 months: 62%. 1 marks the Import past invoice payments button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/xero/04-done-dark.png" alt="The Xero is connected window. It says Connected to Bloom Bakery, Xero invoice payments and refunds now count in All Payments (LTV), and Gross margin, last 12 months: 62%. 1 marks the Import past invoice payments button." />
+    </Frame>
+  </Step>
+</Steps>
+
+## Step 2: Bring in past payments
+
+1. Click **Import past invoice payments**.
+2. Pick how far back: **30 days**, **60 days** or **90 days**.
+3. Click the preview button. Cortana shows what it found. Then you confirm.
+
+Payments older than 7 days are never sent to Meta, Google or TikTok.
+
+## Count Xero on a conversion
+
+<Steps>
+  <Step title="Open a conversion">
+    Go to **Ad Tracking**. Open **Conversion Setup**, then **Conversion Events**. Click the gear on a conversion. Click **Add Source**.
+  </Step>
+  <Step title="Pick Xero and an event">
+    In **Integration**, pick **Xero** (1). Open **Xero event** (2) and pick one:
+
+    - **Invoice paid**: a payment on a sales invoice. Each part payment counts.
+    - **Refund issued**: money given back on a credit note, overpayment or prepayment. It comes off this conversion's revenue.
+
+    <Frame caption="The two Xero events.">
+      <img className="block dark:hidden" src="/images/ad-tracking/xero/06-event.png" alt="The Create Conversion Source window. 1 marks Integration, set to Xero. 2 marks the open Xero event list: Invoice paid and Refund issued." />
+      <img className="hidden dark:block" src="/images/ad-tracking/xero/06-event-dark.png" alt="The Create Conversion Source window. 1 marks Integration, set to Xero. 2 marks the open Xero event list: Invoice paid and Refund issued." />
+    </Frame>
+  </Step>
+  <Step title="Pick products, then Submit">
+    Count only some products? Turn off **Track All Products** (1). Tick the products (2). The list is your Xero products and services.
+
+    Click **Submit** (3).
+
+    <Frame caption="A Xero source that counts one product.">
+      <img className="block dark:hidden" src="/images/ad-tracking/xero/07-source.png" alt="The Create Conversion Source window with Xero and Invoice paid picked. 1 marks the Track All Products switch, turned off. 2 marks one product, ticked. 3 marks the Submit button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/xero/07-source-dark.png" alt="The Create Conversion Source window with Xero and Invoice paid picked. 1 marks the Track All Products switch, turned off. 2 marks one product, ticked. 3 marks the Submit button." />
+    </Frame>
+  </Step>
+</Steps>
+
+## Manage Xero
+
+Click **Manage** on the Xero card.
+
+1. **Profit and loss**: your gross margin over the last 12 months.
+2. **Last 7 days**: invoice payments, the ones tied to a person, and the ones with no customer.
+3. The **All Payments** switch. Change it any time.
+4. **Disconnect**.
+
+<Frame caption="Manage Xero.">
+  <img className="block dark:hidden" src="/images/ad-tracking/xero/05-manage.png" alt="The Xero window for Bloom Bakery. 1 marks Profit and loss, Gross margin, last 12 months: 62%. 2 marks Last 7 days: Invoice payments 48, Tied to a person 41, No customer on it 7. 3 marks the All Payments switch. 4 marks the Disconnect button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/xero/05-manage-dark.png" alt="The Xero window for Bloom Bakery. 1 marks Profit and loss, Gross margin, last 12 months: 62%. 2 marks Last 7 days: Invoice payments 48, Tied to a person 41, No customer on it 7. 3 marks the All Payments switch. 4 marks the Disconnect button." />
+</Frame>
+
+**Disconnect** stops new payments. Cortana removes its access to that organisation in Xero. Everything already tracked stays.
+
+## How Cortana counts Xero
+
+<AccordionGroup>
+  <Accordion title="All Payments (LTV)">
+    Turn the switch on. Cortana adds **Xero: Invoice paid** and **Xero: Refund issued** to **All Payments (LTV)**.
+
+    Another payment source already on All Payments? The switch starts off. Your sales may already be in Xero.
+  </Accordion>
+  <Accordion title="How a payment finds its person">
+    Cortana reads the customer's email in Xero. No email? It uses their phone.
+
+    It finds that person and their visits before the payment. The visit from an ad gets the credit.
+  </Accordion>
+  <Accordion title="No customer on it">
+    A customer with no email or phone cannot be tied to a person. Cortana records the payment but makes no conversion.
+
+    Fix it in Xero. Give each customer an email or a phone number.
+  </Accordion>
+  <Accordion title="Refunds">
+    Money given back on a credit note, overpayment or prepayment is a refund. It comes off where a **Refund issued** source takes it. With All Payments on, that includes **All Payments (LTV)**.
+
+    A refund is never a new conversion.
+  </Accordion>
+  <Accordion title="Deleted payments">
+    Deleted a payment in Xero? It comes off its conversion too.
+  </Accordion>
+  <Accordion title="Products">
+    The list is your Xero products and services. A payment counts when the invoice it pays has a product you ticked.
+  </Accordion>
+  <Accordion title="Profit and loss">
+    Cortana reads your profit and loss once a day. It keeps only the monthly totals.
+
+    Gross margin is gross profit divided by revenue.
+  </Accordion>
+  <Accordion title="Missed updates">
+    Xero tells Cortana about each payment right away. Cortana also checks once a day. It catches anything missed.
+  </Accordion>
+  <Accordion title="One organisation, one business">
+    A Xero organisation connects to one Cortana business. Connecting it twice shows: `This Xero organisation is already connected to another Cortana business. Disconnect it there first, then try again.`
+
+    One person can connect many businesses, each with its own organisation.
+  </Accordion>
+  <Accordion title="Access">
+    Cortana renews its access by itself. Removed it in Xero? The card shows **Reconnect**. Click it and sign in again.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I connected Xero but nothing counts">
+    Payments only count on a conversion. Turn on **All Payments** in **Manage**. Or add a Xero source to a conversion.
+  </Accordion>
+  <Accordion title="Will my Stripe payments count twice?">
+    They can. Stripe sales are often copied into Xero. Leave Xero off **All Payments** then. Use Xero sources only for what Stripe does not see.
+  </Accordion>
+  <Accordion title="The card says Finish connecting">
+    You ticked more than one organisation in Xero. Click **Finish connecting**. Pick the one that sells for this business.
+  </Accordion>
+  <Accordion title="My import stopped for the day">
+    Xero allows a set number of reads each day. A big import can use them up. Start it again tomorrow, or import a shorter window. What was imported stays.
+  </Accordion>
+  <Accordion title="Does Cortana change my books?">
+    No. Cortana only reads. It never writes to Xero.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** see all your conversion sources in [4.2) Conversion Sources](/4-conversion-tracking).
