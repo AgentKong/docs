@@ -56,6 +56,17 @@ When a tool is connected, its button changes. It often says **Manage**. With sev
   Most tools then need one more step: tell Cortana what counts as a conversion. You do that in [**4.2) Conversion Sources**](/4-conversion-tracking). Each guide below links to its part.
 </Note>
 
+## When a connection stops working
+
+{/* last-verified: 2026-12-14 · src/lib/integration-health/use-reconnect-notice.ts, notice-words.ts (noticeBannerLine). The notice email and Slack message are off (CUSTOMER_NOTICES_LIVE=false): not documented. */}
+
+A red bar shows at the top of Cortana. It names the tool and what stopped. For example: **Stripe disconnected, so new sales are not reaching Cortana.**
+
+1. Click **Reconnect Stripe →** in the bar.
+2. Finish the reconnect. That tool's guide below shows how.
+
+If several tools stopped, the bar names them and says **Reconnect them →**.
+
 ## Connecting Your Data Sources
 
 Data sources bring in your leads, bookings and sales. Find your tool in the groups below:
@@ -1961,6 +1972,8 @@ Twilio gives your agents calls, texts and more.
 
 To take it off later, open the card again. Click **Remove Configuration**.
 
+Only people who can manage integrations can see or change these keys. When you open the card again, the **Auth Token** box is empty. It says **A token is saved. Leave this blank to keep it.**
+
 ### Connecting Email
 
 The **Email** card lets your AI agents send email to your customers.
@@ -1998,7 +2011,7 @@ The full guide is in [Using Claw from Slack](/claw/slack).
 
 ### Connecting OpenAI
 
-This card is optional. Sign in with the ChatGPT plan you already pay for, and your sales call insights, your ad images and, without a Claude plan, your AI Media Buyer's reviews, ad writing and plans run on it with no charge to your wallet. Or save your own OpenAI API key.
+This card is optional. Sign in with the ChatGPT plan you already pay for, and your sales call insights, your ad images, your Cortana agent and, without a Claude plan, your AI Media Buyer run on it with no charge to your wallet. Or save your own OpenAI API key.
 
 **How it connects:** sign in with ChatGPT and approve the code it shows. An API key is the other way.
 
@@ -2039,24 +2052,6 @@ This card is optional. Connect the Claude plan you already pay for, and Cortana'
 **Your own API key instead:** under **Other ways to connect**, click **Use a Claude API key instead**. Make a key at [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys). It starts with `sk-ant-`. Paste it and click **Update API Key**.
 
 The full guide, with what runs on your plan, its limits and the agency plan, is in [Run Cortana's AI on your Claude plan](/platform/business/claude-plan).
-
-### Connecting mem0
-
-mem0 gives this business's Cortana agents a long-term memory.
-
-**How it connects:** paste one API key.
-
-<Steps>
-  <Step title="Click Connect">
-    Click **Connect** on the **mem0 (Agent Memory)** card. The **Configure mem0** box opens.
-  </Step>
-  <Step title="Paste your key">
-    Make a key at [app.mem0.ai/dashboard/api-keys](https://app.mem0.ai/dashboard/api-keys). Paste it.
-  </Step>
-  <Step title="Save">
-    Click **Save API Key**. The card button now says **Remove**.
-  </Step>
-</Steps>
 
 ## What if my app isn't listed?
 
