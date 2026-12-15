@@ -90,7 +90,9 @@ Rows are matched by email, phone, deal name and created day, so importing the sa
 The board is one column per stage. Everything a rep does all day happens here without opening a deal.
 
 - **Move a deal**: drag its card to another stage. While you drag, **Won**, **Lost** and **Abandoned** drop zones appear at the bottom. Dropping on Lost or Abandoned asks for a reason.
-- **Read a card**: the name and who the deal is with, the value with its billing period and any cash collected, one line for where the contact came from, then an action row with the conversation, notes, tasks and appointments counts. Click an icon to open the deal on that section.
+- **Read a card**: the name and who the deal is with, the value with its billing period and any cash collected, one line for where the contact came from, the contact's call, then an action row with the conversation, notes, tasks and appointments counts. Click an icon to open the deal on that section.
+- **See the call**: a card shows the contact's next booked call. With nothing booked ahead, it shows the last call that already started. You see its day and time, like **Dec 10, 6:00 PM**. Next to it is how the call went, like **No-show**. The status is **Booked**, **Rescheduled**, **Completed**, **Showed**, **No-show** or **Cancelled**. The time is in the call's own time zone. The zone name shows only when it is not yours.
+- **Mark a no-show**: a started call that is still **Booked** or **Rescheduled** shows **Mark no-show**. Click it. The card says **No-show** right away. A note pops up with **Undo**. The deal does not move. It stays in its stage, so you can follow up. This is the same as picking **No-show** in the call's own window.
 - **Assign an owner**: click the owner chip at the bottom of a card and pick a teammate. A deal synced from GoHighLevel whose owner is not matched to a teammate yet shows that person's name with a **GHL** badge instead of Unassigned; see **Invite and match your GoHighLevel team** below. On a synced deal a teammate GoHighLevel does not know is greyed out with the note **not matched to a GoHighLevel user yet**.
 - **Read the age**: every card shows how long the deal has been open. An orange dot means it has gone stale.
 - **Search and filter**: type in **Search deals**, or click **Filters**. The sheet narrows by **Owner** (**Me**, a teammate or **Unassigned**), **Attention** (**Deals I follow**), status, **Value**, **Billing** (**One-time**, **Monthly**, **Annual**), **Source**, the campaign or ad that acquired the contact, **Created** dates, and the value of any custom field. Click **Saved views** to keep a filter set for the whole team, or pick one of the automatic views: your deals, each teammate's deals, or unassigned deals.
@@ -162,6 +164,8 @@ You do not have to leave the board to move a call.
 </Frame>
 
 The contact gets the same reschedule or cancellation message they would get from the booking page.
+
+Only need to mark a missed call? Click **Mark no-show** on the card. See **Work the board** above.
 
 ## CRM settings
 
@@ -252,6 +256,12 @@ For each user:
 ## FAQ
 
 <AccordionGroup>
+  <Accordion title="How do I mark a no-show without opening the deal?">
+    Find the deal's card on the board. Once the call has started, the card shows **Mark no-show**. Click it. Only the call changes. The deal stays in its stage. Clicked by mistake? Click **Undo** in the note that pops up.
+  </Accordion>
+  <Accordion title="Why doesn't my card show Mark no-show?">
+    It shows only once the call has started. The call must still be **Booked** or **Rescheduled**. A call already marked shows its status instead. Has the contact booked another call? Then the card shows that next call. Mark the missed one in **Appointments** in the drawer.
+  </Accordion>
   <Accordion title="Can I re-run the import without duplicating deals?">
     Yes. Deals already here are skipped and counted under Already here. Re-running is the way to pick up deals that were waiting for a contact. The same is true for a CSV file.
   </Accordion>
