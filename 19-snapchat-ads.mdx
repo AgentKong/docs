@@ -1,0 +1,268 @@
+---
+title: "Snapchat Ads"
+description: "Connect Snapchat Ads with one sign-in. Your spend, clicks and Lead Form leads come in, each credited to its ad. Your conversions can go back to Snapchat."
+---
+
+{/* last-verified: 2026-12-16 against AgentKong_App branch snapchat-ads-integration (c7ac8e1c46) and its preview. App routes: Settings → Integrations → Snapchat Ads card (Connect, Manage, Disconnect) · Ad Tracking → Conversion Setup → Conversion Events → a conversion → Add Source → Snapchat Lead Form · Ad Tracking → Conversion Setup → Lead Forms → Snapchat · Ad Tracking → AI Ad Optimization → Snapchat Conversions API · Ad Tracking → Attribution Table → Ads → URL Params. Screenshots: made-up advertiser "Bloom Bakery", fake ids, nothing saved. */}
+
+# Snapchat Ads
+
+Connect Snapchat Ads to Cortana. Then your Snapchat spend shows next to your sales.
+
+Each click and each lead is credited to its ad. Your conversions can go back to Snapchat too.
+
+<Note>
+  **What you need**
+
+  - A Snapchat login that can see your ad accounts.
+  - The Cortana pixel on your site. See [2) Setup Pixel](/2-setup-pixel).
+</Note>
+
+## Step 1: Connect Snapchat Ads
+
+<Steps>
+  <Step title="Click Connect">
+    Open **Settings**. Pick the **Integrations** tab. Find the **Snapchat Ads** card. Click **Connect** (1).
+
+    <Frame caption="The Snapchat Ads card. Click Connect.">
+      <img className="block dark:hidden" src="/images/ad-tracking/snapchat/01-card.png" alt="The Snapchat Ads card on the Integrations tab. It says Connect Snapchat Ads to sync campaigns, ad squads, ads and daily spend, credit each click to its ad, and capture Lead Form leads. The Connect button is marked 1." />
+      <img className="hidden dark:block" src="/images/ad-tracking/snapchat/01-card-dark.png" alt="The Snapchat Ads card on the Integrations tab. It says Connect Snapchat Ads to sync campaigns, ad squads, ads and daily spend, credit each click to its ad, and capture Lead Form leads. The Connect button is marked 1." />
+    </Frame>
+  </Step>
+  <Step title="Sign in to Snapchat">
+    Snapchat's own page opens. Sign in. Approve the access.
+
+    You come back to Cortana. The **Snapchat Ads Integration** window opens.
+  </Step>
+</Steps>
+
+## Step 2: Pick your ad accounts
+
+1. Tick each ad account to sync (1).
+2. Pick a **Historical data range** (2): **Last 7 days**, **Last 30 days** or **Last 90 days**.
+3. Click **Save** (3).
+
+<Frame caption="Tick your accounts, pick how far back, then Save.">
+  <img className="block dark:hidden" src="/images/ad-tracking/snapchat/02-accounts.png" alt="The Snapchat Ads Integration window. 1 marks the ticks beside three Bloom Bakery ad accounts. 2 marks the Historical data range list, set to Last 30 days. 3 marks the Save button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/snapchat/02-accounts-dark.png" alt="The Snapchat Ads Integration window. 1 marks the ticks beside three Bloom Bakery ad accounts. 2 marks the Historical data range list, set to Last 30 days. 3 marks the Save button." />
+</Frame>
+
+The first sync starts right away. After that, Cortana syncs every hour.
+
+Your spend shows under **Snapchat Ads** in the Attribution Table.
+
+To change accounts later, click **Manage** on the card.
+
+## Step 3: Tag your Snapchat ads
+
+Cortana needs these URL parameters on each ad. They tell it which campaign, ad squad and ad brought the click.
+
+```text
+utm_source=snapchat_ads&utm_campaign={{campaign.name}}&utm_medium={{adSet.name}}&campaign_id={{campaign.id}}&medium_id={{adSet.id}}&content_id={{ad.id}}
+```
+
+1. Open Snapchat Ads Manager.
+2. Open your ad.
+3. Add the parameters to the end of its **Website URL**.
+
+Snapchat fills in the names and ids on each click.
+
+Check your ads in Cortana. Open the **Ads** tab of the Attribution Table. The **URL Params** column shows each ad's state. Click its icon to copy the parameters.
+
+## Step 4: Count Snapchat Lead Form leads
+
+Each lead becomes a contact and a conversion. The conversion is credited to the ad.
+
+<Steps>
+  <Step title="Add a source to a conversion">
+    Go to **Ad Tracking**. Open **Conversion Setup**, then **Conversion Events**. Open a conversion, like **Lead**. Click **Add Source**.
+  </Step>
+  <Step title="Pick Snapchat Lead Form">
+    Open **Integration**. Pick **Snapchat Lead Form** (1).
+
+    **Track all forms** (2) is on by default. New forms count by themselves. Turn it off to pick forms.
+
+    Click **Submit** (3).
+
+    <Frame caption="Pick Snapchat Lead Form, then Submit.">
+      <img className="block dark:hidden" src="/images/ad-tracking/snapchat/05-source.png" alt="The Create Conversion Source window. 1 marks Integration, set to Snapchat Lead Form. 2 marks the Track all forms switch, turned on, marked Default. 3 marks the Submit button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/snapchat/05-source-dark.png" alt="The Create Conversion Source window. 1 marks Integration, set to Snapchat Lead Form. 2 marks the Track all forms switch, turned on, marked Default. 3 marks the Submit button." />
+    </Frame>
+  </Step>
+</Steps>
+
+### See and switch your forms
+
+Open **Conversion Setup**, then **Lead Forms**. Pick the **Snapchat** tab.
+
+1. Turn a form on or off with its switch (1).
+2. Click the leads count (2) to see who filled it in.
+
+<Frame caption="Your Snapchat lead forms.">
+  <img className="block dark:hidden" src="/images/ad-tracking/snapchat/04-lead-forms.png" alt="The Snapchat Lead Forms tab. One form, Free tasting sign-up, from the Bloom Bakery account. The line under its name says Counts for Lead, last lead 2 hours ago. 1 marks its On/Off switch, turned on. 2 marks 24 leads under Leads Collected." />
+  <img className="hidden dark:block" src="/images/ad-tracking/snapchat/04-lead-forms-dark.png" alt="The Snapchat Lead Forms tab. One form, Free tasting sign-up, from the Bloom Bakery account. The line under its name says Counts for Lead, last lead 2 hours ago. 1 marks its On/Off switch, turned on. 2 marks 24 leads under Leads Collected." />
+</Frame>
+
+The line under each form's name says how it is doing.
+
+Made a new form in Snapchat? Click **Refresh** to see it. Its leads start coming in within the hour.
+
+## Step 5: Send conversions to Snapchat
+
+This step is optional. It helps Snapchat find more buyers.
+
+<Steps>
+  <Step title="Open the Snapchat card">
+    Go to **Ad Tracking**. Open **AI Ad Optimization**. Click **Connect Snapchat Conversions API**.
+  </Step>
+  <Step title="Paste your pixel and token">
+    Paste your **Snap Pixel ID** (1).
+
+    Paste your **Conversions API token** (2). Make it in Snap Business Manager: **Business details**, then **Conversions API tokens**. Only an Organization Admin can make one.
+
+    Click **Test**. Then click **Save connection** (3).
+
+    <Frame caption="Paste your pixel and token, then save.">
+      <img className="block dark:hidden" src="/images/ad-tracking/snapchat/06-capi.png" alt="The Snapchat Conversions API window on its Setup tab. 1 marks the Snap Pixel ID field. 2 marks the Conversions API token field, shown as dots. Below are Display name and Event filtering. 3 marks the Save connection button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/snapchat/06-capi-dark.png" alt="The Snapchat Conversions API window on its Setup tab. 1 marks the Snap Pixel ID field. 2 marks the Conversions API token field, shown as dots. Below are Display name and Event filtering. 3 marks the Save connection button." />
+    </Frame>
+  </Step>
+  <Step title="Pick what to send">
+    Open the **Events** tab. Pick a **Snapchat event** for each conversion you want to send.
+
+    New conversions go to Snapchat within a few minutes.
+  </Step>
+</Steps>
+
+<Warning>
+  Does your Snap Pixel already send an event from your site? Do not map it here too. Snapchat would count it twice.
+</Warning>
+
+## Disconnect Snapchat Ads
+
+Click **Disconnect** on the card. Cortana asks you to confirm.
+
+- Leave **Delete All Snapchat Data** (1) off to keep your data.
+- Click **Remove Integration** (2).
+
+<Frame caption="Disconnect, and keep your data.">
+  <img className="block dark:hidden" src="/images/ad-tracking/snapchat/03-disconnect.png" alt="The Disconnect Snapchat Ads Integration window. 1 marks the Delete All Snapchat Data switch, turned off. Below it the window says it will keep the synced campaigns, ad squads, ads and spend, stop taking in Snapchat Lead Form leads, and let you reconnect later. 2 marks the Remove Integration button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/snapchat/03-disconnect-dark.png" alt="The Disconnect Snapchat Ads Integration window. 1 marks the Delete All Snapchat Data switch, turned off. Below it the window says it will keep the synced campaigns, ad squads, ads and spend, stop taking in Snapchat Lead Form leads, and let you reconnect later. 2 marks the Remove Integration button." />
+</Frame>
+
+Syncing stops. New Snapchat leads stop coming in. Your past spend stays in your reports.
+
+Reconnect later, and Cortana fills in the days it missed.
+
+## How Snapchat Ads works in Cortana
+
+<AccordionGroup>
+  <Accordion title="What Cortana syncs">
+    Your campaigns, ad squads, ads and daily spend. Only the ad accounts you ticked.
+
+    Cortana syncs every hour. Each time, it reads the last 7 days again. Snapchat can still change a day's numbers for 2 days.
+
+    Spend shows in each account's own currency. Days follow the account's time zone.
+  </Accordion>
+  <Accordion title="The ad accounts window">
+    - **Select All** and **Deselect All** tick or clear every account.
+    - **Refresh Accounts** asks Snapchat for your accounts again. Ticks you did not save are cleared.
+    - **Search ad accounts...** finds an account by name or id.
+    - **Active** in **Status** means Cortana syncs that account.
+    - A second badge, like **Pending**, is Snapchat's own status for the account.
+
+    Untick an account and save. Cortana stops syncing it. Its past data stays in your reports.
+
+    The **Historical data range** shows once an account is ticked. It sets how far back the first sync goes.
+  </Accordion>
+  <Accordion title="Why the URL parameters matter">
+    Snapchat has no ad name code. So Cortana reads the ad's id, then finds its name.
+
+    In the **URL Params** column:
+
+    - **Green**: the ad has all the parameters.
+    - **Yellow**: the ad id is there. The campaign or ad squad id is missing.
+    - **Red**: the ad id is missing.
+
+    An ad that opens no website is not checked.
+
+    Cortana checks Snapchat ads by their settings, not by their clicks.
+  </Accordion>
+  <Accordion title="How a Snapchat lead is counted">
+    Snapchat sends each lead to Cortana the moment it comes in. Cortana sets this up for you on each form. It checks for new forms every hour.
+
+    Cortana finds or makes the contact. Then it makes a conversion, credited to the lead's ad.
+
+    Each form counts on one conversion source only.
+
+    Leads from before you set this up cannot be brought in. Snapchat has no way to send old leads.
+  </Accordion>
+  <Accordion title="What the line under a form's name means">
+    - **Counts for "Lead", last lead 2 hours ago.**: leads are coming in.
+    - **Connecting to Snapchat**: Cortana is linking the form. Refresh in a minute.
+    - **Paused**: the conversion is off. Leads are kept aside.
+    - **Not receiving leads**: Snapchat refused. The reason follows.
+    - **Off**: leads from this form are not counted.
+
+    The leads count shows the newest 5,000 leads per source. Past that, it shows a **+**.
+  </Accordion>
+  <Accordion title="Switching a form on with no source">
+    Turning a form on needs a **Snapchat Lead Form** source first.
+
+    With none, the tab says **No conversion counts Snapchat leads right now**. Click **Go to Conversion Events** and add one.
+  </Accordion>
+  <Accordion title="Snapchat Conversions API settings">
+    - **Snap Pixel ID**: the pixel that gets your conversions.
+    - **Conversions API token**: made in Snap Business Manager. It works only for pixels in the same organization.
+    - **Display name (optional)**: a name for this card.
+    - **Event filtering**: **Send back all events** (the default), or **Only send back Snapchat ads**.
+    - **Test**: checks your pixel and token. Snapchat counts nothing from it.
+
+    On the **Events** tab, each conversion has **Which conversions**: **All of them**, or **Attributed only (skip Direct and Organic)**.
+
+    Snapchat only accepts conversions from the last 7 days.
+  </Accordion>
+  <Accordion title="What Disconnect does">
+    Keep your data (the default):
+
+    - Your campaigns, ad squads, ads and spend stay in your reports.
+    - New Snapchat Lead Form leads stop.
+    - Reconnect later, and the missed days fill in.
+
+    Turn on **Delete All Snapchat Data** to remove them instead. Type your business name to confirm. Then click **Remove & Delete All Data**. This cannot be undone.
+
+    Your Snapchat Conversions API card is not changed by either one.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I connected Snapchat but no spend shows up">
+    Click **Manage** on the Snapchat Ads card. Tick your ad accounts. Click **Save**.
+
+    The first sync can take a few minutes.
+  </Accordion>
+  <Accordion title="The window says my sign-in can't see any ad accounts">
+    Your Snapchat login has no ad accounts yet. Ask an admin of your Snapchat organization to add you. Then click **Refresh Accounts**.
+  </Accordion>
+  <Accordion title="The Snapchat card says Reconnect">
+    Snapchat stopped accepting the connection. Click **Reconnect** and sign in again. Your data stays.
+  </Accordion>
+  <Accordion title="Why do my Snapchat clicks not show their ad?">
+    The ad is missing its URL parameters. Add them to the ad's **Website URL**. See [Step 3: Tag your Snapchat ads](#step-3-tag-your-snapchat-ads).
+  </Accordion>
+  <Accordion title="My Snapchat leads are not coming in">
+    Open **Lead Forms**, then **Snapchat**. Read the line under the form's name.
+
+    Is the form **Off**? Turn its switch on. Is it **Paused**? Turn its conversion back on.
+  </Accordion>
+  <Accordion title="Can I bring in old Snapchat leads?">
+    No. Snapchat has no way to send them. Only new leads come in.
+  </Accordion>
+  <Accordion title="Does Snapchat count my conversions twice?">
+    Only if your Snap Pixel sends the same event. Map only events your pixel does not send.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** connect your other ad platforms. See [1) Connect Integrations](/1-connect-integrations#setting-up-ad-tracking).
