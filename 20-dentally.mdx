@@ -1,0 +1,332 @@
+---
+title: "Dentally"
+description: "Connect Dentally, the practice software for dental clinics, with one key. New patients, booked and attended appointments, and payments count as conversions, matched to the ad that brought the patient. Refunds come off revenue by themselves."
+---
+
+{/* last-verified: 2026-12-17 against the app source (the Dentally build): src/components/integrations/dentally/* (dentally-copy.ts, dentally-view.ts, DentallyConnectSheet.tsx, dentally-key-step.tsx, dentally-webhook-steps.tsx, DentallyManageDialog.tsx, dentally-manage-rows.tsx), src/components/tracking/dentally/*, src/lib/dentally/constants.ts, copy.ts, decide.ts, times.ts, person.ts, refunds.ts, delete-payment.ts, handle-event.ts, connect.ts, webhook-setup.ts, webhook-health.ts, reconcile.ts, reconcile-plan.ts, src/lib/integration-backfill/strategies/dentally.ts, provider-windows.ts, src/components/tracking/backfill/backfill-offer-dialog.tsx, src/lib/cron/dispatch-group-conversion-poll.ts. App routes: Settings → Integrations → Dentally card (Connect Dentally, Manage, Finish setup, Update key, Reconnect) · Ad Tracking → Conversion Setup → Conversion Events → a conversion → Add Source → Dentally. Screenshots: made-up practice "Bloom Dental" and key owner "Sarah Lee", nothing from a real account. */}
+
+# Dentally
+
+Dentally is practice software for dental clinics. It holds your patients, appointments and payments.
+
+Connect it to Cortana. Then your clinic's results count as conversions. Each one shows the ad that brought the patient.
+
+<Note>
+  **What Cortana counts**
+
+  - **New patient**: a patient added in Dentally.
+  - **Appointment booked**: an appointment made.
+  - **Appointment attended**: the patient came in.
+  - **Payment received**: a patient paid.
+  - **Refund issued**: money given back. It comes off revenue.
+
+  Cortana only reads. It never changes anything in Dentally.
+</Note>
+
+## Step 1: Get a key in Dentally
+
+Cortana connects with a Dentally key. Dentally calls it an API token.
+
+1. Sign in to Dentally as an administrator.
+2. Open **Settings**, then **Developer**, then **API tokens**.
+3. Make a new token. Let it read patients, appointments and payments.
+4. Copy the token.
+
+An administrator's key lets Cortana add its webhook in Dentally. You do nothing more.
+
+Not an administrator? You can still connect. Then you add the webhook by hand. See [Add the webhook by hand](#add-the-webhook-by-hand).
+
+## Step 2: Connect Dentally
+
+<Steps>
+  <Step title="Click Connect Dentally">
+    Open **Settings**. Pick the **Integrations** tab. Find the **Dentally** card. Click **Connect Dentally** (1).
+
+    <Frame caption="The Dentally card.">
+      <img className="block dark:hidden" src="/images/ad-tracking/dentally/01-card.png" alt="The Dentally card on the Integrations tab. It says Track new patients, booked and attended appointments and payments from Dentally as conversions. 1 marks the Connect Dentally button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/dentally/01-card-dark.png" alt="The Dentally card on the Integrations tab. It says Track new patients, booked and attended appointments and payments from Dentally as conversions. 1 marks the Connect Dentally button." />
+    </Frame>
+  </Step>
+  <Step title="Pick your region and paste the key">
+    Open **Where is your Dentally account?** (1). Pick one:
+
+    - **United Kingdom and Ireland**
+    - **Australia and New Zealand**
+    - **Canada**
+
+    Paste your key in **Copy the token and paste it here** (2). Click **Connect** (3).
+
+    <Frame caption="Pick your region, then paste the key.">
+      <img className="block dark:hidden" src="/images/ad-tracking/dentally/02-key.png" alt="The Connect Dentally window, step Your key. 1 marks Where is your Dentally account?, set to United Kingdom and Ireland. Below it, How to get your key lists four tasks. 2 marks the key field under task 4, Copy the token and paste it here, with a key pasted and hidden. 3 marks the Connect button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/dentally/02-key-dark.png" alt="The Connect Dentally window, step Your key. 1 marks Where is your Dentally account?, set to United Kingdom and Ireland. Below it, How to get your key lists four tasks. 2 marks the key field under task 4, Copy the token and paste it here, with a key pasted and hidden. 3 marks the Connect button." />
+    </Frame>
+
+    Cortana checks the key with Dentally first. A key it cannot use shows why.
+  </Step>
+  <Step title="You are connected">
+    You see **Dentally is connected**. It names your practice and whose key it uses.
+
+    Click **Open Conversion setup** (1) to pick what counts.
+
+    <Frame caption="Dentally is connected.">
+      <img className="block dark:hidden" src="/images/ad-tracking/dentally/03-done.png" alt="The Dentally is connected window, step Done. It says Connected to Bloom Dental, and Using Sarah Lee's key. Dentally keys last 90 days, and Cortana warns you before yours ends. A box says Next: add Dentally to a conversion. 1 marks the Open Conversion setup button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/dentally/03-done-dark.png" alt="The Dentally is connected window, step Done. It says Connected to Bloom Dental, and Using Sarah Lee's key. Dentally keys last 90 days, and Cortana warns you before yours ends. A box says Next: add Dentally to a conversion. 1 marks the Open Conversion setup button." />
+    </Frame>
+  </Step>
+</Steps>
+
+## Add the webhook by hand
+
+Dentally tells Cortana about each change through a webhook. Cortana adds it itself with an administrator's key.
+
+With another key, Cortana shows **One more step**. Later, the card shows **Finish setup**. Until the webhook is there, Cortana checks Dentally every 5 minutes. With it, records come in right away.
+
+1. In Dentally, open **Settings**, then **Developer**, then **Webhooks**. Add a new webhook.
+2. Click **Copy** by **Webhook address** (1). Paste it in Dentally.
+3. Click **Copy** by **Webhook secret** (2). Paste it in Dentally.
+4. Tick the events Cortana lists (3). Save the webhook in Dentally.
+5. Back in Cortana, click **Check again** (4).
+
+<Frame caption="Add Cortana's webhook in Dentally.">
+  <img className="block dark:hidden" src="/images/ad-tracking/dentally/04-webhook.png" alt="The Dentally window for Bloom Dental with the to-do Add Cortana's webhook in Dentally. It says this key is not an administrator's, so Cortana could not add it. 1 marks the Webhook address with its Copy button. 2 marks the Webhook secret with its Copy button. 3 marks the seven events to tick, from patient.created to payment.deleted. 4 marks the Check again button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/dentally/04-webhook-dark.png" alt="The Dentally window for Bloom Dental with the to-do Add Cortana's webhook in Dentally. It says this key is not an administrator's, so Cortana could not add it. 1 marks the Webhook address with its Copy button. 2 marks the Webhook secret with its Copy button. 3 marks the seven events to tick, from patient.created to payment.deleted. 4 marks the Check again button." />
+</Frame>
+
+Have an administrator's key? Paste it with **Update key** instead. Cortana then adds the webhook itself.
+
+Only people who can manage integrations see the address and the secret.
+
+## Step 3: Count Dentally on a conversion
+
+<Steps>
+  <Step title="Open a conversion">
+    Go to **Ad Tracking**. Open **Conversion Setup**, then **Conversion Events**. Click the gear on a conversion. Click **Add Source**.
+  </Step>
+  <Step title="Pick Dentally and an event">
+    In **Integration**, pick **Dentally** (1). Open **What should count?** (2) and pick one:
+
+    - **New patient**: a new patient added in Dentally.
+    - **Appointment booked**: an appointment booked in Dentally.
+    - **Appointment attended**: the patient arrived. In Dentally that is Arrived, In surgery or Completed.
+    - **Payment received**: a patient paid. The value is the amount.
+    - **Refund issued**: a patient was refunded. It comes off this conversion's revenue.
+
+    Hover an event to see what it counts (3).
+
+    <Frame caption="The five Dentally events.">
+      <img className="block dark:hidden" src="/images/ad-tracking/dentally/05-events.png" alt="The Create Conversion Source window. 1 marks Integration, set to Dentally. 2 marks the open What should count? list: New patient, Appointment booked, Appointment attended, Payment received and Refund issued. 3 marks the note beside Refund issued, shown on hover: a patient was refunded, and the amount comes off this conversion's revenue." />
+      <img className="hidden dark:block" src="/images/ad-tracking/dentally/05-events-dark.png" alt="The Create Conversion Source window. 1 marks Integration, set to Dentally. 2 marks the open What should count? list: New patient, Appointment booked, Appointment attended, Payment received and Refund issued. 3 marks the note beside Refund issued, shown on hover: a patient was refunded, and the amount comes off this conversion's revenue." />
+    </Frame>
+  </Step>
+  <Step title="Pick reasons, then Submit">
+    Counting appointments? You can count only some reasons.
+
+    Type a word in **Reason contains** (1), like `consultation`. Press Enter. Add more words if you like.
+
+    An appointment counts when its reason has any of these words. Leave it empty to count every appointment.
+
+    Click **Submit** (2).
+
+    <Frame caption="Count only consultations and implants.">
+      <img className="block dark:hidden" src="/images/ad-tracking/dentally/06-reasons.png" alt="The Create Conversion Source window with Dentally and Appointment booked picked. 1 marks the Reason contains field with two words, consultation and implant. 2 marks the Submit button." />
+      <img className="hidden dark:block" src="/images/ad-tracking/dentally/06-reasons-dark.png" alt="The Create Conversion Source window with Dentally and Appointment booked picked. 1 marks the Reason contains field with two words, consultation and implant. 2 marks the Submit button." />
+    </Frame>
+  </Step>
+</Steps>
+
+Each event goes on a conversion once. One already there shows **Already on this conversion**.
+
+Dentally not connected yet? The window shows **Connect Dentally** right there.
+
+## Refunds come off revenue
+
+In Dentally, a refund is a payment with a minus amount. Cortana takes it off revenue, like Stripe. You set nothing up.
+
+- It comes off every conversion that counted that patient's Dentally payments.
+- It never takes off more than the patient paid there.
+- It is never a new conversion. Your count stays the same.
+- It is never sent to Meta, Google, TikTok or any ad platform.
+
+**Refund issued** is optional. Add it to see refunds on their own source.
+
+- On a conversion that counts Dentally payments, it shows the refunds taken off there.
+- On a conversion that does not, it takes each refund in full.
+
+A refund still comes off only once per conversion.
+
+## Step 4: Bring in past records
+
+Cortana counts from the day you connect. Want older records? Import them.
+
+1. After **Submit**, Cortana offers **Backfill your history**. Or click the clock icon on the source row later.
+2. Pick how far back: **30 days**, **60 days** or **90 days**.
+3. Click the preview button. Cortana shows what it found.
+4. Click **Continue**, then **Import**.
+
+<Warning>
+  A big import is slow. Dentally allows 100 calls an hour for each site. A busy clinic's 90 days can take days. The import pauses at the limit and goes on by itself.
+</Warning>
+
+Imported records older than 7 days are never sent to ad platforms. More on imports: [4.3) Import your history](/4-backfill-history).
+
+## Manage Dentally
+
+Click **Manage** on the Dentally card.
+
+1. **Last 7 days**: new patients, bookings, visits, payments and refunds taken off.
+2. **Key age**: how old your key is, and the days left.
+3. **Last update from Dentally**: when Dentally last sent a change.
+4. **Update key**: paste a new key.
+5. **Disconnect**.
+
+<Frame caption="Manage Dentally.">
+  <img className="block dark:hidden" src="/images/ad-tracking/dentally/08-manage.png" alt="The Dentally window for Bloom Dental, United Kingdom and Ireland, 1 site. 1 marks Last 7 days: New patients 12, Appointments booked 31, Appointments attended 24, Payments received 27 with £4,860.00, Refunds taken off revenue 1 with £120.00. 2 marks Key age: Added 12 days ago, 78 days left. 3 marks Last update from Dentally: 4 minutes ago. 4 marks the Update key row. 5 marks the Disconnect button." />
+  <img className="hidden dark:block" src="/images/ad-tracking/dentally/08-manage-dark.png" alt="The Dentally window for Bloom Dental, United Kingdom and Ireland, 1 site. 1 marks Last 7 days: New patients 12, Appointments booked 31, Appointments attended 24, Payments received 27 with £4,860.00, Refunds taken off revenue 1 with £120.00. 2 marks Key age: Added 12 days ago, 78 days left. 3 marks Last update from Dentally: 4 minutes ago. 4 marks the Update key row. 5 marks the Disconnect button." />
+</Frame>
+
+**Disconnect** asks first. Click **Disconnect** again in **Disconnect Dentally?**.
+
+Cortana stops counting. It removes its webhook in Dentally when it can. Conversions already counted stay.
+
+Want it back? Click **Connect Dentally** on the card.
+
+## Your key lasts 90 days
+
+Dentally ends a key after 90 days. It also ends a key unused for 2 weeks.
+
+- 14 days before the end, the card button says **Update key**. **Manage** says when the key stops.
+- Make a new key in Dentally. Click **Update key**. Paste it. Click **Save key**.
+- Key already stopped? The card says **Reconnect**. Click it and paste a new key.
+
+Until you paste a new key, new records may not count. Afterwards, import what you missed.
+
+## How Cortana counts Dentally
+
+<AccordionGroup>
+  <Accordion title="How a record finds its person">
+    Cortana reads the patient from Dentally. It uses the patient's email, then their phone.
+
+    It never uses the staff member who made the change in Dentally.
+
+    Then Cortana finds that person and their visits before. The visit from an ad gets the credit.
+
+    Dentally records carry no ad click. The email or phone is the only link. Ask for the same email or phone on your website forms.
+  </Accordion>
+  <Accordion title="No email or phone on the patient">
+    A patient with no email and no phone counts nothing. Cortana cannot tie them to a person.
+
+    Add an email or phone in Dentally. The patient then counts as a new patient. Their older bookings and payments may need the import.
+  </Accordion>
+  <Accordion title="When each event counts, and its time">
+    Live counting starts the day you connect. Older records need the import. Each record counts once.
+
+    - **New patient**: when the patient was added in Dentally.
+    - **Appointment booked**: when it was booked. One made already cancelled never counts. One cancelled later still counts. So does a no-show.
+    - **Appointment attended**: the first time it reaches Arrived, In surgery or Completed. Its time is the arrival. No arrival time? Then when they went in, or finished.
+    - **Payment received**: Dentally gives the day, not the time. A payment from today gets the time it reached Cortana. An older one gets 12:00 that day, clinic time.
+
+    A blocked slot with no patient never counts. A payment's value is its amount, in your practice's currency.
+  </Accordion>
+  <Accordion title="Refunds in detail">
+    Dentally does not say which payment a refund gives back. So Cortana links it to the patient.
+
+    On each conversion, it takes off up to what the patient paid there. Refunds already taken off there count against that.
+
+    A conversion that counted none of the patient's payments loses nothing. A **Refund issued** source on a conversion with no Dentally payments takes the full refund.
+
+    A refund deleted in Dentally puts the money back.
+  </Accordion>
+  <Accordion title="Payment edits and deletes">
+    A payment deleted in Dentally comes off its conversion. It never comes back.
+
+    A payment's amount changed after it counted? Cortana keeps the first amount.
+
+    A payment changed to a minus amount comes off like a refund. A refund changed to money in counts as a payment.
+  </Accordion>
+  <Accordion title="Missed updates: the 5-minute check">
+    Dentally tells Cortana about each change right away, through the webhook.
+
+    Cortana also checks Dentally every 5 minutes. It looks back 45 minutes. Once a day, it looks back 2 days. Anything missed gets counted. Nothing counts twice.
+
+    These checks use your hourly Dentally calls. A practice short of calls is checked on a later run.
+  </Accordion>
+  <Accordion title="The webhook">
+    Cortana's webhook sends these Dentally events: `patient.created`, `patient.updated`, `appointment.created`, `appointment.updated`, `payment.created`, `payment.updated`, `payment.deleted`.
+
+    Dentally turns a webhook off after 50 failed deliveries. No update for 6 hours? Open the **Integrations** tab. Cortana then checks its webhook is still there. It adds it back when the key allows. Otherwise the card shows **Finish setup**.
+
+    Still waiting after **Check again**? Some keys cannot read Dentally's webhooks. Then Cortana waits for the first update. Change any patient or appointment in Dentally, then click **Check again**.
+
+    Someone without the right to manage integrations sees: `Cortana checks Dentally every 5 minutes for now. Someone who can manage integrations here can add its webhook, so records come in right away.`
+  </Accordion>
+  <Accordion title="The key and its expiry">
+    Dentally ends a key 90 days after it was made. It also ends a key unused for 2 weeks.
+
+    Cortana counts the 90 days from the day you paste the key. So paste a new key, not an old one.
+
+    **Key age** in **Manage** shows the days left, for example `Added 12 days ago · 78 days left`. From 14 days left, it turns amber. The card button says **Update key**.
+
+    Dentally refused the key? The card says **Reconnect**. **Manage** says: `Your Dentally key stopped working, so nothing new is counted. Dentally keys last 90 days. Paste a new one to keep counting.`
+
+    **Update key** keeps the same practice and region. Cortana stores the key encrypted.
+  </Accordion>
+  <Accordion title="Dentally's call limit">
+    Dentally gives each key 100 calls an hour for each site.
+
+    Live updates, the 5-minute check and the import share them. Cortana always keeps 20 calls an hour for live updates.
+
+    Each patient is read from Dentally once. After that, they cost no call.
+
+    An import pauses when calls run low. It goes on by itself when the hour resets.
+  </Accordion>
+  <Accordion title="All Payments (LTV)">
+    Cortana does not add Dentally to **All Payments (LTV)** by itself. Add it there like any conversion.
+
+    There, Dentally offers **Payment received** and **Refund issued** only.
+  </Accordion>
+  <Accordion title="More than one site">
+    A practice with several sites counts them all. The **Done** step says how many. Dentally's call limit is per site.
+  </Accordion>
+  <Accordion title="One practice, one business">
+    Connect a Dentally practice to one Cortana business.
+
+    If another business already holds it, Cortana shows: `This Dentally practice is already connected to another Cortana business. Disconnect it there first.`
+
+    A key for a different practice shows: `This key is for a different Dentally practice than the one connected. Disconnect Dentally first to connect another practice.`
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I connected Dentally but nothing is counting">
+    Check the Dentally card. **Finish setup** means the webhook is missing. See [Add the webhook by hand](#add-the-webhook-by-hand).
+
+    Dentally only counts on a conversion. Add a Dentally source in **Conversion Setup**.
+
+    Records from before you connected need the import.
+  </Accordion>
+  <Accordion title="It says Dentally did not accept this key">
+    Copy the whole key again. Check you picked the right region in **Where is your Dentally account?**.
+
+    It says the key cannot read something? Make a new key that reads patients, appointments and payments.
+  </Accordion>
+  <Accordion title="My patient got a refund but my revenue did not go down">
+    The refund comes off where that patient's Dentally payments counted. A conversion that counted none of them loses nothing.
+
+    The patient also needs an email or phone in Dentally.
+  </Accordion>
+  <Accordion title="Why is a new patient not linked to my ad?">
+    Cortana links patients by email or phone. That person must have visited your site with the Cortana pixel.
+
+    Make sure the email or phone in Dentally matches the one on your form.
+  </Accordion>
+  <Accordion title="The card says Update key or Reconnect">
+    Dentally keys last 90 days. Make a new key in Dentally. Click the button and paste it.
+  </Accordion>
+  <Accordion title="Why is my import taking so long?">
+    Dentally allows 100 calls an hour for each site. A big import waits for each new hour. It finishes by itself.
+  </Accordion>
+</AccordionGroup>
+
+**Next:** see all your conversion sources in [4.2) Conversion Sources](/4-conversion-tracking).
