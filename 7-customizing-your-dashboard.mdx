@@ -188,6 +188,19 @@ By default, the platform can track multiple actions from the same contact. To pr
 - **Count Only 1 Per Contact:** Strictly registers the very first time a contact triggers the event, ignoring all subsequent duplicates indefinitely.
 - **Time-Based Windows (7, 14, 30, 90 Days):** De-duplicates events triggered by the same contact within a specified rolling timeframe.
 
+#### Count each buyer once but see every payment
+
+These options change the money too. A repeat they leave out is not added to **New Revenue**, **ROAS** or **ROI**.
+
+So read two columns. Each one shows one thing:
+
+- **New Revenue** is new cash. It adds conversions whose revenue is set to **New Revenue**, like a closed deal.
+- **LTV (Revenue)** is every payment. It adds conversions whose revenue is set to **LTV**, like **All Payments (LTV)**. **LTV ROAS** is that money divided by your spend.
+
+Example: a buyer pays $350, then $650. Your deals column is on **Count Only 1 Per Contact**. You see 1 deal and **New Revenue** of $350. **LTV (Revenue)** shows $1,000.
+
+To add the two columns, edit your preset. They are in **Available Columns**. If **All Payments (LTV)** is a column too, keep its **Show Unique** on **Off (Show All)**.
+
 ### 3. Toggling Cost and Revenue
 
 For each conversion event column, you can independently toggle two display parameters:
@@ -264,6 +277,11 @@ Every business comes with two ready-made custom metrics, and every funnel templa
   </Accordion>
   <Accordion title="Will picking a template change the presets I already have?">
     No. A template always creates a new preset. If the name is taken, it gets a number, for example **Sales Funnel (1 Call) 2**.
+  </Accordion>
+  <Accordion title="Can I count only the first deal per person but still see every payment?">
+    Yes. Set your deals column to **Count Only 1 Per Contact**. Then add **LTV (Revenue)** and **LTV ROAS** from **Available Columns**.
+
+    A buyer who pays twice counts as 1 deal. **New Revenue** is new cash, so it shows their first payment. **LTV (Revenue)** adds every payment in **All Payments (LTV)**, so it shows both.
   </Accordion>
 </AccordionGroup>
 
