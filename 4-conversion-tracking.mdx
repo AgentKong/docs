@@ -1628,6 +1628,26 @@ Every source is added the same way. Follow these six steps, then open your sourc
     A conversion can hold more than one Xero source. A payment counts once on it. A customer with no email or phone is recorded but makes no conversion. The full guide is [Xero](/18-xero).
   </Accordion>
 
+  <Accordion title="Dentally">
+    **What it tracks:** new patients, booked and attended appointments, and payments from a connected Dentally practice. A payment carries its amount as revenue.
+
+    **Refunds:** tracked automatically. In Dentally a refund is a payment with a minus amount. It comes off every conversion that counted that patient's Dentally payments. See [Refunds](#refunds).
+
+    **Prerequisite integration:** Dentally. If Dentally is not connected, the form says `Dentally is not connected yet. Connect it to count its patients, bookings and payments.` Click **Connect Dentally** right there.
+
+    Pick **Dentally** in **Integration**. Then open **What should count?**:
+
+    - **New patient** counts a patient added in Dentally.
+    - **Appointment booked** counts an appointment booked.
+    - **Appointment attended** counts a patient who arrived.
+    - **Payment received** counts a payment, at its amount.
+    - **Refund issued** takes refunds off this conversion's revenue.
+
+    **Reason contains** is optional, for appointments. An appointment counts when its reason contains any word you add, like `consultation`.
+
+    Each Dentally event goes on a conversion once. A patient with no email or phone counts nothing. The full guide is [Dentally](/20-dentally).
+  </Accordion>
+
   <Accordion title="PayPal">
     **What it tracks:** payments, subscription payments, and refunds taken through a connected PayPal business account. Every PayPal event carries revenue.
 
@@ -2872,6 +2892,7 @@ Two things happen, and the difference matters.
     <tr><td>**Fanbasis**</td><td>Yes</td><td>A refund or an opened dispute</td></tr>
     <tr><td>**NMI**</td><td>Yes</td><td>A refund, full or partial, or a void on a sale</td></tr>
     <tr><td>**Square**</td><td>Yes</td><td>A completed refund on a payment, full or partial</td></tr>
+    <tr><td>**Dentally**</td><td>Yes</td><td>A payment with a minus amount. It comes off the patient's Dentally payments</td></tr>
     <tr><td>QuickBooks</td><td>No</td><td>Add a **Refund issued** source for refund receipts. An edited, voided or deleted payment comes off by itself</td></tr>
     <tr><td>Xero</td><td>No</td><td>Add a **Refund issued** source for refunds on credit notes. A deleted payment comes off by itself</td></tr>
     <tr><td>ClickFunnels</td><td>No</td><td>Record refunds by CSV, see below</td></tr>
@@ -2881,7 +2902,7 @@ Two things happen, and the difference matters.
   </tbody>
 </table>
 
-For the nine that say yes, you do not need a separate refund source. Cortana matches the refund to the original sale and files it against whatever conversion that sale landed in.
+For the ten that say yes, you do not need a separate refund source. Cortana matches the refund to the original sale (for Dentally, to the patient's payments) and files it against whatever conversion that sale landed in.
 
 ### Sources that do not track refunds automatically
 
