@@ -1,0 +1,195 @@
+---
+title: "Release a business"
+description: "Hand one of your businesses to your client for good. They take it over on their own Cortana login and plan, and everything in the business goes with it."
+---
+
+{/* last-verified: 2026-12-17 against the app code (built, not yet shipped). Sources: src/components/businesses/business-release-dialog.tsx; src/components/tables/business-table/BusiessTable.tsx; src/components/business-release/take-over-card.tsx; src/components/business-release/release-waiting-note.tsx; src/server/services/business-release/{preflight,release,take-over}.ts; src/utils/business-release-email.ts. App routes: Control Centre, Businesses; /take-over/[token]. */}
+
+Is your client ready to run their business on their own?
+
+Release it to them. They take it over on their own Cortana login and their own plan.
+
+Everything in the business goes with it. Nothing is copied and nothing is lost.
+
+## Release a business to your client
+
+1. Go to **Control Centre** > **Businesses**. Click the handshake on the business's row.
+2. Enter **Your client’s email**.
+3. Read **When they take it over**. It lists what changes for you.
+4. Tick **I understand**. Type the business name to confirm.
+5. Click **Send to client**.
+
+<Frame caption="The handshake on a business's row opens Release.">
+  <img className="block dark:hidden" src="/images/control-centre/release-business/01-release-button.png" alt="The Businesses list with made-up business names. Box 1 marks the handshake button in the Actions column of the first row." />
+  <img className="hidden dark:block" src="/images/control-centre/release-business/01-release-button-dark.png" alt="The Businesses list with made-up business names. Box 1 marks the handshake button in the Actions column of the first row." />
+</Frame>
+
+<Frame caption="The Release window, filled in and ready to send.">
+  <img className="block dark:hidden" src="/images/control-centre/release-business/02-release-window.png" alt="The Release window for a made-up business. Box 2 marks the client's email, blurred. Box 3 marks the When they take it over list. Box 4 marks the I understand tick box and the confirm field. Box 5 marks the Send to client button." />
+  <img className="hidden dark:block" src="/images/control-centre/release-business/02-release-window-dark.png" alt="The Release window for a made-up business. Box 2 marks the client's email, blurred. Box 3 marks the When they take it over list. Box 4 marks the I understand tick box and the confirm field. Box 5 marks the Send to client button." />
+</Frame>
+
+Your client gets an email with a link. The link works for 14 days.
+
+The business stays in your account until they take it over.
+
+## While it waits
+
+The row shows an hourglass instead of the handshake.
+
+1. Click the hourglass on the business's row.
+2. Click **Send again** for a fresh link with 14 more days. Or click **Cancel release** to keep the business.
+
+<Frame caption="A release waiting for the client.">
+  <img className="block dark:hidden" src="/images/control-centre/release-business/03-waiting.png" alt="The Release window showing Waiting for the client's email, blurred, with the day it was sent and the day the link ends. Box 2 marks the Cancel release and Send again buttons." />
+  <img className="hidden dark:block" src="/images/control-centre/release-business/03-waiting-dark.png" alt="The Release window showing Waiting for the client's email, blurred, with the day it was sent and the day the link ends. Box 2 marks the Cancel release and Send again buttons." />
+</Frame>
+
+**Send again** makes a new link. The old one stops working.
+
+Once they take it over, you get an email. The business leaves your list.
+
+## Take over a business (for your client)
+
+Your agency released a business to you? Here is how you take it over.
+
+There are three steps: **Account**, **Plan**, **Take over**. The page shows where you are.
+
+1. Open the email. Click **Take over** and the business name. Sign in with the email it was sent to.
+2. Are you on your agency's team today? Click **Make it my own account**. Then click **Sign in again**.
+3. No plan yet? Click **See plans**. Pick a plan, then open the link again.
+4. Click **Take over** and the business name.
+5. Click **Open** and the business name. It is yours.
+
+<Frame caption="Step 2, only for a login on the agency's team.">
+  <img className="block dark:hidden" src="/images/control-centre/release-business/04-own-account.png" alt="The take-over page on its Account step. Box 2 marks the Make it my own account button." />
+  <img className="hidden dark:block" src="/images/control-centre/release-business/04-own-account-dark.png" alt="The take-over page on its Account step. Box 2 marks the Make it my own account button." />
+</Frame>
+
+<Frame caption="Step 3: the business runs on your own plan.">
+  <img className="block dark:hidden" src="/images/control-centre/release-business/05-pick-a-plan.png" alt="The take-over page on its Plan step. Box 3 marks the See plans button." />
+  <img className="hidden dark:block" src="/images/control-centre/release-business/05-pick-a-plan-dark.png" alt="The take-over page on its Plan step. Box 3 marks the See plans button." />
+</Frame>
+
+<Frame caption="Step 4: take it over.">
+  <img className="block dark:hidden" src="/images/control-centre/release-business/06-take-over.png" alt="The take-over page on its Take over step, with two notes about what comes with the business. Box 4 marks the Take over button." />
+  <img className="hidden dark:block" src="/images/control-centre/release-business/06-take-over-dark.png" alt="The take-over page on its Take over step, with two notes about what comes with the business. Box 4 marks the Take over button." />
+</Frame>
+
+No Cortana login yet? Create one with the email the link was sent to. Then open the link again.
+
+## Find the link again
+
+Lost the email? Cortana sends it again.
+
+1. Go to **Control Centre**.
+2. Click **Email me the link** at the top.
+3. Open the link in the new email.
+
+<Frame caption="A business waiting for you, at the top of your Control Centre.">
+  <img className="block dark:hidden" src="/images/control-centre/release-business/07-control-centre-note.png" alt="A note at the top of the Control Centre: a made-up business is waiting for you to take it over. Box 2 marks the Email me the link button." />
+  <img className="hidden dark:block" src="/images/control-centre/release-business/07-control-centre-note-dark.png" alt="A note at the top of the Control Centre: a made-up business is waiting for you to take it over. Box 2 marks the Email me the link button." />
+</Frame>
+
+The link only goes to the email the business was released to.
+
+## More detail
+
+<AccordionGroup>
+  <Accordion title="What goes with the business">
+    Everything in it. Contacts, conversions, pixels, connections, AI agents, calendars and history.
+
+    Nothing is copied. The same business moves to your client's account.
+
+    From the take-over, it runs on your client's plan. Its calls, texts and AI are paid from your client's wallet.
+  </Accordion>
+
+  <Accordion title="What changes for the agency">
+    - Your teammates on that business lose access to it.
+    - Its shares with other Cortana accounts end.
+    - It leaves your business groups. Your budget source stops linking to it.
+    - Your wallet balance stays with you.
+    - Meta, Google and GoHighLevel connected with your logins keep working. They stop when you remove your access there. Your client should reconnect them with their own logins.
+  </Accordion>
+
+  <Accordion title="Who can release a business">
+    The account owner and **Admin** users.
+
+    **Manager** users don't see the handshake.
+
+    A business another account shared with you has no handshake. Only its owner can release it.
+  </Accordion>
+
+  <Accordion title="Businesses that need something first">
+    The Release window says what to sort out. Then try again.
+
+    - **SaaS mode is on.** Your client pays you through your own Stripe. Turn **SaaS Mode** off first.
+    - **An iMessage line billed to your account.** Cancel the line first.
+    - **An SEO program billed to your account.** Cancel the program first.
+    - **It was taken over a short time ago.** Its records are still moving from its last owner. Try again in an hour.
+  </Accordion>
+
+  <Accordion title="Your client's plan needs room">
+    The client needs their own **paid** Cortana plan.
+
+    Does the business use **Ad Tracking** or **AI Media Buyer**? Their plan needs room for one more business with it.
+
+    If it is full, the page says **Make room on your plan**. They click **Change plan**, upgrade, then open the link again.
+
+    Does the business have AI agents that are on? Their plan needs **AI Agents**. If it has none, the page says **Add AI Agents to your plan**.
+  </Accordion>
+
+  <Accordion title="Your client is on your team today">
+    A teammate can't own a business. They become their own account first.
+
+    On the take-over page they click **Make it my own account**. Their login leaves your team and becomes its own Cortana account.
+
+    Then they sign in again, pick a plan and take the business over.
+
+    Is your client an **Admin** user on your team? Change them to a **Manager** user first.
+
+    A login on a different agency's team can't take it over. Send the release to another email.
+  </Accordion>
+
+  <Accordion title="The link">
+    - It works for 14 days.
+    - It works only for the email you entered. Your client must sign in with that email.
+    - Each business has one release at a time.
+    - **Send again** makes a new link. The old one stops working.
+    - **Cancel release** stops the link at once.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="How do I give a business to my client for good?">
+    Release it. Go to **Control Centre** > **Businesses** and click the handshake on its row. Your client takes it over on their own login and plan.
+
+    Want them to work in it while you keep it? Use [Business Sharing](/platform/control-centre/business-sharing) instead.
+  </Accordion>
+
+  <Accordion title="My client says the link doesn't work">
+    It ran out, was cancelled, or was used. Click the hourglass on the business's row, then **Send again**.
+
+    Check they sign in with the exact email you entered.
+  </Accordion>
+
+  <Accordion title="I don't see the handshake button">
+    Only the account owner and **Admin** users see it. A business shared with you has none.
+  </Accordion>
+
+  <Accordion title="Will my client lose any data?">
+    No. The whole business moves, with all its history.
+  </Accordion>
+
+  <Accordion title="Can I get the business back?">
+    Not by yourself. Your client can release it back to you the same way.
+  </Accordion>
+
+  <Accordion title="Does my client have to pay?">
+    Yes. The business runs on their own paid Cortana plan.
+  </Accordion>
+</AccordionGroup>
+
+Next: [Business Sharing](/platform/control-centre/business-sharing)
