@@ -809,6 +809,13 @@
                 ]
               },
               {
+                "group": "Attribution Builder Links",
+                "pages": [
+                  "api-reference/endpoint/list-attribution-links",
+                  "api-reference/endpoint/create-attribution-link"
+                ]
+              },
+              {
                 "group": "Videos",
                 "pages": [
                   "api-reference/endpoint/list-videos",

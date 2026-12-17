@@ -3,7 +3,7 @@
   "info": {
     "title": "Cortana AI Public API",
     "version": "1.0.0",
-    "description": "The Cortana AI Public API enables programmatic access to contacts, conversations, messages, agents, appointments and calendars, forms and their responses, video tracking, pipelines and deals, custom metrics, the history of who changed what, conversions, tracking sessions, tags, custom fields, financial data (Stripe, Shopify, Whop), attribution analytics, voice call logs/transcripts, meeting data, and agency-level business creation. Most endpoints are scoped to a business (`/api/v1/businesses/{businessId}/...`); creating a new business uses `POST /api/v1/businesses`, and **agency business templates** (same as *Copy as template* in the app) are listed with `GET /api/v1/businesses/templates` for use as `templateId` on create. All endpoints require Bearer token authentication.",
+    "description": "The Cortana AI Public API enables programmatic access to contacts, conversations, messages, agents, appointments and calendars, forms and their responses, video tracking, pipelines and deals, custom metrics, the history of who changed what, conversions, tracking sessions, Attribution Builder links, tags, custom fields, financial data (Stripe, Shopify, Whop), attribution analytics, voice call logs/transcripts, meeting data, and agency-level business creation. Most endpoints are scoped to a business (`/api/v1/businesses/{businessId}/...`); creating a new business uses `POST /api/v1/businesses`, and **agency business templates** (same as *Copy as template* in the app) are listed with `GET /api/v1/businesses/templates` for use as `templateId` on create. All endpoints require Bearer token authentication.",
     "contact": {
       "name": "Cortana AI Support",
       "url": "https://usecortana.ai"
@@ -52,6 +52,10 @@
     {
       "name": "Tracking Sessions",
       "description": "Read-only tracking session data"
+    },
+    {
+      "name": "Attribution Builder Links",
+      "description": "The tracking links Tracking → URL Builder → Attribution Builder makes: a page with its UTM values and a short link"
     },
     {
       "name": "Tags",
@@ -5065,6 +5069,336 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/api/v1/businesses/{businessId}/tracking/links": {
+      "get": {
+        "tags": [
+          "Attribution Builder Links"
+        ],
+        "operationId": "listAttributionLinks",
+        "summary": "List Attribution Builder links",
+        "description": "One page of the business's Attribution Builder links (Tracking → URL Builder → Attribution Builder), newest first: each with its label, destination, full URL with its UTM values, short URL and clicks. `domains` says where a new link can live: the verified tracking domains, the host a new short link lands on, whether a chosen slug is possible, and the business's own domain while it waits to be verified.\n\n**Authentication:** the `tracking:read` scope, and the key's owner needs Ad Tracking's **View ad tracking** permission in Cortana. Ad tracking must be on for the business.\n\n**Refusals:**\n- 400 a cursor this API did not give; a `limit` outside 1 to 100; a query parameter this endpoint does not take.\n- 403 the key's owner lacks **View ad tracking**, or ad tracking is off for the business.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": "Links a page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "description": "The `nextCursor` a previous page returned"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of links",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AttributionLink"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/CursorPagination"
+                    },
+                    "domains": {
+                      "$ref": "#/components/schemas/AttributionLinkDomains"
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "6b1f2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+                      "title": "Podcast episode 16",
+                      "destination": "https://example.com/book",
+                      "fullUrl": "https://example.com/book?utm_source=youtube&utm_medium=organic&utm_campaign=podcast&utm_content=ep16",
+                      "shortUrl": "https://go.example.com/ep16",
+                      "slugHost": "go.example.com",
+                      "slug": "ep16",
+                      "utmSource": "youtube",
+                      "utmMedium": "organic",
+                      "utmCampaign": "podcast",
+                      "utmContent": "ep16",
+                      "utmTerm": null,
+                      "clicks": 42,
+                      "createdAt": "2026-12-17T15:00:00.000Z"
+                    }
+                  ],
+                  "pagination": {
+                    "limit": 25,
+                    "hasMore": true,
+                    "nextCursor": "eyJ0Ijoi..."
+                  },
+                  "domains": {
+                    "verified": [
+                      {
+                        "id": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+                        "domain": "go.example.com"
+                      }
+                    ],
+                    "defaultSlugHost": "go.example.com",
+                    "defaultDomainId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+                    "customSlugAllowed": true,
+                    "pendingDomain": null
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Attribution Builder Links"
+        ],
+        "operationId": "createAttributionLink",
+        "summary": "Create an Attribution Builder link",
+        "description": "Makes an Attribution Builder link, as Tracking → URL Builder → Attribution Builder does: the destination with its UTM values, under a label, with a short link on the business's tracking domain. It shows in the Attribution Builder, where its clicks are counted, and its visits land in the attribution table under its Source, Campaign, Medium and Ad, when the page has the Cortana pixel.\n\n- Give at least one UTM value. `utmContent` is the builder's **Ad** field.\n- `slug` is the short link's ending, and only works on a domain the business verified as its own (`domains.customSlugAllowed` from `GET /tracking/links`). Without one, the ending is generated.\n\n**Retries:** the same link asked again (the same slug with the same destination and UTM values, or with no slug the same destination, UTM values and label) answers the saved one with 200, `existing: true` and `Idempotent-Replayed: true`. Send a retry after the first request has answered.\n\n**Authentication:** the `tracking:write` scope, and the key's owner needs Ad Tracking's **Manage ad tracking** permission in Cortana. Ad tracking must be on for the business.\n\n**Refusals:**\n- 400 no UTM value; a destination that is not a web address; a slug that is taken, too long or not allowed on this domain; a `domainId` that is not one of the business's verified domains; a field this body does not take (`utmTerm` included).\n- 403 the key's owner lacks **Manage ad tracking**, or ad tracking is off for the business.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAttributionLink"
+              },
+              "examples": {
+                "episode": {
+                  "summary": "A podcast episode",
+                  "value": {
+                    "destination": "https://example.com/book",
+                    "title": "Podcast episode 16",
+                    "utmSource": "youtube",
+                    "utmCampaign": "podcast",
+                    "utmMedium": "organic",
+                    "utmContent": "ep16",
+                    "slug": "ep16"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The same link was already saved. Nothing was written.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttributionLink"
+                    },
+                    "existing": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              },
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true"
+                  ]
+                },
+                "description": "Present when this answer is the record an earlier request already made, nothing new was written"
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttributionLink"
+                    },
+                    "existing": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": "6b1f2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+                    "title": "Podcast episode 16",
+                    "destination": "https://example.com/book",
+                    "fullUrl": "https://example.com/book?utm_source=youtube&utm_medium=organic&utm_campaign=podcast&utm_content=ep16",
+                    "shortUrl": "https://go.example.com/ep16",
+                    "slugHost": "go.example.com",
+                    "slug": "ep16",
+                    "utmSource": "youtube",
+                    "utmMedium": "organic",
+                    "utmCampaign": "podcast",
+                    "utmContent": "ep16",
+                    "utmTerm": null,
+                    "clicks": 0,
+                    "createdAt": "2026-12-17T15:00:00.000Z"
+                  },
+                  "existing": false
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -59481,6 +59815,236 @@
             }
           }
         }
+      },
+      "AttributionLink": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "6b1f2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Label**",
+            "example": "Podcast episode 16"
+          },
+          "destination": {
+            "type": "string",
+            "description": "The page the link sends people to",
+            "example": "https://example.com/book"
+          },
+          "fullUrl": {
+            "type": "string",
+            "description": "The destination with its UTM values",
+            "example": "https://example.com/book?utm_source=youtube&utm_medium=organic&utm_campaign=podcast&utm_content=ep16"
+          },
+          "shortUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The short link to share",
+            "example": "https://go.example.com/ep16"
+          },
+          "slugHost": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The tracking domain the short link lives on",
+            "example": "go.example.com"
+          },
+          "slug": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The short link's ending",
+            "example": "ep16"
+          },
+          "utmSource": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Source**",
+            "example": "youtube"
+          },
+          "utmMedium": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Medium**",
+            "example": "organic"
+          },
+          "utmCampaign": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Campaign**",
+            "example": "podcast"
+          },
+          "utmContent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Ad**",
+            "example": "ep16"
+          },
+          "utmTerm": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`utm_term`. The builder does not set it, so it is usually null",
+            "example": null
+          },
+          "clicks": {
+            "type": "integer",
+            "description": "Clicks on the short link",
+            "example": 42
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-17T15:00:00.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "destination",
+          "fullUrl",
+          "shortUrl",
+          "slugHost",
+          "slug",
+          "utmSource",
+          "utmMedium",
+          "utmCampaign",
+          "utmContent",
+          "utmTerm",
+          "clicks",
+          "createdAt"
+        ]
+      },
+      "AttributionLinkDomains": {
+        "type": "object",
+        "description": "Where a new link can live",
+        "properties": {
+          "verified": {
+            "type": "array",
+            "description": "The business's verified tracking domains: `id` is the `domainId` a new link takes",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "domain": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "domain"
+              ]
+            }
+          },
+          "defaultSlugHost": {
+            "type": "string",
+            "description": "The host a new short link lands on",
+            "example": "go.example.com"
+          },
+          "defaultDomainId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The `id` of the business's own verified domain a new link lands on; null when it lands on a white-label or shared host"
+          },
+          "customSlugAllowed": {
+            "type": "boolean",
+            "description": "A chosen `slug` is possible: only on a domain the business verified as its own"
+          },
+          "pendingDomain": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The business's own domain while it waits to be verified (new links land on `defaultSlugHost` until then)"
+          }
+        },
+        "required": [
+          "verified",
+          "defaultSlugHost",
+          "defaultDomainId",
+          "customSlugAllowed",
+          "pendingDomain"
+        ]
+      },
+      "CreateAttributionLink": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "The page the link sends people to. `https://` is added when it is left out.",
+            "example": "https://example.com/book"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "The builder's **Label**",
+            "example": "Podcast episode 16"
+          },
+          "utmSource": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The builder's **Source**",
+            "example": "youtube"
+          },
+          "utmCampaign": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The builder's **Campaign**",
+            "example": "podcast"
+          },
+          "utmMedium": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The builder's **Medium**",
+            "example": "organic"
+          },
+          "utmContent": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The builder's **Ad**",
+            "example": "ep16"
+          },
+          "slug": {
+            "type": "string",
+            "maxLength": 12,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "The short link's ending: letters, numbers, `-` and `_`. Only on a domain the business verified as its own (`domains.customSlugAllowed`). Without one, the ending is generated.",
+            "example": "ep16"
+          },
+          "domainId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of `domains.verified`: the domain the short link lives on. Without one, the business's default."
+          }
+        },
+        "required": [
+          "destination"
+        ]
       }
     },
     "responses": {

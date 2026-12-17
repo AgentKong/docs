@@ -5,7 +5,7 @@ description: "The Cortana AI Public REST API v1"
 
 # API Reference
 
-The Cortana AI Public API provides programmatic access to contacts, conversations, messages, agents, appointments and calendars, forms and their responses, video tracking, pipelines and deals, custom metrics, the history of who changed what, conversions, tracking sessions, tags, custom fields, financial data (Stripe, Shopify, Whop), voice call logs/transcripts, and **creating businesses** for automated agency onboarding.
+The Cortana AI Public API provides programmatic access to contacts, conversations, messages, agents, appointments and calendars, forms and their responses, video tracking, pipelines and deals, custom metrics, the history of who changed what, conversions, tracking sessions, Attribution Builder links, tags, custom fields, financial data (Stripe, Shopify, Whop), voice call logs/transcripts, and **creating businesses** for automated agency onboarding.
 
 Bookings into a calendar, and every change to an appointment, a calendar, a form, a video, a deal, a stage or a custom metric, run the same steps as the same change in the app: a booking holds its time and emails the lead, a deal move tells your CRM, and the record's history names your key ("Moved to Proposal · Acme Scheduler, via API").
 
@@ -181,6 +181,9 @@ Nothing in this API deletes a calendar, a form, a video, a pipeline, a stage, a 
   </Card>
   <Card title="Attribution" icon="chart-mixed" href="/api-reference/endpoint/attribution-data">
     Full attribution table, UTMs, presets, LTV analysis
+  </Card>
+  <Card title="Attribution Builder links" icon="link" href="/api-reference/endpoint/list-attribution-links">
+    Tracking links with UTM values and a short link, as Tracking → URL Builder makes them
   </Card>
   <Card title="Voice Calls" icon="phone" href="/api-reference/endpoint/list-calls">
     Call logs, metadata, and full transcripts

@@ -3,10 +3,10 @@ title: "Tracking & Conversions API"
 description: "Set up what Cortana counts, what feeds it, and what it sends to Meta, from your AI."
 ---
 
-These tools let your AI set up your tracking the way you would on the **Ad Tracking** pages: create conversions, choose exactly what feeds them (the form, pipeline stage, calendar, or payment event), pick your Meta pixel, and decide what goes to Meta through the Conversions API.
+These tools let your AI set up your tracking the way you would on the **Ad Tracking** pages: create conversions, choose exactly what feeds them (the form, pipeline stage, calendar, or payment event), pick your Meta pixel, decide what goes to Meta through the Conversions API, and make the tracking links the **Attribution Builder** makes.
 
 <Note>
-  The conversion and Conversions API tools need no extra box on the consent screen: every change checks that the person behind the connection has the **Manage ad tracking** permission in Cortana. The pixel tools ride the Meta ad permissions: `list_ad_pixels` and `get_capi_setup` need the ads read permission, and `create_ad_pixel` and `connect_capi` need **ads:manage**. See [Connect your AI](/mcp/setup).
+  The conversion and Conversions API tools need no extra box on the consent screen: every change checks that the person behind the connection has the **Manage ad tracking** permission in Cortana. The Attribution Builder link tools work the same way: listing needs **View ad tracking**, making one needs **Manage ad tracking**. The pixel tools ride the Meta ad permissions: `list_ad_pixels` and `get_capi_setup` need the ads read permission, and `create_ad_pixel` and `connect_capi` need **ads:manage**. See [Connect your AI](/mcp/setup).
 </Note>
 
 Every tool takes an optional `businessId` when your connection reaches more than one business.
@@ -279,6 +279,48 @@ Changes your account. Needs **Manage ad tracking**.
 **Returns:** the new custom conversion.
 
 **Ask it:** "Make a custom conversion called Qualified Lead so my ads can optimize for it."
+
+## Attribution Builder links
+
+The links **Tracking → URL Builder → Attribution Builder** makes: a page with its UTM values and a short link on your tracking domain. A link your AI makes shows in the Attribution Builder, where its clicks are counted, and its visits land in your attribution table under the Source, Campaign, Medium and Ad you gave it, when the page has the Cortana pixel. See [Organic attribution](/5-url-parameters) for how the builder works.
+
+Both need ad tracking on for the business.
+
+### `list_attribution_links`
+
+Your saved links, newest first: each with its label, page, full URL with its UTM values, short URL and clicks. Also your verified tracking domains, the domain a new short link lands on, and whether a chosen slug is possible.
+
+Needs **View ad tracking**.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | number | No | Links per page, 1 to 200. Default 50 |
+| `cursor` | string | No | `nextCursor` from the page before, for older links |
+
+**Returns:** the links, `truncated` and `nextCursor` when there are more, `verifiedDomains`, `defaultSlugHost`, `customSlugAllowed`, and `pendingDomain` (your own domain while it waits to be verified).
+
+**Ask it:** "Show me the tracking links I made for the podcast."
+
+### `create_attribution_link`
+
+Make a link: the page, its UTM values, a label, and a short link. Give at least one UTM value. Asking for the same link again answers the one already saved (`created: false`); nothing new is made.
+
+Changes your setup. Needs **Manage ad tracking**.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `destination` | string | Yes | The page people land on, e.g. `https://example.com/book` |
+| `title` | string | No | The builder's **Label** |
+| `utm_source` | string | No | The builder's **Source**, e.g. `youtube` |
+| `utm_campaign` | string | No | The builder's **Campaign**, e.g. `podcast` |
+| `utm_medium` | string | No | The builder's **Medium**, e.g. `organic` |
+| `utm_content` | string | No | The builder's **Ad**, e.g. `ep16` |
+| `slug` | string | No | The short link's ending, up to 12 letters, numbers, `-` or `_`. Only on your own verified domain (`customSlugAllowed`) |
+| `domainId` | string | No | One of `verifiedDomains`. Default: your default tracking domain |
+
+**Returns:** the link with its short URL, full URL and UTM values, and `created`.
+
+**Ask it:** "Make a tracking link for episode 16 of the podcast: source YouTube, campaign Podcast, ad ep16, to our booking page."
 
 <CardGroup cols={2}>
   <Card title="Set up tracking from your AI" icon="route" href="/mcp/tracking-setup">
