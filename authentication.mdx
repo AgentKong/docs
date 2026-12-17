@@ -72,7 +72,8 @@ Instead of a preset, scroll the permission list and check the specific scopes yo
 | `deals:write` | Add, change, move, win, lose and reopen deals; add, rename and reorder stages |
 | `conversions:read` | View conversion entries and configs, and read a conversion's history |
 | `conversions:write` | Create conversion entries |
-| `tracking:read` | View tracking sessions |
+| `tracking:read` | View tracking sessions and [Attribution Builder links](/api-reference/endpoint/list-attribution-links) (**Tracking: Read**) |
+| `tracking:write` | [Make Attribution Builder links](/api-reference/endpoint/create-attribution-link) (**Tracking: Write**). The key owner also needs **Manage ad tracking** in Cortana. |
 | `tags:read` / `tags:write` | Manage tags |
 | `custom_fields:read` / `custom_fields:write` | Manage custom fields |
 | `attribution:read` | Full attribution table, UTMs, presets, LTV |
@@ -93,7 +94,7 @@ Instead of a preset, scroll the permission list and check the specific scopes yo
 </Note>
 
 <Note>
-  A key made before the **Forms** and **Videos** ticks existed reaches none of the form or video routes. A key's ticks can't be changed after it is made, so make a new key with the ticks you need (and revoke the old one). The video routes also need the key owner's **View ad tracking** permission in Cortana.
+  A key made before the **Forms**, **Videos** and **Tracking: Write** ticks existed reaches none of the form, video or link-making routes. A key's ticks can't be changed after it is made, so make a new key with the ticks you need (and revoke the old one). The video routes also need the key owner's **View ad tracking** permission in Cortana.
 </Note>
 
 ### Find your Business ID
