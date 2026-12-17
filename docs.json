@@ -76,6 +76,7 @@
                   "platform/control-centre/templates",
                   "platform/control-centre/users",
                   "platform/control-centre/business-sharing",
+                  "platform/control-centre/release-business",
                   "platform/control-centre/settings",
                   "platform/control-centre/affiliate-portal",
                   "platform/control-centre/white-label"
