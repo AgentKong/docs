@@ -25,6 +25,8 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
 <AccordionGroup>
   <Accordion title="GoHighLevel">
     Two-way CRM sync: contacts, tags, pipelines, and calendars. Send and receive messages through GHL channels and track conversions with full attribution. Supports multiple sub-accounts, each connected separately.
+
+    **Keep leads out of GoHighLevel:** each sub-account has a **Send Cortana data into GoHighLevel** switch. It is on by default. Turn it off and new leads stay in Cortana only, with full tracking. See **Stop Cortana from adding leads to GoHighLevel** under [Connecting GoHighLevel](/1-connect-integrations#connecting-gohighlevel).
   </Accordion>
   <Accordion title="HubSpot">
     Two-way contact sync with attribution for the events that matter: meetings booked, deal stage changes, deal values, form submissions, and custom property changes can all become conversions. Custom fields sync both ways.
@@ -226,6 +228,7 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
 
 | Date | Integration | What changed |
 | --- | --- | --- |
+| 2026-12-19 | GoHighLevel | **Send Cortana data into GoHighLevel**: a new switch on each sub-account. Turn it off and new leads, their answers, tags and ad attribution stay in Cortana only. Tracking stays the same. It is on by default. [Read more](/1-connect-integrations#connecting-gohighlevel). |
 | 2026-12-17 | Dentally | **New integration**: connect Dentally, the practice software for dental clinics, with one key and pick your region. New patients, booked and attended appointments, and payments are recorded and matched to the ad that brought the patient. Five events (New patient, Appointment booked, Appointment attended, Payment received, Refund issued), appointment reasons like consultation, refunds taken off revenue with no setup and never sent to ad platforms, a check every 5 minutes for anything missed, and up to 90 days of history. Read only. [Read more](/20-dentally). |
 | 2026-12-17 | WebinarFuel | **New integration**: connect WebinarFuel with one API key and bring in a webinar and its daily sessions. Cortana signs people up from your form in WebinarFuel, then tracks who attended and how long they watched, about 4 hours after the start. [Read more](/webinars-webinarfuel). |
 | 2026-12-16 | Snapchat Ads | **New integration**: connect Snapchat Ads by signing in, no keys to copy, and pick your ad accounts. Campaigns, ad squads, ads and daily spend sync every hour. Each click is credited to its ad, Snapchat Lead Form leads come in as contacts and conversions, and your conversions can go back to Snapchat. [Read more](/19-snapchat-ads). |
