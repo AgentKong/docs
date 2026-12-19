@@ -119,6 +119,38 @@ The card now shows **Manage (1)**. Click it to see your **GoHighLevel Subaccount
   <Accordion title="The card button turns amber or red">
     The connection needs attention. Open **Manage**. A sub-account may say the token is invalid. Click **Reconnect** on it and paste a fresh Private Integration Token.
   </Accordion>
+  <Accordion title="Stop Cortana from adding leads to GoHighLevel">
+    {/* last-verified: 2026-12-19 against the app code (merged, not yet on production). Sources: src/components/integrations/ghl-cortana-sync-switch.tsx; src/lib/ghl/cortana-sync-connection.ts; src/lib/ghl/contact-copies.ts; src/lib/ghl/cortana-sync-business-gate.ts. App route: Settings, Integrations, GoHighLevel, Manage. */}
+
+    Want your leads in Cortana only? Turn off one switch. It is on by default.
+
+    1. Go to **Settings → Integrations**. Click **Manage** on the **GoHighLevel** card.
+    2. Find the sub-account. Turn off **Send Cortana data into GoHighLevel**. It saves by itself.
+
+    <Frame caption="The switch is off for this sub-account.">
+      <img className="block dark:hidden" src="/images/integrations/gohighlevel/01-send-data-switch.png" alt="The GoHighLevel Subaccounts window with a made-up sub-account. Box 2 marks the Send Cortana data into GoHighLevel switch, turned off, and the line under it that starts with Off." />
+      <img className="hidden dark:block" src="/images/integrations/gohighlevel/01-send-data-switch-dark.png" alt="The GoHighLevel Subaccounts window with a made-up sub-account. Box 2 marks the Send Cortana data into GoHighLevel switch, turned off, and the line under it that starts with Off." />
+    </Frame>
+
+    **What stops:** new leads, their answers, their tags and their ad attribution. This covers every lead. Meta lead forms are included.
+
+    **What stays the same:**
+
+    - Cortana still tracks every lead and every ad.
+    - Contacts already in GoHighLevel stay there.
+
+    **What still goes into the sub-account:**
+
+    - Bookings on your GoHighLevel calendars. The person is added too.
+    - Messages you send.
+    - Your own workflows that start with a Cortana trigger.
+    - Deals with two-way sync. They have their own switch on the CRM's [Sync tab](/crm/crm#the-sync-tab).
+    - A STOP on iMessage. GoHighLevel then stops texting that person too.
+
+    **Several sub-accounts?** Each one has its own switch. New leads go into every sub-account that is on.
+
+    **Turning it on again:** wait one minute. New leads go into GoHighLevel from then on. Leads that came in while it was off are not sent by themselves.
+  </Accordion>
 </AccordionGroup>
 
 **Next:** count GoHighLevel events as conversions. See [**4.2) Conversion Sources**](/4-conversion-tracking) under **GoHighLevel**.
