@@ -3065,6 +3065,29 @@ These settings appear on more than one source. Where a source uses one, its acco
     </Frame>
   </Accordion>
 
+  <Accordion title="Count leads by their grade or score">
+    {/* last-verified: 2026-12-20 against the app source: src/app/api/tracking/conversions/[conversionId]/booking-form-fields/route.ts, src/lib/booking/lead-grade.ts, src/components/tracking/lead-filter/lead-filter-model.ts, lead-filter-rule-row.tsx. */}
+
+    Want a conversion for your best leads only? Filter on their grade. This works on **Cortana Forms** and **Cortana Calendars** sources.
+
+    1. In the **Lead filter** card, click **Add rule**.
+    2. Pick **Lead grade** as the question.
+    3. Pick how to compare it: **is**, **is one of**, **at least** or **at most**.
+    4. Pick the grade. Each one shows its scores, like *B (73 to 76)*.
+    5. Save the source.
+
+    For example, **Lead grade** **at least** *B-* counts every B and every A. **Lead grade** **is** *Any A* counts A++, A+, A and A-.
+
+    <Frame caption="This conversion counts only leads with a grade of B- or better.">
+      <img src="/images/conversion-tracking/lead-filters/08-lead-grade-rule.png" alt="The Lead filter card switched on, with one rule: Lead grade, at least, B- (70 to 72)." />
+    </Frame>
+
+    - **Your own letters:** the list shows the grades set in [CRM settings](/crm/crm#lead-grades).
+    - **Lead score (points)** is a different field. It is the plain points a lead earned, not the score out of 100.
+    - A lead whose form has no points has no grade. **is empty** finds those.
+    - *"A" is not a lead grade* means that letter is gone from your grades. Pick one from the list.
+  </Accordion>
+
   <Accordion title="The preview line: 38 of your last 250 leads match">
     When you edit the filter of a source you already saved, a line under the rules counts how many of that source's newest leads your rules let through, as you build them. For example: *"38 of your last 250 leads match."*
 
