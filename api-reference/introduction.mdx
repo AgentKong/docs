@@ -121,7 +121,7 @@ Every error answers `{ "error": { "code", "message", "details"? } }`. The `messa
 
 | Status | Code | When |
 | --- | --- | --- |
-| `400` | `VALIDATION_ERROR` | A value is missing or out of range, or the request names a field the route does not take. The calendar, pipeline, deal and custom metric routes refuse a body field they do not list, and the deal, custom metric and history lists a query parameter they do not list, rather than ignoring it. |
+| `400` | `VALIDATION_ERROR` | A value is missing or out of range, or the request names a field the route does not take. The calendar, pipeline, deal and custom metric routes refuse a body field they do not list, and the deal, custom metric and history lists and Sales Capacity a query parameter they do not list, rather than ignoring it. |
 | `401` | `UNAUTHORIZED` | The key is missing, wrong or expired |
 | `403` | `FORBIDDEN` | The key lacks the scope ("Insufficient scope. Required: deals:read"), or its owner lacks the permission in Cortana. A key whose owner has a read-only account reads but writes nothing: "This account has read-only access. Write operations are not permitted." |
 | `404` | `NOT_FOUND` | The business, or the record, is not one your key can reach |
@@ -147,7 +147,7 @@ Nothing in this API deletes a calendar, a form, a video, a pipeline, a stage, a 
     Create a new client business (`POST /api/v1/businesses`) and list agency templates (`GET /api/v1/businesses/templates`) for `templateId`
   </Card>
   <Card title="Appointments & calendars" icon="calendar" href="/api-reference/endpoint/list-calendars">
-    Open times, booking, rescheduling and cancelling; each calendar's settings, hours, team, form, booking page, notifications and routing; booking defaults, Calendar Sync, reps' connections and the sending email
+    Open times, booking, rescheduling and cancelling; your sales team's capacity; each calendar's settings, hours, team, form, booking page, notifications and routing; booking defaults, Calendar Sync, reps' connections and the sending email
   </Card>
   <Card title="Forms" icon="clipboard-list" href="/api-reference/endpoint/list-forms">
     Build forms, their questions, pages, paths and look; publish, share, A/B test and import them; read their responses

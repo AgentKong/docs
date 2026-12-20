@@ -551,6 +551,7 @@
                   "api-reference/endpoint/link-calendar-form",
                   "api-reference/endpoint/import-calendar-questions",
                   "api-reference/endpoint/get-calendar-stats",
+                  "api-reference/endpoint/get-sales-capacity",
                   "api-reference/endpoint/open-booking-lead-contact",
                   "api-reference/endpoint/get-booking-journey",
                   {

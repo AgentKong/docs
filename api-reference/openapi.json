@@ -13752,7 +13752,7 @@
         ],
         "operationId": "getCustomMetricValues",
         "summary": "Get a custom metric's values",
-        "description": "What the metric adds up to over some days, grouped like the Ad Tracking table. The numbers are the metric's column in the table for the same saved view, days, attribution model, day anchor and currency: its `total` (the TOTAL row) and its value per row, ranked by value, blanks last, at most 1,000 rows (`moreRows` counts the rest).\n\nDays are calendar days, YYYY-MM-DD, both counted whole, as the table's date picker counts them. Up to 731 days a request.\n\n**Authentication:** the `metrics:read` scope **and** `attribution:read`, and the key's owner needs Ad Tracking's **View** permission.\n\n**Refusals:** 400 a time instead of a day, an end before the start, more than 731 days, an unknown parameter, a metric that is turned off (\"\\\"CPL\\\" is turned off, so it has no values. Turn it back on first.\"); 403 a key without `attribution:read`; 404 \"Custom metric not found\", \"That saved view is not in this business\".",
+        "description": "What the metric adds up to over some days, grouped like the Ad Tracking table. The numbers are the metric's column in the table for the same saved view, days, attribution model, day anchor and currency: its `total` (the TOTAL row) and its value per row, ranked by value, blanks last, at most 1,000 rows (`moreRows` counts the rest).\n\nDays are calendar days, YYYY-MM-DD, both counted whole, as the table's date picker counts them. Up to 731 days a request.\n\n**Authentication:** the `metrics:read` scope **and** `attribution:read`, and the key's owner needs Ad Tracking's **View** permission. A metric built on a Sales Capacity number (such as `{capacity-used-rate}`) also needs `appointments:read`, and the owner needs the Sales Dashboard's **View all reps** permission. Without them it reads `null`. For capacity on its own, or per rep, use [Get Sales Capacity](/api-reference/endpoint/get-sales-capacity).\n\n**Refusals:** 400 a time instead of a day, an end before the start, more than 731 days, an unknown parameter, a metric that is turned off (\"\\\"CPL\\\" is turned off, so it has no values. Turn it back on first.\"); 403 a key without `attribution:read`; 404 \"Custom metric not found\", \"That saved view is not in this business\".",
         "security": [
           {
             "BearerAuth": []
@@ -28255,6 +28255,483 @@
                   "error": {
                     "code": "NOT_FOUND",
                     "message": "Calendar not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/api/v1/businesses/{businessId}/calendars/capacity": {
+      "get": {
+        "tags": [
+          "Calendars"
+        ],
+        "operationId": "getSalesCapacity",
+        "summary": "Get Sales Capacity",
+        "description": "How booked your sales team is over some days, for the team and for each rep: the same numbers as the [Sales Capacity tab](/sales/sales-capacity), in hours.\n\nDays are calendar days in the business's time zone, YYYY-MM-DD, both counted whole. Up to 366 days a request. When the days include today, `next` also answers the tab's next 48, 72 and 96 hours, counted from now.\n\nA number is never a guess. When the days cannot be read whole, `team` is `null`, `reps` is empty, and `blank` says why. Capacity is read up to 13 days ahead, so a range that ends later is blank. So is one that starts before Cortana began its daily reading of your team's hours.\n\n**Authentication:** the `appointments:read` scope, and the key's owner needs the Sales Dashboard's **View all reps** permission.\n\n**Refusals:** 400 a date that is not YYYY-MM-DD, an end before the start, more than 366 days, or another query parameter; 403 a key without `appointments:read`, or an owner who cannot see every rep.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "First day, YYYY-MM-DD",
+            "required": true
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Last day, YYYY-MM-DD, counted whole",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The team's and each rep's capacity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SalesCapacity"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "past": {
+                    "summary": "Last week",
+                    "value": {
+                      "data": {
+                        "startDate": "2026-11-30",
+                        "endDate": "2026-12-06",
+                        "days": 7,
+                        "team": {
+                          "totalPossibleHours": 72.5,
+                          "bookedHours": 31,
+                          "openHours": 36.0,
+                          "usedRate": 0.42758620689655175,
+                          "callsThatFit": 72,
+                          "calls": 62
+                        },
+                        "reps": [
+                          {
+                            "name": "Ben Ortiz",
+                            "repUnknown": false,
+                            "totalPossibleHours": 32.5,
+                            "bookedHours": 13,
+                            "openHours": 16.5,
+                            "usedRate": 0.4,
+                            "callsThatFit": 33,
+                            "calls": 26
+                          },
+                          {
+                            "name": "Sarah Lee",
+                            "repUnknown": false,
+                            "totalPossibleHours": 40,
+                            "bookedHours": 18,
+                            "openHours": 19.5,
+                            "usedRate": 0.45,
+                            "callsThatFit": 39,
+                            "calls": 36
+                          }
+                        ],
+                        "next": null,
+                        "blank": null,
+                        "nextBlank": null
+                      }
+                    }
+                  },
+                  "current": {
+                    "summary": "This week, with the next hours",
+                    "value": {
+                      "data": {
+                        "startDate": "2026-12-07",
+                        "endDate": "2026-12-13",
+                        "days": 7,
+                        "team": {
+                          "totalPossibleHours": 72.5,
+                          "bookedHours": 31,
+                          "openHours": 36.0,
+                          "usedRate": 0.42758620689655175,
+                          "callsThatFit": 72,
+                          "calls": 62
+                        },
+                        "reps": [
+                          {
+                            "name": "Ben Ortiz",
+                            "repUnknown": false,
+                            "totalPossibleHours": 32.5,
+                            "bookedHours": 13,
+                            "openHours": 16.5,
+                            "usedRate": 0.4,
+                            "callsThatFit": 33,
+                            "calls": 26
+                          },
+                          {
+                            "name": "Sarah Lee",
+                            "repUnknown": false,
+                            "totalPossibleHours": 40,
+                            "bookedHours": 18,
+                            "openHours": 19.5,
+                            "usedRate": 0.45,
+                            "callsThatFit": 39,
+                            "calls": 36
+                          }
+                        ],
+                        "next": [
+                          {
+                            "hours": 48,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-09T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 29,
+                              "bookedHours": 16.5,
+                              "openHours": 11.5,
+                              "usedRate": 0.5689655172413793,
+                              "callsThatFit": 23,
+                              "calls": 33
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 13,
+                                "bookedHours": 7.5,
+                                "openHours": 5,
+                                "usedRate": 0.5769230769230769,
+                                "callsThatFit": 10,
+                                "calls": 15
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 16,
+                                "bookedHours": 9,
+                                "openHours": 6.5,
+                                "usedRate": 0.5625,
+                                "callsThatFit": 13,
+                                "calls": 18
+                              }
+                            ]
+                          },
+                          {
+                            "hours": 72,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-10T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 43.5,
+                              "bookedHours": 22.0,
+                              "openHours": 19.5,
+                              "usedRate": 0.5057471264367817,
+                              "callsThatFit": 39,
+                              "calls": 44
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 19.5,
+                                "bookedHours": 9.5,
+                                "openHours": 9,
+                                "usedRate": 0.48717948717948717,
+                                "callsThatFit": 18,
+                                "calls": 19
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 24,
+                                "bookedHours": 12.5,
+                                "openHours": 10.5,
+                                "usedRate": 0.5208333333333334,
+                                "callsThatFit": 21,
+                                "calls": 25
+                              }
+                            ]
+                          },
+                          {
+                            "hours": 96,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-11T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 58,
+                              "bookedHours": 27.0,
+                              "openHours": 28,
+                              "usedRate": 0.46551724137931033,
+                              "callsThatFit": 56,
+                              "calls": 54
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 26,
+                                "bookedHours": 11.5,
+                                "openHours": 13,
+                                "usedRate": 0.4423076923076923,
+                                "callsThatFit": 26,
+                                "calls": 23
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 32,
+                                "bookedHours": 15.5,
+                                "openHours": 15,
+                                "usedRate": 0.484375,
+                                "callsThatFit": 30,
+                                "calls": 31
+                              }
+                            ]
+                          }
+                        ],
+                        "blank": null,
+                        "nextBlank": null
+                      }
+                    }
+                  },
+                  "blank": {
+                    "summary": "Days it cannot read yet",
+                    "value": {
+                      "data": {
+                        "startDate": "2026-12-07",
+                        "endDate": "2027-01-31",
+                        "days": 56,
+                        "team": null,
+                        "reps": [],
+                        "next": [
+                          {
+                            "hours": 48,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-09T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 29,
+                              "bookedHours": 16.5,
+                              "openHours": 11.5,
+                              "usedRate": 0.5689655172413793,
+                              "callsThatFit": 23,
+                              "calls": 33
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 13,
+                                "bookedHours": 7.5,
+                                "openHours": 5,
+                                "usedRate": 0.5769230769230769,
+                                "callsThatFit": 10,
+                                "calls": 15
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 16,
+                                "bookedHours": 9,
+                                "openHours": 6.5,
+                                "usedRate": 0.5625,
+                                "callsThatFit": 13,
+                                "calls": 18
+                              }
+                            ]
+                          },
+                          {
+                            "hours": 72,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-10T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 43.5,
+                              "bookedHours": 22.0,
+                              "openHours": 19.5,
+                              "usedRate": 0.5057471264367817,
+                              "callsThatFit": 39,
+                              "calls": 44
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 19.5,
+                                "bookedHours": 9.5,
+                                "openHours": 9,
+                                "usedRate": 0.48717948717948717,
+                                "callsThatFit": 18,
+                                "calls": 19
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 24,
+                                "bookedHours": 12.5,
+                                "openHours": 10.5,
+                                "usedRate": 0.5208333333333334,
+                                "callsThatFit": 21,
+                                "calls": 25
+                              }
+                            ]
+                          },
+                          {
+                            "hours": 96,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-11T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 58,
+                              "bookedHours": 27.0,
+                              "openHours": 28,
+                              "usedRate": 0.46551724137931033,
+                              "callsThatFit": 56,
+                              "calls": 54
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 26,
+                                "bookedHours": 11.5,
+                                "openHours": 13,
+                                "usedRate": 0.4423076923076923,
+                                "callsThatFit": 26,
+                                "calls": 23
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 32,
+                                "bookedHours": 15.5,
+                                "openHours": 15,
+                                "usedRate": 0.484375,
+                                "callsThatFit": 30,
+                                "calls": 31
+                              }
+                            ]
+                          }
+                        ],
+                        "blank": {
+                          "reason": "estimated",
+                          "message": "Some of these days fall outside Sales Capacity's daily reading (before it began, or more than 13 days from today), so they could only be estimated. Ask for days inside it."
+                        },
+                        "nextBlank": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "description": "A bad range, or another query parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "dates": {
+                    "summary": "Not calendar days",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_ERROR",
+                        "message": "startDate and endDate must be calendar days as YYYY-MM-DD, with endDate on or after startDate."
+                      }
+                    }
+                  },
+                  "long": {
+                    "summary": "More than 366 days",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_ERROR",
+                        "message": "Ask for at most 366 days per request; ask for a longer stretch one period at a time."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "The key does not hold `appointments:read`, or its owner cannot see every rep",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "scope": {
+                    "summary": "The key has no Appointments read",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Insufficient scope. Required: appointments:read"
+                      }
+                    }
+                  },
+                  "reps": {
+                    "summary": "The owner cannot see every rep",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Sales Capacity shows every rep's hours, so it is read only for a person who can see every rep in Cortana (Sales Dashboard: \"View all reps\"). Nothing was read."
+                      }
+                    }
                   }
                 }
               }
@@ -55125,6 +55602,220 @@
               },
               "disqualified": {
                 "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "SalesCapacityHours": {
+        "type": "object",
+        "description": "Capacity in hours",
+        "properties": {
+          "totalPossibleHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Working hours minus blocked time. The tab calls this available hours. `null` when no hours are known."
+          },
+          "bookedHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Hours of sales calls booked, for reps whose hours are known"
+          },
+          "openHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Free time a sales call still fits in"
+          },
+          "usedRate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Booked hours divided by total possible hours, as a ratio: `0.45` is 45%"
+          },
+          "callsThatFit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many more sales calls fit in the open hours"
+          },
+          "calls": {
+            "type": "integer",
+            "description": "Sales calls in these days, or starting in this window"
+          }
+        }
+      },
+      "SalesCapacityRep": {
+        "type": "object",
+        "description": "One rep's capacity in hours",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The rep's name as the tab shows it: their email when there is no name"
+          },
+          "repUnknown": {
+            "type": "boolean",
+            "description": "`true` when a calendar's rep could not be found. `name` then says which calendar."
+          },
+          "totalPossibleHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Working hours minus blocked time. The tab calls this available hours. `null` when no hours are known."
+          },
+          "bookedHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Hours of sales calls booked, for reps whose hours are known"
+          },
+          "openHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Free time a sales call still fits in"
+          },
+          "usedRate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Booked hours divided by total possible hours, as a ratio: `0.45` is 45%"
+          },
+          "callsThatFit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many more sales calls fit in the open hours"
+          },
+          "calls": {
+            "type": "integer",
+            "description": "Sales calls in these days, or starting in this window"
+          }
+        }
+      },
+      "SalesCapacity": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "days": {
+            "type": "integer"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SalesCapacityHours"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The whole sales team. `null` when the days cannot be read whole: `blank` says why."
+          },
+          "reps": {
+            "type": "array",
+            "description": "One entry per rep. Their hours and calls add up to the team.",
+            "items": {
+              "$ref": "#/components/schemas/SalesCapacityRep"
+            }
+          },
+          "next": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "The next 48, 72 and 96 hours, counted from now. `null` unless the days include today.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hours": {
+                  "type": "integer",
+                  "enum": [
+                    48,
+                    72,
+                    96
+                  ]
+                },
+                "from": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "to": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "team": {
+                  "$ref": "#/components/schemas/SalesCapacityHours"
+                },
+                "reps": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SalesCapacityRep"
+                  }
+                }
+              }
+            }
+          },
+          "blank": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Why `team` is `null`. `null` when it is not.",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "estimated",
+                  "no_hours",
+                  "no_sales_calendars",
+                  "call_cap"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "The reason in plain words"
+              }
+            }
+          },
+          "nextBlank": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Why `next` is `null` although the days include today. `null` otherwise.",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "no_hours",
+                  "no_sales_calendars",
+                  "call_cap",
+                  "estimated",
+                  "read_failed"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "The reason in plain words"
               }
             }
           }
