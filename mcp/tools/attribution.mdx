@@ -103,7 +103,7 @@ Your custom metrics, and every piece a formula can use.
 | --- | --- | --- | --- |
 | `includeInactive` | boolean | No | Also list the metrics that are turned off |
 
-**Returns:** each metric's id, name, formula, format (`number`, `currency` or `percent`), whether it is on, what each piece of its formula is, and when it last changed. Also the formula's building blocks, written as they go in a formula: the standard metrics (`{ad-spend}`, `{unique-visitors}`, `{total-revenue}`, `{days}` and more), each of your conversions (its count, cost per and revenue), and another metric as `{custom:<id>}`. A business has at most 50 metrics on.
+**Returns:** each metric's id, name, formula, format (`number`, `currency` or `percent`), whether it is on, what each piece of its formula is, and when it last changed. Also the formula's building blocks, written as they go in a formula: the standard metrics (`{ad-spend}`, `{unique-visitors}`, `{total-revenue}`, `{days}` and more), each of your conversions (its count, cost per and revenue), another metric as `{custom:<id>}`, and your sales team's [Sales Capacity](/sales/sales-capacity#use-capacity-in-your-own-formulas) numbers (`{capacity-open-hours}`, `{capacity-used-rate}` and more). A business has at most 50 metrics on.
 
 **Ask it:** "Which custom metrics do we have?" · "What does my ROAS metric add up?"
 
@@ -146,6 +146,8 @@ What one or a few metrics add up to over some days: the same numbers as the metr
 | `timezone` | string | No | Default: the business's own |
 
 Days are whole calendar days, as the table's date picker counts them, up to 731 days a call ("this year vs last year" fits).
+
+A metric built on a Sales Capacity number is blank unless you have the Sales Dashboard's **View all reps** permission. A connector you set up with an API key also needs **Read** ticked under **Appointments** on that key. For each rep's numbers, use [`get_sales_capacity`](/mcp/tools/appointments#sales-capacity).
 
 **Returns:** each metric's total (the TOTAL row) and its value per row, ranked by value, blanks last, up to 100 rows a metric. A cut list says how many rows the table has.
 
