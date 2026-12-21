@@ -9,7 +9,7 @@ description: "Connect the ChatGPT plan you already pay for, and your sales call 
 
 ## Overview
 
-You already pay for ChatGPT. Sign in once, and your sales call insights run on that plan, and the ad images Cortana makes for you are drawn on it.
+You already pay for ChatGPT. Sign in once, and your sales call insights and your Cortana agent's cloud runs use that plan, and the ad images Cortana makes for you are drawn on it.
 
 What runs on your plan costs nothing from your Cortana wallet. When your plan can't take a call, Cortana carries on as it did before you connected, so nothing stops.
 
@@ -57,8 +57,8 @@ The code ends after 15 minutes, and the box counts it down. If it runs out, clic
 
 | Runs on your ChatGPT plan, at no charge | Runs as it always has |
 | --- | --- |
-| Sales call insights: each call's scan and the daily groupings | The Cortana agent, on any other model |
-| The Cortana agent, on the model marked for your ChatGPT plan | SEO and content |
+| Sales call insights: each call's scan and the daily groupings | The Cortana agent on any other model, and every run in the Cortana desktop app or the Chrome extension |
+| The Cortana agent in the cloud, on the model marked for your ChatGPT plan | SEO and content |
 | Ad images: every new image and redraw Cortana makes for your ads | Changes you ask for on an image you already have |
 | | Ad-ready quotes, video and call transcription |
 
@@ -66,7 +66,11 @@ The code ends after 15 minutes, and the box counts it down. If it runs out, clic
 
 Your ChatGPT plan runs your sales call insights on the same model they use without it. Your plan only changes who pays for it.
 
-**The Cortana agent.** In the agent's model list, one model says **cloud runs use your ChatGPT plan when connected**. An agent set to it runs on your plan, at no charge. A step your plan can't take runs as it always has. An agent on a Claude model runs on your Claude plan, if you connected one. Any other agent runs on your own API key where you saved one, otherwise on Cortana's AI.
+**The Cortana agent.** In the agent's model list, one model says **cloud runs use your ChatGPT plan when connected**. An agent set to it runs on your plan when it runs in the cloud, at no charge. To put an agent on your plan, edit the agent and pick that model.
+
+A step your plan can't take runs on your own OpenAI API key where you saved one, otherwise on Cortana's AI. Only that part is charged. If your plan reaches its limit mid-run, the rest of that run goes the same way.
+
+Runs in the Cortana desktop app or the Chrome extension, and agents on any other model, run as they always have. An agent on a Claude model runs on your Claude plan, if you connected one. Any other agent runs on your own API key where you saved one, otherwise on Cortana's AI.
 
 **Ad images.** Every ad image Cortana makes for your business, in a batch or as a redraw, is drawn on your ChatGPT plan first, with the same instructions and the same logo and brand pictures as before. Your plan picks its own image size, so Cortana fits the finished image to the size of its placement: it trims a few percent off the edges at most, or adds a border in the image's own colour, and never stretches it. An image your plan can't draw is drawn as it always has, on your own OpenAI API key where you saved one, otherwise on Cortana's AI. Changes you ask for on an image you already have run as they always have. Your plan draws your ad images whether or not you have a Claude plan.
 
@@ -109,13 +113,14 @@ A job's line also says when your plan reached a limit, when a job would have use
 
 ## Why was I still charged?
 
-Your ChatGPT plan is connected, but you see a charge for sales call insights or an ad image. One of these is why:
+Your ChatGPT plan is connected, but you see a charge for sales call insights, an ad image or an agent run. One of these is why:
 
 - **Your plan reached its limit.** It hit its weekly or 5-hour limit, or a call would have needed your ChatGPT credits. Your own use of the plan counts toward those limits too. Until your plan reset, your call insights and ad images ran, and were priced, as if your plan weren't connected. While it lasts, the box says **At its limit** and when your plan resets.
 - **The login ended.** The box says **Reconnect needed**. Until you click **Reconnect**, your call insights and ad images run as if your plan weren't connected.
 - **Your plan couldn't take the call right away.** Cortana never makes your calls wait on your plan: that call ran as if your plan weren't connected.
 - **Ad-ready quotes.** The daily grouping's ad-ready quotes are never written by your plan. Each quote it refreshes is charged as before.
-- **The charge isn't for something your plan runs.** A Cortana agent on any other model, and everything else, run as they always have. See the table in [What runs on your plan](#2-what-runs-on-your-plan).
+- **Part of an agent run ran off your plan.** A step your plan couldn't take, or the rest of a run after your plan reached its limit, is charged as it was before you connected. Only that part is charged.
+- **The charge isn't for something your plan runs.** A Cortana agent on any other model, runs in the Cortana desktop app or the Chrome extension, and everything else, run as they always have. See the table in [What runs on your plan](#2-what-runs-on-your-plan).
 
 **How to check.** Click **Usage** in the **Your ChatGPT plan** box. Under **Jobs, last 30 days**, find the day of the charge. A job's line says when your plan reached a limit, when a job would have used your ChatGPT credits, when ChatGPT ended the login, or when a job **Stopped before it finished on your plan**. **Back on your plan.** marks the first job back on your plan.
 
@@ -141,7 +146,7 @@ Click **Yes, disconnect** to confirm, or **Keep it** to stay connected.
 
 ## 6. Agencies: one ChatGPT plan for all your businesses
 
-An agency can connect one ChatGPT login that runs sales call insights and ad images for every business that follows it.
+An agency can connect one ChatGPT login that runs sales call insights, ad images and the Cortana agent's cloud runs, for every business that follows it.
 
 <Steps>
   <Step title="Open the Control Center">
@@ -247,7 +252,7 @@ Only the agency's admins can connect a ChatGPT plan for all its businesses.
 
   **Does my Cortana agent run on my ChatGPT plan?**
 
-  Yes, when it is set to the model marked for your ChatGPT plan. In its model list, that model says **cloud runs use your ChatGPT plan when connected**. An agent on a Claude model, SEO and content run on your Claude plan if you connected one.
+  Yes, when it runs in the cloud and is set to the model marked for your ChatGPT plan. In its model list, that model says **cloud runs use your ChatGPT plan when connected**. Agents on any other model, and runs in the Cortana desktop app or the Chrome extension, run as they always have. An agent on a Claude model, SEO and content run on your Claude plan if you connected one.
 
   **Are my ad images drawn on my ChatGPT plan?**
 
