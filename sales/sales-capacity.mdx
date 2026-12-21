@@ -1,10 +1,11 @@
 ---
 title: "Read the Sales Capacity tab"
-description: "Sales Capacity shows how booked your sales reps are and how much room is left: every sales call on a calendar, each day's appointments and booked hours out of available hours, and your capacity for the next 2, 3 and 4 days. You can also use these numbers in your own custom metric formulas."
+description: "Sales Capacity shows how booked your sales reps are and how much room is left: every sales call on a calendar, each day's appointments and booked hours out of available hours, and your capacity for the next 2, 3 and 4 days. You can also use these numbers in your own formulas, your own dashboard and your AI."
 ---
 
 {/* last-verified: 2026-11-18 · Sales Dashboard → Sales Capacity (/business/<id>/sales-dashboard?tab=sales-capacity) */}
 {/* last-verified: 2026-12-02 · Capacity inputs in custom metric formulas (COR-4244): src/lib/custom-metrics/capacity-inputs.ts, src/lib/sales-capacity/formula-numbers.ts */}
+{/* last-verified: 2026-12-20 · Capacity over the API and the connector: src/lib/sales-capacity/api-capacity.ts, src/lib/mcp/sales-capacity-tools-mcp.ts */}
 
 Sales Capacity answers one question: how full are my reps, and how much room is left to book? It reads each rep's working hours from their calendar, puts every sales call on a calendar, and tells you what is used and what is still open. Capacity belongs to the person: a rep on two calendars still has one person's hours.
 
@@ -128,6 +129,19 @@ The eight numbers:
 - The three **Next** numbers count from right now. They are blank unless your date range includes today.
 - You see these numbers only when a calendar is ticked as a sales call.
 
+## Get capacity in your own dashboard or AI
+
+You can read Sales Capacity outside Cortana too. You get the whole team and each rep.
+
+- **Your own dashboard:** use the API. See [Get Sales Capacity](/api-reference/endpoint/get-sales-capacity).
+- **Claude, ChatGPT or another AI:** [connect it to Cortana](/mcp/setup). Then ask "How booked is our sales team this week?"
+
+Both need the **View all reps** permission, because they show every rep.
+
+For the API, [make an API key](/authentication) with **Read** ticked under **Appointments**.
+
+You can't change a key's ticks later. If your key has no **Appointments** tick, make a new one.
+
 <AccordionGroup>
   <Accordion title="Where the working hours come from">
     Sales Capacity reads each rep's working hours from the calendar their sales calls are booked on: GoHighLevel user schedules, Calendly availability schedules, and iClosed user availability. For a Cortana booking calendar, it uses the rep's weekly hours in Cortana. Busy time that is not a sales call (a personal block, another meeting, a busy slot on a connected Google or Outlook calendar) is taken out of the available hours. Hours are refreshed every hour for today and the next 13 days.
@@ -154,9 +168,10 @@ The eight numbers:
     A capacity number is blank, never a guess, when:
 
     - The person looking can't see every rep. They need the **View all reps** permission.
-    - It is on a shared link, the Chrome extension or the API.
+    - It is on a shared link or the Chrome extension.
+    - It is read with an API key that has no **Read** tick under **Appointments**.
     - No calendar is ticked as a sales call, or no rep has hours.
-    - A day in the range is marked **est.**
+    - A day in the range is marked **est.** or is more than 13 days ahead.
     - The range is longer than a year.
     - It is a **Next** number and the range does not include today.
   </Accordion>
@@ -196,7 +211,13 @@ The eight numbers:
     They show only when a calendar is ticked as a sales call. Tick it in [Funnel setup](/sales/2-funnel-setup), then open the formula again.
   </Accordion>
   <Accordion title="Why does my teammate see a blank capacity column?">
-    They need the **View all reps** permission. Shared links, the Chrome extension and the API also show it blank.
+    They need the **View all reps** permission. Shared links and the Chrome extension also show it blank.
+  </Accordion>
+  <Accordion title="Why does my API key get no Sales Capacity?">
+    The key needs **Read** ticked under **Appointments**. Its owner needs the **View all reps** permission. You can't change a key's ticks, so make a new key if yours has no tick.
+  </Accordion>
+  <Accordion title="Why is team null when I ask the API for next month?">
+    Capacity is read for today and the next 13 days. A range that ends later is blank, never a guess. Ask for an earlier end date. The answer's **blank** says why.
   </Accordion>
 </AccordionGroup>
 

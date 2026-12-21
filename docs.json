@@ -95,7 +95,6 @@
                   "platform/business/follow-ups",
                   "platform/business/appointments",
                   "platform/business/ad-tracking",
-                  "platform/business/ai-media-buyer",
                   "platform/business/settings",
                   "platform/business/claude-plan",
                   "platform/business/chatgpt-plan",
@@ -458,10 +457,8 @@
                   "mcp/tools/audiences",
                   "mcp/tools/forms",
                   "mcp/tools/videos",
-                  "mcp/tools/ai-media-buyer",
                   "mcp/tools/meta-ads",
                   "mcp/tools/tracking",
-                  "mcp/tools/slack",
                   "mcp/tools/checkouts",
                   "mcp/tools/youtube",
                   "mcp/tools/history",
@@ -472,9 +469,6 @@
                 "group": "Guides",
                 "icon": "book-open",
                 "pages": [
-                  "mcp/guides/new-ads-from-best-performers",
-                  "mcp/guides/launch-ad-library-ads",
-                  "mcp/guides/onboard-a-client",
                   "mcp/guides/conversions-api",
                   "mcp/tracking-setup",
                   "mcp/guides/sales-calls",
@@ -551,6 +545,7 @@
                   "api-reference/endpoint/link-calendar-form",
                   "api-reference/endpoint/import-calendar-questions",
                   "api-reference/endpoint/get-calendar-stats",
+                  "api-reference/endpoint/get-sales-capacity",
                   "api-reference/endpoint/open-booking-lead-contact",
                   "api-reference/endpoint/get-booking-journey",
                   {
@@ -885,6 +880,30 @@
   },
   "openapi": "api-reference/openapi.json",
   "redirects": [
+    {
+      "source": "/platform/business/ai-media-buyer",
+      "destination": "/platform/overview"
+    },
+    {
+      "source": "/mcp/tools/ai-media-buyer",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/mcp/tools/slack",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/mcp/guides/new-ads-from-best-performers",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/mcp/guides/launch-ad-library-ads",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/mcp/guides/onboard-a-client",
+      "destination": "/mcp/overview"
+    },
     {
       "source": "/11-instagram-messenger-dms",
       "destination": "/1-connect-integrations#connecting-instagram--messenger-dms"

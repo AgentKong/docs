@@ -261,6 +261,22 @@ Click **Manage** to map your conversion events to Whop's event types.
 1. Click **Send test event** to confirm Whop is accepting your events.
 2. Open the **Monitoring** tab to watch real conversions flow through, with sent and failed counts.
 
+### Why a Whop sale says Not Sent
+
+{/* last-verified: 2026-12-21 against src/lib/whop-capi/own-checkout.ts, src/lib/whop-capi/send-for-conversion.ts, src/lib/analytics/capi-destinations.ts and src/components/analytics/extra-capi-columns.tsx. App route: Attribution Table, click a conversion number, Whop CAPI column. */}
+
+Whop already counts every sale made on its own checkout. So Cortana does not send those sales back as purchases. Sending them would count them twice.
+
+To check a sale:
+
+1. Click the conversion number in your **Attribution Table**.
+2. Find the sale. Look at its **Whop CAPI** column.
+3. Hover over **Not Sent** to read why.
+
+If it reads **Not sent: Whop counts its own checkout sales**, nothing is broken. You have nothing to fix. Retrying gives the same answer.
+
+Sales made outside Whop are still sent.
+
 <Note>Whop conversions are matched on the buyer's real details (email, phone, and name) in plain text, so there is no field mapping to set up. Each conversion is sent only once and de-duplicated on Whop's side, so re-syncing never double counts.</Note>
 
 </Accordion>

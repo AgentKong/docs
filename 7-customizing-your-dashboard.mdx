@@ -4,6 +4,7 @@ description: "Start your attribution table from a funnel template, drag columns 
 ---
 
 {/* last-verified: 2026-09-29 against the app source (sprint column-preset-templates). Screenshots: TODO. */}
+{/* last-verified: 2026-12-21 · Custom order (src/components/analytics/column-order.tsx), Show all conversions (inactive-conversion-mark.tsx), the three-dots menu (preset-row-menu.tsx), Copy to another business (copy-preset-to-business-dialog.tsx). Shots: images/ad-tracking/presets. */}
 {/* last-verified: 2026-12-02 · Breakdown "By last rep" (COR-4245, src/components/analytics/attribution-breakdown-picker.tsx) and the Sales Capacity formula inputs (COR-4244, src/lib/custom-metrics/capacity-inputs.ts). */}
 
 <iframe src="https://www.loom.com/embed/b08959b957a3477f8a3ab8f8f11867f8" title="Loom video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
@@ -113,6 +114,29 @@ A new account starts with no column preset. Until you create one:
 
 You can change any column afterwards. Presets you already have are never changed by the templates.
 
+### Copy a preset to another business
+
+1. Click the preset button at the top right of your Attribution Table.
+2. Point at the preset you want. Click its three dots.
+3. Click **Copy to another business**.
+
+<Frame caption="Click the three dots, then Copy to another business.">
+  <img className="block dark:hidden" src="/images/ad-tracking/presets/02-preset-menu.png" alt="The preset list with the menu of one preset open. The three dots on the preset are marked 2. Copy to another business is marked 3, between Duplicate and Delete." />
+  <img className="hidden dark:block" src="/images/ad-tracking/presets/02-preset-menu-dark.png" alt="The preset list with the menu of one preset open. The three dots on the preset are marked 2. Copy to another business is marked 3, between Duplicate and Delete." />
+</Frame>
+
+4. Under **Copy to**, pick the business.
+5. Click **Copy preset**.
+
+<Frame caption="Pick the business, then copy.">
+  <img className="block dark:hidden" src="/images/ad-tracking/presets/03-copy-to-another-business.png" alt="The Copy to another business window. It names the preset. The Copy to box is marked 4. The Copy preset button is marked 5." />
+  <img className="hidden dark:block" src="/images/ad-tracking/presets/03-copy-to-another-business-dark.png" alt="The Copy to another business window. It names the preset. The Copy to box is marked 4. The Copy preset button is marked 5." />
+</Frame>
+
+The columns, their order and their widths come along. If the other business doesn't have a conversion or custom metric, that column is left out. A short note names what was left out.
+
+You see **Copy to another business** only if you have another business. The three dots show only for people who can manage tracking.
+
 ### The four funnel templates
 
 | Template | Funnel steps |
@@ -150,6 +174,8 @@ The column window has **Available Columns** on the left and **Selected Columns**
 3. Drag columns up and down inside **Selected Columns** to reorder them.
 4. To remove a column, click the trash icon on it in **Selected Columns**.
 
+The **Conversions** tab lists only the conversions you turned on in Conversion Setup. To see the rest, turn on **Show all conversions**, beside **Available Columns**.
+
 Custom metrics drag the same way from the **Custom Metrics** tab. A custom metric that is already in your preset shows a check instead of the **+**.
 
 <Accordion title="Arranging columns with the keyboard">
@@ -158,7 +184,7 @@ Custom metrics drag the same way from the **Custom Metrics** tab. A custom metri
 
 ### Where conversions can go
 
-**Selected Columns** reads top to bottom the way your table reads left to right, in three groups: **Ads and traffic**, **Conversions**, and **Revenue and return**. Conversions only ever sit in the middle, so the table always reads as one funnel.
+**Selected Columns** reads top to bottom the way your table reads left to right, in three groups: **Ads and traffic**, **Conversions**, and **Revenue and return**. Conversions sit in the middle, so the table reads as one funnel. We recommend this order. Want your own? See **Put columns in any order** below.
 
 - Click **+** on a conversion and it lands at the end of your conversions, just above New Revenue. It never lands at the bottom of the list.
 - Drag a conversion anywhere and it lands at the nearest spot among your conversions. While you drag, that spot lights up.
@@ -167,8 +193,21 @@ Custom metrics drag the same way from the **Custom Metrics** tab. A custom metri
 - Custom metrics can sit anywhere.
 - A preset saved before this rule keeps its order until you open it to edit and save it. It then opens already laid out this way.
 
+### Put columns in any order
 
-> 💡 **Tip:** Any preset can be edited, duplicated or deleted from the same menu.
+1. Click your preset button. Click the three dots on your preset, then **Edit**.
+2. Turn on **Custom order**, beside **Selected Columns**.
+3. Drag any column anywhere.
+4. Click **Save**. Everyone using this preset sees your order.
+
+<Frame caption="Turn on Custom order, drag, then save.">
+  <img className="block dark:hidden" src="/images/ad-tracking/presets/01-custom-order.png" alt="The column window. The Custom order switch beside Selected Columns is on and marked 2. The Save button is marked 4." />
+  <img className="hidden dark:block" src="/images/ad-tracking/presets/01-custom-order-dark.png" alt="The column window. The Custom order switch beside Selected Columns is on and marked 2. The Save button is marked 4." />
+</Frame>
+
+To go back, turn **Custom order** off. Click **Restore funnel order**, then **Save**.
+
+> 💡 **Tip:** To edit, duplicate or delete a preset, click its three dots.
 
 ---
 

@@ -494,6 +494,23 @@ The contact's booking page views are in its journey with every other page view, 
 
 **Ask it:** "Did Jane book?" · "Which calendars has this contact filled in?" · "Did the lead finish the form?"
 
+## Sales Capacity
+
+### `get_sales_capacity`
+
+How booked your sales team is over some days, for the team and for each rep. The numbers are the same as on the [Sales Capacity tab](/sales/sales-capacity).
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `startDate` | string | Yes | First day, `YYYY-MM-DD` |
+| `endDate` | string | Yes | Last day, `YYYY-MM-DD`, counted whole. Up to 366 days a call. |
+
+You need the Sales Dashboard's **View all reps** permission in Cortana. A connector you set up with an API key also needs **Read** ticked under **Appointments** on that key.
+
+**Returns:** for the team and each rep: total possible hours, booked hours, open hours, the used rate (`0.45` is 45%), how many more calls fit, and the number of calls. When the days include today, also the next 48, 72 and 96 hours, counted from now. When the days cannot be read whole, the numbers are blank and the answer says why. Days more than 13 days ahead cannot be read yet.
+
+**Ask it:** "How booked is our sales team this week?" · "Who has the most open hours this week?" · "How many calls can we still fit in the next 48 hours?"
+
 ## Your booking page's look
 
 ### `get_calendar_look`
