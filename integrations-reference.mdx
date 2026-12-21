@@ -25,6 +25,8 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
 <AccordionGroup>
   <Accordion title="GoHighLevel">
     Two-way CRM sync: contacts, tags, pipelines, and calendars. Send and receive messages through GHL channels and track conversions with full attribution. Supports multiple sub-accounts, each connected separately.
+
+    **Keep leads out of GoHighLevel:** each sub-account has a **Send Cortana data into GoHighLevel** switch. It is on by default. Turn it off and new leads stay in Cortana only, with full tracking. See **Stop Cortana from adding leads to GoHighLevel** under [Connecting GoHighLevel](/1-connect-integrations#connecting-gohighlevel).
   </Accordion>
   <Accordion title="HubSpot">
     Two-way contact sync with attribution for the events that matter: meetings booked, deal stage changes, deal values, form submissions, and custom property changes can all become conversions. Custom fields sync both ways.
@@ -62,11 +64,17 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
   <Accordion title="Fireflies">
     Syncs call recordings, transcripts, and AI summaries onto the right contacts. Connect it with a Fireflies API key. New calls can count as conversions. See [Connecting Fireflies](/1-connect-integrations#connecting-fireflies).
   </Accordion>
+  <Accordion title="Granola">
+    Brings call summaries and transcripts onto the right contacts. Granola keeps no recording, so each call opens in Granola. Connect it with a Granola API key. It needs Granola's Business or Enterprise plan. New calls can count as conversions. See [Connecting Granola](/1-connect-integrations#connecting-granola).
+  </Accordion>
   <Accordion title="Zoom">
     Runs your Zoom webinars and meetings through Cortana. People sign up with your form, get a personal join link, and Cortana tracks who joined and how long they stayed. Connect it with your own Zoom app. See [Cortana Webinars](/webinars-overview).
   </Accordion>
   <Accordion title="WebinarJam">
     Brings your WebinarJam webinars into Cortana. Sign-ups from your forms are registered, and Cortana tracks who attended and how long they stayed. Connect it with a WebinarJam API key. See [Use WebinarJam](/webinars-webinarjam).
+  </Accordion>
+  <Accordion title="WebinarFuel">
+    Brings your WebinarFuel webinars into Cortana, daily sessions too. Sign-ups from your forms are registered in WebinarFuel, and Cortana tracks who attended and how long they watched. Connect it with a WebinarFuel API key. See [Use WebinarFuel](/webinars-webinarfuel).
   </Accordion>
 </AccordionGroup>
 
@@ -114,6 +122,18 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
   <Accordion title="NMI">
     Payments, subscriptions, refunds and voids as attributed conversions. Paste a Security Key, then add one webhook in NMI. All Payments (LTV) is set up for you, and up to 90 days of past payments can be imported. [Read more](/15-nmi).
   </Accordion>
+  <Accordion title="Square">
+    Payments from your shop and online as attributed conversions, with their refunds taken off. Sign in to Square, no keys to copy, then pick your locations. Count payments or refunds, for chosen products and places. All Payments (LTV) is set up for you, and up to 90 days of past payments can be imported. [Read more](/16-square).
+  </Accordion>
+  <Accordion title="QuickBooks">
+    Customer payments and sales receipts as attributed conversions, plus your monthly profit and loss totals for your gross margin. Sign in to QuickBooks, no keys to copy. Count payments, sales receipts or refunds, for chosen products. Choose whether QuickBooks counts in All Payments (LTV), and import up to 90 days of past payments. Read only: it never reads expenses, bills, bank transactions or payroll. [Read more](/17-quickbooks).
+  </Accordion>
+  <Accordion title="Xero">
+    Customer invoice payments as attributed conversions, plus your monthly profit and loss totals for your gross margin. Sign in to Xero, no keys to copy, then pick your organisation. Count invoice payments or refunds, for chosen products. Choose whether Xero counts in All Payments (LTV), and import up to 90 days of past payments. Read only: it never reads expenses, bills, bank transactions or payroll. [Read more](/18-xero).
+  </Accordion>
+  <Accordion title="Dentally">
+    A dental clinic's new patients, booked and attended appointments, and payments as attributed conversions, with refunds taken off revenue by themselves. Paste one Dentally key and pick your region: United Kingdom and Ireland, Australia and New Zealand, or Canada. With an administrator's key, Cortana adds its webhook in Dentally for you. Count only some appointment reasons, like consultations. Cortana checks Dentally every 5 minutes for anything missed, and up to 90 days of past records can be imported. Read only. [Read more](/20-dentally).
+  </Accordion>
 </AccordionGroup>
 
 ## Ad Platforms
@@ -136,6 +156,9 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
   </Accordion>
   <Accordion title="LinkedIn Ads">
     Campaign and spend sync, real-time Lead Gen Form capture, and conversions sent back for optimization.
+  </Accordion>
+  <Accordion title="Snapchat Ads">
+    Syncs campaigns, ad squads, ads and daily spend every hour. Each click is credited to its ad through the link tags. Snapchat Lead Form leads come in as they happen, and conversions go back through the Snapchat Conversions API. Sign in to Snapchat, no keys to copy, then pick your ad accounts. [Read more](/19-snapchat-ads).
   </Accordion>
   <Accordion title="Whop Ads">
     Syncs Whop-managed Meta campaigns, ad sets, ads, and daily spend, and sends conversions back to Whop.
@@ -194,13 +217,10 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
 
 <AccordionGroup>
   <Accordion title="ChatGPT / OpenAI (your ChatGPT plan or API key)">
-    Run your sales call insights, your ad images, your agents set to GPT-6.2 Sol in the cloud and, when no Claude plan runs it, your AI Media Buyer and its chat on the ChatGPT plan you already pay for; or run insights, and agents set to a GPT model, on your own OpenAI API key. See [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan).
+    Run your sales call insights, your ad images and your Cortana agent on the ChatGPT plan you already pay for; or run insights, and agents set to a GPT model, on your own OpenAI API key. See [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan).
   </Accordion>
   <Accordion title="Claude / Anthropic (your Claude plan or API key)">
     Run Cortana's AI on the Claude plan you already pay for, or on your own Claude API key. See [Run Cortana's AI on your Claude plan](/platform/business/claude-plan).
-  </Accordion>
-  <Accordion title="mem0 (Agent Memory)">
-    Long-term semantic memory for your business's Cortana agents across runs.
   </Accordion>
 </AccordionGroup>
 
@@ -208,7 +228,20 @@ Don't see your tool? Any platform that can send a webhook (natively or via Zapie
 
 | Date | Integration | What changed |
 | --- | --- | --- |
-| 2026-12-07 | ChatGPT / OpenAI | **Your ChatGPT plan**: sign in with the ChatGPT plan you already pay for, and your sales call insights, your ad images and, without a Claude plan, your AI Media Buyer's reviews, ad writing and plans run on it with no charge to your wallet. At a limit, they run as if your plan weren't connected until the plan resets, and ChatGPT credits you bought are never spent. Agencies can connect one plan for all their businesses. See [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan). |
+| 2026-12-20 | Reconnect notice | When a tool disconnects, you now get an email with a reconnect button, as well as the red bar. [Read more](/1-connect-integrations#when-a-connection-stops-working). |
+| 2026-12-20 | Twilio | A STOP to one of your numbers now stops Cortana's texts to that person from all of your numbers. [Read more](/1-connect-integrations#connecting-twilio). |
+| 2026-12-19 | GoHighLevel | **Send Cortana data into GoHighLevel**: a new switch on each sub-account. Turn it off and new leads, their answers, tags and ad attribution stay in Cortana only. Tracking stays the same. It is on by default. [Read more](/1-connect-integrations#connecting-gohighlevel). |
+| 2026-12-17 | Dentally | **New integration**: connect Dentally, the practice software for dental clinics, with one key and pick your region. New patients, booked and attended appointments, and payments are recorded and matched to the ad that brought the patient. Five events (New patient, Appointment booked, Appointment attended, Payment received, Refund issued), appointment reasons like consultation, refunds taken off revenue with no setup and never sent to ad platforms, a check every 5 minutes for anything missed, and up to 90 days of history. Read only. [Read more](/20-dentally). |
+| 2026-12-17 | WebinarFuel | **New integration**: connect WebinarFuel with one API key and bring in a webinar and its daily sessions. Cortana signs people up from your form in WebinarFuel, then tracks who attended and how long they watched, about 4 hours after the start. [Read more](/webinars-webinarfuel). |
+| 2026-12-16 | GoHighLevel | Each sub-account now says why contact updates stopped: **Needs permission**, **Inactive** or **Token rejected**. [Read more](/1-connect-integrations#connecting-gohighlevel). |
+| 2026-12-16 | Snapchat Ads | **New integration**: connect Snapchat Ads by signing in, no keys to copy, and pick your ad accounts. Campaigns, ad squads, ads and daily spend sync every hour. Each click is credited to its ad, Snapchat Lead Form leads come in as contacts and conversions, and your conversions can go back to Snapchat. [Read more](/19-snapchat-ads). |
+| 2026-12-13 | Twilio | Only people who can manage integrations can see or change your Twilio keys. A saved Auth Token is never shown again. |
+| 2026-12-13 | QuickBooks | **New integration**: connect QuickBooks Online by signing in, no keys to copy. Customer payments and sales receipts are recorded and matched to the ad that brought the buyer. Three events (Payment received, Sales receipt, Refund issued), chosen products, edits and voids followed, and your gross margin from your monthly profit and loss totals. Read only. |
+| 2026-12-13 | Xero | **New integration**: connect Xero by signing in, no keys to copy, and pick your organisation. Customer invoice payments are recorded and matched to the ad that brought the buyer. Two events (Invoice paid, Refund issued), chosen products, and your gross margin from your monthly profit and loss totals. Read only. |
+| 2026-12-12 | Square | **New integration**: connect Square by signing in, no keys to copy, and pick which locations count. Every payment, in your shop or online, is recorded and matched to the ad that brought the buyer. Two events (Payment completed, Refund issued), chosen products and places, refunds taken off their sale (part refunds too), payments older than 7 days never sent to ad platforms, and up to 90 days of history. [Read more](/16-square). |
+| 2026-12-08 | ChatGPT / OpenAI | **Your ChatGPT plan** now runs your Cortana agent, on the model marked for your plan. See [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan). |
+| 2026-12-08 | mem0 | **Removed.** The mem0 card is gone. Agent memory runs inside Cortana, with nothing to connect. |
+| 2026-12-07 | ChatGPT / OpenAI | **Your ChatGPT plan**: sign in with the ChatGPT plan you already pay for, and your sales call insights and your ad images run on it with no charge to your wallet. At a limit, they run as if your plan weren't connected until the plan resets, and ChatGPT credits you bought are never spent. Agencies can connect one plan for all their businesses. See [Run Cortana's AI on your ChatGPT plan](/platform/business/chatgpt-plan). |
 | 2026-12-07 | Claude / Anthropic | **Your Claude plan**: connect the Claude plan you already pay for, and Cortana's AI runs on it with no charge to your wallet. At a limit, it runs as if your plan weren't connected until the plan resets. Agencies can connect one plan for all their businesses. See [Run Cortana's AI on your Claude plan](/platform/business/claude-plan). |
 | 2026-11-27 | NMI | **New integration**: connect an NMI account with a Security Key and one webhook. Every payment is recorded and matched to the ad that brought the buyer. Six events (Payment Succeeded, First NMI Purchase, Subscription Started, Subscription Payment, Subscription Canceled, Payment Refunded), refunds and voids taken off their sale, test payments never sent to ad platforms, and up to 90 days of history. [Read more](/15-nmi). |
 | 2026-11-26 | Cortana Calendar, GoHighLevel, iClosed | **Booking page update**: Standard and Application + Cal are one card in your colours, with a month calendar beside the times on a computer and a week of days on a phone; tap a time, then tap again to go on. Application + Cal never shows the title or description, and no booking page shows the business name. **Routing on Standard**: a rule that books one rep or a pool keeps the lead with them on Cortana, GoHighLevel and iClosed calendars; a rep who is not free at the picked time means the lead picks one of that rep's times, answers kept. **Countdown**: at zero it says *Try booking your slot to confirm it's still available.* on every calendar type. **Embeds**: Standard and Application + Cal keep one steady height with rounded corners. [Read more](/cal-calendars#the-three-calendar-types). |

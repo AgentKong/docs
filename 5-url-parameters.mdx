@@ -375,6 +375,20 @@ You can add URL parameters to your ads (videos below) or custom URL parameters i
     </Note>
   </Accordion>
 
+  <Accordion title="Snapchat Ads">
+    Paste these parameters at the end of each ad's **Website URL** in Snapchat Ads Manager.
+
+    ```text
+    utm_source=snapchat_ads&utm_campaign={{campaign.name}}&utm_medium={{adSet.name}}&campaign_id={{campaign.id}}&medium_id={{adSet.id}}&content_id={{ad.id}}
+    ```
+
+    Snapchat fills in the names and ids on each click. It has no ad name code, so Cortana finds the ad's name from its id.
+
+    Already have a parameter there with another value? Change that value.
+
+    The full guide, with pictures, is [Snapchat Ads](/19-snapchat-ads).
+  </Accordion>
+
   <Accordion title="Whop Ads">
     Whop Ads lets you run **Meta (Facebook and Instagram) ads through Whop's ad manager**. Because the ads are built and served inside Whop, the setup is different from Meta, Google, TikTok, and Bing in two important ways:
 
@@ -589,7 +603,7 @@ Cortana checks each ad two ways: its settings, and the clicks it gets.
 
     These always follow the settings only:
 
-    - **Bing** and **LinkedIn** ads. Their clicks do not carry the ad ID.
+    - **Bing**, **LinkedIn** and **Snapchat** ads. Their clicks do not carry the ad ID.
     - An ad whose link has another ad's ID written in it, for example a copied ad.
   </Accordion>
 

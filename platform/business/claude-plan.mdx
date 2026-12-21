@@ -79,14 +79,16 @@ A token never renews itself. When it ends, the box says **Reconnect needed**. Cl
 
 | Runs on your Claude plan, at no charge | Runs as it always has |
 | --- | --- |
-| AI Media Buyer: reviews, ad orders, launch and scaling plans, setup steps and the overnight work | Images and video |
-| Sales call insights: each call's scan and the daily groupings | Call transcription |
+| Sales call insights: each call's scan and the daily groupings | Images, video and call transcription |
 | SEO and content: articles, video scripts, refreshes, the SEO plan, carousel words, weekly ideas and slide checks | Web search checks |
-| The Cortana agent and the AI Media Buyer chat | A few quick background calls |
+| The Cortana agent | A few quick background calls |
+| Product research: Cortana researching what you sell | |
 
 "Runs as it always has" means: on your own API key where you saved one, otherwise on Cortana's AI, priced as it is today. Your SMS and call agents also run as they do today.
 
-Everything that runs on your plan goes through your own Claude account, under that account's data settings. That includes your sales call transcripts, the Cortana agent's turns and the AI Media Buyer chat.
+**Product research.** If your plan can't take a product, your own Claude API key runs it, if you saved one. If not, it costs US$3 from your wallet. A free run you have left goes first.
+
+Everything that runs on your plan goes through your own Claude account, under that account's data settings. That includes your sales call transcripts and the Cortana agent's turns.
 
 ---
 
@@ -100,9 +102,7 @@ The box then says **At its limit**, with a line like this:
 
 > Your Claude plan reached its weekly limit at 2:14 PM. Until your plan resets Tuesday at 4:00 AM, Cortana's AI runs, and is priced, as if your plan weren't connected.
 
-If you have the AI Media Buyer, it posts the same line once in its feed and its Slack channel, titled **Your Claude plan reached its limit**.
-
-**Near the weekly limit.** When Claude reports that 80% of your week is used, the box turns amber and says **Near its weekly limit**. The AI Media Buyer posts it once that week, titled **Your Claude plan is near its weekly limit**.
+**Near the weekly limit.** When Claude reports that 80% of your week is used, the box turns amber and says **Near its weekly limit**.
 
 **Extra usage.** Cortana never spends your Claude extra usage. A job that would need it stops, and Cortana's AI runs as if your plan weren't connected until the limit resets.
 
@@ -128,7 +128,7 @@ Your Claude plan is connected, but you see a charge. One of these is why:
 - **Your plan reached its limit.** It hit its 5-hour or weekly limit, or a job would have needed your Claude extra usage. Your own use of Claude counts toward those limits too. Until your plan reset, Cortana's AI ran, and was priced, as if your plan weren't connected. While it lasts, the box says **At its limit** and when your plan resets. **Usage** shows when it happened and when your plan came back.
 - **The work is something a Claude plan can't run.** Images, video, call transcription, web search checks and a few quick background calls run as they always have, and so do your SMS and call agents.
 - **The login ended.** The box says **Reconnect needed**. Until you click **Reconnect**, Cortana's AI runs as if your plan weren't connected.
-- **A large AI Media Buyer order.** It runs more jobs at once than your plan takes, so the jobs your plan can't take are billed as usage. The order's quote says so.
+- **More than five jobs at once.** Your plan takes five. The rest run as if your plan weren't connected.
 
 **How to check.** Click **Usage** in the **Your Claude plan** box. Under **Jobs, last 30 days**, find the day of the charge. A job's line says when your plan reached a limit, when Claude ended the login, or when a job **Stopped before it finished on your plan**. **Back on your plan.** marks the first job back on your plan. No such line that day means the work was something a plan can't run, or more than five jobs needed your plan at once.
 
@@ -153,7 +153,7 @@ Click **Yes, disconnect** to confirm, or **Keep it** to stay connected.
 An agency can connect one Claude login that runs Cortana's AI for every business that follows it.
 
 <Steps>
-  <Step title="Open the AI Media Buyer">
+  <Step title="Open the Control Center">
     In the Control Center, click **Media Buyer** in the menu on the left. Stay on the **Overview** tab.
   </Step>
   <Step title="Find the Claude plan card">
@@ -207,8 +207,6 @@ Only the agency's admins can connect a Claude plan for all its businesses.
 
     Where you see it:
 
-    - **AI Media Buyer charges** add a note such as *(2 more ran at no charge, not billed)* for the calls your own Claude paid for.
-    - **Ad order quotes** say: *the concept and brief writing runs on your Claude plan first, at no charge; what your plan can't take (more than five jobs at once, or past its limit) is billed as usage.*
     - **Sales call insights** say *$0 while your Claude plan runs it*, and *charged to your wallet only when your Claude plan can't run it*.
   </Accordion>
 

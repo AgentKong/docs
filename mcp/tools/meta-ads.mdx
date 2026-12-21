@@ -101,19 +101,19 @@ Every ad, including paused and never-delivered ones, with its status, its parent
 
 ### `get_ad_creative`
 
-What an ad actually runs: primary text, headline, description, link, button, and its URL parameters.
+What an ad actually runs: primary text, headline, description, link, button, its URL parameters, the Instagram account it runs with, and its multi-advertiser ads setting.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `adId` | string | Yes | The ad to read |
 
-**Returns:** a summary of the copy and link, plus the full creative.
+**Returns:** a summary of the copy and link, plus the full creative. The summary's `instagramUserId` is the Instagram account the ad runs with. Its `multiAdvertiserAds` is the setting Meta saved: `OPT_OUT` means off, `OPT_IN` means on, and `not_set` means Meta's default applies, which is not the same as off.
 
-**Ask it:** "Check the link and tracking on the ad you just built."
+**Ask it:** "Check the link and tracking on the ad you just built." or "Is multi-advertiser ads off on the ads you just made?"
 
 ### `get_ad_identity`
 
-The Facebook Page and Instagram account your new ads post under. It comes from the business's ad identity (the Page picked in the AI Media Buyer's deployment settings).
+The Facebook Page and Instagram account your new ads post under. It comes from the business's ad identity.
 
 No parameters.
 
@@ -300,6 +300,8 @@ Changes your account. Needs **ads:manage**.
 
 **Returns:** the copy's id.
 
+With `deepCopy`, each copied ad keeps the original's multi-advertiser ads setting and Instagram account. See `copy_ad_to_ad_set` below for how a copy is checked and turned off.
+
 **Ask it:** "Copy last month's campaign with all its ad sets, paused."
 
 ## Creatives & media
@@ -398,8 +400,11 @@ Changes your account. Needs **ads:manage**.
 | `destination` | enum | No | `messenger` for click-to-Messenger |
 | `pageWelcomeMessage` | string | No | Messenger welcome message |
 | `ctaLeadGenFormId` | string | No | An active form from `list_lead_forms`, for a lead ad |
+| `multiAdvertiserAds` | enum | No | `off` or `on`, for any format. Leave it out to keep Meta's default |
 
 **Returns:** the new creative's id.
+
+**Multi-advertiser ads off:** pass `multiAdvertiserAds: off`, then check the ad with `get_ad_creative` before it goes live. It is off only when the summary says `OPT_OUT`.
 
 **Ask it:** "Make an image creative with this headline, linking to my quote page, with a Get Quote button."
 
@@ -450,6 +455,8 @@ Changes your account. Needs **ads:manage**.
 
 **Returns:** the copy's id.
 
+The copy keeps the original's multi-advertiser ads setting and Instagram account, so check it with `get_ad_creative` before it goes live. A new creative always runs under your ad identity's Page and Instagram account (`get_ad_identity`). So to turn the setting off, Cortana swaps in a new creative only when the copy already runs with that same Instagram account. Otherwise it leaves the copy as it is and asks you to untick **Multi-advertiser ads** on that ad in Ads Manager, so the ad keeps its Instagram account.
+
 **Ask it:** "Copy my winning ad into the scaling ad set."
 
 ## Audiences & targeting
@@ -497,6 +504,50 @@ Look up a real Meta interest, behavior, demographic, or location to target.
 **Returns:** matching targeting options with their ids.
 
 **Ask it:** "Find the interest for home renovation."
+
+### `suggest_ad_interests`
+
+Find interests Meta relates to the ones you name, with how many people each reaches. Use it to widen an ad set's interests or find new ones to test.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `interests` | array | Yes | 1 to 10 interest names, spelled exactly as Meta spells them, capitals included. `search_ad_targeting` finds the exact name |
+
+**Returns:** up to 25 related interests, each with its id, name, audience size, and where it sits in Meta's categories. An empty list means Meta has nothing related. No audience size means Meta didn't give one, not that it's zero.
+
+**Ask it:** "What else are people who like Home improvement interested in, and how big is each audience?"
+
+### `suggest_ad_targeting`
+
+Get Meta's own suggestions for more people to target in your ad account, based on what an ad set targets now. Use it when an ad set's audience is too narrow or has stopped working.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `targeting` | array | Yes | 1 to 10 things the ad set targets now, each with its `type` and `id`. `list_ad_sets` shows an ad set's targeting, and `search_ad_targeting` finds ids |
+| `limitType` | enum | No | Only suggestions of this type, from the list below |
+| `limit` | number | No | How many suggestions, 1 to 45. Default 30 |
+| `adAccountId` | string | No | The ad account to use. Needed only when the business has more than one selected |
+
+The types are `interests`, `behaviors`, `income`, `life_events`, `family_statuses`, `relationship_statuses`, `industries`, `work_positions`, `work_employers`, `education_schools`, `education_majors`, `education_statuses`, and `college_years`.
+
+**Returns:** each suggestion's id, name, type, and audience size range.
+
+**Ask it:** "My ad set's audience is too narrow. What else does Meta suggest targeting, and how many people is each?"
+
+### `check_ad_interests`
+
+Check whether interests still exist at Meta, and how many people each reaches. Use it before you build on interests from an old ad set, or on ones someone gave you.
+
+Give names or ids, not both. Ids are the safer check, because Meta renames interests.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `interests` | array | One of the two | 1 to 10 interest names, spelled exactly as Meta spells them |
+| `interestIds` | array | One of the two | 1 to 10 interest ids |
+
+**Returns:** for each one, whether Meta can target it, with its id, name, and audience size. An interest that comes back as not valid has a wrong name or was retired by Meta, so it can't be used in an ad set.
+
+**Ask it:** "Do the interests in my old ad set still exist on Meta?"
 
 ### `create_custom_audience`
 

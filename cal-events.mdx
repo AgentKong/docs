@@ -32,12 +32,12 @@ Each booking gets one row. Here is what each column tells you.
 | **Contact** | The person's name and email address. |
 | **Scheduled Date** | The date and time the meeting will happen. |
 | **Status** | Booked, Shown, Not shown, Completed, Rescheduled or Cancelled. Click the status to change it. |
-| **Lead Score** | A score from 0 to 100, worked out from their form answers. You only see a score if you set scoring up first. Hover over it to see which answers earned points. |
+| **Lead Score** | A letter and a score from 0 to 100, like **B 74**. It is worked out from their form answers. You only see it if you set scoring up first. Hover over it to see which answers earned points. [Change the letters](/crm/crm#lead-grades) to suit your team. |
 | **Phone** | Their phone number, if you have one. |
 | **Created** | When the booking was made. This is not the day of the meeting. |
 
 <Frame caption="Appointment Booked. Every booking with its status and lead score.">
-  <img src="/images/appointments/events/01-appointment-booked.png" alt="The Appointment Booked sub-tab showing a table of bookings with columns for contact, scheduled date, status, lead score, phone and created date." />
+  <img src="/images/appointments/events/01-appointment-booked.png" alt="A table of seven bookings with columns for contact, scheduled date, status, lead score, phone and created date. The Lead Score column is highlighted and shows a letter with a score, such as B- 70 and A++ 100. One booking has a dash." />
 </Frame>
 
 Compare **Created** with **Scheduled Date**. It tells you a lot.
@@ -149,6 +149,14 @@ Use **All Statuses** at the top to show only one group. Use the search box to fi
 
   <Accordion title="Does this only cover Cortana booking pages?">
     **Appointment Booked** shows everything. That includes bookings pulled in from GoHighLevel, Calendly, HubSpot and iClosed. **Form Submitted** shows Cortana booking pages only. It is measuring how your own pages perform, so it cannot include other tools.
+  </Accordion>
+
+  <Accordion title="Do bookings made in GoHighLevel or Calendly count as conversions?">
+    Yes. A booking made inside GoHighLevel, Calendly, iClosed or HubSpot counts on that calendar's conversions. It counts once, like a booking on your own page. It goes to your ad platforms too.
+
+    From HubSpot, only meetings booked on HubSpot's own scheduling page count.
+
+    Older bookings come in with the conversion's history import. See **Forms / Appointments** in the [Source catalog](/4-conversion-tracking#source-catalog).
   </Accordion>
 
   <Accordion title="Can I export this?">

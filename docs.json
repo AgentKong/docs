@@ -73,8 +73,10 @@
                 "pages": [
                   "platform/control-centre/unified-attribution",
                   "platform/control-centre/businesses",
+                  "platform/control-centre/templates",
                   "platform/control-centre/users",
                   "platform/control-centre/business-sharing",
+                  "platform/control-centre/release-business",
                   "platform/control-centre/settings",
                   "platform/control-centre/affiliate-portal",
                   "platform/control-centre/white-label"
@@ -93,7 +95,6 @@
                   "platform/business/follow-ups",
                   "platform/business/appointments",
                   "platform/business/ad-tracking",
-                  "platform/business/ai-media-buyer",
                   "platform/business/settings",
                   "platform/business/claude-plan",
                   "platform/business/chatgpt-plan",
@@ -170,6 +171,16 @@
               "extension/reading-your-data",
               "extension/conversion-drilldown",
               "extension/ads-manager-troubleshooting"
+            ]
+          },
+          {
+            "group": "Google Ads",
+            "icon": "google",
+            "pages": [
+              "extension/google-ads-overview",
+              "extension/google-ads-reading-your-data",
+              "extension/google-ads-conversion-drilldown",
+              "extension/google-ads-troubleshooting"
             ]
           },
           {
@@ -359,6 +370,7 @@
               "webinars-overview",
               "webinars-connect-zoom",
               "webinars-webinarjam",
+              "webinars-webinarfuel",
               "webinars-create",
               "webinars-registration",
               "webinars-after",
@@ -445,10 +457,8 @@
                   "mcp/tools/audiences",
                   "mcp/tools/forms",
                   "mcp/tools/videos",
-                  "mcp/tools/ai-media-buyer",
                   "mcp/tools/meta-ads",
                   "mcp/tools/tracking",
-                  "mcp/tools/slack",
                   "mcp/tools/checkouts",
                   "mcp/tools/youtube",
                   "mcp/tools/history",
@@ -459,9 +469,6 @@
                 "group": "Guides",
                 "icon": "book-open",
                 "pages": [
-                  "mcp/guides/new-ads-from-best-performers",
-                  "mcp/guides/launch-ad-library-ads",
-                  "mcp/guides/onboard-a-client",
                   "mcp/guides/conversions-api",
                   "mcp/tracking-setup",
                   "mcp/guides/sales-calls",
@@ -538,6 +545,7 @@
                   "api-reference/endpoint/link-calendar-form",
                   "api-reference/endpoint/import-calendar-questions",
                   "api-reference/endpoint/get-calendar-stats",
+                  "api-reference/endpoint/get-sales-capacity",
                   "api-reference/endpoint/open-booking-lead-contact",
                   "api-reference/endpoint/get-booking-journey",
                   {
@@ -798,6 +806,13 @@
                 ]
               },
               {
+                "group": "Attribution Builder Links",
+                "pages": [
+                  "api-reference/endpoint/list-attribution-links",
+                  "api-reference/endpoint/create-attribution-link"
+                ]
+              },
+              {
                 "group": "Videos",
                 "pages": [
                   "api-reference/endpoint/list-videos",
@@ -865,6 +880,30 @@
   },
   "openapi": "api-reference/openapi.json",
   "redirects": [
+    {
+      "source": "/platform/business/ai-media-buyer",
+      "destination": "/platform/overview"
+    },
+    {
+      "source": "/mcp/tools/ai-media-buyer",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/mcp/tools/slack",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/mcp/guides/new-ads-from-best-performers",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/mcp/guides/launch-ad-library-ads",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/mcp/guides/onboard-a-client",
+      "destination": "/mcp/overview"
+    },
     {
       "source": "/11-instagram-messenger-dms",
       "destination": "/1-connect-integrations#connecting-instagram--messenger-dms"

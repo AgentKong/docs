@@ -1,6 +1,6 @@
 ---
 title: "Business & account"
-description: "Your businesses, their company profile and products, your AI's schedules, and feature requests."
+description: "Your businesses, their company profile and products, Ad Tracking licenses, your AI's schedules, and feature requests."
 ---
 
 These tools cover the basics around every other tool: which businesses your connection reaches, each one's company profile and products, the schedules your AI set up, and sending a request to Cortana's team.
@@ -77,6 +77,37 @@ The products and services saved for this business.
 **Returns:** in `get` mode, the offer, pricing, ideal customer, objections, FAQs and testimonials.
 
 **Ask it:** "What objections do we have written down for window replacement?"
+
+## Ad Tracking licenses
+
+What the connection needs, and how licenses are counted: [Manage Ad Tracking licenses from chat](/mcp/overview#manage-ad-tracking-licenses-from-chat).
+
+### `get_ad_tracking_licenses`
+
+Your plan's Ad Tracking licenses (total, in use, free) and which businesses have Ad Tracking on.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | number | No | Rows per page (default 25, max 100) |
+| `cursor` | string | No | The previous page's cursor |
+
+**Returns:** the license counts and each business's status.
+
+**Ask it:** "How many tracking licenses do I have left?"
+
+### `set_ad_tracking`
+
+Switch Ad Tracking on or off for up to 100 businesses. Changes your account.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `businessIds` | string[] | No | Businesses to switch (up to 100) |
+| `businessId` | string | No | One business instead |
+| `on` | boolean | Yes | On or off |
+
+**Returns:** one line per business.
+
+**Ask it:** "Switch tracking on for these three clients."
 
 ## Your AI's schedules
 

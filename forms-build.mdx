@@ -147,6 +147,26 @@ Buttons suit two to five choices. A dropdown suits a long list, such as a countr
   **Image** takes an upload (**Drop an image or click to upload**) or a link, with **Describe the image** for people who cannot see it. **Video** takes a link (**Paste a video link**) or a file.
 </Note>
 
+### Score your leads
+
+{/* last-verified: 2026-12-20 against the app source: src/components/forms-platform/builder/lead-scoring-card.tsx, lead-scoring-sheet.tsx, use-lead-scoring.tsx, src/lib/forms/lead-scoring-plan.ts. */}
+
+Give each answer points. Then every new lead gets a grade, like **A** or **C**. AI can set the points for you.
+
+1. In the left column, click **Lead scoring**. It sits above **Lead routing**.
+2. AI reads your questions and gives every answer points. This usually takes less than a minute. Already have points? You see those first. Click **Score with AI** for new ones.
+3. Check the three leads at the top. They show the grade for the best, second best and worst answers.
+4. Change any number you like. Or type what you want in **Ask for a change**, like *budget matters most*.
+5. Click **Save points**.
+
+<Frame caption="Lead scoring. Nothing is saved until you click Save points.">
+  <img src="/images/forms/build/22-lead-scoring.png" alt="The Lead scoring window. 3 marks three sample leads with their grades: best answers, second best and worst answers. 4 marks the points beside each answer, and the Ask for a change box. 5 marks the Save points button." />
+</Frame>
+
+The grade shows on the lead's [deal card](/crm/crm#lead-grades) and on their contact. On the Forms page, click a form's submission count to see it there too.
+
+Nothing to score on your form? Cortana asks what you sell and who your best customer is. Click **Write my questions** and AI writes them for you. Check them, then add them.
+
 ## 5. Show a question only sometimes
 
 A rule can hide a question until an earlier answer matches. This is called conditional logic, which just means "only show this when".
@@ -384,6 +404,16 @@ Answer the last page and press the tick. The preview shows your ending screen an
     | **Routes** | Calendar | Sends people to a different booking from their answers: **Book with a team member**, **Book with a team pool**, **Book a different event** or **End the form**. Click **Add a route**. | None, so everyone books on the block's calendar | Routes run top to bottom. A route that ends the form ends on its usual ending, or on one of your named endings. |
   </Accordion>
 
+  <Accordion title="Lead scoring: what gets points and how the score works">
+    - **Questions that can have points:** **Single choice**, **Multiple choice**, **Dropdown** and **Number**. The AI lists any it left out under **Not scored**, with the reason.
+    - **The score:** the best answers together make 100. Everyone else gets a share of that.
+    - **Shared questions:** points belong to the question's custom field. Use the same field on another form or calendar and the points change there too. The window tells you when that happens.
+    - **By hand:** click a question and find the **Lead score** box in **Field settings**. Type the points there.
+    - **Limit:** a business can ask the AI 40 times a day. By hand has no limit.
+    - **Old leads:** new points count for new leads only. Leads you already have keep their score.
+    - **Your own letters:** change the names, scores and colors in [CRM settings](/crm/crm#lead-grades).
+  </Accordion>
+
   <Accordion title="Troubleshooting">
     **The top right says Not saved. Retry.** Your last change did not reach us. Click the red button. If it keeps failing, check your internet and do not close the tab.
 
@@ -454,6 +484,10 @@ Answer the last page and press the tick. The preview shows your ending screen an
 
   <Accordion title="Can I send people who do not qualify to a different ending?">
     Yes. Make a path on the page with the qualifying question, and under **Then** pick an ending such as "Not a fit yet". It can show a message or send them to another address.
+  </Accordion>
+
+  <Accordion title="How do I know which leads are good?">
+    Give your answers points. Click **Lead scoring** in the left column and let AI set them. Every new lead then gets a grade on their deal card and their contact. See [Score your leads](#score-your-leads).
   </Accordion>
 
   <Accordion title="Can two forms share the same questions?">

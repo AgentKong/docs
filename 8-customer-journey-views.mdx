@@ -60,8 +60,56 @@ By clicking **View Data** on a conversion event, you can see the raw payload s
 As you connect more platforms, your Customer Journey view gets even more powerful. You’ll see additional tabs for:
 
 - **Stripe/Whop:** View MRR, total payments, and active customer status.
-- **Fathom and Fireflies:** The **Recordings** tab shows the contact's recorded calls, with transcripts and AI summaries.
+- **Fathom, Fireflies and Granola:** The **Recordings** tab shows the contact's recorded calls, with transcripts and AI summaries. Fathom and Fireflies calls play right there. See [Watch a Fireflies call](#watch-a-fireflies-call). Granola keeps no recording, so a Granola call opens in Granola.
 - **Shopify:** View specific order details and purchase history.
 - **Google Local Services Ads:** A **Google LSA** card at the top of the Journey tab lists the contact’s LSA leads, whether Google charged for them, and each lead’s calls (with an **Open recording in Google** link) and messages.
 
-Understanding the customer journey is the best way to see the "real-world" impact of your ads—like when a customer clicks an ad, leaves, then searches your brand on Google later that day to finally book a call. That’s the level of visibility we want to give you.
+Understanding the customer journey is the best way to see the "real-world" impact of your ads. For example: a customer clicks an ad, leaves, then searches your brand on Google later that day to finally book a call. That's the level of visibility we want to give you.
+
+### Watch a Fireflies call
+
+A Fireflies call plays right on the contact. Open the contact. Click the **Recordings** tab. Find the call with the Fireflies logo.
+
+1. Click **Play recording**. You see *Getting the recording from Fireflies…* for a moment.
+2. Click **Read Transcript** to read the call.
+3. Click **Open in Fireflies** to open the call in Fireflies.
+
+<Frame caption="A Fireflies call: Play recording 1, Read Transcript 2, Open in Fireflies 3.">
+  <img className="block dark:hidden" src="/images/contacts/call-recordings/01-fireflies-play.png" alt="A Fireflies call card in the contact's Call Recordings, with the Fireflies logo and the call's title. The Play recording row is boxed 1. Read Transcript is boxed 2. Open in Fireflies is boxed 3." />
+  <img className="hidden dark:block" src="/images/contacts/call-recordings/01-fireflies-play-dark.png" alt="A Fireflies call card in the contact's Call Recordings, with the Fireflies logo and the call's title. The Play recording row is boxed 1. Read Transcript is boxed 2. Open in Fireflies is boxed 3." />
+</Frame>
+
+The call plays inside its card. You get video if Fireflies recorded it. If not, you get the audio. Audio shows the line *Audio only: this call has no video in Fireflies.*
+
+<Frame caption="A call with audio only plays in its card.">
+  <img className="block dark:hidden" src="/images/contacts/call-recordings/02-fireflies-audio.png" alt="The same Fireflies call card playing its audio in a player bar inside the card, with the line Audio only: this call has no video in Fireflies. Read Transcript and Open in Fireflies sit below it." />
+  <img className="hidden dark:block" src="/images/contacts/call-recordings/02-fireflies-audio-dark.png" alt="The same Fireflies call card playing its audio in a player bar inside the card, with the line Audio only: this call has no video in Fireflies. Read Transcript and Open in Fireflies sit below it." />
+</Frame>
+
+Fireflies' links expire after 24 hours. So Cortana asks Fireflies for a fresh link when you press Play. It never asks when you only open the contact. If a link will not play, Cortana asks once more by itself.
+
+The same player sits on a CRM deal's **Recordings**. It is also on the **Call recordings** tab of the Conversations page. The Sales dashboard's **Call Recordings** tab has no Fireflies player. Click **Open in Fireflies** there.
+
+<AccordionGroup>
+  <Accordion title="Messages the Fireflies player can show">
+    | You see | What to do |
+    | --- | --- |
+    | *This Fireflies account's plan has no recordings to share. Fireflies gives them on its Pro plan and up.* | Move to Fireflies' Pro plan or higher. Then open the contact again. |
+    | *The Fireflies user who connected Cortana can't open this call's recording. Share the call with them in Fireflies.* | In Fireflies, share the call with the owner of the API key. |
+    | *A Fireflies admin turned recordings off for your team.* | Ask your Fireflies admin to turn them back on. |
+    | *Fireflies has no recording for this call. For video, turn on Record meeting video in Fireflies.* | In Fireflies, turn on **Record meeting video**. |
+    | *Fireflies no longer has this call.* | It was deleted in Fireflies. Or it is no longer shared with the key's owner. |
+    | *Fireflies' daily request limit is used up. Recordings play again once it resets.* | Wait for the limit to reset. Then open the contact again. |
+    | *Fireflies is busy right now. Try again in a minute.* | Wait a minute. Click **Try again**. |
+    | *Fireflies stopped accepting the API key. Paste a new one in Integrations, then try again.* | Paste a new key. See [Connecting Fireflies](/1-connect-integrations#connecting-fireflies). Then click **Try again**. |
+    | *We couldn't get the recording from Fireflies. Try again.* | Click **Try again**. Still failing? Ask an admin if your login can view contacts. |
+  </Accordion>
+
+  <Accordion title="Video or audio: what Fireflies shares">
+    Fireflies shares recordings on its Pro plan and up. Video comes only when **Record meeting video** is on in Fireflies. Without it, you get the audio. Each link Fireflies gives lasts 24 hours.
+  </Accordion>
+
+  <Accordion title="How Play uses your Fireflies requests">
+    Each press of **Play recording** asks Fireflies once. A link that will not play is asked for once more. So one press uses two requests at most. Opening a contact uses none. These requests count toward Fireflies' daily limit.
+  </Accordion>
+</AccordionGroup>

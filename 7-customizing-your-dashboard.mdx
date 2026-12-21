@@ -4,6 +4,7 @@ description: "Start your attribution table from a funnel template, drag columns 
 ---
 
 {/* last-verified: 2026-09-29 against the app source (sprint column-preset-templates). Screenshots: TODO. */}
+{/* last-verified: 2026-12-21 · Custom order (src/components/analytics/column-order.tsx), Show all conversions (inactive-conversion-mark.tsx), the three-dots menu (preset-row-menu.tsx), Copy to another business (copy-preset-to-business-dialog.tsx). Shots: images/ad-tracking/presets. */}
 {/* last-verified: 2026-12-02 · Breakdown "By last rep" (COR-4245, src/components/analytics/attribution-breakdown-picker.tsx) and the Sales Capacity formula inputs (COR-4244, src/lib/custom-metrics/capacity-inputs.ts). */}
 
 <iframe src="https://www.loom.com/embed/b08959b957a3477f8a3ab8f8f11867f8" title="Loom video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
@@ -50,6 +51,7 @@ description: "Start your attribution table from a funnel template, drag columns 
   04:42 Uh, last click is self-explanatory. It's going to be the last click that took, took inside of their journey. Scientific is an interesting one.\
   04:52 It's basically a rolling 30 day window. Uh, so it's going to be the first click within 30 days before they converting, before they converted.\
   04:59 If there's no click in that window, it'll fall back to the most recent paid ad. And then if there's no paid ad, then it will fall back to the first click.\
+  Correction: with no click in the window, Scientific shows what Paid Priority shows, the most recent paid ad, else the last click.\
   05:06 So that way there's always an answer, right? So this is basically a rolling 30 day window. Um, I would just recommend most of the time doing paid priority.\
   05:13 Unless you're specifically looking for this. And on top of that, we have first click. So it's going to give the credit to the very first click that the customer took within your business.\
   05:23 So these are our different attribution models. Again, for most of the time, I would recommend paid priority. Because it's going to find the last paid touch source.\
@@ -112,6 +114,29 @@ A new account starts with no column preset. Until you create one:
 
 You can change any column afterwards. Presets you already have are never changed by the templates.
 
+### Copy a preset to another business
+
+1. Click the preset button at the top right of your Attribution Table.
+2. Point at the preset you want. Click its three dots.
+3. Click **Copy to another business**.
+
+<Frame caption="Click the three dots, then Copy to another business.">
+  <img className="block dark:hidden" src="/images/ad-tracking/presets/02-preset-menu.png" alt="The preset list with the menu of one preset open. The three dots on the preset are marked 2. Copy to another business is marked 3, between Duplicate and Delete." />
+  <img className="hidden dark:block" src="/images/ad-tracking/presets/02-preset-menu-dark.png" alt="The preset list with the menu of one preset open. The three dots on the preset are marked 2. Copy to another business is marked 3, between Duplicate and Delete." />
+</Frame>
+
+4. Under **Copy to**, pick the business.
+5. Click **Copy preset**.
+
+<Frame caption="Pick the business, then copy.">
+  <img className="block dark:hidden" src="/images/ad-tracking/presets/03-copy-to-another-business.png" alt="The Copy to another business window. It names the preset. The Copy to box is marked 4. The Copy preset button is marked 5." />
+  <img className="hidden dark:block" src="/images/ad-tracking/presets/03-copy-to-another-business-dark.png" alt="The Copy to another business window. It names the preset. The Copy to box is marked 4. The Copy preset button is marked 5." />
+</Frame>
+
+The columns, their order and their widths come along. If the other business doesn't have a conversion or custom metric, that column is left out. A short note names what was left out.
+
+You see **Copy to another business** only if you have another business. The three dots show only for people who can manage tracking.
+
 ### The four funnel templates
 
 | Template | Funnel steps |
@@ -149,6 +174,8 @@ The column window has **Available Columns** on the left and **Selected Columns**
 3. Drag columns up and down inside **Selected Columns** to reorder them.
 4. To remove a column, click the trash icon on it in **Selected Columns**.
 
+The **Conversions** tab lists only the conversions you turned on in Conversion Setup. To see the rest, turn on **Show all conversions**, beside **Available Columns**.
+
 Custom metrics drag the same way from the **Custom Metrics** tab. A custom metric that is already in your preset shows a check instead of the **+**.
 
 <Accordion title="Arranging columns with the keyboard">
@@ -157,7 +184,7 @@ Custom metrics drag the same way from the **Custom Metrics** tab. A custom metri
 
 ### Where conversions can go
 
-**Selected Columns** reads top to bottom the way your table reads left to right, in three groups: **Ads and traffic**, **Conversions**, and **Revenue and return**. Conversions only ever sit in the middle, so the table always reads as one funnel.
+**Selected Columns** reads top to bottom the way your table reads left to right, in three groups: **Ads and traffic**, **Conversions**, and **Revenue and return**. Conversions sit in the middle, so the table reads as one funnel. We recommend this order. Want your own? See **Put columns in any order** below.
 
 - Click **+** on a conversion and it lands at the end of your conversions, just above New Revenue. It never lands at the bottom of the list.
 - Drag a conversion anywhere and it lands at the nearest spot among your conversions. While you drag, that spot lights up.
@@ -166,8 +193,21 @@ Custom metrics drag the same way from the **Custom Metrics** tab. A custom metri
 - Custom metrics can sit anywhere.
 - A preset saved before this rule keeps its order until you open it to edit and save it. It then opens already laid out this way.
 
+### Put columns in any order
 
-> 💡 **Tip:** Any preset can be edited, duplicated or deleted from the same menu.
+1. Click your preset button. Click the three dots on your preset, then **Edit**.
+2. Turn on **Custom order**, beside **Selected Columns**.
+3. Drag any column anywhere.
+4. Click **Save**. Everyone using this preset sees your order.
+
+<Frame caption="Turn on Custom order, drag, then save.">
+  <img className="block dark:hidden" src="/images/ad-tracking/presets/01-custom-order.png" alt="The column window. The Custom order switch beside Selected Columns is on and marked 2. The Save button is marked 4." />
+  <img className="hidden dark:block" src="/images/ad-tracking/presets/01-custom-order-dark.png" alt="The column window. The Custom order switch beside Selected Columns is on and marked 2. The Save button is marked 4." />
+</Frame>
+
+To go back, turn **Custom order** off. Click **Restore funnel order**, then **Save**.
+
+> 💡 **Tip:** To edit, duplicate or delete a preset, click its three dots.
 
 ---
 
@@ -186,6 +226,19 @@ By default, the platform can track multiple actions from the same contact. To pr
 - **Unique Per Attribution Fingerprint:** _(Recommended)_ Tracks conversions distinctly based on their source attribution path. If a contact books an appointment from "Ad #1", fails to show up, and your team manually reschedules them under that same ad track, it filters out the second event to maintain an accurate 1:1 count for that ad's performance.
 - **Count Only 1 Per Contact:** Strictly registers the very first time a contact triggers the event, ignoring all subsequent duplicates indefinitely.
 - **Time-Based Windows (7, 14, 30, 90 Days):** De-duplicates events triggered by the same contact within a specified rolling timeframe.
+
+#### Count each buyer once but see every payment
+
+These options change the money too. A repeat they leave out is not added to **New Revenue**, **ROAS** or **ROI**.
+
+So read two columns. Each one shows one thing:
+
+- **New Revenue** is new cash. It adds conversions whose revenue is set to **New Revenue**, like a closed deal.
+- **LTV (Revenue)** is every payment. It adds conversions whose revenue is set to **LTV**, like **All Payments (LTV)**. **LTV ROAS** is that money divided by your spend.
+
+Example: a buyer pays $350, then $650. Your deals column is on **Count Only 1 Per Contact**. You see 1 deal and **New Revenue** of $350. **LTV (Revenue)** shows $1,000.
+
+To add the two columns, edit your preset. They are in **Available Columns**. If **All Payments (LTV)** is a column too, keep its **Show Unique** on **Off (Show All)**.
 
 ### 3. Toggling Cost and Revenue
 
@@ -264,6 +317,11 @@ Every business comes with two ready-made custom metrics, and every funnel templa
   <Accordion title="Will picking a template change the presets I already have?">
     No. A template always creates a new preset. If the name is taken, it gets a number, for example **Sales Funnel (1 Call) 2**.
   </Accordion>
+  <Accordion title="Can I count only the first deal per person but still see every payment?">
+    Yes. Set your deals column to **Count Only 1 Per Contact**. Then add **LTV (Revenue)** and **LTV ROAS** from **Available Columns**.
+
+    A buyer who pays twice counts as 1 deal. **New Revenue** is new cash, so it shows their first payment. **LTV (Revenue)** adds every payment in **All Payments (LTV)**, so it shows both.
+  </Accordion>
 </AccordionGroup>
 
 ---
@@ -276,7 +334,7 @@ You can change how data credit is shared among touchpoints by using the **Attrib
 
 - **Paid Priority** _(Default System setting)_ Gives 100% of the conversion credit to the most recent **paid ad** the customer clicked before converting. If the user’s journey didn’t include a paid ad click, the platform safely falls back to a standard **Last Click** model so your data remains complete.
 - **Last Click** Gives total credit to the final touchpoint in the customer's journey before conversion, regardless of organic or paid origin.
-- **Scientific** Utilizes a rolling 30-day window. Credit goes to the _first click_ that occurred within 30 days of the conversion. If no touchpoints exist inside that window, it looks for the most recent paid ad; if none are found, it records the absolute first click of the journey.
+- **Scientific** Utilizes a rolling 30-day window. Credit goes to the _first click_ that occurred within 30 days of the conversion, and a person's next conversion within 30 days of their last one keeps the same ad. With no click in the window, it shows what Paid Priority shows: the most recent paid ad, else the last click.
 - **First Click** Gives 100% of the conversion credit to the very first documented interaction the customer had with your brand, even if it took place months prior.
 
 ---

@@ -90,8 +90,11 @@ Rows are matched by email, phone, deal name and created day, so importing the sa
 The board is one column per stage. Everything a rep does all day happens here without opening a deal.
 
 - **Move a deal**: drag its card to another stage. While you drag, **Won**, **Lost** and **Abandoned** drop zones appear at the bottom. Dropping on Lost or Abandoned asks for a reason.
-- **Read a card**: the name and who the deal is with, the value with its billing period and any cash collected, one line for where the contact came from, then an action row with the conversation, notes, tasks and appointments counts. Click an icon to open the deal on that section.
+- **Read a card**: the name and who the deal is with, the value with its billing period and any cash collected, one line for where the contact came from, the contact's call, then an action row with the conversation, notes, tasks and appointments counts. Click an icon to open the deal on that section.
+- **See the call**: a card shows the contact's next booked call. With nothing booked ahead, it shows the last call that already started. You see its day and time, like **Dec 10, 6:00 PM**. Next to it is how the call went, like **No-show**. The status is **Booked**, **Rescheduled**, **Completed**, **Showed**, **No-show** or **Cancelled**. The time is in the call's own time zone. The zone name shows only when it is not yours.
+- **Mark a no-show**: a started call that is still **Booked** or **Rescheduled** shows **Mark no-show**. Click it. The card says **No-show** right away. A note pops up with **Undo**. The deal does not move. It stays in its stage, so you can follow up. This is the same as picking **No-show** in the call's own window.
 - **Assign an owner**: click the owner chip at the bottom of a card and pick a teammate. A deal synced from GoHighLevel whose owner is not matched to a teammate yet shows that person's name with a **GHL** badge instead of Unassigned; see **Invite and match your GoHighLevel team** below. On a synced deal a teammate GoHighLevel does not know is greyed out with the note **not matched to a GoHighLevel user yet**.
+- **Read the lead grade**: the colored letter next to a name, like **A** or **C+**. It says how good their form answers were. No letter means no scored answers yet. See [Lead grades](#lead-grades).
 - **Read the age**: every card shows how long the deal has been open. An orange dot means it has gone stale.
 - **Search and filter**: type in **Search deals**, or click **Filters**. The sheet narrows by **Owner** (**Me**, a teammate or **Unassigned**), **Attention** (**Deals I follow**), status, **Value**, **Billing** (**One-time**, **Monthly**, **Annual**), **Source**, the campaign or ad that acquired the contact, **Created** dates, and the value of any custom field. Click **Saved views** to keep a filter set for the whole team, or pick one of the automatic views: your deals, each teammate's deals, or unassigned deals.
 - **Change the view**: the view menu next to Filters switches between **Board**, **List** and **By source**, which rolls your deals up by the ad source or campaign that created them.
@@ -142,7 +145,7 @@ Every field saves as soon as you leave it.
 - **Notes**: write in **Write a note** and press Cmd+Enter (Ctrl+Enter on Windows) or click **Add note**. Notes stay on the deal, newest first.
 - **Tasks**: type in **Add a task** and press Enter. Tick a task when it is done; the open count shows on the card.
 - **Appointments**: every call with this contact, past and next. Click one to edit it (below).
-- **Recordings**: the contact's recorded calls, each with its outcome and AI summary. Play a Fathom call right there, or open it in Fathom. A Fireflies call opens in Fireflies: click **Open in Fireflies**.
+- **Recordings**: the contact's recorded calls, each with its outcome and AI summary. Play a Fathom or Fireflies call right there, or open it in its own app. A Granola call opens in Granola.
 
 ### Reschedule or update an appointment
 
@@ -163,6 +166,8 @@ You do not have to leave the board to move a call.
 
 The contact gets the same reschedule or cancellation message they would get from the booking page.
 
+Only need to mark a missed call? Click **Mark no-show** on the card. See **Work the board** above.
+
 ## CRM settings
 
 Click the settings button at the top right of the board (or open the pipeline menu and click **CRM settings**). The tabs are **Board**, **Pipelines**, **Fields**, **Lost reasons** and **Sync**. Fields, lost reasons and sync are shared by every pipeline.
@@ -170,6 +175,85 @@ Click the settings button at the top right of the board (or open the pipeline me
 ### Board
 
 What every card shows: switch **Value**, **Source** and **Acquired from** on or off, and choose whether the age counter shows **Days old**, **Days in stage** or is **Hidden**.
+
+#### Lead grades
+
+{/* last-verified: 2026-12-20 against the app source: src/components/crm-pipelines/settings/lead-grades-section.tsx, src/lib/booking/lead-grade.ts, src/lib/booking/lead-grade-scale.ts. Screenshots: the real app with made-up leads. */}
+
+A lead grade is a letter for each lead. It comes from their score out of 100. The score comes from their form answers.
+
+<Frame caption="The grade sits next to the name. A lead with no scored answers has no letter.">
+  <img src="/images/crm/13-lead-grades-board.png" alt="Three columns of the CRM board. The deal cards show a colored letter beside the name: a green A, a blue B, a yellow C and a red D. One B is highlighted. One card has no letter." />
+</Frame>
+
+Cortana's grades are on from the start. They go from **A++** down to **R**. Want your own letters? Set them here:
+
+1. Open **CRM settings** and stay on **Board**. Scroll down to **Lead grades**.
+2. Click **Your own**.
+3. On each row, pick a color and type a name.
+4. Type the lowest score that gets this grade.
+5. Need one more? Click **Add a grade**. To take one out, click its bin.
+6. Click **Save grades**.
+
+<Frame caption="Your own grades. Here 80 and up is an A, and under 30 is a D.">
+  <img src="/images/crm/14-lead-grades-settings.png" alt="CRM settings on the Board tab, at Lead grades. 2 marks the Your own button. Below it a bar from 0 to 100 shows D, C, B and A. 3 marks the color and name of the first row, 4 its lowest score of 80, 5 the Add a grade button and 6 the Save grades button." />
+</Frame>
+
+The letters change on every deal right away. Old leads change too. Their scores stay the same. Teammates see it the next time they open the board.
+
+No scores yet? Give your answers points first, on a [form](/forms-build#score-your-leads) or a [booking calendar](/cal-calendars#4-score-your-leads).
+
+<AccordionGroup>
+  <Accordion title="Cortana's lead grades: which score gets which letter">
+    | Grade | Score |
+    | --- | --- |
+    | **A++** | 100 |
+    | **A+** | 95 to 99 |
+    | **A** | 87 to 94 |
+    | **A-** | 80 to 86 |
+    | **B+** | 77 to 79 |
+    | **B** | 73 to 76 |
+    | **B-** | 70 to 72 |
+    | **C+** | 67 to 69 |
+    | **C** | 63 to 66 |
+    | **C-** | 60 to 62 |
+    | **D+** | 57 to 59 |
+    | **D** | 53 to 56 |
+    | **D-** | 50 to 52 |
+    | **R** | Under 50 |
+
+    A is green, B is blue, C is yellow, D is orange and R is red.
+
+    The score is a share of the best possible answers. Someone who picks the best answer every time gets 100.
+  </Accordion>
+  <Accordion title="Rules for your own lead grades">
+    - You can have 2 to 14 grades.
+    - A name can be up to 10 characters. It does not have to be a letter. **Hot** works too.
+    - The lowest grade always starts at 0. So every scored lead gets a grade.
+    - Two grades cannot share a name, or start at the same score.
+    - The colors are **Green**, **Blue**, **Yellow**, **Orange** and **Red**.
+    - Every pipeline in the business uses the same grades.
+    - To go back, click **Cortana's grades**, then **Save grades**.
+
+    **Save grades** stays grey until every row is right. The line beside it says what to fix:
+
+    | Message | What to do |
+    | --- | --- |
+    | *"Give every grade a name."* | A row has no name. Type one. |
+    | *"Two grades start at 60. Give each its own score."* | Change one of the two scores. |
+    | *"Two grades are called "A"."* | Rename one of them. |
+  </Accordion>
+  <Accordion title="After saving, 1 conversion needs its lead grade picked again">
+    You see this when a conversion counts leads by a grade you are changing. It names each conversion.
+
+    Nothing is saved yet. You have two choices:
+
+    - **Cancel** keeps your old grades.
+    - **Save anyway** saves the new ones. Then open each conversion it named. Open its source, pick the grade again in the **Lead filter**, and save.
+
+    Until you do, that conversion won't count the right leads. See [Count leads by their grade](/4-conversion-tracking#count-leads-by-their-grade-or-score).
+  </Accordion>
+</AccordionGroup>
 
 ### Pipelines
 
@@ -252,6 +336,21 @@ For each user:
 ## FAQ
 
 <AccordionGroup>
+  <Accordion title="How do I change the A, B, C on my deal cards?">
+    Click the settings button at the top right of the board. Stay on **Board** and scroll to **Lead grades**. Click **Your own**. Change the names, scores and colors. Click **Save grades**. Every card changes right away.
+  </Accordion>
+  <Accordion title="Why does my deal card have no lead grade?">
+    Nobody has scored that lead yet. A lead gets a score when they send a form or book a call, and a question on it has points. Leads from before you added points have no score. See [Lead grades](#lead-grades).
+  </Accordion>
+  <Accordion title="Why can't I change the lead grades?">
+    You can only see your own deals. The grades change every deal in the business, so you can look but not edit. Ask someone who sees every deal.
+  </Accordion>
+  <Accordion title="How do I mark a no-show without opening the deal?">
+    Find the deal's card on the board. Once the call has started, the card shows **Mark no-show**. Click it. Only the call changes. The deal stays in its stage. Clicked by mistake? Click **Undo** in the note that pops up.
+  </Accordion>
+  <Accordion title="Why doesn't my card show Mark no-show?">
+    It shows only once the call has started. The call must still be **Booked** or **Rescheduled**. A call already marked shows its status instead. Has the contact booked another call? Then the card shows that next call. Mark the missed one in **Appointments** in the drawer.
+  </Accordion>
   <Accordion title="Can I re-run the import without duplicating deals?">
     Yes. Deals already here are skipped and counted under Already here. Re-running is the way to pick up deals that were waiting for a contact. The same is true for a CSV file.
   </Accordion>

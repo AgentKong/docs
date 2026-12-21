@@ -1,0 +1,63 @@
+---
+title: "Google Ads troubleshooting"
+description: "Fix the Cortana extension in Google Ads: the bar is missing, the columns are missing, every row is empty, or the numbers are still loading."
+---
+
+{/* last-verified: 2026-12-11, extension 4.62 (branch cor-4907-google-ads-overlay), on ads.google.com/aw/campaigns, /aw/adgroups and /aw/ads.
+    TODO: verify: no Loom walkthrough was supplied for this page. */}
+
+## Start here
+
+<AccordionGroup>
+  <Accordion title="The Cortana bar is not there">
+    Open **Campaigns**, **Ad groups** or **Ads**. The bar does not show on other pages, like **Overview**.
+
+    Still missing? Open the extension popup and check you are connected. See [Install and connect](/extension/install-and-connect).
+  </Accordion>
+
+  <Accordion title="The bar is there but the columns are missing">
+    Check the switch reads **Columns On**.
+
+    Then check **Business** has a business picked.
+  </Accordion>
+
+  <Accordion title="Every row shows a dash or zero">
+    The business you picked may not own this Google Ads account. Pick the right one in **Business**.
+
+    Also check the account is connected in Cortana. See [Connecting Google Ads](/1-connect-integrations#connecting-google-ads).
+  </Accordion>
+
+  <Accordion title="The numbers are still loading">
+    A long date range takes longer. A full year took about 30 seconds in our test.
+  </Accordion>
+
+  <Accordion title="The Cost Per numbers look off">
+    Keep Google's **Cost** column in the table. Cortana reads the cost from it.
+  </Accordion>
+
+  <Accordion title="Part of the bar is on a second line">
+    Your window is narrow. Make it wider, or close Google's side menu.
+  </Accordion>
+
+  <Accordion title="Nothing above helped">
+    Go to `chrome://extensions`, find **Cortana AI**, and click reload. Then refresh your Google Ads tab.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="I changed the date in Google Ads. Do I need to refresh?">
+    No. The columns reload by themselves.
+  </Accordion>
+
+  <Accordion title="Do these problems mean my tracking is broken?">
+    No. These are display problems on the Google Ads page. Your tracking keeps running.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+<Card title="Google Ads overview" icon="crosshairs" href="/extension/google-ads-overview">
+  Back to the Cortana bar and its controls.
+</Card>

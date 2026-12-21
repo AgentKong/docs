@@ -1,9 +1,9 @@
 ---
 title: "Overview"
-description: "Connect Claude, ChatGPT, Cursor, or any AI tool to your Cortana data, and let it run your calendar, your pipeline, your Meta ads and your AI Media Buyer."
+description: "Connect Claude, ChatGPT, Cursor, or any AI tool to your Cortana data, and let it run your calendar, your pipeline and your Meta ads."
 ---
 
-The Cortana MCP connector gives an AI assistant a live connection to your business data, and lets it act for you: book and move appointments, work your deals, build and run Meta ads, set up tracking, and run your AI Media Buyer. Ask in plain English and the assistant picks the right tools.
+The Cortana MCP connector gives an AI assistant a live connection to your business data, and lets it act for you: book and move appointments, work your deals, build and run Meta ads, and set up tracking. Ask in plain English and the assistant picks the right tools.
 
 <Note>
   The standout: Cortana ties ad spend to actual revenue and closed customers, not just platform metrics. Your assistant can compare Meta spend to Stripe revenue in one conversation.
@@ -35,7 +35,7 @@ MCP (Model Context Protocol) is an open standard that lets AI assistants connect
     CRM contacts, tags, custom fields, and message history.
   </Card>
   <Card title="Appointments & calendars" icon="calendar" href="/mcp/tools/appointments">
-    Open times, booking, rescheduling, cancelling, and setting up your calendars: their booking page, form, notifications, routing, Calendar Sync and sending email.
+    Open times, booking, rescheduling, cancelling, how booked your sales team is, and setting up your calendars: their booking page, form, notifications, routing, Calendar Sync and sending email.
   </Card>
   <Card title="Pipelines & deals" icon="columns-3" href="/mcp/tools/pipelines">
     Deals in each stage, adding and moving deals, won and lost, and your stages.
@@ -49,17 +49,11 @@ MCP (Model Context Protocol) is an open standard that lets AI assistants connect
   <Card title="Videos" icon="video" href="/mcp/tools/videos">
     Add videos, set their player, organise your library, and read plays, retention and usage.
   </Card>
-  <Card title="AI Media Buyer" icon="robot" href="/mcp/tools/ai-media-buyer">
-    The review, decisions, new ads, posting, schedules, and settings.
-  </Card>
   <Card title="Meta Ads" icon="meta" href="/mcp/tools/meta-ads">
     Build, edit, launch, and pause campaigns, ad sets, and ads.
   </Card>
   <Card title="Tracking & Conversions API" icon="crosshairs" href="/mcp/tools/tracking">
     Conversions, their sources, pixels, and the Meta Conversions API.
-  </Card>
-  <Card title="Slack" icon="slack" href="/mcp/tools/slack">
-    Channels for the AI Media Buyer and the people in them.
   </Card>
   <Card title="Checkouts & products" icon="cart-shopping" href="/mcp/tools/checkouts">
     Products and embedded Cortana checkouts.
@@ -87,7 +81,7 @@ Each source is useful on its own, but the value is combining them in a single qu
 
 As soon as you connect, your AI can read your data and run your day-to-day: book, move and cancel appointments, set up your calendars, build and publish your forms, upload and organise your videos, work your pipelines and deals, edit custom metrics, set up conversions and Meta tracking, edit your Business Info, and read who changed what. Each call uses your own permissions in Cortana, and its changes to appointments, calendars, deals and pipelines show in their **History** with your AI's name ("Moved to Proposal · Claude, for Sarah Lee"). A form's or a video's history is read through your AI or the API.
 
-Some tools sit behind their own opt-ins on the consent screen: Meta ad management (anything that creates, launches, or spends), checkouts, websites and funnels, audiences and their Meta syncs, and the AI Media Buyer's actions (approvals, new ads, posting, settings, Slack, and licenses). Meta ads are created paused, and going live or changing budgets always needs your confirmation. See [Connect your AI](/mcp/setup).
+Some tools sit behind their own opt-ins on the consent screen: Meta ad management (anything that creates, launches, or spends), checkouts, websites and funnels, audiences and their Meta syncs, and Ad Tracking licenses. Meta ads are created paused, and going live or changing budgets always needs your confirmation. See [Connect your AI](/mcp/setup).
 
 ## Manage Ad Tracking licenses from chat
 
@@ -105,7 +99,7 @@ Your assistant can check how many Ad Tracking licenses your plan has left and sw
   </Accordion>
 
   <Accordion title="What switching Ad Tracking off does">
-    Switching Ad Tracking off frees the license. It also switches that business's AI Media Buyer off, because the media buyer cannot run without tracking. Cortana asks your assistant to tell you this and get your yes before it switches anything off. Nothing already tracked is deleted.
+    Switching Ad Tracking off frees the license. Your assistant gets your yes before it switches anything off. Nothing already tracked is deleted.
   </Accordion>
 
   <Accordion title="Who can switch Ad Tracking from chat">
@@ -130,71 +124,6 @@ Your assistant can check how many Ad Tracking licenses your plan has left and sw
 
   <Accordion title="My assistant says I have no Ad Tracking subscription">
     Your plan has no Ad Tracking licenses, so no business can be switched on. Add an Ad Tracking plan in Billing, then ask again.
-  </Accordion>
-
-  <Accordion title="Why did my AI Media Buyer turn off when I switched tracking off?">
-    The AI Media Buyer needs Ad Tracking to run, so switching tracking off switches it off too and frees its license. Switch Ad Tracking back on first, then switch the AI Media Buyer back on in Cortana.
-  </Accordion>
-</AccordionGroup>
-
-## Run your Slack channels from chat
-
-{/* last-verified: 2026-10-13 · tools: list_slack_channels, create_slack_channel, connect_slack_channel, list_slack_teammates, invite_to_slack_channel */}
-
-Your assistant can create Slack channels for a business, choose the channel where the AI Media Buyer posts its proposals, and add your teammates to a channel, all by asking. At the end the business has its channel with the right people in it, without opening Slack's settings.
-
-1. Make sure the connection is allowed to act. On the Cortana consent screen, keep **Let (your assistant) act on your media buyer decisions** ticked. On an API key, tick **Act on media buyer decisions**. The business needs Slack connected in Cortana and the AI Media Buyer switched on.
-2. Ask for a channel, for example "Make Acme a Slack channel and put the media buyer in it" or "Create a channel called acme-creative." The assistant answers with the channel's name as Slack saved it.
-3. To use a channel you already have, ask "Connect the media buyer to #acme-ads." The assistant says where the media buyer posted before and where it posts now.
-4. Ask it to add people, for example "Add Sarah and Mike to #acme-ai-media-buyer." It answers one line per person: added, already in the channel, a guest Slack keeps out, several people with that name, or not found.
-
-<AccordionGroup>
-  <Accordion title="What the assistant can do in Slack">
-    List the business's channels and see which one the AI Media Buyer posts into. Create public channels. Make a new or existing channel the AI Media Buyer's channel. List the people in the workspace. Add up to 50 people to a public channel in one request, by name or Slack ID.
-  </Accordion>
-
-  <Accordion title="How names are matched">
-    A name matches a person's full name, display name, or username, ignoring capitals. If nobody matches exactly, a first name works ("Sarah" finds "Sarah Connor"). When several people match, nobody is added for that name: the assistant lists them and asks which one you mean. Cortana never reads email addresses from Slack.
-  </Accordion>
-
-  <Accordion title="The AI Media Buyer's channel">
-    Each business has one AI Media Buyer channel, and a channel can belong to only one business. A channel another business's AI Media Buyer already uses cannot be picked. Creating a new channel does not move the AI Media Buyer off the channel it already has unless you ask to replace it. Connecting an existing channel does move it.
-  </Accordion>
-
-  <Accordion title="Channel names">
-    Slack channel names are lowercase, use dashes instead of spaces, and are at most 80 characters, so "Acme Creative" becomes `acme-creative`. A channel created for the AI Media Buyer without a name uses your agency's naming template, the same one the **Create Slack channel** button uses in the media buyer settings.
-  </Accordion>
-
-  <Accordion title="Private channels">
-    The assistant creates public channels and adds people to public channels only. To use a private channel as the AI Media Buyer's channel, add the Cortana app to it in Slack first, then ask the assistant to connect it. Add people to a private channel in Slack.
-  </Accordion>
-</AccordionGroup>
-
-### FAQ
-
-<AccordionGroup>
-  <Accordion title="My assistant says to reconnect Slack">
-    Your Slack was connected before Cortana could create channels and add people. Reconnect Slack once on the business's **Integrations** page, then ask again.
-  </Accordion>
-
-  <Accordion title="My assistant says Slack is not connected for this business">
-    Connect Slack on the business's **Integrations** page in Cortana, then ask again.
-  </Accordion>
-
-  <Accordion title="Why won't it add someone to my private channel?">
-    Adding people to private channels is not available yet. Add them in Slack, or use a public channel.
-  </Accordion>
-
-  <Accordion title="It says several people match the name">
-    More than one person in your workspace has that name. Tell the assistant which one you mean (it shows each person's full name, display name, and username) and it adds that person.
-  </Accordion>
-
-  <Accordion title="It says to invite the Cortana app to the channel">
-    The channel is private and Cortana's Slack app is not in it. In Slack, add the Cortana app to the channel, then ask again.
-  </Accordion>
-
-  <Accordion title="It says Slack is busy">
-    Slack limits how fast apps can work. Wait a minute and ask again.
   </Accordion>
 </AccordionGroup>
 

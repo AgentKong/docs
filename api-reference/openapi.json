@@ -3,7 +3,7 @@
   "info": {
     "title": "Cortana AI Public API",
     "version": "1.0.0",
-    "description": "The Cortana AI Public API enables programmatic access to contacts, conversations, messages, agents, appointments and calendars, forms and their responses, video tracking, pipelines and deals, custom metrics, the history of who changed what, conversions, tracking sessions, tags, custom fields, financial data (Stripe, Shopify, Whop), attribution analytics, voice call logs/transcripts, meeting data, and agency-level business creation. Most endpoints are scoped to a business (`/api/v1/businesses/{businessId}/...`); creating a new business uses `POST /api/v1/businesses`, and **agency business templates** (same as *Copy as template* in the app) are listed with `GET /api/v1/businesses/templates` for use as `templateId` on create. All endpoints require Bearer token authentication.",
+    "description": "The Cortana AI Public API enables programmatic access to contacts, conversations, messages, agents, appointments and calendars, forms and their responses, video tracking, pipelines and deals, custom metrics, the history of who changed what, conversions, tracking sessions, Attribution Builder links, tags, custom fields, financial data (Stripe, Shopify, Whop), attribution analytics, voice call logs/transcripts, meeting data, and agency-level business creation. Most endpoints are scoped to a business (`/api/v1/businesses/{businessId}/...`); creating a new business uses `POST /api/v1/businesses`, and **agency business templates** (same as *Copy as template* in the app) are listed with `GET /api/v1/businesses/templates` for use as `templateId` on create. All endpoints require Bearer token authentication.",
     "contact": {
       "name": "Cortana AI Support",
       "url": "https://usecortana.ai"
@@ -52,6 +52,10 @@
     {
       "name": "Tracking Sessions",
       "description": "Read-only tracking session data"
+    },
+    {
+      "name": "Attribution Builder Links",
+      "description": "The tracking links Tracking → URL Builder → Attribution Builder makes: a page with its UTM values and a short link"
     },
     {
       "name": "Tags",
@@ -5065,6 +5069,336 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/api/v1/businesses/{businessId}/tracking/links": {
+      "get": {
+        "tags": [
+          "Attribution Builder Links"
+        ],
+        "operationId": "listAttributionLinks",
+        "summary": "List Attribution Builder links",
+        "description": "One page of the business's Attribution Builder links (Tracking → URL Builder → Attribution Builder), newest first: each with its label, destination, full URL with its UTM values, short URL and clicks. `domains` says where a new link can live: the verified tracking domains, the host a new short link lands on, whether a chosen slug is possible, and the business's own domain while it waits to be verified.\n\n**Authentication:** the `tracking:read` scope, and the key's owner needs Ad Tracking's **View ad tracking** permission in Cortana. Ad tracking must be on for the business.\n\n**Refusals:**\n- 400 a cursor this API did not give; a `limit` outside 1 to 100; a query parameter this endpoint does not take.\n- 403 the key's owner lacks **View ad tracking**, or ad tracking is off for the business.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "description": "Links a page"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "description": "The `nextCursor` a previous page returned"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of links",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AttributionLink"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/CursorPagination"
+                    },
+                    "domains": {
+                      "$ref": "#/components/schemas/AttributionLinkDomains"
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "6b1f2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+                      "title": "Podcast episode 16",
+                      "destination": "https://example.com/book",
+                      "fullUrl": "https://example.com/book?utm_source=youtube&utm_medium=organic&utm_campaign=podcast&utm_content=ep16",
+                      "shortUrl": "https://go.example.com/ep16",
+                      "slugHost": "go.example.com",
+                      "slug": "ep16",
+                      "utmSource": "youtube",
+                      "utmMedium": "organic",
+                      "utmCampaign": "podcast",
+                      "utmContent": "ep16",
+                      "utmTerm": null,
+                      "clicks": 42,
+                      "createdAt": "2026-12-17T15:00:00.000Z"
+                    }
+                  ],
+                  "pagination": {
+                    "limit": 25,
+                    "hasMore": true,
+                    "nextCursor": "eyJ0Ijoi..."
+                  },
+                  "domains": {
+                    "verified": [
+                      {
+                        "id": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+                        "domain": "go.example.com"
+                      }
+                    ],
+                    "defaultSlugHost": "go.example.com",
+                    "defaultDomainId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+                    "customSlugAllowed": true,
+                    "pendingDomain": null
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Attribution Builder Links"
+        ],
+        "operationId": "createAttributionLink",
+        "summary": "Create an Attribution Builder link",
+        "description": "Makes an Attribution Builder link, as Tracking → URL Builder → Attribution Builder does: the destination with its UTM values, under a label, with a short link on the business's tracking domain. It shows in the Attribution Builder, where its clicks are counted, and its visits land in the attribution table under its Source, Campaign, Medium and Ad, when the page has the Cortana pixel.\n\n- Give at least one UTM value. `utmContent` is the builder's **Ad** field.\n- `slug` is the short link's ending, and only works on a domain the business verified as its own (`domains.customSlugAllowed` from `GET /tracking/links`). Without one, the ending is generated.\n\n**Retries:** the same link asked again (the same slug with the same destination and UTM values, or with no slug the same destination, UTM values and label) answers the saved one with 200, `existing: true` and `Idempotent-Replayed: true`. Send a retry after the first request has answered.\n\n**Authentication:** the `tracking:write` scope, and the key's owner needs Ad Tracking's **Manage ad tracking** permission in Cortana. Ad tracking must be on for the business.\n\n**Refusals:**\n- 400 no UTM value; a destination that is not a web address; a slug that is taken, too long or not allowed on this domain; a `domainId` that is not one of the business's verified domains; a field this body does not take (`utmTerm` included).\n- 403 the key's owner lacks **Manage ad tracking**, or ad tracking is off for the business.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAttributionLink"
+              },
+              "examples": {
+                "episode": {
+                  "summary": "A podcast episode",
+                  "value": {
+                    "destination": "https://example.com/book",
+                    "title": "Podcast episode 16",
+                    "utmSource": "youtube",
+                    "utmCampaign": "podcast",
+                    "utmMedium": "organic",
+                    "utmContent": "ep16",
+                    "slug": "ep16"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The same link was already saved. Nothing was written.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttributionLink"
+                    },
+                    "existing": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              },
+              "Idempotent-Replayed": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true"
+                  ]
+                },
+                "description": "Present when this answer is the record an earlier request already made, nothing new was written"
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttributionLink"
+                    },
+                    "existing": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": "6b1f2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+                    "title": "Podcast episode 16",
+                    "destination": "https://example.com/book",
+                    "fullUrl": "https://example.com/book?utm_source=youtube&utm_medium=organic&utm_campaign=podcast&utm_content=ep16",
+                    "shortUrl": "https://go.example.com/ep16",
+                    "slugHost": "go.example.com",
+                    "slug": "ep16",
+                    "utmSource": "youtube",
+                    "utmMedium": "organic",
+                    "utmCampaign": "podcast",
+                    "utmContent": "ep16",
+                    "utmTerm": null,
+                    "clicks": 0,
+                    "createdAt": "2026-12-17T15:00:00.000Z"
+                  },
+                  "existing": false
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -13418,7 +13752,7 @@
         ],
         "operationId": "getCustomMetricValues",
         "summary": "Get a custom metric's values",
-        "description": "What the metric adds up to over some days, grouped like the Ad Tracking table. The numbers are the metric's column in the table for the same saved view, days, attribution model, day anchor and currency: its `total` (the TOTAL row) and its value per row, ranked by value, blanks last, at most 1,000 rows (`moreRows` counts the rest).\n\nDays are calendar days, YYYY-MM-DD, both counted whole, as the table's date picker counts them. Up to 731 days a request.\n\n**Authentication:** the `metrics:read` scope **and** `attribution:read`, and the key's owner needs Ad Tracking's **View** permission.\n\n**Refusals:** 400 a time instead of a day, an end before the start, more than 731 days, an unknown parameter, a metric that is turned off (\"\\\"CPL\\\" is turned off, so it has no values. Turn it back on first.\"); 403 a key without `attribution:read`; 404 \"Custom metric not found\", \"That saved view is not in this business\".",
+        "description": "What the metric adds up to over some days, grouped like the Ad Tracking table. The numbers are the metric's column in the table for the same saved view, days, attribution model, day anchor and currency: its `total` (the TOTAL row) and its value per row, ranked by value, blanks last, at most 1,000 rows (`moreRows` counts the rest).\n\nDays are calendar days, YYYY-MM-DD, both counted whole, as the table's date picker counts them. Up to 731 days a request.\n\n**Authentication:** the `metrics:read` scope **and** `attribution:read`, and the key's owner needs Ad Tracking's **View** permission. A metric built on a Sales Capacity number (such as `{capacity-used-rate}`) also needs `appointments:read`, and the owner needs the Sales Dashboard's **View all reps** permission. Without them it reads `null`. For capacity on its own, or per rep, use [Get Sales Capacity](/api-reference/endpoint/get-sales-capacity).\n\n**Refusals:** 400 a time instead of a day, an end before the start, more than 731 days, an unknown parameter, a metric that is turned off (\"\\\"CPL\\\" is turned off, so it has no values. Turn it back on first.\"); 403 a key without `attribution:read`; 404 \"Custom metric not found\", \"That saved view is not in this business\".",
         "security": [
           {
             "BearerAuth": []
@@ -27921,6 +28255,483 @@
                   "error": {
                     "code": "NOT_FOUND",
                     "message": "Calendar not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        }
+      }
+    },
+    "/api/v1/businesses/{businessId}/calendars/capacity": {
+      "get": {
+        "tags": [
+          "Calendars"
+        ],
+        "operationId": "getSalesCapacity",
+        "summary": "Get Sales Capacity",
+        "description": "How booked your sales team is over some days, for the team and for each rep: the same numbers as the [Sales Capacity tab](/sales/sales-capacity), in hours.\n\nDays are calendar days in the business's time zone, YYYY-MM-DD, both counted whole. Up to 366 days a request. When the days include today, `next` also answers the tab's next 48, 72 and 96 hours, counted from now.\n\nA number is never a guess. When the days cannot be read whole, `team` is `null`, `reps` is empty, and `blank` says why. Capacity is read up to 13 days ahead, so a range that ends later is blank. So is one that starts before Cortana began its daily reading of your team's hours.\n\n**Authentication:** the `appointments:read` scope, and the key's owner needs the Sales Dashboard's **View all reps** permission.\n\n**Refusals:** 400 a date that is not YYYY-MM-DD, an end before the start, more than 366 days, or another query parameter; 403 a key without `appointments:read`, or an owner who cannot see every rep.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "businessId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The business ID"
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "First day, YYYY-MM-DD",
+            "required": true
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Last day, YYYY-MM-DD, counted whole",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The team's and each rep's capacity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SalesCapacity"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "examples": {
+                  "past": {
+                    "summary": "Last week",
+                    "value": {
+                      "data": {
+                        "startDate": "2026-11-30",
+                        "endDate": "2026-12-06",
+                        "days": 7,
+                        "team": {
+                          "totalPossibleHours": 72.5,
+                          "bookedHours": 31,
+                          "openHours": 36.0,
+                          "usedRate": 0.42758620689655175,
+                          "callsThatFit": 72,
+                          "calls": 62
+                        },
+                        "reps": [
+                          {
+                            "name": "Ben Ortiz",
+                            "repUnknown": false,
+                            "totalPossibleHours": 32.5,
+                            "bookedHours": 13,
+                            "openHours": 16.5,
+                            "usedRate": 0.4,
+                            "callsThatFit": 33,
+                            "calls": 26
+                          },
+                          {
+                            "name": "Sarah Lee",
+                            "repUnknown": false,
+                            "totalPossibleHours": 40,
+                            "bookedHours": 18,
+                            "openHours": 19.5,
+                            "usedRate": 0.45,
+                            "callsThatFit": 39,
+                            "calls": 36
+                          }
+                        ],
+                        "next": null,
+                        "blank": null,
+                        "nextBlank": null
+                      }
+                    }
+                  },
+                  "current": {
+                    "summary": "This week, with the next hours",
+                    "value": {
+                      "data": {
+                        "startDate": "2026-12-07",
+                        "endDate": "2026-12-13",
+                        "days": 7,
+                        "team": {
+                          "totalPossibleHours": 72.5,
+                          "bookedHours": 31,
+                          "openHours": 36.0,
+                          "usedRate": 0.42758620689655175,
+                          "callsThatFit": 72,
+                          "calls": 62
+                        },
+                        "reps": [
+                          {
+                            "name": "Ben Ortiz",
+                            "repUnknown": false,
+                            "totalPossibleHours": 32.5,
+                            "bookedHours": 13,
+                            "openHours": 16.5,
+                            "usedRate": 0.4,
+                            "callsThatFit": 33,
+                            "calls": 26
+                          },
+                          {
+                            "name": "Sarah Lee",
+                            "repUnknown": false,
+                            "totalPossibleHours": 40,
+                            "bookedHours": 18,
+                            "openHours": 19.5,
+                            "usedRate": 0.45,
+                            "callsThatFit": 39,
+                            "calls": 36
+                          }
+                        ],
+                        "next": [
+                          {
+                            "hours": 48,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-09T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 29,
+                              "bookedHours": 16.5,
+                              "openHours": 11.5,
+                              "usedRate": 0.5689655172413793,
+                              "callsThatFit": 23,
+                              "calls": 33
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 13,
+                                "bookedHours": 7.5,
+                                "openHours": 5,
+                                "usedRate": 0.5769230769230769,
+                                "callsThatFit": 10,
+                                "calls": 15
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 16,
+                                "bookedHours": 9,
+                                "openHours": 6.5,
+                                "usedRate": 0.5625,
+                                "callsThatFit": 13,
+                                "calls": 18
+                              }
+                            ]
+                          },
+                          {
+                            "hours": 72,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-10T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 43.5,
+                              "bookedHours": 22.0,
+                              "openHours": 19.5,
+                              "usedRate": 0.5057471264367817,
+                              "callsThatFit": 39,
+                              "calls": 44
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 19.5,
+                                "bookedHours": 9.5,
+                                "openHours": 9,
+                                "usedRate": 0.48717948717948717,
+                                "callsThatFit": 18,
+                                "calls": 19
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 24,
+                                "bookedHours": 12.5,
+                                "openHours": 10.5,
+                                "usedRate": 0.5208333333333334,
+                                "callsThatFit": 21,
+                                "calls": 25
+                              }
+                            ]
+                          },
+                          {
+                            "hours": 96,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-11T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 58,
+                              "bookedHours": 27.0,
+                              "openHours": 28,
+                              "usedRate": 0.46551724137931033,
+                              "callsThatFit": 56,
+                              "calls": 54
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 26,
+                                "bookedHours": 11.5,
+                                "openHours": 13,
+                                "usedRate": 0.4423076923076923,
+                                "callsThatFit": 26,
+                                "calls": 23
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 32,
+                                "bookedHours": 15.5,
+                                "openHours": 15,
+                                "usedRate": 0.484375,
+                                "callsThatFit": 30,
+                                "calls": 31
+                              }
+                            ]
+                          }
+                        ],
+                        "blank": null,
+                        "nextBlank": null
+                      }
+                    }
+                  },
+                  "blank": {
+                    "summary": "Days it cannot read yet",
+                    "value": {
+                      "data": {
+                        "startDate": "2026-12-07",
+                        "endDate": "2027-01-31",
+                        "days": 56,
+                        "team": null,
+                        "reps": [],
+                        "next": [
+                          {
+                            "hours": 48,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-09T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 29,
+                              "bookedHours": 16.5,
+                              "openHours": 11.5,
+                              "usedRate": 0.5689655172413793,
+                              "callsThatFit": 23,
+                              "calls": 33
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 13,
+                                "bookedHours": 7.5,
+                                "openHours": 5,
+                                "usedRate": 0.5769230769230769,
+                                "callsThatFit": 10,
+                                "calls": 15
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 16,
+                                "bookedHours": 9,
+                                "openHours": 6.5,
+                                "usedRate": 0.5625,
+                                "callsThatFit": 13,
+                                "calls": 18
+                              }
+                            ]
+                          },
+                          {
+                            "hours": 72,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-10T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 43.5,
+                              "bookedHours": 22.0,
+                              "openHours": 19.5,
+                              "usedRate": 0.5057471264367817,
+                              "callsThatFit": 39,
+                              "calls": 44
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 19.5,
+                                "bookedHours": 9.5,
+                                "openHours": 9,
+                                "usedRate": 0.48717948717948717,
+                                "callsThatFit": 18,
+                                "calls": 19
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 24,
+                                "bookedHours": 12.5,
+                                "openHours": 10.5,
+                                "usedRate": 0.5208333333333334,
+                                "callsThatFit": 21,
+                                "calls": 25
+                              }
+                            ]
+                          },
+                          {
+                            "hours": 96,
+                            "from": "2026-12-07T14:00:00.000Z",
+                            "to": "2026-12-11T14:00:00.000Z",
+                            "team": {
+                              "totalPossibleHours": 58,
+                              "bookedHours": 27.0,
+                              "openHours": 28,
+                              "usedRate": 0.46551724137931033,
+                              "callsThatFit": 56,
+                              "calls": 54
+                            },
+                            "reps": [
+                              {
+                                "name": "Ben Ortiz",
+                                "repUnknown": false,
+                                "totalPossibleHours": 26,
+                                "bookedHours": 11.5,
+                                "openHours": 13,
+                                "usedRate": 0.4423076923076923,
+                                "callsThatFit": 26,
+                                "calls": 23
+                              },
+                              {
+                                "name": "Sarah Lee",
+                                "repUnknown": false,
+                                "totalPossibleHours": 32,
+                                "bookedHours": 15.5,
+                                "openHours": 15,
+                                "usedRate": 0.484375,
+                                "callsThatFit": 30,
+                                "calls": 31
+                              }
+                            ]
+                          }
+                        ],
+                        "blank": {
+                          "reason": "estimated",
+                          "message": "Some of these days fall outside Sales Capacity's daily reading (before it began, or more than 13 days from today), so they could only be estimated. Ask for days inside it."
+                        },
+                        "nextBlank": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Request limit per window"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Remaining requests in window"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Unix timestamp when window resets"
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Unique request id for support"
+              }
+            }
+          },
+          "400": {
+            "description": "A bad range, or another query parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "dates": {
+                    "summary": "Not calendar days",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_ERROR",
+                        "message": "startDate and endDate must be calendar days as YYYY-MM-DD, with endDate on or after startDate."
+                      }
+                    }
+                  },
+                  "long": {
+                    "summary": "More than 366 days",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_ERROR",
+                        "message": "Ask for at most 366 days per request; ask for a longer stretch one period at a time."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "The key does not hold `appointments:read`, or its owner cannot see every rep",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "scope": {
+                    "summary": "The key has no Appointments read",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Insufficient scope. Required: appointments:read"
+                      }
+                    }
+                  },
+                  "reps": {
+                    "summary": "The owner cannot see every rep",
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "Sales Capacity shows every rep's hours, so it is read only for a person who can see every rep in Cortana (Sales Dashboard: \"View all reps\"). Nothing was read."
+                      }
+                    }
                   }
                 }
               }
@@ -54796,6 +55607,220 @@
           }
         }
       },
+      "SalesCapacityHours": {
+        "type": "object",
+        "description": "Capacity in hours",
+        "properties": {
+          "totalPossibleHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Working hours minus blocked time. The tab calls this available hours. `null` when no hours are known."
+          },
+          "bookedHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Hours of sales calls booked, for reps whose hours are known"
+          },
+          "openHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Free time a sales call still fits in"
+          },
+          "usedRate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Booked hours divided by total possible hours, as a ratio: `0.45` is 45%"
+          },
+          "callsThatFit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many more sales calls fit in the open hours"
+          },
+          "calls": {
+            "type": "integer",
+            "description": "Sales calls in these days, or starting in this window"
+          }
+        }
+      },
+      "SalesCapacityRep": {
+        "type": "object",
+        "description": "One rep's capacity in hours",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The rep's name as the tab shows it: their email when there is no name"
+          },
+          "repUnknown": {
+            "type": "boolean",
+            "description": "`true` when a calendar's rep could not be found. `name` then says which calendar."
+          },
+          "totalPossibleHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Working hours minus blocked time. The tab calls this available hours. `null` when no hours are known."
+          },
+          "bookedHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Hours of sales calls booked, for reps whose hours are known"
+          },
+          "openHours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Free time a sales call still fits in"
+          },
+          "usedRate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Booked hours divided by total possible hours, as a ratio: `0.45` is 45%"
+          },
+          "callsThatFit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How many more sales calls fit in the open hours"
+          },
+          "calls": {
+            "type": "integer",
+            "description": "Sales calls in these days, or starting in this window"
+          }
+        }
+      },
+      "SalesCapacity": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "days": {
+            "type": "integer"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SalesCapacityHours"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The whole sales team. `null` when the days cannot be read whole: `blank` says why."
+          },
+          "reps": {
+            "type": "array",
+            "description": "One entry per rep. Their hours and calls add up to the team.",
+            "items": {
+              "$ref": "#/components/schemas/SalesCapacityRep"
+            }
+          },
+          "next": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "The next 48, 72 and 96 hours, counted from now. `null` unless the days include today.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hours": {
+                  "type": "integer",
+                  "enum": [
+                    48,
+                    72,
+                    96
+                  ]
+                },
+                "from": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "to": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "team": {
+                  "$ref": "#/components/schemas/SalesCapacityHours"
+                },
+                "reps": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SalesCapacityRep"
+                  }
+                }
+              }
+            }
+          },
+          "blank": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Why `team` is `null`. `null` when it is not.",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "estimated",
+                  "no_hours",
+                  "no_sales_calendars",
+                  "call_cap"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "The reason in plain words"
+              }
+            }
+          },
+          "nextBlank": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Why `next` is `null` although the days include today. `null` otherwise.",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "no_hours",
+                  "no_sales_calendars",
+                  "call_cap",
+                  "estimated",
+                  "read_failed"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "The reason in plain words"
+              }
+            }
+          }
+        }
+      },
       "BookingLeadContact": {
         "type": "object",
         "properties": {
@@ -59481,6 +60506,236 @@
             }
           }
         }
+      },
+      "AttributionLink": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "6b1f2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Label**",
+            "example": "Podcast episode 16"
+          },
+          "destination": {
+            "type": "string",
+            "description": "The page the link sends people to",
+            "example": "https://example.com/book"
+          },
+          "fullUrl": {
+            "type": "string",
+            "description": "The destination with its UTM values",
+            "example": "https://example.com/book?utm_source=youtube&utm_medium=organic&utm_campaign=podcast&utm_content=ep16"
+          },
+          "shortUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The short link to share",
+            "example": "https://go.example.com/ep16"
+          },
+          "slugHost": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The tracking domain the short link lives on",
+            "example": "go.example.com"
+          },
+          "slug": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The short link's ending",
+            "example": "ep16"
+          },
+          "utmSource": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Source**",
+            "example": "youtube"
+          },
+          "utmMedium": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Medium**",
+            "example": "organic"
+          },
+          "utmCampaign": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Campaign**",
+            "example": "podcast"
+          },
+          "utmContent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The builder's **Ad**",
+            "example": "ep16"
+          },
+          "utmTerm": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`utm_term`. The builder does not set it, so it is usually null",
+            "example": null
+          },
+          "clicks": {
+            "type": "integer",
+            "description": "Clicks on the short link",
+            "example": 42
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-17T15:00:00.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "destination",
+          "fullUrl",
+          "shortUrl",
+          "slugHost",
+          "slug",
+          "utmSource",
+          "utmMedium",
+          "utmCampaign",
+          "utmContent",
+          "utmTerm",
+          "clicks",
+          "createdAt"
+        ]
+      },
+      "AttributionLinkDomains": {
+        "type": "object",
+        "description": "Where a new link can live",
+        "properties": {
+          "verified": {
+            "type": "array",
+            "description": "The business's verified tracking domains: `id` is the `domainId` a new link takes",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "domain": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "domain"
+              ]
+            }
+          },
+          "defaultSlugHost": {
+            "type": "string",
+            "description": "The host a new short link lands on",
+            "example": "go.example.com"
+          },
+          "defaultDomainId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The `id` of the business's own verified domain a new link lands on; null when it lands on a white-label or shared host"
+          },
+          "customSlugAllowed": {
+            "type": "boolean",
+            "description": "A chosen `slug` is possible: only on a domain the business verified as its own"
+          },
+          "pendingDomain": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The business's own domain while it waits to be verified (new links land on `defaultSlugHost` until then)"
+          }
+        },
+        "required": [
+          "verified",
+          "defaultSlugHost",
+          "defaultDomainId",
+          "customSlugAllowed",
+          "pendingDomain"
+        ]
+      },
+      "CreateAttributionLink": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "The page the link sends people to. `https://` is added when it is left out.",
+            "example": "https://example.com/book"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "The builder's **Label**",
+            "example": "Podcast episode 16"
+          },
+          "utmSource": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The builder's **Source**",
+            "example": "youtube"
+          },
+          "utmCampaign": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The builder's **Campaign**",
+            "example": "podcast"
+          },
+          "utmMedium": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The builder's **Medium**",
+            "example": "organic"
+          },
+          "utmContent": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "The builder's **Ad**",
+            "example": "ep16"
+          },
+          "slug": {
+            "type": "string",
+            "maxLength": 12,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "The short link's ending: letters, numbers, `-` and `_`. Only on a domain the business verified as its own (`domains.customSlugAllowed`). Without one, the ending is generated.",
+            "example": "ep16"
+          },
+          "domainId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of `domains.verified`: the domain the short link lives on. Without one, the business's default."
+          }
+        },
+        "required": [
+          "destination"
+        ]
       }
     },
     "responses": {

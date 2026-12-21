@@ -69,3 +69,15 @@ It's so good at tracking that even if you try to hide in an Incognito tab on Saf
 <Tip>
   Stuck on a specific form embed? Reach out to our support team in the bottom right of the dashboard and we'll help you get your URL parameters mapped out.
 </Tip>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="A booking reads Direct, but the person clicked my ad minutes before">
+    A booking widget from another tool, embedded on your page, runs in its own iframe. The pixel sees the ad visit but never the email or phone typed into the widget, so nothing ties that visit to the person who booked. It often starts the day you switch booking tools.
+
+    **Fix:** set the booking tool's redirect after booking to your thank-you page, with the email and phone in the URL, as in [Setting Up Redirects for iFrames](#setting-up-redirects-for-iframes). Save it on every calendar or event type you use, not just one.
+
+    Then make a test booking and read the thank-you page's address: one `?`, your email in it, and no leftover `{{` placeholder.
+  </Accordion>
+</AccordionGroup>
