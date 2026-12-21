@@ -58,14 +58,24 @@ When a tool is connected, its button changes. It often says **Manage**. With sev
 
 ## When a connection stops working
 
-{/* last-verified: 2026-12-14 · src/lib/integration-health/use-reconnect-notice.ts, notice-words.ts (noticeBannerLine). The notice email and Slack message are off (CUSTOMER_NOTICES_LIVE=false): not documented. */}
+{/* last-verified: 2026-12-21 · src/lib/integration-health/use-reconnect-notice.ts, notice-words.ts, notice-send.server.ts, reminder-ladder.ts, notification-recipient.ts. The notice email is live since 2026-12-20. */}
 
 A red bar shows at the top of Cortana. It names the tool and what stopped. For example: **Stripe disconnected, so new sales are not reaching Cortana.**
 
-1. Click **Reconnect Stripe →** in the bar.
+You also get an email. It starts with **Hey, I need 20 seconds and 3 clicks from you!**
+
+1. Click **Reconnect Stripe →** in the bar or in the email.
 2. Finish the reconnect. That tool's guide below shows how.
 
 If several tools stopped, the bar names them and says **Reconnect them →**.
+
+When the tool works again, you get one more email. It starts with **All set!**
+
+<Accordion title="Who gets the email, and how often">
+  It goes to the business's email. If the agency owner has a different email, it goes there too.
+
+  You get it when the tool disconnects. If it is still off, you get it again on day 2 and day 7. After that, only the red bar stays.
+</Accordion>
 
 ## Connecting Your Data Sources
 
@@ -117,7 +127,15 @@ The card now shows **Manage (1)**. Click it to see your **GoHighLevel Subaccount
 
 <AccordionGroup>
   <Accordion title="The card button turns amber or red">
-    The connection needs attention. Open **Manage**. A sub-account may say the token is invalid. Click **Reconnect** on it and paste a fresh Private Integration Token.
+    {/* last-verified: 2026-12-21 · src/lib/integration-health/ghl-contact-notice.ts, src/components/integrations/GHLAccountsManager.tsx */}
+
+    The connection needs attention. Open **Manage**. The sub-account says why:
+
+    - **Needs permission:** GoHighLevel blocked contact updates. If you use a private token, open **Settings > Private Integrations** in GoHighLevel. Edit the integration and turn on contact access. No private token? Click **More actions** on the sub-account, then **Re-authorize app**.
+    - **Inactive:** the sub-account is off in GoHighLevel. Ask your agency admin to turn it back on.
+    - **Token rejected:** click **Update token** or **Reconnect** on the sub-account. Paste a fresh Private Integration Token.
+
+    **Needs permission** and **Inactive** are about updates Cortana sends to GoHighLevel. They don't mean your new leads stopped coming in.
   </Accordion>
   <Accordion title="Stop Cortana from adding leads to GoHighLevel">
     {/* last-verified: 2026-12-19 against the app code (merged, not yet on production). Sources: src/components/integrations/ghl-cortana-sync-switch.tsx; src/lib/ghl/cortana-sync-connection.ts; src/lib/ghl/contact-copies.ts; src/lib/ghl/cortana-sync-business-gate.ts. App route: Settings, Integrations, GoHighLevel, Manage. */}
@@ -2080,6 +2098,16 @@ To take it off later, open the card again. Click **Remove Configuration**.
 
 Only people who can manage integrations can see or change these keys. When you open the card again, the **Auth Token** box is empty. It says **A token is saved. Leave this blank to keep it.**
 
+<Accordion title="A lead replied STOP. What happens?">
+  {/* last-verified: 2026-12-21 · src/lib/messaging/carrier-keywords.ts, text-permission.ts */}
+
+  Cortana stops texting that person from every number your business has. It is not only the number they replied to.
+
+  They can text **START** to get your texts again. **START** does not undo a Do Not Disturb or Do Not Contact that you set yourself.
+
+  Cortana does not copy a STOP on Twilio into GoHighLevel.
+</Accordion>
+
 ### Connecting Email
 
 The **Email** card lets your AI agents send email to your customers.
@@ -2117,7 +2145,7 @@ The full guide is in [Using Claw from Slack](/claw/slack).
 
 ### Connecting OpenAI
 
-This card is optional. Sign in with the ChatGPT plan you already pay for, and your sales call insights, your ad images, your Cortana agent and, without a Claude plan, your AI Media Buyer run on it with no charge to your wallet. Or save your own OpenAI API key.
+This card is optional. Sign in with the ChatGPT plan you already pay for, and your sales call insights, your ad images and your Cortana agent run on it with no charge to your wallet. Or save your own OpenAI API key.
 
 **How it connects:** sign in with ChatGPT and approve the code it shows. An API key is the other way.
 
