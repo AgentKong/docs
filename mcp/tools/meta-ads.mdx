@@ -208,7 +208,7 @@ Changes your account. Needs **ads:manage**.
 | `lifetimeBudgetCents` | number | No | Campaign lifetime budget; needs `startTime` and `stopTime` |
 | `bidStrategy` | enum | No | `LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP`, or `LOWEST_COST_WITH_MIN_ROAS` |
 | `bidAmountCents` | number | No | Required for a bid cap or cost cap |
-| `minRoasFloor` | number | No | Required for minimum ROAS (1000 = 1.0x) |
+| `minRoas` | number | No | The lowest return on ad spend, in plain times (2 = at least 2 back for every 1 spent). Required for `LOWEST_COST_WITH_MIN_ROAS` |
 | `spendCapCents` | number | No | A spend cap for the campaign |
 | `startTime` / `stopTime` | string | No | ISO-8601 |
 | `promotedObject` | object | No | What the campaign promotes |
@@ -233,7 +233,8 @@ Changes your account. Needs **ads:manage**.
 | `parentIsCbo` | boolean | Yes | `true` when the campaign holds the budget (then no ad set budget) |
 | `dailyBudgetCents` / `lifetimeBudgetCents` | number | No | The ad set budget (required under an ABO campaign) |
 | `bidStrategy` | enum | No | As in `create_campaign` |
-| `bidAmountCents` / `minRoasFloor` | number | No | For capped bid strategies |
+| `bidAmountCents` | number | No | Required for a bid cap or cost cap |
+| `minRoas` | number | No | The lowest return on ad spend, in plain times (2 = at least 2 back for every 1 spent). Required for `LOWEST_COST_WITH_MIN_ROAS` |
 | `promotedObject` | object | No | The pixel and event, e.g. `{ pixel_id, custom_event_type: "LEAD" }`. Required for conversion, value, and lead goals |
 | `startTime` / `stopTime` | string | No | ISO-8601 |
 | `destinationType` | string | No | e.g. `MESSENGER` for click-to-Messenger |
@@ -660,7 +661,7 @@ Changes your account. Needs **ads:manage**.
 | --- | --- | --- | --- |
 | `entityId` | string | Yes | The campaign, ad set, or ad |
 | `entityType` | enum | Yes | `campaign`, `ad_set`, or `ad` |
-| `fields` | object | Yes | Any of `name`, `status` (`ACTIVE`, `PAUSED`, `ARCHIVED`; never `DELETED`), `dailyBudgetCents`, `lifetimeBudgetCents`, `targeting`, `bidStrategy`, `bidAmountCents`, `minRoasFloor` |
+| `fields` | object | Yes | Any of `name`, `status` (`ACTIVE`, `PAUSED`, `ARCHIVED`; never `DELETED`), `dailyBudgetCents`, `lifetimeBudgetCents`, `targeting`, `bidStrategy`, `bidAmountCents`, `minRoas` |
 
 **Returns:** what changed.
 
