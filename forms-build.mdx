@@ -1,6 +1,6 @@
 ---
 title: "2) Build your form"
-description: "Add questions, pick from 31 kinds, split them over pages, send each person down their own path, and take a payment or a booking inside the form."
+description: "Add questions, pick from 32 kinds, split them over pages, send each person down their own path, and take a payment or a booking inside the form."
 ---
 
 {/* last-verified: 2026-11-16 · 2026-12-01: the "This changed since you opened it" notice and its Reload, against the app's code · route: /business/[businessId]/forms/[formId] */}
@@ -43,7 +43,7 @@ Each page has its own **Add question** button, under its list of questions. Clic
   <img src="/images/forms/build/02-add-question.png" alt="The builder's left column with the Add question button under the first page highlighted, below the list of that page's questions." />
 </Frame>
 
-A box opens, headed **Add a question**, with the line *Pick what you want to ask for. You can change it later.* Thirty-one kinds are grouped into nine sections, and each one says what it is for underneath its name.
+A box opens, headed **Add a question**, with the line *Pick what you want to ask for. You can change it later.* Thirty-two kinds are grouped into nine sections, and each one says what it is for underneath its name.
 
 The search box at the top is already active, so just start typing. It searches the names and the descriptions, so `money` finds **Currency** and `NPS` finds **Opinion scale**. Click one and the box closes. The question is added at the bottom of that page.
 
@@ -64,6 +64,30 @@ Your new question arrives with a stand-in title, such as **Your name** or **Choo
 
   The bin deletes the question there and then, with no confirmation step and no undo.
 </Warning>
+
+### Add a tick box for texts
+
+{/* last-verified: 2026-12-24 against src/lib/forms/field-catalog.ts, src/components/form-editor/question-preview.tsx, src/components/ui/rich-text-link-panel.tsx and Twilio's own error pages. If the picker's question for this changes, change step 1 here and the line under the SMS note on cal-calendars. */}
+
+Do you text people? Ask them first. US phone companies look for this box before they [approve your texts](/platform/business/sms-approval).
+
+1. Go to the page that asks for their phone number. Click **Add question** and pick **Terms checkbox**.
+2. In the middle column, swap the text under its title for this line. Change the parts in [brackets]:
+
+   ```text Line beside the tick box wrap
+   Get [what you text about] by text from [your legal business name]. Up to [number] msgs per month. Message and data rates may apply. Reply STOP to opt out, HELP for help. Privacy Policy. Terms and Conditions.
+   ```
+
+3. Select the words **Privacy Policy** and click the **Link** icon. Paste the page's address. Click **Add link**.
+4. Do the same for **Terms and Conditions**.
+5. Leave **Required** off. People must be able to say no.
+
+<Frame caption="The tick box on a form.">
+  <img className="block dark:hidden" src="/images/forms/build/23-tick-box-for-texts.png" alt="A form called Book a cake tasting, with a name question and a phone number question. Under them is an empty tick box, marked. The line beside it reads: Get booking reminders by text from Bloom Bakery LLC. Up to 4 msgs per month. Message and data rates may apply. Reply STOP to opt out, HELP for help. Privacy Policy and Terms and Conditions are links." />
+  <img className="hidden dark:block" src="/images/forms/build/23-tick-box-for-texts-dark.png" alt="A form called Book a cake tasting, with a name question and a phone number question. Under them is an empty tick box, marked. The line beside it reads: Get booking reminders by text from Bloom Bakery LLC. Up to 4 msgs per month. Message and data rates may apply. Reply STOP to opt out, HELP for help. Privacy Policy and Terms and Conditions are links." />
+</Frame>
+
+Use this box for texts only. Email, calls and offers each need their own box.
 
 ## 3. Change one question's settings
 
@@ -324,7 +348,7 @@ Answer the last page and press the tick. The preview shows your ending screen an
   To test those, open the real page. [Share your form](/forms-share) covers that.
 </Warning>
 
-## The 31 question types
+## The 32 question types
 
 <AccordionGroup>
   <Accordion title="Every question type, in the nine groups the picker uses">
@@ -341,6 +365,7 @@ Answer the last page and press the tick. The preview shows your ending screen an
     | | **Multiple choice** | Pick any number. |
     | | **Dropdown** | One answer out of many. |
     | | **Yes / No** | A two-way question, using the words **Yes** and **No**. For your own wording use **Single choice**. |
+    | | **Terms checkbox** | One box to tick, with your own words beside it. It starts empty. Links work. Use one to [ask before you text people](#add-a-tick-box-for-texts). |
     | | **Picture choice** | Choose by image. Each choice has its picture. |
     | | **Ranking** | Put the choices in order. |
     | | **Matrix** | One answer per row, in a grid of rows and columns. |

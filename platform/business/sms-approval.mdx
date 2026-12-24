@@ -1,0 +1,296 @@
+---
+title: "Get your SMS approved (A2P)"
+sidebarTitle: "SMS approval (A2P)"
+description: "How to pass the US check for business texts (A2P 10DLC) in Cortana: the words your privacy policy and terms page need, the forms to send, what it costs, and how to fix a rejection."
+---
+
+{/* last-verified: 2026-12-24 · app route: /business/<businessId>/settings?tab=phone → SMS / Green Bubble → A2P · checked against src/components/settings/a2p-registration-tab.tsx, a2p-setup-wizard.tsx, a2p-campaign-wizard.tsx, src/schema/a2p-campaign.schema.ts, src/lib/pricing/cost-registry.ts, src/lib/twilio/sub-account.service.ts, src/lib/forms/field-catalog.ts, and Twilio's own error pages 30540 to 30990. Re-check "Phone numbers and your ads" when what Cortana sends to ad platforms changes. The tick box steps are on forms-build. */}
+
+US phone companies check a business before it can send texts. This check is called **A2P**. Until you pass, your texts to US numbers are blocked.
+
+You send three forms from Cortana. Reviewers read them. They open your website too, so start there.
+
+<Note>
+  **Before you start**
+
+  - Your legal business name and tax number.
+  - An email address on your own website's domain. Gmail can get you rejected.
+  - A website anyone can open. It says who you are and what you sell.
+  - Money in your wallet. See [What it costs](#what-it-costs).
+</Note>
+
+## 1. Get your web pages ready
+
+Reviewers check three things:
+
+- Your privacy policy.
+- Your terms page.
+- The form where people give you their number. It needs a tick box for texts. [Add it to your form or calendar](/forms-build#add-a-tick-box-for-texts).
+
+Copy the words below for your two pages. Change the parts in [brackets].
+
+### Your privacy policy
+
+It must name your business. Then add this sentence:
+
+```text Privacy policy wrap
+[Your legal business name] doesn't share mobile numbers or text message consent with third parties or affiliates for marketing or promotional purposes.
+```
+
+Does your policy list data you share? Say there that mobile numbers and text consent are left out.
+
+<Warning>
+  **Only write it if it is true.** Do you send conversions or audiences to ads from Cortana? Phone numbers go with them. Read [Phone numbers and your ads](#phone-numbers-and-your-ads) first.
+</Warning>
+
+### Your terms page
+
+Give it its own page. It can't share a page with your privacy policy. Add this part:
+
+```text Terms page wrap
+Text messages from [your legal business name]
+
+[Your legal business name] sends [what you text about, such as booking reminders]. Up to [number] messages a month.
+Message and data rates may apply.
+For help, reply HELP or email [your email].
+Reply STOP to stop getting texts.
+Carriers are not liable for delayed or undelivered messages.
+```
+
+## 2. Buy a number
+
+1. Open your business. Click **Settings**.
+2. Open the **Phone / iMessage** tab. Pick **SMS / Green Bubble**.
+3. Click **Purchase Number**. Buy a US **Local** number. Toll-free numbers have a different check.
+
+Is your number there already? Go to step 3.
+
+## 3. Send your business details
+
+1. Click **A2P**, beside **Numbers**.
+2. Click **Create Profile**.
+3. Fill in the form. Use the name and address your tax papers show.
+4. Click **Initialize A2P** at the bottom of the form.
+
+<Frame caption="The A2P tab, before you start.">
+  <img className="block dark:hidden" src="/images/platform/sms-approval/01-create-your-profile.png" alt="The SMS / Green Bubble page with three boxes: Phone Numbers 1, A2P Status NOT_REGISTERED and Sub-Account ACTIVE. The A2P tab beside Numbers is marked 1. Under A2P 10DLC Registration, the Secondary Customer Profile card has a Create Profile button, marked 2. The Brand Registration card below says Complete Step 1 first to create a Brand." />
+  <img className="hidden dark:block" src="/images/platform/sms-approval/01-create-your-profile-dark.png" alt="The SMS / Green Bubble page with three boxes: Phone Numbers 1, A2P Status NOT_REGISTERED and Sub-Account ACTIVE. The A2P tab beside Numbers is marked 1. Under A2P 10DLC Registration, the Secondary Customer Profile card has a Create Profile button, marked 2. The Brand Registration card below says Complete Step 1 first to create a Brand." />
+</Frame>
+
+The answer usually takes 1 to 2 business days. Click **Refresh** to check.
+
+Not approved? The card says why. Click **Resubmit**, then **Continue**. Fix it and send it again.
+
+## 4. Register your brand
+
+Your brand is your business on the phone companies' list.
+
+1. Click **Create Brand**. The button comes on after step 3 is approved.
+2. Pick your brand type and company type.
+3. Tick the fee box. Click **Create**.
+
+| Brand type | Pick it if |
+| --- | --- |
+| **Low-Volume Standard** | You have a business tax number. You send fewer than 6,000 message parts a day. |
+| **Standard** | You have a business tax number. You send more than that. |
+| **Sole Proprietor** | You have no business tax number. Only for the US and Canada. |
+
+One long text counts as a few message parts.
+
+Wait for the green box, **A2P Brand Registered**.
+
+## 5. Send your campaign
+
+Your campaign tells reviewers who you text, and why.
+
+<Warning>
+  **Each time you submit, \$20 leaves your wallet.** Sending it again costs \$20 again. So get step 1 right first.
+</Warning>
+
+1. Click **New Campaign**. Pick a use case and your number. Click **Create Campaign**.
+2. Fill in **Campaign Details**. The table below helps.
+3. Click **Next**. Check your number. Click **Next** again.
+4. Read every answer. Click **Submit Registration**.
+
+<Frame caption="The first page of the campaign form, filled in.">
+  <img className="block dark:hidden" src="/images/platform/sms-approval/02-fill-in-the-campaign.png" alt="The A2P 10DLC Campaign Registration form on Step 1 of 3: Campaign Details, marked 2. It shows Campaign Use Case set to ACCOUNT NOTIFICATION, then Campaign Description, two Message Samples and Opt-In Process, filled in for Bloom Bakery with the same words as the table below." />
+  <img className="hidden dark:block" src="/images/platform/sms-approval/02-fill-in-the-campaign-dark.png" alt="The A2P 10DLC Campaign Registration form on Step 1 of 3: Campaign Details, marked 2. It shows Campaign Use Case set to ACCOUNT NOTIFICATION, then Campaign Description, two Message Samples and Opt-In Process, filled in for Bloom Bakery with the same words as the table below." />
+</Frame>
+
+| Box | What to write | Example |
+| --- | --- | --- |
+| **Campaign Use Case** | What your texts are for. Sending a few kinds? Pick **MIXED**. | ACCOUNT NOTIFICATION |
+| **Campaign Description** | Who texts, who gets the texts, and why. | Bloom Bakery LLC sends booking reminders and links to change the time. They go to people who book a cake tasting on our website. |
+| **Message Samples** | Two texts just as you send them. | Bloom Bakery: Hi [first name], your cake tasting is on [date] at [time]. Reply STOP to opt out. |
+| **Opt-In Process** | Every way people sign up. Link the page with your form. | People book at `https://example.com/book`. They type their phone number and tick an empty box to get texts. The box is optional. Our Privacy Policy and Terms links are beside it. |
+| **Opt-Out Process** | How people stop your texts. | Reply STOP to stop getting texts from Bloom Bakery LLC. |
+| **Help Message** | Your name, a phone or email, and how to stop. | Bloom Bakery LLC: for help, email `hello@example.com`. Reply STOP to opt out. |
+| **Privacy Policy Link** | The full link to that page. | `https://example.com/privacy` |
+| **Terms and Conditions Link** | The full link to that page. | `https://example.com/terms` |
+
+Do your texts have links or phone numbers in them? Tick the box for each one. Show one in your samples too.
+
+## 6. Wait for the answer
+
+Your campaign waits under **Pending Approval**. It usually takes 1 to 2 business days. It can take up to 5.
+
+Approved? It moves to **Active Campaigns**. Your texts can go out.
+
+## If you are rejected
+
+Your campaign moves to **Rejected**. The **Rejection Reason** box says why.
+
+1. Find your reason in the lists below.
+2. Fix your web page or your answer.
+3. Click **Edit & Resubmit**. Check every box. Click **Submit Registration**.
+
+<Frame caption="A rejected campaign, with its reason.">
+  <img className="block dark:hidden" src="/images/platform/sms-approval/03-fix-a-rejected-campaign.png" alt="The A2P tab with the green A2P Brand Registered box. Under Rejected (1) is a campaign card with a red Rejected badge. Its Rejection Reason box, marked 1, says Privacy Policy doesn't say mobile numbers aren't shared. The Edit & Resubmit button is marked 3, with Delete beside it." />
+  <img className="hidden dark:block" src="/images/platform/sms-approval/03-fix-a-rejected-campaign-dark.png" alt="The A2P tab with the green A2P Brand Registered box. Under Rejected (1) is a campaign card with a red Rejected badge. Its Rejection Reason box, marked 1, says Privacy Policy doesn't say mobile numbers aren't shared. The Edit & Resubmit button is marked 3, with Delete beside it." />
+</Frame>
+
+<AccordionGroup>
+  <Accordion title="Rejected for your privacy policy or terms page">
+    | The reason is about | Do this | Twilio code |
+    | --- | --- | --- |
+    | Sharing mobile numbers | Add the sentence from step 1. Then read both pages again. No other line may say numbers are shared. | 30932 |
+    | Your business name | Put your legal business name on both pages. | 30981, 30557 |
+    | The link | Link straight to the page, not your home page. It must open without a sign-in. | 30908, 30882, 30973 |
+    | Too little text | Put the whole page up as text, not as a picture. | 30974, 30976 |
+    | Missing words on your terms page | Add the whole part from step 1. It covers every one of these. | 30558 to 30563 |
+    | Two different links | Your sign-up form and your campaign must link the same two pages. | 30967, 30968 |
+  </Accordion>
+
+  <Accordion title="Rejected for your sign-up form">
+    | The reason is about | Do this | Twilio code |
+    | --- | --- | --- |
+    | No box, or a box already ticked | Add a box just for texts. It must start empty. | 30925 |
+    | People can't say no | Make the box optional. In Cortana, turn **Required** off. | 30923, 30931 |
+    | One box for texts and email or calls | Give texts their own box. | 30556 |
+    | One box for offers and other texts | Add a second box for offers. No offers? Take those words out. | 30913 |
+    | No phone question | Add one to the same form. | 30980 |
+    | Missing words beside the box | Use the whole line from [Add a tick box for texts](/forms-build#add-a-tick-box-for-texts). | 30544, 30545, 30547, 30551, 30568, 30569, 30570, 30924 |
+    | Missing links beside the box | Put both links right beside it. | 30549, 30550, 30564 |
+    | Partners, or a bought list | Name only your business. People must sign up with you, not with someone else. | 30966 |
+    | Another business's name | Show your own form, with your legal business name. | 30927 |
+  </Accordion>
+
+  <Accordion title="Rejected for your campaign answers">
+    | The reason is about | Do this | Twilio code |
+    | --- | --- | --- |
+    | Your description | Say who texts, who gets the texts, and why. Use your legal business name. | 30886, 30918, 30977 |
+    | Your samples | Write real texts that match your description. | 30893 |
+    | How people sign up | Name every way. Link the page with your form, not your home page. | 30543, 30896, 30909, 30965 |
+    | Sign-up words that don't match your texts | Say the same thing in both places. | 30987 |
+    | The wrong use case | Pick the one that fits your texts. Offers need a marketing or mixed one. | 30985, 30986, 30969 |
+    | Links | Start every link with `https://`. Don't use bit.ly or TinyURL. | 30892, 30964 |
+    | The help message | Add your phone or email. | 30890 |
+    | A missing phone number | You ticked **Messages will contain phone numbers**. Show one in a sample. | 30889 |
+    | The same words twice, or another language | Write each box on its own, in English. | 30910, 30911 |
+  </Accordion>
+
+  <Accordion title="Rejected for your website or your details">
+    | The reason is about | Do this | Twilio code |
+    | --- | --- | --- |
+    | Your name isn't on the site | Add your legal business name, for example at the bottom of each page. | 30907 |
+    | The site doesn't say what you do | Add what you sell, and a phone or email. | 30919, 30920, 30922 |
+    | The site won't open | It must be live and open without a sign-in. | 30891, 30921 |
+    | Your email address | Show that same address on your website. To use a new one, message us. | 30881, 30971 |
+    | The contact person | Use someone who works for your business. | 30972 |
+    | A Sole Proprietor brand | It is only for a business with no tax number. | 30903, 30915 |
+  </Accordion>
+
+  <Accordion title="Reasons that a new try won't fix">
+    Phone companies never allow some topics by text. Sending the campaign again won't help.
+
+    - Loans, debt relief and credit repair.
+    - Stock tips, crypto and high-risk trading.
+    - Gambling, prize draws and giveaways.
+    - Leads you collect to pass to other businesses, and multi-level marketing.
+    - Cannabis, CBD, tobacco, vapes, guns, and adult or hateful content.
+
+    Some of these businesses can still send other texts, such as sign-in codes. That needs its own campaign.
+
+    Is this a mistake? Don't submit again. Message our support team at the bottom right of Cortana.
+  </Accordion>
+</AccordionGroup>
+
+## Phone numbers and your ads
+
+Cortana can send conversions and audiences to ad platforms, such as Meta and Google. The person's phone number goes too, if there is one. Cortana scrambles it first.
+
+Twilio's reviewers often count a scrambled number as a shared number. So they can reject a policy that says both of these:
+
+- We don't share mobile numbers.
+- We send data to ad platforms to find the same people.
+
+Do you send conversions or audiences? Message our support team before you submit. Never publish a sentence that isn't true for you.
+
+## What it costs
+
+| What | Price |
+| --- | --- |
+| Your brand, once | \$6 for **Low-Volume Standard** or **Sole Proprietor**. \$49 for **Standard**. |
+| Your campaign, each time you submit it | \$20 |
+| Your phone number | A monthly price. You see it before you buy. |
+
+It all comes from your wallet. Does an agency bill you? Your prices can be different.
+
+## More help
+
+<AccordionGroup>
+  <Accordion title="Every box on the campaign form, with its limits">
+    | Box | Limit |
+    | --- | --- |
+    | **Campaign Description** | 40 to 4,096 characters. |
+    | **Message Samples** | 2 to 5 samples. Each one is 20 to 1,024 characters. |
+    | **Opt-In Process** | 20 to 1,000 characters. |
+    | **Opt-Out Process** | 20 to 320 characters. |
+    | **Help Message** | 20 to 320 characters. |
+    | **Privacy Policy Link**, **Terms and Conditions Link** | Full links that start with `https://`. They must be two different pages. |
+
+    Your answers save as you type. Closed the form? Find it under **Drafts** and click **Continue Registration**.
+  </Accordion>
+
+  <Accordion title="I use my own Twilio account">
+    The **A2P** tab is for numbers you buy in Cortana. Register in your own Twilio Console instead. Your web pages need the same words.
+
+    Don't click **Purchase Number** in Cortana. It puts a new Twilio account in place of yours.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Why was I rejected when my privacy policy has the sentence?">
+    Another line may say the opposite. Look for lines about sharing data with partners or ad platforms. Say there that mobile numbers and text consent are left out, if that is true.
+
+    Check your terms page too. Then check that your legal business name is on both.
+  </Accordion>
+
+  <Accordion title="Can you check my policy so I know it will pass?">
+    Nobody can promise that. Twilio doesn't approve wording ahead of time.
+  </Accordion>
+
+  <Accordion title="Do I pay again if I am rejected?">
+    Yes. Each time you submit a campaign, \$20 leaves your wallet.
+  </Accordion>
+
+  <Accordion title="Can I text people while I wait?">
+    Not to US numbers. Those texts are blocked until your campaign is approved.
+  </Accordion>
+
+  <Accordion title="Do I need this for iMessage?">
+    No. This is for **SMS / Green Bubble** numbers. For blue bubbles, see [Get an iMessage line](/platform/business/imessage-get-a-line).
+  </Accordion>
+
+  <Accordion title="Why don't I see the Phone / iMessage tab?">
+    You need the **View phone numbers** permission. To buy a number you also need **Manage phone numbers**. Ask the person who runs your account.
+  </Accordion>
+</AccordionGroup>
+
+## Next step
+
+<Card title="When someone replies STOP" icon="hand" href="/1-connect-integrations#connecting-twilio">
+  Cortana stops texting them. See how they can come back.
+</Card>
