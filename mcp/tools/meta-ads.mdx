@@ -212,6 +212,7 @@ Changes your account. Needs **ads:manage**.
 | `spendCapCents` | number | No | A spend cap for the campaign |
 | `startTime` / `stopTime` | string | No | ISO-8601 |
 | `promotedObject` | object | No | What the campaign promotes |
+| `amountsAre` | enum | No | Only for an account in a currency Meta counts whole (CLP, COP, CRC, HUF, ISK, IDR, JPY, KRW, PYG, TWD, VND): `WHOLE_UNITS`, with every amount in whole units, not cents |
 
 **Returns:** the new campaign's id.
 
@@ -244,6 +245,7 @@ Changes your account. Needs **ads:manage**.
 | `attributionWindows` | object[] | No | Changes what every number means; leave alone unless you mean it |
 | `disableAdvantageAudience` | boolean | No | Turn off Advantage+ audience |
 | `dsaBeneficiary` / `dsaPayor` | string | No | EU transparency fields |
+| `amountsAre` | enum | No | Only for an account in a currency Meta counts whole (CLP, COP, CRC, HUF, ISK, IDR, JPY, KRW, PYG, TWD, VND): `WHOLE_UNITS`, with every amount in whole units, not cents |
 
 **Returns:** the new ad set's id.
 
@@ -260,6 +262,7 @@ Changes your account. Needs **ads:manage**.
 | `sourceAdSetId` | string | Yes | The ad set to copy |
 | `newName` | string | Yes | The copy's name |
 | `dailyBudgetCents` | number | No | A new budget; only applies when the campaign doesn't hold the budget |
+| `amountsAre` | enum | No | Only for an account in a currency Meta counts whole (CLP, COP, CRC, HUF, ISK, IDR, JPY, KRW, PYG, TWD, VND): `WHOLE_UNITS`, with every amount in whole units, not cents |
 
 **Returns:** the copy's id, and `budgetApplied: false` with the reason when the campaign kept the budget.
 
@@ -280,6 +283,7 @@ Changes your account. Needs **ads:manage**.
 | `dailyBudgetCents` | number | No | A budget of its own, for campaigns without a campaign budget |
 | `addIncluded` | array | No | Audiences to target as well. Each must be ready |
 | `addExcluded` | array | No | Audiences to keep out, such as your customer list |
+| `amountsAre` | enum | No | Only for an account in a currency Meta counts whole (CLP, COP, CRC, HUF, ISK, IDR, JPY, KRW, PYG, TWD, VND): `WHOLE_UNITS`, with every amount in whole units, not cents |
 
 If Meta refuses the targeting, the copy is removed again and you get Meta's reason. If Meta adjusts a setting when it saves (for example adding a location type), the answer names it.
 
@@ -662,6 +666,7 @@ Changes your account. Needs **ads:manage**.
 | `entityId` | string | Yes | The campaign, ad set, or ad |
 | `entityType` | enum | Yes | `campaign`, `ad_set`, or `ad` |
 | `fields` | object | Yes | Any of `name`, `status` (`ACTIVE`, `PAUSED`, `ARCHIVED`; never `DELETED`), `dailyBudgetCents`, `lifetimeBudgetCents`, `targeting`, `bidStrategy`, `bidAmountCents`, `minRoas` |
+| `amountsAre` | enum | No | Only for an account in a currency Meta counts whole (CLP, COP, CRC, HUF, ISK, IDR, JPY, KRW, PYG, TWD, VND): `WHOLE_UNITS`, with every amount in whole units, not cents |
 
 **Returns:** what changed.
 
