@@ -193,7 +193,7 @@ A preview of a creative **before** it exists: the same fields as `create_creativ
 
 ### `create_campaign`
 
-Create a campaign, paused. Put the budget here for campaign budget (CBO), or leave it off and set it on each ad set (ABO). Money is in cents.
+Create a campaign, paused. Put the budget here for campaign budget (CBO), or leave it off and set it on each ad set (ABO). With a campaign budget, a bid cap, cost cap, or lowest return goes on each ad set, not here. Money is in cents.
 
 Changes your account. Needs **ads:manage**.
 
@@ -206,9 +206,7 @@ Changes your account. Needs **ads:manage**.
 | `specialAdCategoryCountries` | string[] | No | Two-letter country codes, required with a special category |
 | `dailyBudgetCents` | number | No | Campaign daily budget (CBO) |
 | `lifetimeBudgetCents` | number | No | Campaign lifetime budget; needs `startTime` and `stopTime` |
-| `bidStrategy` | enum | No | `LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP`, or `LOWEST_COST_WITH_MIN_ROAS` |
-| `bidAmountCents` | number | No | Required for a bid cap or cost cap |
-| `minRoas` | number | No | The lowest return on ad spend, in plain times (2 = at least 2 back for every 1 spent). Required for `LOWEST_COST_WITH_MIN_ROAS` |
+| `bidStrategy` | enum | No | With a campaign budget only: `LOWEST_COST_WITHOUT_CAP`, `LOWEST_COST_WITH_BID_CAP`, `COST_CAP`, or `LOWEST_COST_WITH_MIN_ROAS` |
 | `spendCapCents` | number | No | A spend cap for the campaign |
 | `startTime` / `stopTime` | string | No | ISO-8601 |
 | `promotedObject` | object | No | What the campaign promotes |
@@ -233,9 +231,9 @@ Changes your account. Needs **ads:manage**.
 | `targeting` | object | Yes | e.g. `{ geo_locations: { countries: ["US"] } }` |
 | `parentIsCbo` | boolean | Yes | `true` when the campaign holds the budget (then no ad set budget) |
 | `dailyBudgetCents` / `lifetimeBudgetCents` | number | No | The ad set budget (required under an ABO campaign) |
-| `bidStrategy` | enum | No | As in `create_campaign` |
-| `bidAmountCents` | number | No | Required for a bid cap or cost cap |
-| `minRoas` | number | No | The lowest return on ad spend, in plain times (2 = at least 2 back for every 1 spent). Required for `LOWEST_COST_WITH_MIN_ROAS` |
+| `bidStrategy` | enum | No | Only when the ad set holds its own budget; otherwise the campaign holds it. Same choices as in `create_campaign` |
+| `bidAmountCents` | number | No | This ad set's bid cap or cost cap. Required when it, or its campaign with a budget, bids with a cap |
+| `minRoas` | number | No | The lowest return on ad spend, in plain times (2 = at least 2 back for every 1 spent). Required when it, or its campaign with a budget, uses `LOWEST_COST_WITH_MIN_ROAS` |
 | `promotedObject` | object | No | The pixel and event, e.g. `{ pixel_id, custom_event_type: "LEAD" }`. Required for conversion, value, and lead goals |
 | `startTime` / `stopTime` | string | No | ISO-8601 |
 | `destinationType` | string | No | e.g. `MESSENGER` for click-to-Messenger |
@@ -665,7 +663,7 @@ Changes your account. Needs **ads:manage**.
 | --- | --- | --- | --- |
 | `entityId` | string | Yes | The campaign, ad set, or ad |
 | `entityType` | enum | Yes | `campaign`, `ad_set`, or `ad` |
-| `fields` | object | Yes | Any of `name`, `status` (`ACTIVE`, `PAUSED`, `ARCHIVED`; never `DELETED`), `dailyBudgetCents`, `lifetimeBudgetCents`, `targeting`, `bidStrategy`, `bidAmountCents`, `minRoas` |
+| `fields` | object | Yes | Any of `name`, `status` (`ACTIVE`, `PAUSED`, `ARCHIVED`; never `DELETED`), `dailyBudgetCents`, `lifetimeBudgetCents`, `targeting`, `bidStrategy`, `bidAmountCents`, `minRoas`, `adSetBidAmountsCents` (to move a campaign with a budget to a cap: every ad set's id with its own amount) |
 | `amountsAre` | enum | No | Only for an account in a currency Meta counts whole (CLP, COP, CRC, HUF, ISK, IDR, JPY, KRW, PYG, TWD, VND): `WHOLE_UNITS`, with every amount in whole units, not cents |
 
 **Returns:** what changed.
