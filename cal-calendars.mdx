@@ -277,7 +277,7 @@ The switch is off on every calendar until you turn it on.
       <img src="/images/appointments/calendars/18-calendar-steps.png" alt="The Add a question dialog scrolled to the bottom. 1 marks Payment, Take money on your own Stripe, 0% fee. 2 marks Calendar, Where this calendar's time picker sits in the form. Create a new custom field sits underneath." />
     </Frame>
 
-    **Do you text people about their booking?** Add a tick box for texts too. It works the same way here: see [Add a tick box for texts](/forms-build#add-a-tick-box-for-texts).
+    **Do you text people about their booking?** Add an **SMS consent** question too. See [Ask for SMS consent](#ask-for-sms-consent).
   </Step>
 
   <Step title="Send people down different paths">
@@ -644,10 +644,39 @@ Use the merge fields to drop in real details. They fill in the person's name, th
 <Note>
   You can send text messages as well as emails. First you need to connect Twilio to your business, and it must have a number that can send. Until then the SMS option stays greyed out and you cannot click it. Texts to US numbers also need approval first. See [Get your SMS approved](/platform/business/sms-approval).
 
-  **A calendar texts everyone who books with a phone number.** It doesn't look at your tick box for texts. Message us before you turn texts on.
+  **Ask people before you text them.** Without an SMS consent question, a calendar texts everyone who books with a phone number. See [Ask for SMS consent](#ask-for-sms-consent).
 
   Emails go out from your own web address once you set one up. Do that under **Settings → Sending Email**.
 </Note>
+
+### Ask for SMS consent
+
+{/* last-verified: 2026-12-25 against src/lib/forms/field-catalog.ts, consent-question.ts and sms-consent-place.ts, src/components/forms-platform/builder/question-detail.tsx, src/components/calendar/sms-notification-audience.tsx and appointment-details-popover.tsx, src/lib/notifications/text-consent-gate.ts, src/lib/messaging/text-permission.ts. */}
+
+Add one tick box, and only the people who tick it get your calendar's texts. Emails still go to everyone.
+
+1. Open the **Questions** tab. Click **Add question** and pick **SMS consent**.
+2. The words beside the box are filled in for you. Change them in **Message**, on the right.
+3. Select the word **Terms** and click the **Link** icon. Paste the page's address. Click **Add link**.
+4. Do the same for **Privacy policy**.
+
+<Frame caption="1 adds the question. 2 holds the words people read beside the box.">
+  <img className="block dark:hidden" src="/images/appointments/calendars/34-sms-consent.png" alt="The Questions tab of a calendar called Strategy call. The list on the left holds Name, Email, Phone number and SMS consent, with badge 1 on the Add question button. The right column shows the SMS consent settings, which say: Only people who tick this box get your calendar's texts. Emails still go to everyone. Badge 2 marks the Message box, which reads: I agree to get appointment confirmations and reminders by text from Bright Path Coaching. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our Terms and Privacy policy." />
+  <img className="hidden dark:block" src="/images/appointments/calendars/34-sms-consent-dark.png" alt="The Questions tab of a calendar called Strategy call. The list on the left holds Name, Email, Phone number and SMS consent, with badge 1 on the Add question button. The right column shows the SMS consent settings, which say: Only people who tick this box get your calendar's texts. Emails still go to everyone. Badge 2 marks the Message box, which reads: I agree to get appointment confirmations and reminders by text from Bright Path Coaching. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our Terms and Privacy policy." />
+</Frame>
+
+**Already have a Terms checkbox for texts?** Keep it. Click it, click **Change type** and pick **SMS consent**. Your words, your links and the ticks you already have all stay. Don't rename the question: ticks are saved under its name, so the earlier ones would stop counting.
+
+Cortana checks the box right before each text goes out:
+
+- **They ticked it when they booked:** they get your texts.
+- **They didn't tick it, or were never asked:** no texts.
+- **They replied STOP:** no more texts, even if they ticked it.
+- **You hide or delete the question:** your calendar texts everyone again.
+
+Want to see who said yes? Open the booking. Under **Responses**, a ticked box says **Agreed**.
+
+People can always book without ticking it. Keep the question on the calendar's page, or on a page before it.
 
 ### Send a copy to someone else
 
@@ -1027,6 +1056,14 @@ Always book your own calendar once before you send it to anyone.
     Also ask the person to look in their spam folder.
 
     Does the calendar book into GoHighLevel, Calendly, HubSpot or iClosed? Then Cortana sends no emails. That system sends its own.
+  </Accordion>
+
+  <Accordion title="Someone booked but didn't get my text">
+    Check these in order:
+
+    1. Open the booking and look under **Responses**. No **Agreed** beside your SMS question? They didn't tick it, so they get no texts. See [Ask for SMS consent](#ask-for-sms-consent).
+    2. Did they reply STOP? Then they get no more texts from you.
+    3. Is it a US number? Texts to US numbers need approval first. See [Get your SMS approved](/platform/business/sms-approval).
   </Accordion>
 
   <Accordion title="Bookings go to the wrong person">

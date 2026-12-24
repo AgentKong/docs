@@ -67,9 +67,11 @@ Your new question arrives with a stand-in title, such as **Your name** or **Choo
 
 ### Add a tick box for texts
 
-{/* last-verified: 2026-12-24 against src/lib/forms/field-catalog.ts, src/components/form-editor/question-preview.tsx, src/components/ui/rich-text-link-panel.tsx and Twilio's own error pages. If the picker's question for this changes, change step 1 here and the line under the SMS note on cal-calendars. */}
+{/* last-verified: 2026-12-24 against src/lib/forms/field-catalog.ts, src/components/form-editor/question-preview.tsx, src/components/ui/rich-text-link-panel.tsx and Twilio's own error pages. 2026-12-25: a calendar's form has its own box, SMS consent; its steps are on cal-calendars, Ask for SMS consent. */}
 
 Do you text people? Ask them first. US phone companies look for this box before they [approve your texts](/platform/business/sms-approval).
+
+**Does a calendar use this form?** Pick **SMS consent** instead. It also decides who your calendar texts. See [Ask for SMS consent](/cal-calendars#ask-for-sms-consent).
 
 1. Go to the page that asks for their phone number. Click **Add question** and pick **Terms checkbox**.
 2. In the middle column, swap the text under its title for this line. Change the parts in [brackets]:
@@ -386,6 +388,8 @@ Answer the last page and press the tick. The preview shows your ending screen an
     | | **Divider** | A line between sections. |
     | **Steps** | **Payment** | Take money on your own Stripe or Whop account. Cortana takes 0%. |
     | | **Calendar** | Put one of your booking calendars inside the form. A path can read whether they booked. |
+
+    A form your calendar uses has one more, under **Choice**: **SMS consent**. See [Ask for SMS consent](/cal-calendars#ask-for-sms-consent).
   </Accordion>
 
   <Accordion title="Settings reference: every question">
