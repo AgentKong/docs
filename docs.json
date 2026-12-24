@@ -98,6 +98,7 @@
                   "platform/business/settings",
                   "platform/business/claude-plan",
                   "platform/business/chatgpt-plan",
+                  "platform/business/sms-approval",
                   {
                     "group": "iMessage line",
                     "icon": "comment",
