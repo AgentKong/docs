@@ -302,6 +302,83 @@ The full guide, with pictures, is [Snapchat Ads](/19-snapchat-ads#step-5-send-co
 
 <Tip>Once everything is set up, use the **Monitoring** tab to see exactly which events are being sent back to your platforms in real-time.</Tip>
 
+## Stop sending phone numbers
+
+{/* last-verified: 2026-12-25 against src/components/tracking/send-phone-switch.tsx, src/app/api/tracking/send-phone/route.ts and src/lib/ad-platforms/withhold-phone.ts (built, not yet shipped). App route: Ad Tracking, AI Ad Optimization, Manage, Setup tab. */}
+
+Cortana sends your leads' phone numbers to your ad platforms. This helps them match more conversions.
+
+You can turn this off. Each platform has its own switch.
+
+1. Open **Ad Tracking**, then the **AI Ad Optimization** tab.
+2. Click **Manage** on the platform's card.
+
+<Frame caption="Every connected platform has its own card.">
+  <img className="block dark:hidden" src="/images/ad-tracking/ai-ad-optimization/04-manage.png" alt="Meta card on the AI Ad Optimization tab, with the Manage button marked (box 2)" />
+  <img className="hidden dark:block" src="/images/ad-tracking/ai-ad-optimization/04-manage-dark.png" alt="Meta card on the AI Ad Optimization tab, with the Manage button marked (box 2)" />
+</Frame>
+
+3. Scroll to **Send phone numbers to Meta**. It is under **Event Filtering**.
+4. Click the switch. Grey means off. It saves right away.
+
+<Frame caption="Green sends phone numbers. Grey does not.">
+  <img className="block dark:hidden" src="/images/ad-tracking/ai-ad-optimization/05-phone-switch.png" alt="Meta Conversions API window with Send phone numbers to Meta (box 3) under Event Filtering, and its green switch (box 4)" />
+  <img className="hidden dark:block" src="/images/ad-tracking/ai-ad-optimization/05-phone-switch-dark.png" alt="Meta Conversions API window with Send phone numbers to Meta (box 3) under Event Filtering, and its green switch (box 4)" />
+</Frame>
+
+Do you use more than one platform? Do the same on each card.
+
+<Note>With the switch off, a platform may match fewer conversions.</Note>
+
+<AccordionGroup>
+  <Accordion title="Which platforms have the phone number switch">
+    | Platform | What the switch covers |
+    | --- | --- |
+    | **Meta** | Every Meta pixel and Meta audience in the business |
+    | **Google** | Every Google Ads account and Google audience in the business |
+    | **TikTok** | Every TikTok pixel in the business |
+    | **Whop** | Every Whop company in the business |
+    | **Snapchat** | Every Snapchat pixel in the business |
+
+    LinkedIn has no switch. Cortana never sends it phone numbers.
+  </Accordion>
+  <Accordion title="What still goes when phone numbers are off">
+    Your conversions still go. So do emails and ad click details.
+
+    One case is different. Google needs something to match on. A lead with only a phone number is not sent to Google.
+  </Accordion>
+  <Accordion title="Meta can still get phone numbers from your own pixel">
+    Your Meta pixel has its own setting, called automatic advanced matching. It can read phone numbers from forms on your site.
+
+    The Cortana switch does not change it. Turn it off in Meta Events Manager.
+  </Accordion>
+  <Accordion title="Phone numbers: common questions">
+    **Is the switch on or off at the start?**
+
+    On. Nothing changes until you turn it off.
+
+    **What about phone numbers already sent?**
+
+    Cortana can't pull them back. The switch works from the next send. People already in an audience can stay in it.
+
+    **I have two Meta pixels. Do I turn it off twice?**
+
+    No. One switch covers every Meta pixel in the business.
+
+    **Can I turn it on again?**
+
+    Yes. Click the same switch. New sends include phone numbers again.
+
+    **Why don't I see the Manage button?**
+
+    You need the **Manage ad tracking** permission.
+
+    **Will this get my texting campaign approved?**
+
+    We can't promise that. Twilio decides. See [Phone numbers and your ads](/platform/business/sms-approval#phone-numbers-and-your-ads).
+  </Accordion>
+</AccordionGroup>
+
 ## See what was not sent to Meta or Google
 
 {/* last-verified: 2026-12-08 against src/components/tracking/capi-not-sent/copy.ts, not-sent-panel.tsx, not-sent-list.tsx and src/lib/capi-not-sent/ (judge.ts, types.ts, drain.ts), re-read after the review: the 1,000 send cap, the 10-minute settle, Google rows with no contact, a failed row (built, not yet shipped). App route: AI Ad Optimization, Manage, Monitoring tab. */}
