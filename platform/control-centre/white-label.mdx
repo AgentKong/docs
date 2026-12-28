@@ -1,13 +1,13 @@
 ---
 title: "White Label"
-description: "Fully brand your Cortana platform with your own custom logo and domain."
+description: "Put your own logo, color, words and web address on the app your clients log into."
 ---
 
 <iframe src="https://www.loom.com/embed/f1cdbb5210c44c7faea3a5e52de98748" frameBorder="0" allowFullScreen style={{ width: "100%", height: "400px" }} />
 
 ---
 
-The White Label Settings page allows you to fully brand your Cortana platform, replacing the default branding with your own custom logo and domain. This ensures your clients see your product as 100% your brand.
+The White Label Settings page allows you to fully brand your Cortana platform, replacing the default branding with your own logo, color, words and domain. This ensures your clients see your product as 100% your brand.
 
 ## 1. Navigation
 
@@ -26,6 +26,73 @@ You can upload separate logos for **Light Mode** and **Dark Mode** to ensure vis
 2. Click the **Choose File** button or drag and drop your logo file into the upload area.
 3. Wait for the file to upload and the logo preview to appear.
 4. (Optional, but recommended) Repeat steps 1-3 for the **Dark Mode Logo** with a logo optimized for a dark background (e.g., a white or light-colored version of your logo).
+
+## Color and wording
+
+{/* last-verified: 2026-12-28, against the app code before release (COR-5911) · route: /control-center/white-label · sources: src/components/settings/white-label-brand.tsx, src/lib/whitelabel/brand.ts, src/components/providers/brand-color.tsx, src/lib/whitelabel-server.ts */}
+
+Give the app your own color and words.
+
+Your clients see them on the login page and inside the app.
+
+Add your logo first. Your color and words need it.
+
+1. **Main color:** click the square and pick a color. Or type its code, like `#0D9488`.
+2. **App name:** type the name for the browser tab.
+3. **Login headline:** type the line under your logo.
+4. **Second line:** type the smaller line below it.
+5. Click **Save changes**.
+
+The preview on the right changes as you type.
+
+<Frame caption="The Color and Wording card, with the login page preview beside it.">
+  <img className="block dark:hidden" src="/images/platform/white-label/02-color-and-wording.png" alt="The Color and Wording card. Box 1 marks Main color, box 2 App name, box 3 Login headline, box 4 Second line and box 5 the Save changes button. A preview of the login page sits on the right." />
+  <img className="hidden dark:block" src="/images/platform/white-label/02-color-and-wording-dark.png" alt="The Color and Wording card. Box 1 marks Main color, box 2 App name, box 3 Login headline, box 4 Second line and box 5 the Save changes button. A preview of the login page sits on the right." />
+</Frame>
+
+### See it as your client
+
+Open your own web address in a private window.
+
+1. Your words sit under your logo.
+2. Your color is on the **Sign In** button.
+
+<Frame caption="The login page your clients see.">
+  <img className="block dark:hidden" src="/images/platform/white-label/03-login-page.png" alt="An agency's login page. Box 1 marks the agency's headline and second line under its logo. Box 2 marks the Sign In button in the agency's color." />
+  <img className="hidden dark:block" src="/images/platform/white-label/03-login-page-dark.png" alt="An agency's login page. Box 1 marks the agency's headline and second line under its logo. Box 2 marks the Sign In button in the agency's color." />
+</Frame>
+
+No web address of your own yet? Set it up in [Custom Domain Setup](#3-custom-domain-setup).
+
+<AccordionGroup>
+  <Accordion title="Every color and wording setting">
+    - **Main color:** buttons, links, highlights and the open menu item. Empty keeps the default blue and purple.
+    - **App name:** the browser tab. Up to 60 characters. Empty shows "AI Platform".
+    - **Login headline:** up to 120 characters. Empty keeps our line.
+    - **Second line:** up to 200 characters. With your own headline, an empty second line shows nothing.
+
+    To go back, click **Use the default** next to the color. Or empty a field. Then click **Save changes**.
+  </Accordion>
+
+  <Accordion title="What does not change">
+    - Your booking pages and forms. They keep their own colors.
+    - The menu words, like **Contacts** and **Inbox**.
+    - The tab name inside a business. It shows the business name.
+    - Some small details with their own fixed color.
+  </Accordion>
+
+  <Accordion title="Why my color looks a little different">
+    Some colors make text hard to read. We make very light colors darker. In dark mode, we make very dark colors lighter. The preview shows how it looks on the login page.
+  </Accordion>
+
+  <Accordion title="Who can change the color and words">
+    You, the account owner. Also **Admin** users with the **Manage logos, color and wording** permission.
+  </Accordion>
+
+  <Accordion title="I saved my color but my client still sees the old one">
+    Ask them to refresh the page. Then check that you added a logo. Without a logo, the app keeps the default color and words.
+  </Accordion>
+</AccordionGroup>
 
 ## 3. Custom Domain Setup
 
