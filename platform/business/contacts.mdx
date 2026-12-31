@@ -52,9 +52,27 @@ Custom fields allow you to store additional, specific information about your con
   - Click **Add Custom Field**.
   - A pop-up will appear. Define your new field:
     - **Label:** Give the field a descriptive name (e.g., "Monthly Revenue," "Deal Size," "Follow-up Status").
-    - **Type:** Choose the type of data this field will hold (Text, Number, Date, URL, Single-Select, Multi-Select).
+    - **Type:** Choose the type of data this field will hold (Text, Number, Date, Email, Phone, URL, Single Select, Multi-Select).
   - Click **Create Field**.
 - **Viewing Contacts with Custom Fields:** In the Contacts column, you can click the number to see a list of all contacts who have that specific custom field filled out.
+
+### Make a Number field
+
+{/* last-verified: 2026-12-31 against src/components/tables/contact-table/custom-fields-table.tsx and src/components/forms/manage-custom-field-form.tsx. App route: Contacts, Contact Custom Fields tab. */}
+
+Use a Number field for an amount, like what a lead is worth.
+
+1. Open the **Contact Custom Fields** tab. Click **Add Custom Field**.
+2. Type a **Label**, for example Lead Value.
+3. Set **Type** to **Number**.
+4. Click **Create Field**.
+
+<Frame caption="A Number field for what each lead is worth.">
+  <img className="block dark:hidden" src="/images/contacts/custom-fields/01-add-number-field.png" alt="Add Custom Field window with the Label Lead Value (box 2), the Type Number (box 3) and the Create Field button (box 4)" />
+  <img className="hidden dark:block" src="/images/contacts/custom-fields/01-add-number-field-dark.png" alt="Add Custom Field window with the Label Lead Value (box 2), the Type Number (box 3) and the Create Field button (box 4)" />
+</Frame>
+
+You can send this amount to Meta with each lead. See [Send a value for each lead to Meta](/6-ai-ad-optimization#send-a-value-for-each-lead-to-meta).
 
 ### Last Call Booked With
 

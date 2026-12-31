@@ -88,9 +88,11 @@ Head over to the **AI Ad Optimization** page and select **Connect Meta CAPI**.
 
 Once connected, click **Manage** to start mapping your conversion events to Meta's event types.
 
-1. Toggle on the events you want to send back (e.g., Lead, Appointment Booked).
-2. **Event Type:** Choose the closest match from Meta's standard list (e.g., "Schedule" for a booked appointment).
-3. **Action Source:** This is crucial for optimization. Tell Meta where the event happened—usually **Website**, but could be a **Phone Call** or **Physical Store**.
+1. Turn on the events you want to send back, for example Lead or Appointment Booked.
+2. Pick the **Meta Event Type**: what happened.
+3. Pick the **Action Source**: where it happened.
+
+Not sure what to pick? See [Map your events to Meta](#map-your-events-to-meta).
 
 ### Step 4: Creating & Confirming Custom Events
 
@@ -123,8 +125,7 @@ Once saved, the Meta CAPI card on the **AI Ad Optimization** page shows how your
 If you want to take your optimization to the next level, try these advanced features:
 
 - **Multiple Event Mappings:** You can send a single event back to Meta as two different event types. For example, if someone buys a VIP upgrade, you can send it back as a "Purchase" _and_ a custom "VIP Upsell" event to train the pixel on both.
-- **Fixed Event Values:** If you don't have a dynamic value, you can set a manual **Event Value**. For example, you can tell Meta every lead is worth \$50 and every appointment is worth \$100. This helps the algorithm prioritize the right traffic based on your internal valuations.
-
+- **Event Value:** You can tell Meta what an event is worth. Send one fixed amount for everyone, for example \$50 for every lead. Or send each lead's own amount: see [Send a value for each lead to Meta](#send-a-value-for-each-lead-to-meta).
 
 ### WhatsApp ad chats to Meta
 
@@ -301,6 +302,196 @@ The full guide, with pictures, is [Snapchat Ads](/19-snapchat-ads#step-5-send-co
 </AccordionGroup>
 
 <Tip>Once everything is set up, use the **Monitoring** tab to see exactly which events are being sent back to your platforms in real-time.</Tip>
+
+## Map your events to Meta
+
+{/* last-verified: 2026-12-31 against src/components/tracking/meta-capi-conversion-card.tsx (ACTION_SOURCE_OPTIONS, getRecommendedEvent), src/lib/meta-capi/meta-event-names.ts and src/lib/meta-capi/service.ts, and Meta's server event parameters page for action_source. App route: Ad Tracking, AI Ad Optimization, Manage, Mappings tab. */}
+
+Mapping tells Meta two things about each event:
+
+- **Meta Event Type:** what happened.
+- **Action Source:** where it happened.
+
+1. Open **Ad Tracking**, then the **AI Ad Optimization** tab.
+2. Click **Manage** on your Meta card.
+3. Click **Mappings**.
+4. Turn on the event you want to send.
+5. Pick the **Meta Event Type**.
+6. Pick the **Action Source**.
+
+<Frame caption="Each event has its own Meta Event Type and Action Source.">
+  <img className="block dark:hidden" src="/images/ad-tracking/ai-ad-optimization/08-map-event.png" alt="Meta Conversions API window on the Mappings tab (box 3). On the Lead event, the switch is on (box 4), Meta Event Type is Lead (box 5) and Action Source is Website (box 6)" />
+  <img className="hidden dark:block" src="/images/ad-tracking/ai-ad-optimization/08-map-event-dark.png" alt="Meta Conversions API window on the Mappings tab (box 3). On the Lead event, the switch is on (box 4), Meta Event Type is Lead (box 5) and Action Source is Website (box 6)" />
+</Frame>
+
+It saves by itself.
+
+### Common Meta mappings to copy
+
+| What happened | Meta Event Type | Action Source |
+| --- | --- | --- |
+| Someone fills in a form on your site | **Lead** | **Website** |
+| Someone books a call on your site | **Schedule** | **Website** |
+| Someone pays on your checkout page | **Purchase** | **Website** |
+| Your team closes a sale on a call | **Purchase** | **Phone Call** |
+| Someone calls your business | **Lead** | **Phone Call** |
+| Someone becomes a lead by text or DM | **Lead** | **Chat/Messaging** |
+| Someone pays in person | **Purchase** | **Physical Store** |
+| A subscription renews by itself | **Purchase** | **System Generated** |
+
+### Which Meta Event Type to pick
+
+Pick the closest match to what the person did. Cortana marks its best guess as **Recommended**.
+
+<Frame caption="The Meta Event Type list. Recommended is Cortana's best guess.">
+  <img className="block dark:hidden" src="/images/ad-tracking/ai-ad-optimization/09-event-types.png" alt="The Meta Event Type list open on the Lead event (box 5), showing Purchase, Lead marked Recommended, Complete Registration, Contact, Schedule, Submit Application, Start Trial and Subscribe" />
+  <img className="hidden dark:block" src="/images/ad-tracking/ai-ad-optimization/09-event-types-dark.png" alt="The Meta Event Type list open on the Lead event (box 5), showing Purchase, Lead marked Recommended, Complete Registration, Contact, Schedule, Submit Application, Start Trial and Subscribe" />
+</Frame>
+
+| Meta Event Type | Pick it when someone |
+| --- | --- |
+| **Lead** | Gives you their details |
+| **Schedule** | Books a call or an appointment |
+| **Purchase** | Pays you |
+| **Complete Registration** | Signs up, for example for a webinar |
+| **Submit Application** | Sends an application |
+| **Contact** | Contacts you |
+| **Initiate Checkout** | Starts to check out |
+| **Start Trial** | Starts a trial |
+| **Subscribe** | Starts a subscription |
+
+Nothing fits, for example a call that was attended? Click **Create New Custom Event** at the bottom of the list. Then follow [Creating & Confirming Custom Events](#step-4-creating-%26-confirming-custom-events).
+
+### Which Action Source to pick
+
+Action Source is where the person did it. It is not where they came from.
+
+Say someone clicks your ad, then buys on a call. The Action Source is **Phone Call**.
+
+<Frame caption="The Action Source list.">
+  <img className="block dark:hidden" src="/images/ad-tracking/ai-ad-optimization/10-action-sources.png" alt="The Action Source list open on the Lead event (box 6): Website, Email, Mobile App, Phone Call, Chat/Messaging, Physical Store, System Generated, Business Messaging and Other" />
+  <img className="hidden dark:block" src="/images/ad-tracking/ai-ad-optimization/10-action-sources-dark.png" alt="The Action Source list open on the Lead event (box 6): Website, Email, Mobile App, Phone Call, Chat/Messaging, Physical Store, System Generated, Business Messaging and Other" />
+</Frame>
+
+| Action Source | It happened |
+| --- | --- |
+| **Website** | On your website: a form, a booking page or a checkout |
+| **Email** | Over email |
+| **Mobile App** | In your mobile app |
+| **Phone Call** | On a phone call |
+| **Chat/Messaging** | In a text, a DM or a chat |
+| **Physical Store** | In person, at your place |
+| **System Generated** | By itself, like a monthly renewal |
+| **Business Messaging** | Do not pick this one here. Pick **Chat/Messaging** |
+| **Other** | Some other way |
+
+<AccordionGroup>
+  <Accordion title="Why not to pick Business Messaging as the Action Source">
+    Meta needs an extra detail with Business Messaging. This mapping does not send it, so Meta refuses the event. Pick **Chat/Messaging** for Messenger and Instagram chats.
+
+    WhatsApp ad chats have their own card. See [WhatsApp ad chats to Meta](#whatsapp-ad-chats-to-meta).
+  </Accordion>
+  <Accordion title="Meta mapping: common questions">
+    **Is Website right for everything?**
+
+    No. Pick it only when it happened on your site. Meta expects a page address with a website event.
+
+    **What about leads from a Meta lead form?**
+
+    Pick **Lead**. When Cortana has the ID of the lead form lead, it sends the event as System Generated by itself. That is what Meta asks for.
+
+    **Can one event go to Meta as two types?**
+
+    Yes. Click **Add more events**, then **Add another event type**. Each type has its own Action Source.
+
+    **I picked the wrong one. What now?**
+
+    Pick the right one. It works for events sent from now on. Events Meta already has do not change.
+
+    **Does this change my Cortana reports?**
+
+    No. It only changes what Meta gets.
+  </Accordion>
+</AccordionGroup>
+
+## Send a value for each lead to Meta
+
+{/* last-verified: 2026-12-31 against src/components/tracking/meta-capi-conversion-card.tsx, meta-capi-value-field.tsx and src/lib/meta-capi/field-value.ts (built, not yet shipped). App route: Ad Tracking, AI Ad Optimization, Manage, Mappings tab, Settings on an event. */}
+
+Some leads are worth more than others. You can tell Meta what each one is worth.
+
+The amount goes to Meta only. It never adds to your revenue.
+
+**First, you need a Number custom field with each lead's amount.** No field yet? See [Make a Number field](/platform/business/contacts#make-a-number-field).
+
+1. Open **Ad Tracking**, then the **AI Ad Optimization** tab.
+2. Click **Manage** on your Meta card.
+3. Click **Mappings**.
+4. Find your event. Click **Settings**.
+
+<Frame caption="Each event has its own Settings. The event must be on.">
+  <img className="block dark:hidden" src="/images/ad-tracking/ai-ad-optimization/06-mappings-tab.png" alt="Meta Conversions API window on the Mappings tab (box 3), with the Lead and Appointment Booked events on and Settings marked on the Lead event (box 4)" />
+  <img className="hidden dark:block" src="/images/ad-tracking/ai-ad-optimization/06-mappings-tab-dark.png" alt="Meta Conversions API window on the Mappings tab (box 3), with the Lead and Appointment Booked events on and Settings marked on the Lead event (box 4)" />
+</Frame>
+
+5. Under **Event Value**, click **Custom field**.
+6. Pick your field.
+7. Pick the **Currency**.
+
+<Frame caption="Lead now sends the amount in each person's Lead Value field.">
+  <img className="block dark:hidden" src="/images/ad-tracking/ai-ad-optimization/07-custom-field.png" alt="Settings open on the Lead event. Under Event Value, Custom field is picked (box 5), the field is Lead Value (box 6) and the Currency is USD (box 7)" />
+  <img className="hidden dark:block" src="/images/ad-tracking/ai-ad-optimization/07-custom-field-dark.png" alt="Settings open on the Lead event. Under Event Value, Custom field is picked (box 5), the field is Lead Value (box 6) and the Currency is USD (box 7)" />
+</Frame>
+
+It saves by itself. Do the same on each event that needs it.
+
+<AccordionGroup>
+  <Accordion title="Which amounts are sent from a custom field">
+    Only a plain amount is sent.
+
+    | In the field | What Meta gets |
+    | --- | --- |
+    | `250` or `1,250.50` | That amount |
+    | `$75` | 75, in the **Currency** you picked |
+    | `0` | 0 |
+    | Blank | The conversion's own value |
+    | `10k`, `250 USD`, `50%`, or words | The conversion's own value |
+    | A date or a phone number | The conversion's own value |
+    | An amount below zero | The conversion's own value |
+
+    Many leads have no value of their own. Then no value is sent.
+  </Accordion>
+  <Accordion title="How the amount gets into the custom field">
+    Fill the field when the lead comes in. If you use a webhook, map the amount to your Number field. See **Webhook** in [4.2) Conversion Sources](/4-conversion-tracking).
+
+    Each person has one amount per field. A new amount replaces the old one.
+  </Accordion>
+  <Accordion title="Event value from a custom field: common questions">
+    **Why is my custom field not in the list?**
+
+    Only Number fields are listed. Text fields can hold anything, so they are left out. [Make a Number field](/platform/business/contacts#make-a-number-field) for the amount.
+
+    **Will this change my New Revenue or LTV?**
+
+    No. The amount only goes to Meta.
+
+    **Does it change what Meta already has?**
+
+    No. It works for events sent from now on.
+
+    **It says "This field was removed or is not a Number field". What now?**
+
+    Pick another Number field. Until you do, Meta gets the conversion's own value.
+
+    **What happens with a refund?**
+
+    A refund is never sent as a sale. The custom field is not used for it.
+
+    **How do I go back to one amount for everyone?**
+
+    Open **Settings** on the event. Click **Fixed amount** and type the amount.
+  </Accordion>
+</AccordionGroup>
 
 ## Stop sending phone numbers
 
