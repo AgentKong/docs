@@ -1,9 +1,9 @@
 ---
 title: "Create a link"
-description: "Build a reusable payment link in the Create Link tab: pick a platform and account, pick a product, then one of its prices, or create a new product or price on the spot, then save it to your library."
+description: "Build a reusable payment link in the Create Link tab: pick a platform and account, pick a product, then one of its prices, or create a new product or price on the spot, choose how the buyer can pay (cards, installments like Klarna or Affirm), then save it to your library."
 ---
 
-{/* last-verified: 2026-11-17 · Payment Links tab, Create Link sub-tab (product first, then price) */}
+{/* last-verified: 2026-12-31 · Payment Links tab, Create Link sub-tab (product first, then price, then payment methods) · payment methods checked against src/components/tracking/payment-methods-field.tsx, src/lib/payments/payment-methods.ts, src/lib/stripe/payment-method-list.ts, src/lib/whop/payment-method-list.ts */}
 
 The **Create Link** tab builds a new reusable payment link. Pick where the money lands, pick what you are selling and at which price, and save it to your library so any rep can send it. If the product or the price does not exist yet, you can create it without leaving the page.
 
@@ -11,8 +11,9 @@ The **Create Link** tab builds a new reusable payment link. Pick where the money
 
 Go to **Payment Links**, then **Create Link**. Choose the platform that will process the payment: **Whop**, **Stripe**, **Commas (Fanbasis)**, or **PayPal**. Clicking the platform that is already picked changes nothing.
 
-<Frame caption="Stripe in Create Link: the account, then the product, then one of that product's prices. New product and New price sit beside their fields.">
-  <img src="/images/sales-dashboard/create-a-link/01-create-link.jpg" alt="Create Link with Stripe picked: Stripe Account set to Acme Coaching with a Live badge, Product set to Coaching Program with a New product link beside it, Price set to $297.00 USD / month with a New price link beside it, a Title field and a Save to Library button" />
+<Frame caption="Stripe in Create Link: the account, the product, its price, then how the buyer can pay.">
+  <img className="block dark:hidden" src="/images/sales-dashboard/create-a-link/01-create-link.png" alt="Create Link with Stripe picked: Stripe Account set to Acme Coaching with a Live badge, Product set to Coaching Program with a New product link beside it, Price set to $600.00 USD with a New price link beside it, Payment methods set to Your Stripe defaults with the icons of six methods, a Title field and a Save to Library button" />
+  <img className="hidden dark:block" src="/images/sales-dashboard/create-a-link/01-create-link-dark.png" alt="Create Link with Stripe picked: Stripe Account set to Acme Coaching with a Live badge, Product set to Coaching Program with a New product link beside it, Price set to $600.00 USD with a New price link beside it, Payment methods set to Your Stripe defaults with the icons of six methods, a Title field and a Save to Library button" />
 </Frame>
 
 ## 2. Pick the account
@@ -36,7 +37,44 @@ If what you want to sell does not exist yet, create it here. Each create action 
 - **New price** adds a price to the product you already picked. It asks for the **Price** and the **Billing**, including a custom period (every N days, weeks or months). On Whop, **More options** adds a number of payments and a free trial. The new price is picked for you.
 - An account with no products shows **No products yet** with **Create one**; a product with no prices shows **No prices yet** with **Add one**.
 
-## 5. Save to library
+## 5. Choose how the buyer can pay
+
+Want installments for some buyers only? Make two links. Leave installments on for one. Turn them off for the other.
+
+This step is optional. Skip it, and the buyer sees what your Stripe or Whop account has turned on.
+
+### On a Stripe link
+
+Pick the price first. **Payment methods** then shows under it.
+
+<Frame caption="A Stripe link with no installments.">
+  <img className="block dark:hidden" src="/images/sales-dashboard/create-a-link/02-stripe-payment-methods.png" alt="Create Link for Stripe with Payment methods open. The line, marked 1, says No installments. Under Cards, the Card, Apple Pay, Google Pay switch is on. The Installments group, marked 2, has Klarna, Affirm and Afterpay switched off, with a Turn on all link. Cash App and Bank account (ACH) are on. The Title says Coaching Program, No installments. The Save to Library button is marked 3" />
+  <img className="hidden dark:block" src="/images/sales-dashboard/create-a-link/02-stripe-payment-methods-dark.png" alt="Create Link for Stripe with Payment methods open. The line, marked 1, says No installments. Under Cards, the Card, Apple Pay, Google Pay switch is on. The Installments group, marked 2, has Klarna, Affirm and Afterpay switched off, with a Turn on all link. Cash App and Bank account (ACH) are on. The Title says Coaching Program, No installments. The Save to Library button is marked 3" />
+</Frame>
+
+1. Click the **Payment methods** line to open it.
+2. Next to **Installments**, click **Turn off all**. Or use the switch beside one method.
+3. Click **Save to Library**.
+
+Cortana adds the choice to the link's **Title**. Your reps can then tell the two links apart.
+
+### On a Whop price
+
+Whop keeps the choice on the price, not on the link. So you choose when you make a price. Pick the product, then click **New price**.
+
+<Frame caption="A new Whop price with no installments.">
+  <img className="block dark:hidden" src="/images/sales-dashboard/create-a-link/03-whop-payment-methods.png" alt="The New price popup for Whop, adding a price to Coaching Program. The Price field, marked 1, says 600 and Billing says One-time. The Payment methods line, marked 2, says No installments. Card, Apple Pay and Google Pay are on. The Installments group, marked 3, has Splitit, Afterpay and ClarityPay switched off. The Create price button is marked 4" />
+  <img className="hidden dark:block" src="/images/sales-dashboard/create-a-link/03-whop-payment-methods-dark.png" alt="The New price popup for Whop, adding a price to Coaching Program. The Price field, marked 1, says 600 and Billing says One-time. The Payment methods line, marked 2, says No installments. Card, Apple Pay and Google Pay are on. The Installments group, marked 3, has Splitit, Afterpay and ClarityPay switched off. The Create price button is marked 4" />
+</Frame>
+
+1. Type the **Price**.
+2. Click the **Payment methods** line to open it.
+3. Next to **Installments**, click **Turn off all**.
+4. Click **Create price**. It is picked for you.
+
+Give this link its own **Title**, like "Coaching Program, no installments". **New product** has the same **Payment methods** line for its first price.
+
+## 6. Save to library
 
 The **Title** fills in with the product name; change it if you like. Click **Save to Library**. The link now appears on the **My Links** tab, ready for any rep to copy and send.
 
@@ -46,6 +84,17 @@ The **Title** fills in with the product name; change it if you like. Click **Sav
     - **Price** is entered as a number, for example 297 or 49.99, up to 999,999.99. Do not add currency symbols or thousands separators. Whop and Commas prices start at 1.00.
     - **Billing** decides whether the price is one-time or recurring. A recurring price makes any checkout built from it a subscription.
     - A new product or price is created live on the selected connected account or company. Switching accounts while it is being created leaves it on the account it was made for.
+  </Accordion>
+  <Accordion title="Payment methods: how the choice works">
+    - **You change nothing:** the buyer sees what your Stripe or Whop account has turned on.
+    - **You change something:** the buyer sees only what is on in this list. A method you add to your account later does not join this link.
+    - **Reset** goes back to your account's own settings.
+    - **One method must stay on.** With none, you cannot save.
+    - **A grey method** cannot be used on this price. The reason is beside it: **One-time only** means it does not work on a recurring price. **From \$500** or **Up to \$4,000** is the price it needs.
+    - **Apple Pay and Google Pay** need cards. On Stripe they share one switch with **Card**. On Whop each has its own switch, and turning **Card** off turns them off too.
+    - **Link** may still show beside cards on Stripe. It is Stripe's way to save a card, not installments.
+    - **A method is missing from the list:** your Stripe or Whop account cannot use it yet, or it does not work in the price's currency. Turn it on in Stripe or Whop first.
+    - **Commas (Fanbasis) and PayPal** have no such list here. Their own account settings decide.
   </Accordion>
   <Accordion title="Platforms and what they need">
     All four platforms (Stripe, Whop, Commas (Fanbasis), PayPal) can carry a reusable link. **Stripe** and **Whop** keep products with their own prices (on Whop, plans), and Create Link can make both. **Commas (Fanbasis)** stores the name, price and billing on the link itself and creates the offer at each checkout. **PayPal** needs no product for one-time amounts and creates a billing plan for subscriptions.
@@ -69,6 +118,12 @@ The **Title** fills in with the product name; change it if you like. Click **Sav
   </Accordion>
   <Accordion title="Can I make a subscription link?">
     Yes. Pick a recurring price, or create one with **New product** or **New price** and a recurring billing cadence. The link then sells a subscription.
+  </Accordion>
+  <Accordion title="How do I offer installments to some leads but not others?">
+    Make two links for the same product. Leave installments on for the first. Turn them off for the second under **Payment methods**. Then send each lead the link you want. See [Choose how the buyer can pay](#5-choose-how-the-buyer-can-pay).
+  </Accordion>
+  <Accordion title="Can I change the payment methods on a link I already saved?">
+    No. They are set when the link or the Whop price is made. Make a new one with the methods you want, and send that one from now on. On Stripe, click **Remove** on the old link in **My Links** to switch it off.
   </Accordion>
   <Accordion title="Where does the link go after I save it?">
     To My Links, where you and your reps copy and send it. See Send payment links.
