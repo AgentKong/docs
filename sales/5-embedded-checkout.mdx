@@ -3,7 +3,7 @@ title: "Embedded checkout"
 description: "Sell on your own landing pages by pasting one Cortana checkout snippet. The embedded checkout carries attribution, rep credit, and commissions by itself, and tracks views, opens, and revenue."
 ---
 
-{/* last-verified: 2026-09-04 · Payment Links tab, Embedded Checkout sub-tab · consent certificate + journey event; 2026-10-02 · On the page step, After they pay, a booking right after payment lands on the buyer (Sprint 35) */}
+{/* last-verified: 2026-09-04 · Payment Links tab, Embedded Checkout sub-tab · consent certificate + journey event; 2026-10-02 · On the page step, After they pay, a booking right after payment lands on the buyer (Sprint 35); 2026-12-31 · payment methods on a Stripe checkout, checked against src/components/tracking/embedded-checkout/wizard-steps.tsx and src/lib/stripe/checkout-payment-methods.ts */}
 
 An embedded checkout lets you sell directly on your own page. You build it once, paste a single snippet where the checkout should appear, and Cortana handles attribution, rep credit, and commissions with no extra tracking code.
 
@@ -40,6 +40,27 @@ Order bumps, free trials, and discounts are Stripe features; a Whop or Fanbasis 
 3. **Order bump.** Turn this on to offer an add-on the buyer can tick at checkout, the low-ticket upsell classic. Pick the add-on price. You can also apply a **Discount** here.
 
 Name the checkout (just for you, buyers never see it), pick the **Stripe account** that gets paid, then click **Create checkout**.
+
+### Choose how the buyer can pay
+
+Want installments on one page, but not on another? Make one checkout for each. This step is optional. Skip it, and the buyer sees what your Stripe account has turned on.
+
+Pick a price first. **Payment methods** then shows under it, on **The offer** step.
+
+<Frame caption="A Stripe checkout with no installments.">
+  <img className="block dark:hidden" src="/images/sales-dashboard/embedded-checkout/08-payment-methods.png" alt="The New embedded checkout builder on The offer step, with Stripe picked and a $600.00 one-time price. The Payment methods line, marked 1, says No installments. The Card, Apple Pay, Google Pay switch is on. The Installments group, marked 2, has Klarna, Affirm and Afterpay switched off. Cash App and Bank account (ACH) are on. The Continue button at the top is marked 3" />
+  <img className="hidden dark:block" src="/images/sales-dashboard/embedded-checkout/08-payment-methods-dark.png" alt="The New embedded checkout builder on The offer step, with Stripe picked and a $600.00 one-time price. The Payment methods line, marked 1, says No installments. The Card, Apple Pay, Google Pay switch is on. The Installments group, marked 2, has Klarna, Affirm and Afterpay switched off. Cash App and Bank account (ACH) are on. The Continue button at the top is marked 3" />
+</Frame>
+
+1. Click the **Payment methods** line to open it.
+2. Next to **Installments**, click **Turn off all**. Or use the switch beside one method.
+3. Click **Continue** and finish your checkout.
+
+To change it later, click the pencil on the checkout card. The snippet on your page stays the same.
+
+To make the second checkout fast, click the copy icon on the card. Change the methods, save, and use the new snippet.
+
+On **Whop**, the choice is on the plan. Set it when you make the price: see [On a Whop price](/sales/4-create-a-link#on-a-whop-price).
 
 ### After they pay
 
@@ -159,6 +180,16 @@ Each checkout shows its own funnel: **Viewed**, **Clicked**, **Opened**, **Email
 
     Discounts and promo codes apply to the intro period. The buyer sees the intro price in Stripe's checkout summary plus the full-offer line above the pay button. In Stripe, the subscription shows the upcoming price change. Cancelling the subscription cancels the scheduled switch too. If you change the price directly in Stripe, Cortana leaves your change alone. If a switch ever fails to attach, Cortana retries every hour and flags it, so a buyer is never left on the intro price by accident.
   </Accordion>
+  <Accordion title="Payment methods: how the choice works">
+    - **You change nothing:** the buyer sees what your Stripe account has turned on.
+    - **You change something:** the buyer sees only what is on in this list. A method you add in Stripe later does not join this checkout.
+    - **Reset** goes back to your Stripe account's own settings.
+    - **A grey method** cannot be used on this price. **One-time only** means it does not work on a subscription. **From \$35** or **Up to \$4,000** is the price it needs.
+    - **Cortana checks your list with Stripe when you save.** If Stripe says no, nothing is saved and you see the reason.
+    - **You turn a method off in Stripe later:** the checkout still opens, with cards only. This needs **Card** to be on in your list.
+    - **The live preview shows only cards:** the preview runs in Stripe test mode, which can have fewer methods. Your real checkout is checked when you save.
+    - **On a form's Payment step,** installments never show. The buyer must stay on the form, and those methods open another page.
+  </Accordion>
   <Accordion title="Session expiry, abandoned emails, and auto-refresh">
     Each Stripe checkout session stays payable for 1 hour after it opens on the page. The widget watches for returning visitors: if someone comes back to a checkout that has gone stale (for example a tab left open, or the browser Back button), it silently swaps in a fresh session, so they never meet a dead payment form.
 
@@ -229,19 +260,23 @@ Each checkout shows its own funnel: **Viewed**, **Clicked**, **Opened**, **Email
   <Accordion title="Why were two contacts merged after someone booked a call?">
     The email typed in the booking form already belonged to another contact, so that contact was merged into the buyer who paid, keeping one contact per customer. Open the buyer's contact and use its merge log to see the merge and undo it if it was wrong.
   </Accordion>
+  <Accordion title="How do I offer installments to some buyers but not others?">
+    Make two checkouts. Leave installments on for the first. Turn them off for the second under **Payment methods**. Put each one on its own page, and send each buyer to the right page. See [Choose how the buyer can pay](#choose-how-the-buyer-can-pay).
+  </Accordion>
   <Accordion title="How do reps send this page to one contact?">
     Do not send a payment link. Save the page URL as a tracking link, then send that tracking link for the selected contact. Same motion as the payment URL builder. See [Send a sales page](/sales/send-a-sales-page).
   </Accordion>
   <Accordion title="Can buyers pay with Klarna, Affirm, Afterpay or other financing?">
-    Yes. Cortana never limits a checkout to cards: the buyer sees every payment method you have turned on in the platform the checkout sells through.
+    Yes. The buyer sees every payment method you have turned on in the platform the checkout sells through, unless you turned some off under [Payment methods](#choose-how-the-buyer-can-pay).
 
-    - **Stripe:** in your Stripe dashboard, open **Settings**, then **Payment methods**, and turn on Klarna, Affirm or Afterpay / Clearpay. Your embedded checkout shows them right away. Nothing to change in Cortana.
+    - **Stripe:** in your Stripe dashboard, open **Settings**, then **Payment methods**, and turn on Klarna, Affirm or Afterpay / Clearpay. Your embedded checkout shows them right away. If you chose the methods for this checkout yourself, turn them on there too.
     - **Whop:** turn on the financing methods for that plan in Whop. The embedded checkout uses the plan's payment methods.
     - **Commas (Fanbasis):** turn on the financing options in your Commas account, for example ClarityPay, Klarna, Sezzle or Zip. The embedded checkout is Commas's own checkout inside your page, so it shows them too.
 
-    Still only cards on the checkout? Check three things:
+    Still only cards on the checkout? Check four things:
 
     - The method is turned on in that platform's account.
+    - The method is on under **Payment methods** for this checkout.
     - The price is a one-time payment. Financing options mostly work on one-time payments only; Affirm and Afterpay never work on subscriptions.
     - The buyer's country, currency and the price are inside what that provider accepts. The provider hides itself when they are not.
   </Accordion>
