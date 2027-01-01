@@ -65,6 +65,8 @@ Google doesn't always send a `gclid`. On iOS and other privacy-restricted traffi
 
 <Accordion title="Meta CAPI" icon="facebook">
 
+{/* Step 2 last-verified: 2027-01-01 against src/components/tracking/meta-capi-config-form.tsx and src/lib/meta-capi/event-filter.ts (merged, not yet shipped). The rest: */}
+
 {/* last-verified: 2026-10-06 against src/components/tracking/meta-capi-config-form.tsx, meta-pixel-picker.tsx, meta-capi-managed-toggle.tsx (sprint meta-pixel-capi-autoconnect) */}
 
 ### Step 1: Connect Meta CAPI
@@ -81,7 +83,25 @@ Head over to the **AI Ad Optimization** page and select **Connect Meta CAPI**.
 
 ### Step 2: Event Filtering & Compliance
 
-- **Event Filtering:** We recommend selecting **Only send back Meta Ads**. This ensures the highest match quality (we aim for a 9.3 out of 10), as Meta will only receive data for events it can directly attribute.
+**Event Filtering** picks which conversions Meta gets. Choose one:
+
+1. **Any Meta ad visit**: any visit before the conversion came from a Meta ad. The last click can be an email. We recommend this one.
+2. **Last click from a Meta ad only**: the last click was a Meta ad.
+3. **Send back all events**: every conversion goes, from any source. This can lower your match score.
+
+<Frame caption="Pick one. Any Meta ad visit is already picked on a new setup.">
+  <img className="block dark:hidden" src="/images/ad-tracking/ai-ad-optimization/11-event-filtering.png" alt="Event Filtering in the Meta Conversions API window, with Any Meta ad visit (box 1, checked), Last click from a Meta ad only (box 2) and Send back all events (box 3)" />
+  <img className="hidden dark:block" src="/images/ad-tracking/ai-ad-optimization/11-event-filtering-dark.png" alt="Event Filtering in the Meta Conversions API window, with Any Meta ad visit (box 1, checked), Last click from a Meta ad only (box 2) and Send back all events (box 3)" />
+</Frame>
+
+Here is an example. Someone clicks your Meta ad on Monday. On Friday they buy from your email. Choice 1 sends the sale to Meta. Choice 2 does not.
+
+A free Facebook post is not an ad. A visit from one does not count.
+
+<Note>Did you use **Only send back Meta ads**? It is now **Any Meta ad visit**. Want only the last click, like before? Pick **Last click from a Meta ad only** and save.</Note>
+
+**More settings:**
+
 - **Limited Data Use (LDU):** If you need to be CCPA or GDPR compliant, toggle **Enable Limited Data Use** in the Advanced Settings. If you aren't sure, you can usually leave this alone.
 
 ### Step 3: Event Mapping
@@ -637,7 +657,7 @@ A bar shows how many went out.
     Conversions received in the last 10 minutes are not counted yet. Cortana's normal sending handles them.
 
     - **Ready to send**: *"These can go out now."* The send button sends these.
-    - **Held by a setting**: *"Your settings keep these back."* The line names the setting, like **Only send back Meta ads**.
+    - **Held by a setting**: *"Your settings keep these back."* The line names the setting, like **Any Meta ad visit**.
     - **No mapping**: *"The mapping for this conversion is off."* Or the whole connection is off.
     - **Too old for Google** or **Too old for Meta**: past the platform's age limit.
     - **Nothing to match on**: for Google, *"No contact, or no Google click, email, phone or name."* For Meta, *"No contact on the conversion."*
